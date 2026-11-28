@@ -9,6 +9,21 @@ const scratchFor = (arr) => {
   new Uint8Array(W.memory.buffer, scratch.ptr, arr.byteLength).set(new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength));
   return scratch.ptr;
 };
+// a fill's colour, or "stripes:a:b" -- a half-hour time zone in its two hours' colours (zones.js): diagonal stripes, a pattern
+// made once for each pair (the same in worker.js)
+const stripes = new Map();
+function fillOf(c, color) {
+  if (!color.startsWith("stripes:")) return color;
+  let p = stripes.get(color);
+  if (!p) {
+    const [, a, b] = color.split(":"), n = 12, cv = new OffscreenCanvas(n, n), x = cv.getContext("2d");
+    x.fillStyle = a; x.fillRect(0, 0, n, n); x.fillStyle = b;
+    x.beginPath(); x.moveTo(0, 0); x.lineTo(n / 2, 0); x.lineTo(0, n / 2); x.closePath(); x.fill();
+    x.beginPath(); x.moveTo(n, 0); x.lineTo(n, n / 2); x.lineTo(n / 2, n); x.lineTo(0, n); x.closePath(); x.fill();
+    p = c.createPattern(cv, "repeat"); stripes.set(color, p);
+  }
+  return p;
+}
 function replay(n) {
   const o = new Float32Array(W.memory.buffer, W.out_ptr(), n);
   for (let k = 0; k < n; k += 3) { const c = o[k]; if (c === 1) ctx.lineTo(o[k + 1], o[k + 2]); else if (c === 0) ctx.moveTo(o[k + 1], o[k + 2]); else ctx.closePath(); }
@@ -24,7 +39,7 @@ function paint(m) {
     if (op.arcs) replay(W.trace_arcs(lines.get(op.lid), scratchFor(op.arcs), op.arcs.length));
     else replay(W.trace_rows(rows.get(op.pid), scratchFor(op.rows), op.rows.length));
     ctx.globalAlpha = op.alpha; ctx.setLineDash(op.dash);
-    if (op.fill) { ctx.fillStyle = op.color; ctx.fill(); } else { ctx.strokeStyle = op.color; ctx.lineWidth = op.width; ctx.stroke(); }
+    if (op.fill) { ctx.fillStyle = fillOf(ctx, op.color); ctx.fill(); } else { ctx.strokeStyle = op.color; ctx.lineWidth = op.width; ctx.stroke(); }
   }
   const t1 = performance.now(), bitmap = canvas.transferToImageBitmap();
   postMessage({ t: "bitmap", frame: m.frame, chunk: m.chunk, bitmap, paint: t1 - t0, ms: performance.now() - t0 }, [bitmap]);

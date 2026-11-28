@@ -11,13 +11,15 @@ import { bioLabels, histLabels, unitLabels, areaLabels, cityDots, cityLabels, po
 import { loads, wanted } from "./data.js";
 import { groupsOn, drawGroups, game, bareGame, drawBare } from "./groups.js";
 import { drawWars } from "./wars.js";
+import { drawVoyages } from "./voyages.js";
+import { drawCurrents, currentLabels } from "./currents.js";
 import { rankMap, rampColour } from "./ranks.js";
 import { SHAPES, whereGeom, outline, keepGameBase, gameLabels, drawGame } from "./game.js";
 import { drawPlates, plateLabels } from "./plates.js";
 import { cityShown, clipOut, cityAreas, cityLines, cityStations, cityNames } from "./city.js";
 import { redraw } from "./data.js";
 import { drawScale } from "./scale.js";
-import { drawZones, zoneLabels } from "./zones.js";
+import { drawSlices, drawZoneUnits, zoneLabels, Z as ZN } from "./zones.js";
 import { drawParks, parkNames, PARK_ZOOM } from "./parks.js";
 
 export function pick(moving = false) {
@@ -117,7 +119,7 @@ export function drawMap(fast) {
   if (!S.src) return compose(F);
   const L = Map0, boxes = viewBoxes(), dk = dark();
   const v = (k) => query(trees[k], boxes);
-  const m = mode(), geo = m === "geographical", political = m === "political", rk = rankMap();
+  const m = mode(), geo = m === "geographical", political = m === "political", rk = rankMap(), tz = m === "timezones" && !rk;
   const themed = (m === "language" || m === "density") && !rk;     // (a ranking shown: its colours the only ones)
   const rankFill = (alpha) => {                                    // (ranks.js: what the list ranks, in its shades)
     const F = L[rk.layer], seen = new Set(v(rk.layer));
@@ -144,8 +146,9 @@ export function drawMap(fast) {
   if (geo && on("areas")) geoFill("water");
   if (rk?.mask === "water") rankFill(dk ? 0.85 : 1);
   if (S.sel && S.sel.cat === "area" && S.sel.mask === "water") main(() => highlight(S.sel));   // (a sea under the land: it has no holes for its islands)
+  if (tz) main(() => drawSlices(ctx, S.path));                      // (the time zones' map: the sea in the hours' slices -- zones.js)
   if (on("land")) fillAll(L.land, v("land"), css("--land"));
-  const pal = groupsOn("countries") || rk || on("timezones") ? null : palette();   // (countries put into groups: only the groups coloured; the time zones on: theirs)
+  const pal = groupsOn("countries") || rk ? null : palette();   // (countries put into groups: only the groups coloured)
   const B = m === "bio" && S.src.bio ? B0 : null, bl = bioLayer();
   if (B) {                                                          // (the land by realm, biome or ecoregion; paler under groups)
     const by = {}; for (const i of v(bl)) { const f = B[bl][i]; if (f.has(lv)) (by[bioColour(f.properties)] ??= []).push(i); }
@@ -167,14 +170,12 @@ export function drawMap(fast) {
       for (const c in rby) fillAll(R, rby[c], c);
     } }
   if (themed) { themeFill("countries"); if (on("regions")) themeFill("regions"); }
+  if (tz && ZN.ready) drawZoneUnits(L, v, fillAll, lv);              // (the land in its zone's colour, a half hour striped)
   if (rk?.unit) rankFill(dk ? 0.9 : 1);
   if (geo && on("areas")) geoFill("land");
   if (rk?.mask === "land") rankFill(0.85);
   drawGroups(L, B, v, fillAll);
   if (S.sel && S.sel.mask === "land") main(() => highlight(S.sel));
-  // (the time zones, layer 18: over the land and the sea alike, tinted by their offset -- the lakes, the coast and the borders over them)
-  const Z = on("timezones") && L.zones.length && !game.open && !rk ? drawZones(v, fillAll, stroke, lv, fast) : null;
-  if (Z) { ctx.globalAlpha = dk ? 0.6 : 0.65; Z.fill(); ctx.globalAlpha = 1; }
   if (on("land")) { fillAll(L.lakes, v("lakes"), css("--sea")); const c = coastAt(lv); stroke(c.lines, query(c.tree, boxes), css("--line"), 0.6); }
   // (a city's detail map, zoomed in close on it -- city.js: not in a game, nor on the historical or biogeographic map)
   const C = !game.open && m !== "history" && m !== "bio" && !rk ? cityShown(fast, redraw) : null;
@@ -197,9 +198,8 @@ export function drawMap(fast) {
     if (on("regions") && !fast) arcs([Hl.inner], dk ? "#6a7580" : "#a8b0b8", 0.4);   // (a province's border within its state: as a modern state's)
   }
   const gu = game.open && game.units && SHAPES.has(game.style) ? game.units.layer : null;   // (a countries' game: their borders, whatever the layers)
-  if (((political || themed) && on("regions") && !fast) || gu === "regions" || rk?.layer === "regions") stroke(L.rb, v("rb"), dk ? "#6a7580" : "#a8b0b8", 0.4);
-  if (((political || themed) && on("countries")) || gu || rk?.unit) stroke(L.cb, v("cb"), dk ? "#b9c2cb" : "#55606b", 0.8);
-  if (Z) Z.lines();                                                 // (where the clock changes: over the countries' borders)
+  if (((political || themed || tz) && on("regions") && !fast) || gu === "regions" || rk?.layer === "regions") stroke(L.rb, v("rb"), dk ? "#6a7580" : "#a8b0b8", 0.4);
+  if (((political || themed || tz) && on("countries")) || gu || rk?.unit) stroke(L.cb, v("cb"), dk ? "#b9c2cb" : "#55606b", 0.8);
   // (the map's own rivers, roads, railways: not in the city's window -- clipped out; and not at all while the map moves
   //  over a city, which keeps its frames to the painters' chunks: a clip is a main-thread step, a cut between chunks)
   const nets = !(C && fast);
@@ -225,6 +225,7 @@ export function drawMap(fast) {
   if (nets && on("motorways") && L.roads.length && !G) stroke(L.roads, v("roads").filter((i) => S.zoom >= ROAD_TIERS[L.roads[i].properties.tier - 1]), dk ? "#c9b45c" : "#b48c0a", 0.7 * lw);   // (under the motorways, thinner and yellow)
   if (nets && on("motorways") && L.motorways.length && !G) stroke(L.motorways, tiered(L.motorways, v("motorways")), dk ? "#e0914a" : "#d9731f", 1.1 * lw);
   if (C) { if (nets) main(() => ctx.restore()); cityLines(C, boxes, stroke, fast); }
+  if (on("currents") && !G) main(() => drawCurrents(S.sel?.cat === "current" ? S.sel.current : null));   // (the ocean currents: currents.js)
   if (on("plates") && !G) main(drawPlates);                        // (the tectonic plates' boundaries: over the lines, under a chosen one)
   if (S.sel && (S.sel.cat === "river" || S.sel.cat === "line")) main(() => { ctx.beginPath(); S.path(S.sel.geom); ctx.strokeStyle = css("--hi"); ctx.lineWidth = 2.5; ctx.stroke(); });
   if (only) main(() => ctx.restore());
@@ -239,10 +240,11 @@ export function drawMap(fast) {
   if (G) { if (names) gameLabels(placed); return; }
   if (names && B) bioLabels(placed);
   if (names && Hl) histLabels(placed);
-  if (names && (political || themed) && on("countries")) unitLabels(placed, !!C);   // (in a city map no state's name: "London", "Community of Madrid" on its districts')
+  if (names && (political || themed || tz) && on("countries")) unitLabels(placed, !!C);   // (in a city map no state's name: "London", "Community of Madrid" on its districts')
   if (names && on("plates")) plateLabels(placed);                 // (the plates' names before the seas': with their layer on, they are what is looked at)
-  if (names && Z) zoneLabels(placed);                              // ("UTC+1": with their layer on, before the seas' names)
-  if (names && on("areas")) areaLabels(placed);
+  if (names && on("currents")) currentLabels(placed);              // (the currents' names, before the seas')
+  if (names && tz) zoneLabels(placed);                             // ("UTC+1" in the sea's slices, before the seas' names)
+  if (names && on("areas")) areaLabels(placed, geo);
   if (rk?.dots) {                                               // (cities, peaks ranked: a dot each, the first on top)
     ctx.strokeStyle = dk ? "#000a" : "#fffc"; ctx.lineWidth = 0.8;
     for (const d of rk.dots) { if (!visible(d.at)) continue; const [x, y] = S.proj(d.at); ctx.fillStyle = rampColour(d.shade); ctx.beginPath();
@@ -252,7 +254,7 @@ export function drawMap(fast) {
   if (on("cities") && S.src.cities) {
     const ids = query(points.cities, boxes);
     const near = ids.filter((i) => shown("cities", i) && (!C || S.src.cities.features[i].properties.wikidata !== C.id));   // (!C first: a city without an item -- Fulda -- has no wikidata, and undefined !== undefined hid it everywhere off a city map, 2026-11-26)   // (in its own city map a city's name would sit on its middle's square: its districts' and stations' names say where)
-    cityDots(near); if (names) cityLabels(placed, near);
+    cityDots(near, political); if (names) cityLabels(placed, near);
   }
   if (names && on("rivers") && L.rivers.length && !C) riverLabels(placed, L.rivers, v("rivers"), lv);   // (a city's: its own waterways')
   if (C) cityStations(C);
@@ -270,16 +272,21 @@ export function drawMap(fast) {
     }
   }
   if (Hl && on("events") && S.src.events && S.war != null) drawWars(dk);   // (a war chosen: whole, over the day's events)
+  if (Hl && (on("voyages") || S.voyage != null)) drawVoyages(dk, placed);   // (the voyages of discovery under way on the day, or the one chosen whole)
   if (names && S.sel) mark(S.sel);
   };
   if (painter) { F.ops = F.ops.flatMap(forPainters); F.view = viewNow(); painter.paint(F); } else compose(F);
 }
-// the icons of the point layers -- monuments, nature, airports -- and, with `placed` (names shown), their names
+// a mine's colour by what it yields (data/mines.csv: build/mines.py)
+export const MINE_COLOURS = { gold: "#d4a017", silver: "#9aa3ad", platinum: "#7f8c99", copper: "#c0622d", iron: "#8b3a2b", coal: "#2b2b2b", lignite: "#7a5a32",
+  diamond: "#2bb3d9", gems: "#c2185b", uranium: "#6dbb2a", nickel: "#5f8f7a", cobalt: "#2f55c4", lithium: "#a55bd6", "rare earths": "#8e44ad", zinc: "#6b8ea6", lead: "#55606b",
+  tin: "#a8a8a0", salt: "#e8e2d0", potash: "#e07a5f", phosphate: "#c9b458", bauxite: "#b5523b", chromium: "#3d8c6e", manganese: "#7d4e6f" };
+// the icons of the point layers -- monuments, nature, airports, mines -- and, with `placed` (names shown), their names
 function iconLayers(boxes, placed, dk, city, bigParks) {
   // (one layer: its points in view and shown, each drawn at its place, then their names -- in a city map its monuments
   //  and airport whatever the switch: city.js)
   const each = (layer, ink, draw) => {
-    if (!(on(layer) || (city && layer !== "nature")) || !S.src[layer]) return;
+    if (!(on(layer) || (city && layer !== "nature" && layer !== "mines")) || !S.src[layer]) return;
     const F = S.src[layer].features, seen = [];
     for (const i of query(points[layer], boxes)) {
       const f = F[i];
@@ -316,6 +323,13 @@ function iconLayers(boxes, placed, dk, city, bigParks) {
     ctx.font = `${Math.round(11 * (SIZE[f.properties.level] ?? 1))}px system-ui, sans-serif`;
     ctx.fillText("✈", x, y);
   });
+  // (a mine a small diamond in the colour of what it yields, its main thing; one closed hollow)
+  each("mines", dk ? "#d8c9b0" : "#5a4632", (f, x, y) => {
+    const c = MINE_COLOURS[f.properties.type.split("/")[0]] || "#888";
+    ctx.beginPath(); ctx.moveTo(x, y - 4); ctx.lineTo(x + 3.4, y); ctx.lineTo(x, y + 4); ctx.lineTo(x - 3.4, y); ctx.closePath();
+    if (f.properties.status === "closed") { ctx.lineWidth = 1.6; ctx.strokeStyle = c; ctx.stroke(); }
+    else { ctx.fillStyle = c; ctx.fill(); ctx.lineWidth = 0.8; ctx.strokeStyle = dk ? "#000" : "#fff"; ctx.stroke(); }
+  });
 }
 // an op as the painters take it: the rows (or arcs) of the module's copy, and the weight of each (its points) -- a list
 // of several objects' Things (the land: continents and islands) an op per object when opaque; what they cannot paint is
@@ -337,11 +351,26 @@ function forPainters(o) {
     return { ...o, pid: r.g.pid, items: r.rows, costs, cost: costs.reduce((s, c) => s + c, 0) };
   });
 }
+// a fill's colour, or "stripes:a:b" -- a half-hour time zone in its two hours' colours (zones.js): diagonal stripes, a pattern
+// made once for each pair (the same in worker.js)
+const stripes = new Map();
+function fillOf(c, color) {
+  if (!color.startsWith("stripes:")) return color;
+  let p = stripes.get(color);
+  if (!p) {
+    const [, a, b] = color.split(":"), n = 12, cv = new OffscreenCanvas(n, n), x = cv.getContext("2d");
+    x.fillStyle = a; x.fillRect(0, 0, n, n); x.fillStyle = b;
+    x.beginPath(); x.moveTo(0, 0); x.lineTo(n / 2, 0); x.lineTo(0, n / 2); x.closePath(); x.fill();
+    x.beginPath(); x.moveTo(n, 0); x.lineTo(n, n / 2); x.lineTo(n / 2, n); x.lineTo(0, n); x.closePath(); x.fill();
+    p = c.createPattern(cv, "repeat"); stripes.set(color, p);
+  }
+  return p;
+}
 // an op run here, through the module or d3 (the fallback)
 function runOp(o) {
   ctx.globalAlpha = o.alpha; ctx.setLineDash(o.dash); ctx.beginPath();
   if (o.arcs) traceArcs(o.T, o.arcs); else traceAll(o.feats, o.ids, o.lv);
-  if (o.fill) { ctx.fillStyle = o.color; ctx.fill(); } else { ctx.strokeStyle = o.color; ctx.lineWidth = o.width; ctx.stroke(); }
+  if (o.fill) { ctx.fillStyle = fillOf(ctx, o.color); ctx.fill(); } else { ctx.strokeStyle = o.color; ctx.lineWidth = o.width; ctx.stroke(); }
   ctx.globalAlpha = 1; ctx.setLineDash([]);
 }
 // the frame onto the canvas: the painters' bitmaps in order with the main-thread steps between them -- or every op run
@@ -367,14 +396,14 @@ function composeNow(F) {
 }
 // the selection: an area of the map's own lines (a sea is water only, a range land only), a country, a lake -- filled
 export function highlight(s) {
-  if (s.cat === "river" || s.cat === "line" || s.cat === "point" || s.cat === "war") return;
+  if (s.cat === "river" || s.cat === "line" || s.cat === "point" || s.cat === "war" || s.cat === "voyage" || s.cat === "current") return;
   ctx.beginPath(); S.path(s.geom); ctx.fillStyle = css("--hi-fill"); ctx.fill();
   if (s.edge) { ctx.beginPath(); S.path(s.edge); }                   // (a plate: its boundaries, not its shape's cut at the 180th meridian and down to the pole)
   ctx.strokeStyle = css("--hi"); ctx.lineWidth = 1.4; ctx.stroke();
 }
 // the selection's name (and a ring round a point)
 export function mark(s) {
-  const p = s.cat !== "war" && s.at && visible(s.at) ? S.proj(s.at) : null;   // (a war: its events numbered, drawWars)
+  const p = s.cat !== "war" && s.cat !== "voyage" && s.at && visible(s.at) ? S.proj(s.at) : null;   // (a war: its events numbered, drawWars)
   if (!p) return;
   const [x, y] = p;
   if (s.cat === "point") { ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.strokeStyle = css("--hi"); ctx.lineWidth = 2; ctx.stroke(); }

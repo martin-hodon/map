@@ -17,7 +17,9 @@ import { GROUP_COLOURS, idOf, groupsOn, renderGroups } from "./groups.js";
 import { showResults, modeChanged } from "./ui.js";
 import { loadPlates } from "./plates.js";
 import { zoomCap } from "./city.js";
-import { indexZones } from "./zones.js";
+import { loadZones } from "./zones.js";
+import { loadVoyages } from "./voyages.js";
+import { loadCurrents } from "./currents.js";
 import { PARK_ZOOM } from "./parks.js";
 
 // THE DATA: the light files of the line layers (data/*.txt, build/lite.py) and the point layers' CSV -- the only data
@@ -28,10 +30,24 @@ import { PARK_ZOOM } from "./parks.js";
 // of theirs, their layer switched on, a link)
 export const fetched = {};
 export const fetchText = (f) => fetched[f] ??= fetch("data/" + f).then((r) => r.ok ? r.text() : null).catch(() => null);
-export const getData = async (f, base) => { const t = await fetchText(f); delete fetched[f]; return t == null ? null : f === "cities.csv" ? pointsOf(citiesRows(t)) : f.endsWith(".csv") ? pointsOf(d3.csvParse(t)) : parseLite(t, base); };
+export const getData = async (f, base) => { const t = await fetchText(f); delete fetched[f]; return t == null ? null : f === "cities.csv" ? pointsOf(citiesRows(t)) : f === "mines.csv" ? pointsOf(minesRows(t)) : f.endsWith(".csv") ? pointsOf(d3.csvParse(t)) : parseLite(t, base); };
 // data/cities.csv, grouped (build/citiescsv.py, 2026-11-27): "# " comments, the header, "[CZ] Czechia" a country, "[US-CA]
 // California" a state (GB, US, DE, IN, CN: its rows' `region` empty), then its cities -- the counts short, 1.4M, 65k, 4.2k.
 // Read back to the rows as they were, `country` and `region` filled, the biggest first (the labels' order: labels.js).
+// data/mines.csv (build/mines.py): grouped by country as the cities, the best known first in each -- `rank` its place there
+export function minesRows(t) {
+  const out = []; let cols = null, country = "", rank = 0;
+  for (const line of t.split("\n")) {
+    if (!line || line[0] === "#") continue;
+    if (!cols) { cols = d3.csvParseRows(line)[0]; continue; }
+    if (line[0] === "[") { country = line.slice(1, line.indexOf("]")); rank = 0; continue; }
+    const v = d3.csvParseRows(line)[0], r = {};
+    cols.forEach((k, i) => { r[k] = v[i] ?? ""; });
+    r.country = country; r.rank = String(++rank); out.push(r);
+  }
+  out.columns = [...cols, "country", "rank"];
+  return out;
+}
 export function citiesRows(t) {
   const out = [], long = (v) => { const m = { M: 1e6, k: 1e3 }[v.slice(-1)]; return m ? String(Math.round(parseFloat(v) * m)) : v; };
   let cols = null, country = "", state = "";
@@ -42,13 +58,14 @@ export function citiesRows(t) {
     const v = d3.csvParseRows(line)[0], r = {};
     cols.forEach((k, i) => { r[k] = v[i] ?? ""; });
     r.country = country; if (state) r.region = state; r.population = long(r.population);
+    const [name, ...aka] = r.name.split("/"); r.name = name; r.aka = aka.join(" / ");   // (Al Ahsa/Hofuf: its other names)
     out.push(r);
   }
   out.sort((a, b) => b.population - a.population);   // (stable: of one count, the file's order)
-  out.columns = [...cols.slice(0, cols.indexOf("region")), "country", ...cols.slice(cols.indexOf("region"))];
+  out.columns = [...cols.slice(0, cols.indexOf("region")), "country", ...cols.slice(cols.indexOf("region")), "aka"];
   return out;
 }
-export const POINT_FILES = { cities: "cities.csv", monuments: "monuments.csv", nature: "natural_points.csv", airports: "airports.csv", events: "events.csv" };
+export const POINT_FILES = { cities: "cities.csv", monuments: "monuments.csv", nature: "natural_points.csv", airports: "airports.csv", events: "events.csv", mines: "mines.csv" };
 S.redrawing = false;
 export const redraw = () => { if (S.redrawing) return; S.redrawing = true;                // (a layer come: drawn once, not while the map is moved)
   requestAnimationFrame(() => { S.redrawing = false; if (!S.drag && !S.moving) draw(); }); };
@@ -57,7 +74,7 @@ export function showStats() {
   let t = `${Map0.countries.length} countries · ${Map0.regions.length} states · ${Map0.lakes.length} lakes · ${Map0.areas.length} areas · ` +
     `${(S.src.world.xy.length / 2).toLocaleString("en")} points` +
     (Map0.rivers.length ? ` · ${new Set(Map0.rivers.map((f) => f.properties.river)).size} rivers` : "") +
-    n("cities", "cities") + n("monuments", "monuments") + n("nature", "peaks, capes…") + n("airports", "airports") + n("events", "historical events");
+    n("cities", "cities") + n("monuments", "monuments") + n("nature", "peaks, capes…") + n("airports", "airports") + n("mines", "mines") + n("events", "historical events");
   if (B0.realms.length) t += ` · ${B0.ecoregions.length} ecoregions in ${B0.biomes.length} biomes, ${B0.realms.length} realms`;
   if (S.H0) t += ` · ${S.H0.periods.length} country-periods ${showYear(Math.min(...S.H0.periods.map((p) => yearOf(p.from))))}–2019 in ${S.H0.regions.length} regions`;
   $("stats").textContent = t;
@@ -96,7 +113,6 @@ export const LAYERS = {
   transport: { keys: ["motorways", "railways"], used: () => on("motorways") || on("railways"), indexIt: (L) => indexLines(L, ["motorways", "railways"]) },
   roads: { keys: ["roads"], used: () => on("motorways") && S.zoom >= ROAD_TIERS[0], indexIt: (L) => indexLines(L, ["roads"]) },
   pipelines: { keys: ["pipelines"], used: () => on("pipelines"), indexIt: (L) => indexLines(L, ["pipelines"]) },
-  timezones: { keys: ["zones", "zone_borders"], used: () => on("timezones"), indexIt: (L) => indexZones(L) },   // (zones.js; also read for a search like one: ui.js)
   parks: { keys: ["parks"], used: () => on("monuments") && S.zoom >= PARK_ZOOM, indexIt: () => { } },   // (parks.js: the monuments' areas, found as their points)
   bio: { keys: ["realms", "biomes", "ecoregions"], read: () => loadBio(), used: () => mode() === "bio" || ["realms", "biomes", "ecoregions"].some(groupsOn) },
   history: { keys: ["hregions"], read: () => loadHistory(), used: () => mode() === "history" },
@@ -115,7 +131,10 @@ export function foundWhenCome() {                                          // (#
 }
 export function wanted() {
   if (!S.src || !S.restLoaded) return;
-  loadPlates(redraw).then(foundWhenCome);                          // (the plates: one small file, read once -- found by name with their layer off)
+  loadPlates(redraw).then(foundWhenCome);
+  loadZones(redraw).then(foundWhenCome);
+  loadVoyages(redraw).then(foundWhenCome);
+  loadCurrents(redraw).then(foundWhenCome);                        // (the ocean currents: one small file)                         // (the voyages of discovery: one small file, read once)                           // (the time zones: a small table, read once -- found by name on any map)                          // (the plates: one small file, read once -- found by name with their layer off)
   for (const name in LAYERS) if (LAYERS[name].used() || S.pendingFind) layerLoad(name).then(foundWhenCome);
 }
 // RELEASE: a layer not in use for a few minutes is let go -- its points (tens of MB, the historical map's more) -- and read

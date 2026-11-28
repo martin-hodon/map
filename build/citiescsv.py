@@ -9,9 +9,10 @@ page (js/data.js citiesRows, the same rules).
     [US-CA] California          a state of GB, US, DE, IN, CN: its code has the country's before a dash; the rows under
                                 it leave `region` empty (the header says it)
     Prague,14.42,50.088,1.4M,…  a city: population 1.4M = 1,400,000, 65k = 65,000, 4.2k = 4,200, 950 = 950
+    Al Ahsa/Hofuf,…             its other names after a slash (2026-11-28): the first one is its name
 
 read() gives every city as before the layout -- a dict of all of COLUMNS, strings, the population in digits -- the
-biggest first (of the same count, as the file has them: by country and state)."""
+biggest first (of the same count, as the file has them: by country and state) -- and `aka`, its other names (" / ")."""
 import csv, io, json, os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -21,7 +22,7 @@ STATES = ("GB", "US", "DE", "IN", "CN")          # (grouped by state too)
 HEAD = """# data/cities.csv -- the map's cities: 100,000 people or more (70,000 in Europe), every capital, and the exceptions
 # (build/points.py writes it; build/citiescsv.py says how it reads)
 # [XX] Name: a country, its cities under it, the biggest first; in GB, US, DE, IN and CN [XX-YY] Name: a state of it
-# population: 1.4M = 1,400,000; 65k = 65,000; 4.2k = 4,200
+# population: 1.4M = 1,400,000; 65k = 65,000; 4.2k = 4,200; name: Al Ahsa/Hofuf -- its other names after a slash
 """
 
 
@@ -90,6 +91,7 @@ def read(path=PATH):
             r["country"] = country
             if state: r["region"] = state
             r["population"] = str(long(r["population"]))
-            rows.append({k: r.get(k, "") for k in COLUMNS})
+            r["name"], *aka = r["name"].split("/")
+            rows.append({**{k: r.get(k, "") for k in COLUMNS}, "aka": " / ".join(aka)})
     rows.sort(key=lambda r: -int(r["population"]))
     return rows

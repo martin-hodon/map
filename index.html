@@ -20,7 +20,7 @@
   #roll:hover { color: var(--ink); }
   /* rolled up: the title, the search, what you clicked and the year -- the layer settings out of the way */
   #panel.rolled > :not(h1, #quick, .toggles, #info, #histbox) { display: none; }
-  /* the three maps a click apart (the others in the list below): political, geographical, biogeographical; and the
+  /* the four maps a click apart (the others in the list below): political, geographical, time zones, biogeographical; and the
      networks drawn over them */
   #quick, .toggles { display: flex; gap: 6px; margin: 2px 0 8px; }
   .toggles { gap: 4px; margin-top: -2px; }
@@ -78,7 +78,7 @@
   #info ol.wars-events b { display: inline-block; min-width: 18px; padding: 0 3px; box-sizing: border-box; border-radius: 9px; color: #fff; font-size: 10px; text-align: center; margin-right: 2px; }
   #info .kind a { color: inherit; }
   #info .wars-filter { width: 100%; box-sizing: border-box; margin: 6px 0 2px; background: var(--field); color: var(--ink); border: 1px solid var(--line); border-radius: 5px; padding: 4px 6px; font: inherit; }
-  #info ul.wars-list { max-height: 50vh; overflow-y: auto; }
+  #info ul.wars-list, #info ul.voyage { max-height: 50vh; overflow-y: auto; }
   #info ul.wars-list li.head { cursor: default; color: var(--dim); font-size: 12px; margin-top: 4px; }
   #info ul.wars-list li.head:hover { background: none; }
   #legend { display: none; font-size: 12px; margin: -4px 0 8px; line-height: 1.5; }
@@ -178,6 +178,7 @@
   <div id="quick" role="group" aria-label="Map">
     <button data-mode="political" title="Political map: the countries and their states"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 15V2M3 2.5h9l-2 3 2 3H3"/></svg>political</button>
     <button data-mode="geographical" title="Geographical map: seas, mountains, deserts, plains…"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M1 13.5 6 5l3 5 2-3 4 6.5Z"/></svg>geography</button>
+    <button data-mode="timezones" title="Time zones: each country and state in its zone's colour, the sea in the hours' slices"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 4v4l2.5 2"/></svg>zones</button>
     <button data-mode="bio" title="Biogeographical map: again for biomes / ecoregions"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13C3 6 7 3 14 2c0 7-3 11-9 11.5M3 13l6-6"/></svg><span>biomes</span></button>
   </div>
   <div id="nets" class="toggles" role="group" aria-label="Networks">
@@ -186,15 +187,16 @@
     <button data-layers="railways" aria-pressed="false" title="Main railways"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 1v14M11 1v14M3 4h10M3 8h10M3 12h10"/></svg>rails</button>
     <button data-layers="pipelines" aria-pressed="false" title="Oil and gas pipelines"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 6h14M1 10h14M5 4v8M11 4v8"/></svg>pipes</button>
     <button data-layers="plates" aria-pressed="false" title="Tectonic plates: their boundaries, by what the plates do there"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M1 9 5 7l3 2 3-3 4 1"/><path d="m5 7 .5-2.2L7 6.5M11 6l.5-2.2L13 6"/></svg>plates</button>
-    <button data-layers="timezones" aria-pressed="false" title="Time zones: coloured by their offset from UTC"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 4v4l2.5 2"/></svg>zones</button>
+    <button data-layers="currents" aria-pressed="false" title="Ocean currents: warm (red) and cold (blue), the way they flow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9c3-4 7-4 11-1M9 5.5l3 2.5-3.5 1.5"/></svg>currents</button>
   </div>
   <div id="points" class="toggles" role="group" aria-label="Points">
     <button data-layers="cities" aria-pressed="false" title="Cities"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M1 15h14M2 15V7h4v8M6 15V2h5v13M11 15V6h3v9"/></svg>cities</button>
     <button data-layers="nature" aria-pressed="false" title="Peaks, capes, waterfalls"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M1 14 8 2l7 12Z"/><path d="m5.5 6.5 1.5 1.5 1-1 1 1 1.5-1.5"/></svg>natural</button>
     <button data-layers="monuments airports" aria-pressed="false" title="Monuments and airports"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M1 15h14M2 6h12L8 2Z"/><path d="M4 6v9M8 6v9M12 6v9"/></svg>travel</button>
+    <button data-layers="mines" aria-pressed="false" title="Mines: metals, coal, diamonds, salt… (by what they yield)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c3-3 9-3 12 0M8 4.5 4 15"/></svg>mines</button>
   </div>
   <select id="proj" aria-label="Projection"></select>
-  <select id="mode" aria-label="Map mode"><option value="political">political map</option><option value="geographical">geographical map</option><option value="language">languages</option><option value="density">population density</option><option value="bio">biogeographical (realms, biomes, ecoregions)</option><option value="history">historical borders (3000 BC–2019)</option></select>
+  <select id="mode" aria-label="Map mode"><option value="political">political map</option><option value="geographical">geographical map</option><option value="timezones">time zones</option><option value="language">languages</option><option value="density">population density</option><option value="bio">biogeographical (realms, biomes, ecoregions)</option><option value="history">historical borders (3000 BC–2019)</option></select>
   <select id="biolevel" aria-label="Biogeographic level" hidden><option value="realms">realms</option><option value="biomes">biomes</option><option value="ecoregions">ecoregions</option></select>
   <div id="histbox" hidden><input type="range" id="year" min="-2999" max="2019" step="1" aria-label="Year"><input type="text" id="day" size="11" aria-label="Day (1914-06-28, 1914, 700 BC)" title="a day (1914-06-28), a year (1914) or a year BC (700 BC)"><button id="wars-btn" title="Wars and campaigns: their battles and the moves between them">⚔</button></div>
   <div id="legend"></div>
@@ -208,12 +210,14 @@
   <label><input type="checkbox" data-layer="areas" checked> 7 seas, mountains, peninsulas… (names)</label>
   <label><input type="checkbox" data-layer="nature" checked> 8 peaks, capes, waterfalls</label>
   <label><input type="checkbox" data-layer="airports" checked> 9 international airports</label>
+  <label><input type="checkbox" data-layer="mines"> 20 mines (metals, coal, diamonds, salt…)</label>
   <label><input type="checkbox" data-layer="motorways" checked> 10 roads (motorways, trunk roads)</label>
   <label><input type="checkbox" data-layer="railways" checked> 11 main railways</label>
   <label><input type="checkbox" data-layer="pipelines" checked> 12 oil and gas pipelines</label>
   <label><input type="checkbox" data-layer="events" checked> 15 historical events (the historical map)</label>
+  <label><input type="checkbox" data-layer="voyages" checked> 19 voyages of discovery (the historical map)</label>
   <label><input type="checkbox" data-layer="plates"> 16 tectonic plates (Bird 2003)</label>
-  <label><input type="checkbox" data-layer="timezones"> 18 time zones (by their offset from UTC)</label>
+  <label><input type="checkbox" data-layer="currents"> 21 ocean currents (warm red, cold blue)</label>
   <div id="plates-key" class="key" hidden></div>
   <details id="groups-box"><summary>My groups</summary>
     <label><input type="checkbox" id="grouping"> a click puts it into the chosen group</label>

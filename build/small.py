@@ -44,10 +44,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from config import SIZES, ROW_LIMITS
 from lite import keep_points, KM_LAT, ROOT
 
-ALL = ["world", "bio", "history", "rivers", "transport", "roads", "pipelines", "timezones", "parks"]   # (the world first: the others go by its copy)
+ALL = ["world", "bio", "history", "rivers", "transport", "roads", "pipelines", "parks"]   # (the world first: the others go by its copy)
 ON_WORLD = {"bio", "history"}                           # (run along the world's lines: only their own lines simplified)
 ENDS_ON_WORLD = {"rivers"}
-ALONE = {"roads", "timezones", "parks"}                 # (on no other file's lines: `small.py timezones` makes their copies alone)                              # (only meet them, at their ends)
+ALONE = {"roads", "parks"}                 # (on no other file's lines: `small.py parks` makes their copies alone)                              # (only meet them, at their ends)
 csv.field_size_limit(sys.maxsize)                       # (a continent's arcs are one long field)
 ix = lambda a: a if a >= 0 else ~a                      # (an arc's index, whichever way it is followed)
 

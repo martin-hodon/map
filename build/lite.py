@@ -1,5 +1,5 @@
 """THE LIGHT FILES: smaller, readable copies of the line layers -- data/world.txt, rivers.txt, transport.txt (and
-roads.txt, pipelines.txt, bio.txt, history.txt, timezones.txt, parks.txt) -- for a page that needs the shapes but not every bend. The originals (full/*.topo.json) stay as they are.
+roads.txt, pipelines.txt, bio.txt, history.txt, parks.txt) -- for a page that needs the shapes but not every bend. The originals (full/*.topo.json) stay as they are.
 
     .venv/bin/python build/lite.py [HEIGHT_KM [TRI_KM2 [NAME ...]]]     # full/*.topo.json -> data/*.txt (defaults 1, 25, all); then build/small.py
 
@@ -39,7 +39,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wdnames
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-FILES = ["world", "rivers", "transport", "roads", "bio", "history", "timezones", "parks"]
+FILES = ["world", "rivers", "transport", "roads", "bio", "history", "parks"]
 APART = {"transport": ["pipelines"]}     # (objects in a file of their own, with only their arcs: the page loads it when shown)
 SHARE = ["bio", "history"]               # (their lines run much of their way along the world's -- its coast, lake shores,
                                          #  borders: those stretches they take from world.txt's points, see share())

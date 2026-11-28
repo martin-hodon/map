@@ -115,13 +115,14 @@ export function indexPoints(k) {
     [S.src.cities, (p) => `${p.capital === "country" ? "capital" : "city"} · ${p.country || "?"}`, (p) => p.population, (p) => [`${fmtPop(p.population)} people`, countryName[p.country]]],
     [S.src.monuments, (p) => `${p.kind} · ${p.country || "?"}`, (p) => (4 - (p.level ?? 3)) * 2e4 + (p.visitors || 0) / 1e3, (p) => [p.visitors ? `${fmt(p.visitors)} visitors/yr${p.visitors_year ? " (" + p.visitors_year + ")" : ""}` : null, countryName[p.country]]],
     [S.src.airports, (p) => `airport · ${p.country || "?"}`, (p) => (p.passengers || 0) / 10, (p) => [[p.iata, p.icao].filter(Boolean).join(" / "), p.city, p.passengers ? `${fmtPop(p.passengers)} passengers/yr${p.passengers_year ? " (" + p.passengers_year + ")" : ""}` : null]],
+    [S.src.mines, (p) => `${p.type.replace(/\//g, ", ")} mine · ${p.country || "?"}`, (p) => 50 - (p.rank || 0), (p) => [p.status, p.opened && `opened ${p.opened}`, countryName[p.country]]],
     [S.src.nature, (p) => p.kind, (p) => (p.elevation_m || 0) * 100, (p) => [p.elevation_m != null && `${fmt(p.elevation_m)} m`]],
     [S.src.events, (p) => `${p.kind} · ${showDay(p.date)}`, (p) => (p.wikipedias || 0) * 100, (p) => [p.part_of, p.calendar === "julian" ? "Julian calendar" : null, p.place === "location" ? "at the place it happened in" : null, `${p.wikipedias} Wikipedias`]],
   ]) {
     if (!set || set !== S.src[k]) continue;
     for (const f of set.features) {
       const p = f.properties;
-      add({ cat: "point", src: k, name: p.name, alt: p.name_local || p.name_en, kind: kindOf(p), feats: [f], at: f.geometry.coordinates, weight: weight(p), info: info(p),   // (name_en: a peak's or cape's -- Cabo de Hornos, Cape Horn)
+      add({ cat: "point", src: k, name: p.name, alt: [p.aka, p.name_local || p.name_en].filter(Boolean).join(" / ") || null, kind: kindOf(p), feats: [f], at: f.geometry.coordinates, weight: weight(p), info: info(p),   // (name_en: a peak's or cape's -- Cabo de Hornos, Cape Horn)
             ...(set === S.src.events ? { span: [p.date, p.date] } : {}) });   // (an event: chosen, the historical map on its day)
     }
   }

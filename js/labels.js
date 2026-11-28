@@ -65,14 +65,16 @@ export function unitLabels(boxes, inCity) {
   if (on("regions") && !inCity) write(unitsBySize.regions ??= [...L.regions].sort(by), STATE_KM2 / (S.zoom * S.zoom), 11, 400, css("--ink"), false);   // (upright, full ink: a grey italic was lost on the fills)
 }
 export const unitsBySize = {};
-// the areas' names: the biggest first, more of them the closer in
-export function areaLabels(boxes) {
+// the areas' names: the biggest first, more of them the closer in -- the land's (a peninsula, a desert, mountains) only on
+// the geographical map (2026-11-28): on the others the land is the countries', the seas' names alone are the same on all
+export function areaLabels(boxes, land = true) {
   const dk = dark(), maxRank = Math.log2(S.zoom) * 1.6 + 1.2, A = Map0.areas;
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
   for (const f of A) {
     const p = f.properties;
     if ((p.rank ?? 9) > maxRank || !p.label || !visible(p.label) || (S.sel && S.sel.feats.includes(f))) continue;
     const water = p.mask === "water", big = p.kind === "ocean" || p.kind === "continent";
+    if (!water && !land) continue;
     const size = big ? 14 : p.rank <= 1 ? 12 : 11;
     ctx.font = `italic ${big ? 600 : 400} ${size}px Georgia, serif`;
     const text = big ? p.name.toUpperCase() : p.name;
@@ -84,18 +86,23 @@ export function areaLabels(boxes) {
   }
 }
 // the cities' dots: the bigger, the larger
-// (a country's CAPITAL in a colour of its own -- blue, ringed, a little bigger -- drawn after the others, on top)
-export function cityDots(ids) {
-  const dk = dark(), city = dk ? "#e8c46a" : "#b03a2e", cap = dk ? "#8ab4ff" : "#1d4fb8", ring = dk ? "#11131a" : "#ffffff", caps = [];
+// (a country's CAPITAL in a colour of its own -- blue, ringed, a little bigger -- drawn after the others, on top; with
+//  `states` (the political map) a state's capital too, teal and more thinly ringed, between the two)
+export function cityDots(ids, states = false) {
+  const dk = dark(), city = dk ? "#e8c46a" : "#b03a2e", cap = dk ? "#8ab4ff" : "#1d4fb8", scap = dk ? "#5fd3b5" : "#0f8a6c", ring = dk ? "#11131a" : "#ffffff", caps = [], scaps = [];
   ctx.fillStyle = city;
   for (const i of ids) {
     const f = S.src.cities.features[i];
     if (!visible(f.geometry.coordinates)) continue;
     const [x, y] = S.proj(f.geometry.coordinates), r = 1 + Math.sqrt(f.properties.population / 1e6) * 0.75;   // (Tokyo's 6 px, a city of 1 million 1.75)
     if (f.properties.capital === "country") { caps.push([x, y, r + 0.8]); continue; }
+    if (states && f.properties.capital === "state") { scaps.push([x, y, r + 0.5]); continue; }
     ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
   }
-  ctx.fillStyle = cap; ctx.strokeStyle = ring; ctx.lineWidth = 1.2;
+  ctx.strokeStyle = ring;
+  ctx.fillStyle = scap; ctx.lineWidth = 0.9;
+  for (const [x, y, r] of scaps) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke(); }
+  ctx.fillStyle = cap; ctx.lineWidth = 1.2;
   for (const [x, y, r] of caps) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke(); }
 }
 // the cities' names: of those given, where one does not overlap another
@@ -190,6 +197,7 @@ export const TIERS = {
   monuments: { by: (p) => -(p.level ?? 3), tiers: [[-1, 5], [-2, 9], [-Infinity, 15]] },
   nature:    { by: (p) => -(p.rank ?? 9), tiers: [[-2, 4], [-4, 6], [-6, 10], [-Infinity, 16]] },
   airports:  { by: (p) => -(p.level ?? 3), tiers: [[-1, 4], [-2, 7], [-Infinity, 11]] },
+  mines:     { by: (p) => -(p.rank ?? 99), tiers: [[-2, 4], [-6, 7], [-20, 10], [-Infinity, 13]] },   // (a country's best known first)
   events:    { by: (p, i) => -histOn().events.get(i), tiers: [[-15, 4], [-60, 6], [-250, 10], [-Infinity, 18]] },   // (not of the day: NaN, none)
 };
 export function shownFrom(layer, i) {

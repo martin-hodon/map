@@ -162,7 +162,10 @@ def local_labels(items):
 
 UNREAD = re.compile("[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF"   # Arabic (and Persian, Urdu)
                     "\u0900-\u0DFF"                                                          # the Indian scripts (Devanagari ... Sinhala)
-                    "\u0E00-\u0E7F]")                                                        # Thai
+                    "\u0E00-\u0E7F"                                                         # Thai
+                    "\u0590-\u05FF\uFB1D-\uFB4F"                                            # Hebrew (2026-11-28)
+                    "\u1000-\u109F\uA9E0-\uA9FF\uAA60-\uAA7F"                                # Myanmar (2026-11-28)
+                    "\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]")      # Korean: Hangul
 LOCAL_KEYS = ("name_local", "names_local")
 
 

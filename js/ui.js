@@ -34,9 +34,7 @@ export function showResults() {
 }
 export function choose(i) { const e = S.found[i]; if (!e) return; S.found = []; S.cursor = -1; showResults(); $("q").value = e.name; $("q").blur(); select(e); }
 S.typing = null;   // (searched once the typing pauses: a phone does not search again under every letter)
-export const searchNow = () => { clearTimeout(S.typing); S.typing = null; S.found = search($("q").value); S.cursor = S.found.length ? 0 : -1; showResults();
-  // (a time zone asked for -- "UTC+5:30", "Europe/Berlin" -- with their layer off: its file read, and the search made again)
-  if (S.src && !LAYERS.timezones.known && /^\s*(utc|gmt)|\w\/\w/i.test($("q").value)) layerLoad("timezones").then(() => { if ($("q").value && document.activeElement === $("q")) searchNow(); }); };
+export const searchNow = () => { clearTimeout(S.typing); S.typing = null; S.found = search($("q").value); S.cursor = S.found.length ? 0 : -1; showResults(); };
 // ---- moving: drag turns the globe (every projection is rotated the same way), the wheel zooms about the place under the
 // cursor (about the centre with the cursor off the map, in space), a pinch about the centre. The map is drawn as it moves -- from a coarser copy, without labels -- once a frame, at where it has got to: a
 // draw that takes longer than a frame is followed, when it ends, by one at where the map has moved since (the moves
@@ -140,9 +138,10 @@ export function tip(e) {
   const r = 8 * pxKm() / 111, c = Math.max(0.1, Math.cos(ll[1] * Math.PI / 180)), box = [[ll[0] - r / c, ll[1] - r, ll[0] + r / c, ll[1] + r]];
   const best = [];
   for (const [layer, label] of [
-    ["cities", (p) => `${p.name}${p.name_local ? " (" + p.name_local + ")" : ""} · ${fmtPop(p.population)}`],
+    ["cities", (p) => `${p.name}${p.aka ? " / " + p.aka : ""}${p.name_local ? " (" + p.name_local + ")" : ""} · ${fmtPop(p.population)}`],
     ["monuments", (p) => `${p.name} · ${p.kind}` + (p.visitors ? ` · ${fmt(p.visitors)} visitors/yr` : "")],
     ["airports", (p) => `${p.name} (${p.iata})` + (p.passengers ? ` · ${fmtPop(p.passengers)} passengers/yr` : "")],
+    ["mines", (p) => `${p.name} · ${p.type.replace(/\//g, ", ")}${p.status ? " · " + p.status : ""}`],
     ["nature", (p) => `${p.name} · ${p.kind}${p.elevation_m != null ? " · " + fmt(p.elevation_m) + " m" : ""}`],
     ["events", (p) => `${p.name} · ${p.kind} · ${showDay(p.date)}`],
   ]) {
@@ -168,10 +167,10 @@ export function quickShown() {
 // and the peaks over the others
 export const toggles = () => document.querySelectorAll(".toggles button");
 export const layersOf = (b) => b.dataset.layers.split(" ");
-export const TOGGLED = { political: ["motorways", "cities"], other: ["rivers", "nature"] };
+export const TOGGLED = { political: ["motorways", "cities"], timezones: ["cities"], other: ["rivers", "nature"] };   // (the time zones: the cities, to see whose time -- no rivers or nature over the zones' colours)
 export function togglesShown() { for (const b of toggles()) { const v = layersOf(b).every(on); b.classList.toggle("on", v); b.setAttribute("aria-pressed", String(v)); } platesKey(); }
 export function toggleDefaults() {
-  const want = TOGGLED[mode() === "political" ? "political" : "other"];
+  const want = TOGGLED[mode()] ?? TOGGLED.other;
   for (const b of toggles()) for (const k of layersOf(b)) document.querySelector(`[data-layer="${k}"]`).checked = layersOf(b).some((x) => want.includes(x));
   togglesShown();
 }

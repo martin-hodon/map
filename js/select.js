@@ -2,7 +2,7 @@
 // (split out of index.html's one script, 2026-11-09: split.js in the session's scratchpad; the names are the script's own)
 import { S } from "./state.js";
 import { mode } from "./style.js";
-import { $, trees, index, GAME_ZOOM, MAX_ZOOM, fmt, make } from "./state.js";
+import { $, on, trees, index, GAME_ZOOM, MAX_ZOOM, fmt, make } from "./state.js";
 import { setup, eachPoint, Map0 } from "./geom.js";
 import { dayText, showDay, histDay, setDay, histOn, histFeature, pxKm } from "./history.js";
 import { query, draw } from "./view.js";
@@ -17,11 +17,14 @@ import { welleLines } from "./welle.js";
 import { platesAt } from "./plates.js";
 import { isShown, showFor } from "./shown.js";
 import { parksAt } from "./parks.js";
+import { zoneHit } from "./zones.js";
+import { voyageInfo, voyageAt } from "./voyages.js";
+import { currentAt } from "./currents.js";
 
 // ---- selecting: highlight, fly there, say what it is ---------------------------------------------------------------
 // the selection goes with the panel's x, with the search box emptied (its own x, or Escape in it), or the link cleared
 export function clearSel() {
-  S.sel = null; S.war = null; $("info").style.display = "none"; $("q").value = ""; S.found = []; showResults();
+  S.sel = null; S.war = null; S.voyage = null; $("info").style.display = "none"; $("q").value = ""; S.found = []; showResults();
   history.replaceState(null, "", location.pathname + location.search); draw();
 }
 // (`fly`: the map turned and zoomed to it -- not for a click on the map, which chooses what is under the pointer where it is)
@@ -40,7 +43,8 @@ export function select(e, { fly: flyTo = true } = {}) {
   const h = make("h2", { textContent: e.name });
   const k = make("div", { className: "kind", textContent: [e.kind, ...(e.info || [])].filter(Boolean).join(" · ") });
   info.append(h, k);
-  S.war = e.war ?? null;
+  S.war = e.war ?? null; S.voyage = e.voyage ?? null;
+  if (e.voyage != null) voyageInfo(e.voyage, info, (p, d) => { if (d) setDay(d); fly({ cat: "point", at: p, geom: { type: "Point", coordinates: p } }); });
   if (e.war != null) warInfo(e.war, info, chooseWar, chooseEvent);
   else if (e.layer === "events" || (e.cat === "point" && e.span)) S.war = eventWars(S.src.events.features.indexOf(e.feats[0]), info, chooseWar);
   if (e.alt && norm(e.alt) !== norm(e.name)) info.append(make("div", { className: "kind", textContent: e.alt }));
@@ -125,6 +129,11 @@ export function identifyAt(ll, px, { cycle = false } = {}) {
       if (x) hits.unshift(x);
     }
   }
+  if (mode() === "history" && (on("voyages") || S.voyage != null)) {   // (a voyage's line near: the chosen one's, or one under way that day)
+    const vi = voyageAt(px), x = vi != null && index.find((y) => y.cat === "voyage" && y.voyage === vi);
+    if (x) hits.unshift(x);
+  }
+  if (on("currents")) { const ci = currentAt(px), x = ci != null && index.find((y) => y.cat === "current" && y.current === ci); if (x) hits.unshift(x); }   // (an ocean current near)
   const areas = byLayer("areas").filter((x) => x.feats.length === 1 && (x.mask === "water") !== onLand && inside(x));   // (a sea has no holes for its islands)
   areas.sort((a, b) => a.weight - b.weight);                        // (the smallest first: a gulf before its ocean)
   hits.push(...areas);
@@ -143,8 +152,8 @@ export function identifyAt(ll, px, { cycle = false } = {}) {
   near.sort((a, b) => a[0] - b[0]);
   hits.push(...near.slice(0, 3).map((q) => q[1]));
   hits.push(...parksAt(ll, query(trees.parks, at)));                // (a park drawn as its area: monuments on)
-  const zone = byLayer("zones").find((x) => x.feats.length === 1 && inside(x));   // (the time zone here, and its offset with all its zones: layer 18)
-  if (zone) hits.push(zone, ...byLayer("zones").filter((x) => x.offset === zone.feats[0].properties.utc));
+  const zone = mode() === "timezones" && zoneHit(hits);             // (the time zones' map: the zone of the state or the country here, first)
+  if (zone) hits.unshift(zone);
   hits.push(...platesAt(ll, px));                                   // (the plate under it and a boundary near: their layer on)
   // A CLICK CHOOSES (`cycle`): the first thing here, or, the chosen one among them, the next -- after the last, nothing
   // (a country, again its state, its sea, a river near...: click on till it is the one); the list of all of them under

@@ -1,0 +1,415 @@
+# data/timezones.csv -- the time zone of each country, and of each state that keeps another than its country
+# (build/timezones.py: timezone-boundary-builder's zones, tzdata's offsets for 2026; utc: without daylight saving, dst: with it)
+code,name,tzid,utc,dst,abbr,dst_abbr
+AD,Andorra,Europe/Andorra,+1,+2,CET,CEST
+AE,United Arab Emirates,Asia/Dubai,+4,,,
+AF,Afghanistan,Asia/Kabul,+4:30,,,
+AG,Antigua and Barbuda,America/Antigua,-4,,AST,
+AI,Anguilla,America/Anguilla,-4,,AST,
+AL,Albania,Europe/Tirane,+1,+2,CET,CEST
+AM,Armenia,Asia/Yerevan,+4,,,
+AO,Angola,Africa/Luanda,+1,,WAT,
+AR,Argentina,America/Argentina/Buenos_Aires,-3,,,
+AS,American Samoa,Pacific/Pago_Pago,-11,,SST,
+AT,Austria,Europe/Vienna,+1,+2,CET,CEST
+AU,Australia,Australia/Sydney,+10,+11,AEST,AEDT
+AU-NT,Northern Territory,Australia/Darwin,+9:30,,ACST,
+AU-QLD,Queensland,Australia/Brisbane,+10,,AEST,
+AU-SA,South Australia,Australia/Adelaide,+9:30,+10:30,ACST,ACDT
+AU-WA,Western Australia,Australia/Perth,+8,,AWST,
+AW,Aruba,America/Aruba,-4,,AST,
+AX,Åland Islands,Europe/Mariehamn,+2,+3,EET,EEST
+AZ,Azerbaijan,Asia/Baku,+4,,,
+BA,Bosnia and Herzegovina,Europe/Sarajevo,+1,+2,CET,CEST
+BB,Barbados,America/Barbados,-4,,AST,
+BD,Bangladesh,Asia/Dhaka,+6,,,
+BE,Belgium,Europe/Brussels,+1,+2,CET,CEST
+BF,Burkina Faso,Africa/Ouagadougou,+0,,,
+BG,Bulgaria,Europe/Sofia,+2,+3,EET,EEST
+BH,Bahrain,Asia/Bahrain,+3,,,
+BI,Burundi,Africa/Bujumbura,+2,,CAT,
+BJ,Benin,Africa/Porto-Novo,+1,,WAT,
+BL,Saint Barthélemy,America/St_Barthelemy,-4,,AST,
+BM,Bermuda,Atlantic/Bermuda,-4,-3,AST,ADT
+BN,Brunei,Asia/Brunei,+8,,,
+BO,Bolivia,America/La_Paz,-4,,,
+BQ,Bonaire,America/Kralendijk,-4,,AST,
+BR,Brazil,America/Sao_Paulo,-3,,,
+BR-AC,Acre,America/Rio_Branco,-5,,,
+BR-AM,Amazonas,America/Manaus,-4,,,
+BR-MS,Mato Grosso do Sul,America/Campo_Grande,-4,,,
+BR-MT,Mato Grosso,America/Cuiaba,-4,,,
+BR-RO,Rondônia,America/Porto_Velho,-4,,,
+BR-RR,Roraima,America/Boa_Vista,-4,,,
+BS,Bahamas,America/Nassau,-5,-4,EST,EDT
+BT,Bhutan,Asia/Thimphu,+6,,,
+BV,Bouvet Island,Antarctica/Troll,+0,+2,,
+BW,Botswana,Africa/Gaborone,+2,,CAT,
+BY,Belarus,Europe/Minsk,+3,,,
+BZ,Belize,America/Belize,-6,,CST,
+CA,Canada,America/Toronto,-5,-4,EST,EDT
+CA-AB,Alberta,America/Edmonton,-7,-6,MST,MDT
+CA-BC,British Columbia,America/Vancouver,-8,-7,PST,PDT
+CA-MB,Manitoba,America/Winnipeg,-6,-5,CST,CDT
+CA-NB,New Brunswick,America/Moncton,-4,-3,AST,ADT
+CA-NL,Newfoundland and Labrador,America/Goose_Bay,-4,-3,AST,ADT
+CA-NS,Nova Scotia,America/Halifax,-4,-3,AST,ADT
+CA-NT,Northwest Territories,America/Inuvik,-7,-6,MST,MDT
+CA-NU,Nunavut,America/Rankin_Inlet,-6,-5,CST,CDT
+CA-PE,Prince Edward Island,America/Halifax,-4,-3,AST,ADT
+CA-SK,Saskatchewan,America/Regina,-6,,CST,
+CA-YT,Yukon,America/Whitehorse,-7,,MST,
+CC,Cocos (Keeling) Islands,Indian/Cocos,+6:30,,,
+CD,Democratic Republic of the Congo,Africa/Kinshasa,+1,,WAT,
+CD-BU,Lower Uele,Africa/Lubumbashi,+2,,CAT,
+CD-HK,Haut-Katanga,Africa/Lubumbashi,+2,,CAT,
+CD-HL,Haut-Lomami,Africa/Lubumbashi,+2,,CAT,
+CD-HU,Upper Uele,Africa/Lubumbashi,+2,,CAT,
+CD-IT,Ituri,Africa/Lubumbashi,+2,,CAT,
+CD-KC,Central Kasai,Africa/Lubumbashi,+2,,CAT,
+CD-KE,Kasaï-Oriental,Africa/Lubumbashi,+2,,CAT,
+CD-KS,Kasai,Africa/Lubumbashi,+2,,CAT,
+CD-LO,Lomami,Africa/Lubumbashi,+2,,CAT,
+CD-LU,Lualaba,Africa/Lubumbashi,+2,,CAT,
+CD-MA,Maniema,Africa/Lubumbashi,+2,,CAT,
+CD-NK,North Kivu,Africa/Lubumbashi,+2,,CAT,
+CD-SA,Sankuru,Africa/Lubumbashi,+2,,CAT,
+CD-SK,South Kivu,Africa/Lubumbashi,+2,,CAT,
+CD-TA,Tanganyika,Africa/Lubumbashi,+2,,CAT,
+CD-TO,Tshopo,Africa/Lubumbashi,+2,,CAT,
+CF,Central African Republic,Africa/Bangui,+1,,WAT,
+CG,Republic of the Congo,Africa/Brazzaville,+1,,WAT,
+CH,Switzerland,Europe/Zurich,+1,+2,CET,CEST
+CI,Ivory Coast,Africa/Abidjan,+0,,,
+CK,Cook Islands,Pacific/Rarotonga,-10,,,
+CL,Chile,America/Santiago,-4,-3,,
+CL-AI,Aysen del General Carlos Ibanez del Campo Region,America/Coyhaique,-3,,,
+CL-MA,Magallanes and Chilean Antarctica Region,America/Punta_Arenas,-3,,,
+CM,Cameroon,Africa/Douala,+1,,WAT,
+CN,China,Asia/Shanghai,+8,,CST,
+CO,Colombia,America/Bogota,-5,,,
+CP,Clipperton Island,America/Mazatlan,-7,,MST,
+CR,Costa Rica,America/Costa_Rica,-6,,CST,
+CU,Cuba,America/Havana,-5,-4,CST,CDT
+CV,Cape Verde,Atlantic/Cape_Verde,-1,,,
+CW,Curacao,America/Curacao,-4,,AST,
+CX,Christmas Island,Indian/Christmas,+7,,,
+CY,Cyprus,Asia/Famagusta,+2,+3,EET,EEST
+CZ,Czechia,Europe/Prague,+1,+2,CET,CEST
+DE,Germany,Europe/Berlin,+1,+2,CET,CEST
+DJ,Djibouti,Africa/Djibouti,+3,,EAT,
+DK,Denmark,Europe/Copenhagen,+1,+2,CET,CEST
+DM,Dominica,America/Dominica,-4,,AST,
+DO,Dominican Republic,America/Santo_Domingo,-4,,AST,
+DZ,Algeria,Africa/Algiers,+1,,CET,
+EC,Ecuador,America/Guayaquil,-5,,,
+EC-W,Galápagos,Pacific/Galapagos,-6,,,
+EE,Estonia,Europe/Tallinn,+2,+3,EET,EEST
+EG,Egypt,Africa/Cairo,+2,+3,EET,EEST
+ER,Eritrea,Africa/Asmara,+3,,EAT,
+ES,Spain,Europe/Madrid,+1,+2,CET,CEST
+ES-CN,Canary Islands,Atlantic/Canary,+0,+1,WET,WEST
+ET,Ethiopia,Africa/Addis_Ababa,+3,,EAT,
+FI,Finland,Europe/Helsinki,+2,+3,EET,EEST
+FJ,Fiji,Pacific/Fiji,+12,,,
+FK,Falkland Islands,Atlantic/Stanley,-3,,,
+FM,Federated States of Micronesia,Pacific/Pohnpei,+11,,,
+FM-TRK,Chuuk,Pacific/Chuuk,+10,,,
+FM-YAP,Yap,Pacific/Chuuk,+10,,,
+FO,Faroe Islands,Atlantic/Faroe,+0,+1,WET,WEST
+FR,France,Europe/Paris,+1,+2,CET,CEST
+GA,Gabon,Africa/Libreville,+1,,WAT,
+GB,United Kingdom,Europe/London,+0,+1,,BST
+GD,Grenada,America/Grenada,-4,,AST,
+GE,Georgia,Asia/Tbilisi,+4,,,
+GF,French Guiana,America/Cayenne,-3,,,
+GG,Guernsey,Europe/Guernsey,+0,+1,,BST
+GH,Ghana,Africa/Accra,+0,,,
+GI,Gibraltar,Europe/Gibraltar,+1,+2,CET,CEST
+GL,Greenland,America/Nuuk,-2,-1,,
+GM,The Gambia,Africa/Banjul,+0,,,
+GN,Guinea,Africa/Conakry,+0,,,
+GP,Guadeloupe,America/Guadeloupe,-4,,AST,
+GQ,Equatorial Guinea,Africa/Malabo,+1,,WAT,
+GR,Greece,Europe/Athens,+2,+3,EET,EEST
+GS,South Georgia And South Sandwich Islands,Atlantic/South_Georgia,-2,,,
+GT,Guatemala,America/Guatemala,-6,,CST,
+GU,Guam,Pacific/Guam,+10,,ChST,
+GW,Guinea-Bissau,Africa/Bissau,+0,,,
+GY,Guyana,America/Guyana,-4,,,
+HK,Hong Kong,Asia/Hong_Kong,+8,,HKT,
+HM,Heard Island and McDonald Islands,Indian/Kerguelen,+5,,,
+HN,Honduras,America/Tegucigalpa,-6,,CST,
+HR,Croatia,Europe/Zagreb,+1,+2,CET,CEST
+HT,Haiti,America/Port-au-Prince,-5,-4,EST,EDT
+HU,Hungary,Europe/Budapest,+1,+2,CET,CEST
+ID,Indonesia,Asia/Jakarta,+7,,WIB,
+ID-BA,Bali,Asia/Makassar,+8,,WITA,
+ID-GO,Gorontalo,Asia/Makassar,+8,,WITA,
+ID-KI,East Kalimantan,Asia/Makassar,+8,,WITA,
+ID-KS,South Kalimantan,Asia/Makassar,+8,,WITA,
+ID-KU,North Kalimantan,Asia/Makassar,+8,,WITA,
+ID-MA,Maluku,Asia/Jayapura,+9,,WIT,
+ID-MU,North Maluku,Asia/Jayapura,+9,,WIT,
+ID-NB,West Nusa Tenggara,Asia/Makassar,+8,,WITA,
+ID-NT,East Nusa Tenggara,Asia/Makassar,+8,,WITA,
+ID-PA,Papua,Asia/Jayapura,+9,,WIT,
+ID-PB,West Papua,Asia/Jayapura,+9,,WIT,
+ID-PD,Southwest Papua,Asia/Jayapura,+9,,WIT,
+ID-PE,Highland Papua,Asia/Jayapura,+9,,WIT,
+ID-PS,South Papua,Asia/Jayapura,+9,,WIT,
+ID-PT,Central Papua,Asia/Jayapura,+9,,WIT,
+ID-SA,North Sulawesi,Asia/Makassar,+8,,WITA,
+ID-SG,Southeast Sulawesi,Asia/Makassar,+8,,WITA,
+ID-SN,South Sulawesi,Asia/Makassar,+8,,WITA,
+ID-SR,West Sulawesi,Asia/Makassar,+8,,WITA,
+ID-ST,Central Sulawesi,Asia/Makassar,+8,,WITA,
+IE,Ireland,Europe/Dublin,+0,+1,,IST
+IL,Israel,Asia/Jerusalem,+2,+3,IST,IDT
+IM,Isle of Man,Europe/Isle_of_Man,+0,+1,,BST
+IN,India,Asia/Kolkata,+5:30,,IST,
+IO,British Indian Ocean Territory,Indian/Chagos,+6,,,
+IQ,Iraq,Asia/Baghdad,+3,,,
+IR,Iran,Asia/Tehran,+3:30,,,
+IS,Iceland,Atlantic/Reykjavik,+0,,,
+IT,Italy,Europe/Rome,+1,+2,CET,CEST
+JE,Jersey,Europe/Jersey,+0,+1,,BST
+JM,Jamaica,America/Jamaica,-5,,EST,
+JO,Jordan,Asia/Amman,+3,,,
+JP,Japan,Asia/Tokyo,+9,,JST,
+KE,Kenya,Africa/Nairobi,+3,,EAT,
+KG,Kyrgyzstan,Asia/Bishkek,+6,,,
+KH,Cambodia,Asia/Phnom_Penh,+7,,,
+KI,Kiribati,Pacific/Tarawa,+12,,,
+KM,Comoros,Indian/Comoro,+3,,EAT,
+KN,Saint Kitts and Nevis,America/St_Kitts,-4,,AST,
+KP,North Korea,Asia/Pyongyang,+9,,KST,
+KR,South Korea,Asia/Seoul,+9,,KST,
+KW,Kuwait,Asia/Kuwait,+3,,,
+KY,Cayman Islands,America/Cayman,-5,,EST,
+KZ,Kazakhstan,Asia/Almaty,+5,,,
+LA,Laos,Asia/Vientiane,+7,,,
+LB,Lebanon,Asia/Beirut,+2,+3,EET,EEST
+LC,Saint Lucia,America/St_Lucia,-4,,AST,
+LI,Liechtenstein,Europe/Vaduz,+1,+2,CET,CEST
+LK,Sri Lanka,Asia/Colombo,+5:30,,,
+LR,Liberia,Africa/Monrovia,+0,,,
+LS,Lesotho,Africa/Maseru,+2,,SAST,
+LT,Lithuania,Europe/Vilnius,+2,+3,EET,EEST
+LU,Luxembourg,Europe/Luxembourg,+1,+2,CET,CEST
+LV,Latvia,Europe/Riga,+2,+3,EET,EEST
+LY,Libya,Africa/Tripoli,+2,,EET,
+MA,Morocco,Africa/Casablanca,+0,+1,,
+MC,Monaco,Europe/Monaco,+1,+2,CET,CEST
+MD,Moldova,Europe/Chisinau,+2,+3,EET,EEST
+ME,Montenegro,Europe/Podgorica,+1,+2,CET,CEST
+MF,Saint Martin,America/Marigot,-4,,AST,
+MG,Madagascar,Indian/Antananarivo,+3,,EAT,
+MH,Marshall Islands,Pacific/Majuro,+12,,,
+MK,North Macedonia,Europe/Skopje,+1,+2,CET,CEST
+ML,Mali,Africa/Bamako,+0,,,
+MM,Myanmar,Asia/Yangon,+6:30,,,
+MN,Mongolia,Asia/Ulaanbaatar,+8,,,
+MN-043,Khovd,Asia/Hovd,+7,,,
+MN-046,Uvs,Asia/Hovd,+7,,,
+MN-071,Bayan-Ölgii,Asia/Hovd,+7,,,
+MO,Macau,Asia/Macau,+8,,CST,
+MP,Northern Mariana Islands,Pacific/Saipan,+10,,ChST,
+MQ,Martinique,America/Martinique,-4,,AST,
+MR,Mauritania,Africa/Nouakchott,+0,,,
+MS,Montserrat,America/Montserrat,-4,,AST,
+MT,Malta,Europe/Malta,+1,+2,CET,CEST
+MU,Mauritius,Indian/Mauritius,+4,,,
+MV,Maldives,Indian/Maldives,+5,,,
+MW,Malawi,Africa/Blantyre,+2,,CAT,
+MX,Mexico,America/Mexico_City,-6,,CST,
+MX-BCN,Baja California,America/Tijuana,-8,-7,PST,PDT
+MX-BCS,Baja California Sur,America/Mazatlan,-7,,MST,
+MX-NAY,Nayarit,America/Mazatlan,-7,,MST,
+MX-ROO,Quintana Roo,America/Cancun,-5,,EST,
+MX-SIN,Sinaloa,America/Mazatlan,-7,,MST,
+MX-SON,Sonora,America/Hermosillo,-7,,MST,
+MY,Malaysia,Asia/Kuala_Lumpur,+8,,,
+MZ,Mozambique,Africa/Maputo,+2,,CAT,
+NA,Namibia,Africa/Windhoek,+2,,CAT,
+NC,New Caledonia,Pacific/Noumea,+11,,,
+NE,Niger,Africa/Niamey,+1,,WAT,
+NF,Norfolk Island,Pacific/Norfolk,+11,+12,,
+NG,Nigeria,Africa/Lagos,+1,,WAT,
+NI,Nicaragua,America/Managua,-6,,CST,
+NL,Netherlands,Europe/Amsterdam,+1,+2,CET,CEST
+NO,Norway,Europe/Oslo,+1,+2,CET,CEST
+NP,Nepal,Asia/Kathmandu,+5:45,,,
+NR,Nauru,Pacific/Nauru,+12,,,
+NU,Niue,Pacific/Niue,-11,,,
+NZ,New Zealand,Pacific/Auckland,+12,+13,NZST,NZDT
+NZ-CIT,Chatham Islands,Pacific/Chatham,+12:45,+13:45,,
+OM,Oman,Asia/Muscat,+4,,,
+PA,Panama,America/Panama,-5,,EST,
+PE,Peru,America/Lima,-5,,,
+PF,French Polynesia,Pacific/Tahiti,-10,,,
+PG,Papua New Guinea,Pacific/Port_Moresby,+10,,,
+PG-NSB,Autonomous Region of Bougainville,Pacific/Bougainville,+11,,,
+PH,Philippines,Asia/Manila,+8,,PST,
+PK,Pakistan,Asia/Karachi,+5,,PKT,
+PL,Poland,Europe/Warsaw,+1,+2,CET,CEST
+PM,Saint Pierre and Miquelon,America/Miquelon,-3,-2,,
+PN,Pitcairn Islands,Pacific/Pitcairn,-8,,,
+PR,Puerto Rico,America/Puerto_Rico,-4,,AST,
+PT,Portugal,Europe/Lisbon,+0,+1,WET,WEST
+PT-20,Azores,Atlantic/Azores,-1,+0,,
+PW,Palau,Pacific/Palau,+9,,,
+PY,Paraguay,America/Asuncion,-3,,,
+QA,Qatar,Asia/Qatar,+3,,,
+RE,Réunion,Indian/Reunion,+4,,,
+RO,Romania,Europe/Bucharest,+2,+3,EET,EEST
+RS,Serbia,Europe/Belgrade,+1,+2,CET,CEST
+RU,Russia,Europe/Moscow,+3,,MSK,
+RU-AL,Altai Republic,Asia/Barnaul,+7,,,
+RU-ALT,Altai Krai,Asia/Barnaul,+7,,,
+RU-AMU,Amur Oblast,Asia/Yakutsk,+9,,,
+RU-AST,Astrakhan Oblast,Europe/Astrakhan,+4,,,
+RU-BA,Bashkortostan,Asia/Yekaterinburg,+5,,,
+RU-BU,Buryatia,Asia/Irkutsk,+8,,,
+RU-CHE,Chelyabinsk Oblast,Asia/Yekaterinburg,+5,,,
+RU-CHU,Chukotka Autonomous Okrug,Asia/Anadyr,+12,,,
+RU-IRK,Irkutsk Oblast,Asia/Irkutsk,+8,,,
+RU-KAM,Kamchatka Krai,Asia/Kamchatka,+12,,,
+RU-KEM,Kemerovo Oblast–Kuzbass,Asia/Novokuznetsk,+7,,,
+RU-KGD,Kaliningrad,Europe/Kaliningrad,+2,,EET,
+RU-KGN,Kurgan Oblast,Asia/Yekaterinburg,+5,,,
+RU-KHA,Khabarovsk Krai,Asia/Vladivostok,+10,,,
+RU-KHM,Khanty-Mansiysk Autonomous Okrug – Ugra,Asia/Yekaterinburg,+5,,,
+RU-KK,Khakassia,Asia/Krasnoyarsk,+7,,,
+RU-KYA,Krasnoyarsk Krai,Asia/Krasnoyarsk,+7,,,
+RU-MAG,Magadan Oblast,Asia/Magadan,+11,,,
+RU-NVS,Novosibirsk Oblast,Asia/Novosibirsk,+7,,,
+RU-OMS,Omsk Oblast,Asia/Omsk,+6,,,
+RU-ORE,Orenburg Oblast,Asia/Yekaterinburg,+5,,,
+RU-PER,Perm Krai,Asia/Yekaterinburg,+5,,,
+RU-PRI,Primorsky Krai,Asia/Vladivostok,+10,,,
+RU-SA,Sakha Republic,Asia/Yakutsk,+9,,,
+RU-SAK,Sakhalin Oblast,Asia/Sakhalin,+11,,,
+RU-SAM,Samara Oblast,Europe/Samara,+4,,,
+RU-SAR,Saratov Oblast,Europe/Saratov,+4,,,
+RU-SVE,Sverdlovsk Oblast,Asia/Yekaterinburg,+5,,,
+RU-TOM,Tomsk Oblast,Asia/Tomsk,+7,,,
+RU-TY,Tuva Republic,Asia/Krasnoyarsk,+7,,,
+RU-TYU,Tyumen Oblast,Asia/Yekaterinburg,+5,,,
+RU-UD,Udmurtia,Europe/Samara,+4,,,
+RU-ULY,Ulyanovsk Oblast,Europe/Ulyanovsk,+4,,,
+RU-YAN,Yamalo-Nenets Autonomous Okrug,Asia/Yekaterinburg,+5,,,
+RU-YEV,Jewish Autonomous Oblast,Asia/Vladivostok,+10,,,
+RU-ZAB,Zabaykalsky Krai,Asia/Chita,+9,,,
+RW,Rwanda,Africa/Kigali,+2,,CAT,
+SA,Saudi Arabia,Asia/Riyadh,+3,,,
+SB,Solomon Islands,Pacific/Guadalcanal,+11,,,
+SC,Seychelles,Indian/Mahe,+4,,,
+SD,Sudan,Africa/Khartoum,+2,,CAT,
+SE,Sweden,Europe/Stockholm,+1,+2,CET,CEST
+SG,Singapore,Asia/Singapore,+8,,,
+SH,"Saint Helena, Ascension and Tristan da Cunha",Atlantic/St_Helena,+0,,,
+SI,Slovenia,Europe/Ljubljana,+1,+2,CET,CEST
+SJ,Svalbard,Arctic/Longyearbyen,+1,+2,CET,CEST
+SK,Slovakia,Europe/Bratislava,+1,+2,CET,CEST
+SL,Sierra Leone,Africa/Freetown,+0,,,
+SM,San Marino,Europe/San_Marino,+1,+2,CET,CEST
+SN,Senegal,Africa/Dakar,+0,,,
+SO,Somalia,Africa/Mogadishu,+3,,EAT,
+SR,Suriname,America/Paramaribo,-3,,,
+SS,South Sudan,Africa/Juba,+2,,CAT,
+ST,São Tomé and Príncipe,Africa/Sao_Tome,+0,,,
+SV,El Salvador,America/El_Salvador,-6,,CST,
+SX,Sint Maarten,America/Lower_Princes,-4,,AST,
+SY,Syria,Asia/Damascus,+3,,,
+SZ,Eswatini,Africa/Mbabane,+2,,SAST,
+TC,Turks and Caicos Islands,America/Grand_Turk,-5,-4,EST,EDT
+TD,Chad,Africa/Ndjamena,+1,,WAT,
+TF,French Southern and Antarctic Lands,Indian/Kerguelen,+5,,,
+TG,Togo,Africa/Lome,+0,,,
+TH,Thailand,Asia/Bangkok,+7,,,
+TJ,Tajikistan,Asia/Dushanbe,+5,,,
+TK,Tokelau,Pacific/Fakaofo,+13,,,
+TL,East Timor,Asia/Dili,+9,,,
+TM,Turkmenistan,Asia/Ashgabat,+5,,,
+TN,Tunisia,Africa/Tunis,+1,,CET,
+TO,Tonga,Pacific/Tongatapu,+13,,,
+TR,Turkey,Europe/Istanbul,+3,,,
+TT,Trinidad and Tobago,America/Port_of_Spain,-4,,AST,
+TV,Tuvalu,Pacific/Funafuti,+12,,,
+TW,Taiwan,Asia/Taipei,+8,,CST,
+TZ,Tanzania,Africa/Dar_es_Salaam,+3,,EAT,
+UA,Ukraine,Europe/Kyiv,+2,+3,EET,EEST
+UA-40,Sevastopol,Europe/Simferopol,+3,,MSK,
+UA-43,Autonomous Republic of Crimea,Europe/Simferopol,+3,,MSK,
+UG,Uganda,Africa/Kampala,+3,,EAT,
+UM,United States Minor Outlying Islands,Pacific/Wake,+12,,,
+US,United States,America/New_York,-5,-4,EST,EDT
+US-AK,Alaska,America/Anchorage,-9,-8,AKST,AKDT
+US-AL,Alabama,America/Chicago,-6,-5,CST,CDT
+US-AR,Arkansas,America/Chicago,-6,-5,CST,CDT
+US-AZ,Arizona,America/Phoenix,-7,,MST,
+US-CA,California,America/Los_Angeles,-8,-7,PST,PDT
+US-CO,Colorado,America/Denver,-7,-6,MST,MDT
+US-HI,Hawaii,Pacific/Honolulu,-10,,HST,
+US-IA,Iowa,America/Chicago,-6,-5,CST,CDT
+US-ID,Idaho,America/Boise,-7,-6,MST,MDT
+US-IL,Illinois,America/Chicago,-6,-5,CST,CDT
+US-KS,Kansas,America/Chicago,-6,-5,CST,CDT
+US-LA,Louisiana,America/Chicago,-6,-5,CST,CDT
+US-MN,Minnesota,America/Chicago,-6,-5,CST,CDT
+US-MO,Missouri,America/Chicago,-6,-5,CST,CDT
+US-MS,Mississippi,America/Chicago,-6,-5,CST,CDT
+US-MT,Montana,America/Denver,-7,-6,MST,MDT
+US-ND,North Dakota,America/Chicago,-6,-5,CST,CDT
+US-NE,Nebraska,America/Chicago,-6,-5,CST,CDT
+US-NM,New Mexico,America/Denver,-7,-6,MST,MDT
+US-NV,Nevada,America/Los_Angeles,-8,-7,PST,PDT
+US-OK,Oklahoma,America/Chicago,-6,-5,CST,CDT
+US-OR,Oregon,America/Los_Angeles,-8,-7,PST,PDT
+US-SD,South Dakota,America/Chicago,-6,-5,CST,CDT
+US-TN,Tennessee,America/Chicago,-6,-5,CST,CDT
+US-TX,Texas,America/Chicago,-6,-5,CST,CDT
+US-UT,Utah,America/Denver,-7,-6,MST,MDT
+US-WA,Washington,America/Los_Angeles,-8,-7,PST,PDT
+US-WI,Wisconsin,America/Chicago,-6,-5,CST,CDT
+US-WY,Wyoming,America/Denver,-7,-6,MST,MDT
+UY,Uruguay,America/Montevideo,-3,,,
+UZ,Uzbekistan,Asia/Tashkent,+5,,,
+VA,Vatican City,Europe/Vatican,+1,+2,CET,CEST
+VC,Saint Vincent and the Grenadines,America/St_Vincent,-4,,AST,
+VE,Venezuela,America/Caracas,-4,,,
+VG,British Virgin Islands,America/Tortola,-4,,AST,
+VI,United States Virgin Islands,America/St_Thomas,-4,,AST,
+VN,Vietnam,Asia/Bangkok,+7,,,
+VU,Vanuatu,Pacific/Efate,+11,,,
+WF,Wallis and Futuna,Pacific/Wallis,+12,,,
+WS,Samoa,Pacific/Apia,+13,,,
+XA,Habomai Islands,Asia/Magadan,+11,,,
+XC,Demchok sector,Asia/Shanghai,+8,,CST,
+XD,Senkaku Islands / Diaoyudao Islands / Diaoyutai Islands,Asia/Tokyo,+9,,JST,
+XE,Sint Eustatius,America/Kralendijk,-4,,AST,
+XG,Gaza Strip,Asia/Gaza,+2,+3,EET,EEST
+XH,Golan Subdistrict,Asia/Jerusalem,+2,+3,IST,IDT
+XI,Iturup,Asia/Magadan,+11,,,
+XJ,Jan Mayen,Europe/Oslo,+1,+2,CET,CEST
+XK,Kosovo,Europe/Belgrade,+1,+2,CET,CEST
+XL,Barahoti disputed area,Asia/Kolkata,+5:30,,IST,
+XM,Abu Musa,Asia/Tehran,+3:30,,,
+XN,Tunb Islands,Asia/Tehran,+3:30,,,
+XO,Shikotan,Asia/Magadan,+11,,,
+XP,Paracel Islands,Asia/Shanghai,+8,,CST,
+XQ,Nilang-Jadhang disputed area,Asia/Kolkata,+5:30,,IST,
+XR,Spratly Islands,Asia/Shanghai,+8,,CST,
+XS,Saba,America/Kralendijk,-4,,AST,
+XT,Bir Tawil,Africa/Cairo,+2,+3,EET,EEST
+XU,Kunashir,Asia/Magadan,+11,,,
+XW,West Bank,Asia/Hebron,+2,+3,EET,EEST
+XX,Gue-Kaurik disputed area,Asia/Kolkata,+5:30,,IST,
+XY,Abyei,Africa/Juba,+2,,CAT,
+XZ,No man's land,Asia/Jerusalem,+2,+3,IST,IDT
+YE,Yemen,Asia/Aden,+3,,,
+YT,Mayotte,Indian/Mayotte,+3,,EAT,
+ZA,South Africa,Africa/Johannesburg,+2,,SAST,
+ZM,Zambia,Africa/Lusaka,+2,,CAT,
+ZW,Zimbabwe,Africa/Harare,+2,,CAT,

@@ -98,7 +98,7 @@ export function rankLanguages() {                                         // (th
 }
 export function legend() {
   const el = $("legend"), m = mode();
-  el.style.display = (m === "language" || m === "density" || m === "history" || (m === "bio" && bioLayer() !== "ecoregions" && S.src && S.src.bio)) ? "block" : "none";
+  el.style.display = (m === "language" || m === "density" || m === "history" || m === "timezones" || (m === "bio" && bioLayer() !== "ecoregions" && S.src && S.src.bio)) ? "block" : "none";
   el.innerHTML = "";
   if (m === "language") {
     const order = rankLanguages();
@@ -110,6 +110,8 @@ export function legend() {
     el.append(make("span", { textContent: "people per km²" }));
   } else if (m === "bio" && S.src && S.src.bio) {
     for (const f of B0[bioLayer()]) { const p = f.properties; el.append(make("span", { innerHTML: `<i style="background:${bioColour(p)}"></i>${p.name}` })); }
+  } else if (m === "timezones") {
+    el.append(make("div", { textContent: "the land: each country, and each state of another zone, in its zone's colour · striped: a half or three-quarter hour (India's UTC+5:30) in its two hours' · the sea: the hours' slices of 15° · a click: the zone, its daylight saving, the time there now" }));
   } else if (m === "history") {
     el.append(make("div", { textContent: "a dependency: paler, in its ruler's colour · a people or culture (no state): pale, its name grey · a blurred border: approximate (all before 1650) · dashed: to land no state held · ◆ events within a few years (the further back, the more)" }));
   }

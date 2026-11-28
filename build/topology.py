@@ -255,7 +255,7 @@ def attach(lines, rings, E, cand):
 
 def connect(lines):
     """the ends that still meet nothing (a border drawn in pieces, with a gap where a summit is disputed): each joined
-    to the nearest other such end within LOOSE_KM by a straight line"""
+    to the nearest other such end within LOOSE_KM (of the same line, twice that) by a straight line"""
     ends = [(i, j) for i, l in enumerate(lines) for j in (0, 1) if l["at"][j] is None]
     deg = collections.Counter(int(k) for l in lines for k in geo.key(np.array([l["c"][0], l["c"][-1]])))
     ends = [(i, j) for i, j in ends if deg[int(geo.key(lines[i]["c"][-j]))] == 1]
@@ -263,8 +263,10 @@ def connect(lines):
         return lines
     P = np.array([lines[i]["c"][-j] for i, j in ends])
     tree = cKDTree(geo.to_xyz(P))
-    pairs = sorted((d, a, b) for a, b in tree.query_pairs(2 * np.sin(config.LOOSE_KM / geo.R_KM / 2), output_type="ndarray")
-                   for d in [float(np.linalg.norm(geo.to_xyz(P[[a]]) - geo.to_xyz(P[[b]])))])
+    near = 2 * np.sin(config.LOOSE_KM / geo.R_KM / 2)
+    same = lambda a, b: lines[ends[a][0]]["src"] == lines[ends[b][0]]["src"]   # (the two ends of one line's gap: up to twice as far -- Tabora and Kigoma's, 5.6 km)
+    pairs = sorted((d, a, b) for a, b in tree.query_pairs(2 * near, output_type="ndarray")
+                   for d in [float(np.linalg.norm(geo.to_xyz(P[[a]]) - geo.to_xyz(P[[b]])))] if d <= near or same(a, b))
     used, n = set(), 0
     for d, a, b in pairs:
         if a in used or b in used:
@@ -277,6 +279,141 @@ def connect(lines):
                       "c": np.array([P[a], P[b]]), "at": [None, None]})
         n += 1
     log(n, "gaps between loose border ends closed;", len(ends) - 2 * n, "ends still loose")
+    return lines
+
+
+LAKE_KM2 = 20              # a border that stops on the shore of a lake this big or more...
+SHORE_DEG = 0.03           # ...within this of it (3 km) is drawn on across the water
+LAKE_STEP = 0.01           # (the water's grid: the way over it found on cells of 1 km)
+LAKE_REACH_DEG = 1.5       # (looked for within this of the shore's end)
+GAPS = [((35.756, 32.745), (35.764, 32.748))]   # border ends a little apart that are one point: Jordan, Syria and the Golan meet at the Yarmouk (Irbid was one face with the Golan)
+
+
+def joins(lines):
+    """GAPS: the line ends nearest each pair (within 1 km) joined by a straight line"""
+    E = [(i, j, lines[i]["c"][-j]) for i, l in enumerate(lines) for j in (0, 1)]
+    P = np.array([e[2] for e in E])
+    for a, b in GAPS:
+        ia, ib = (int(np.argmin(np.hypot(*(P - np.array(x)).T))) for x in (a, b))
+        if max(np.hypot(*(P[ia] - np.array(a))), np.hypot(*(P[ib] - np.array(b)))) > 0.01:
+            log("  gap not found", a, b); continue
+        l = lines[E[ia][0]]
+        lines.append({"kind": l["kind"], "ids": l["ids"], "disputed": l["disputed"], "src": f"gap:{l['src']}",
+                      "c": np.array([P[ia], P[ib]]), "at": [None, None]})
+    log(len(GAPS), "listed gaps closed")
+    return lines
+
+
+def water_way(water, E, targets):
+    """the shortest way over the water (a grid of LAKE_STEP) from E to the nearest of `targets` (points) -> (its index,
+    the way's points) or None"""
+    import heapq
+    x0, y0, x1, y1 = water.bounds
+    x0, y0, x1, y1 = max(x0, E[0] - LAKE_REACH_DEG), max(y0, E[1] - LAKE_REACH_DEG), min(x1, E[0] + LAKE_REACH_DEG), min(y1, E[1] + LAKE_REACH_DEG)
+    nx, ny = int((x1 - x0) / LAKE_STEP) + 1, int((y1 - y0) / LAKE_STEP) + 1
+    X, Y = np.meshgrid(x0 + np.arange(nx) * LAKE_STEP, y0 + np.arange(ny) * LAKE_STEP)
+    wet = shapely.contains_xy(water, X, Y)
+    cell = lambda p: (int(round((p[1] - y0) / LAKE_STEP)), int(round((p[0] - x0) / LAKE_STEP)))
+    goal = {}
+    for t, p in enumerate(targets):
+        r, c = cell(p)
+        if 0 <= r < ny and 0 <= c < nx and wet[r, c]:
+            goal.setdefault((r, c), t)
+    s0 = cell(E)
+    if not goal or not (0 <= s0[0] < ny and 0 <= s0[1] < nx):
+        return None
+    kx = np.cos(np.radians(E[1]))
+    dist, prev, heap = {s0: 0.0}, {}, [(0.0, s0)]
+    while heap:
+        d, u = heapq.heappop(heap)
+        if d > dist.get(u, 1e18):
+            continue
+        if u in goal and u != s0:
+            way = [u]
+            while way[-1] in prev:
+                way.append(prev[way[-1]])
+            pts = [(x0 + c * LAKE_STEP, y0 + r * LAKE_STEP) for r, c in reversed(way)]
+            return goal[u], pts
+        for dr in (-1, 0, 1):
+            for dc in (-1, 0, 1):
+                v = (u[0] + dr, u[1] + dc)
+                if (dr or dc) and 0 <= v[0] < ny and 0 <= v[1] < nx and wet[v]:
+                    nd = d + np.hypot(dc * kx, dr)
+                    if nd < dist.get(v, 1e18):
+                        dist[v], prev[v] = nd, u
+                        heapq.heappush(heap, (nd, v))
+    return None
+
+
+def across_lakes(lines):
+    """the ends that still meet nothing on a lake's shore (2026-11-28: Overture's land borders stop at the water -- Jordan's
+    Karak and Madaba at the Dead Sea, Tanzania's regions at Lakes Victoria, Tanganyika and Rukwa, Uruguay's at Lagoa
+    Mirim; the state each side of it was one face with its neighbour): each drawn on over the water, the shortest way,
+    to the nearest vertex of another line in it (that line split there)"""
+    L = pickle.load(open(os.path.join(ROOT, "work/lakes.pkl"), "rb"))
+    lakes = [shapely.Polygon(l["rings"][0], l["rings"][1:]) for l in L if (l.get("area_km2") or 0) >= LAKE_KM2]
+    lakes = [x if x.is_valid else shapely.make_valid(x) for x in lakes]
+    ltree = STRtree(lakes)
+    deg = collections.Counter(int(k) for l in lines for k in geo.key(np.array([l["c"][0], l["c"][-1]])))
+    loose = [(i, j) for i, l in enumerate(lines) for j in (0, 1) if l["at"][j] is None and deg[int(geo.key(l["c"][-j]))] == 1]
+    n, done = 0, set()
+    for i, j in loose:
+        E = lines[i]["c"][-j].copy()
+        if int(geo.key(E)) in done:
+            continue
+        near = ltree.query(shapely.points(E), predicate="dwithin", distance=SHORE_DEG)
+        if not len(near):
+            continue
+        water = shapely.union_all([lakes[k] for k in near]).buffer(SHORE_DEG)
+        shapely.prepare(water)
+        box = shapely.box(E[0] - LAKE_REACH_DEG, E[1] - LAKE_REACH_DEG, E[0] + LAKE_REACH_DEG, E[1] + LAKE_REACH_DEG)
+        cand, over = [], []                                  # (line, vertex) of the other lines in the water; (line, point) of a
+        for k, l in enumerate(lines):                        #  country's border over it, the nearest to the end
+            if k == i or not shapely.intersects(box, shapely.multipoints(l["c"])):
+                continue
+            inside = np.flatnonzero(shapely.contains_xy(water, l["c"][:, 0], l["c"][:, 1]))
+            cand += [(k, int(v)) for v in inside if np.any(l["c"][v] != E)]
+            if l["kind"] == "country":                       # (its stretch over the water: a straight line from shore to shore has no vertex in it)
+                wet = shapely.intersection(shapely.LineString(l["c"]), water)
+                if not wet.is_empty:
+                    P = np.array(shapely.shortest_line(shapely.Point(E), wet).coords[1])
+                    if np.any(P != E):
+                        over.append((k, P))
+        # (the border between two countries over the lake first: the states' lines on to it, as the lake is shared out --
+        #  Kagera, Mwanza and Mara each to the Uganda and Kenya line over Lake Victoria, not to one another along the shore)
+        if over:
+            got = water_way(water, E, [P for _, P in over])
+            if got:
+                t, way = got
+                k, P = over[t]
+                c0 = lines[k]["c"]; seg = np.hypot(*np.diff(c0, axis=0).T); along = shapely.LineString(c0).project(shapely.Point(P))
+                v = int(np.searchsorted(np.concatenate([[0], np.cumsum(seg)]), along))   # (the point put into its line, a vertex)
+                if 0 < v < len(c0) and np.hypot(*(c0[v - 1] - P)) > 1e-6 and (v == len(c0) or np.hypot(*(c0[v] - P)) > 1e-6):
+                    lines[k]["c"] = np.vstack([c0[:v], P, c0[v:]])
+                else:
+                    v = int(np.argmin(np.hypot(*(c0 - P).T)))
+                cand = [(k, v)]
+                got = (0, way)
+        else:
+            got = None
+        if not cand:
+            continue
+        got = got or water_way(water, E, [lines[k]["c"][v] for k, v in cand])
+        if not got:
+            continue
+        t, way = got
+        k, v = cand[t]
+        T = lines[k]["c"][v].copy()
+        c = shapely.get_coordinates(shapely.simplify(shapely.linestrings([E, *way[1:-1], T]), LAKE_STEP))
+        if 0 < v < len(lines[k]["c"]) - 1:                   # (the line met midway: split there, so it ends where the new one does)
+            l = lines[k]
+            lines.append({**l, "c": l["c"][v:].copy(), "at": [None, l["at"][1]]})
+            l["c"], l["at"] = l["c"][:v + 1].copy(), [l["at"][0], None]
+        lines.append({**{q: lines[i][q] for q in ("kind", "ids", "disputed")}, "src": f"lake:{lines[i]['src']}",
+                      "c": np.vstack([E, c[1:-1], T]) if len(c) > 2 else np.array([E, T]), "at": [None, None]})
+        done.update((int(geo.key(E)), int(geo.key(T))))
+        n += 1
+    log(n, "borders drawn on across a lake, of", len(loose), "loose ends")
     return lines
 
 
@@ -617,7 +754,7 @@ def main():
     lines = border_lines(con, info, E)
     log(len(rings), "coast rings,", sum(len(r) for r in rings), "fine points")
     attach(lines, rings, E, cand)
-    lines = prune(connect(lines))
+    lines = prune(across_lakes(connect(joins(lines))))
     arcs, ring_arcs = coast_arcs(rings, lines)
     first_line = len(arcs)
     arcs += line_arcs(lines)

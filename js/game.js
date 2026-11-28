@@ -30,7 +30,7 @@ export function gameIndex() {
   S.src.cities.features.forEach((f, i) => {
     const p = f.properties;
     cont[i] = contOf.get(p.region) || contOf.get(p.country);
-    for (const k of new Set([p.name, p.name_local, p.name?.replace(/ City$/, "")].filter(Boolean).map(key)))   // ("Ho Chi Minh" for Ho Chi Minh City)
+    for (const k of new Set([p.name, p.name_local, ...String(p.aka || "").split(" / "), p.name?.replace(/ City$/, "")].filter(Boolean).map(key)))   // ("Ho Chi Minh" for Ho Chi Minh City)
       { if (!byName.has(k)) byName.set(k, []); byName.get(k).push(i); }
   });
   // a continent's people: each country's, shared out among the continents by its states' people (Russia's European
@@ -160,7 +160,7 @@ export const cityText = (i) => { const p = S.src.cities.features[i].properties; 
 // them by their people: search.js)
 export function sameName(is, text) {
   const C = S.src.cities.features, t = words(text), c = [-S.rotate[0], -S.rotate[1]];
-  const exact = (i) => { const p = C[i].properties; return [p.name, p.name_local, p.name?.replace(/ City$/, "")].some((n) => n && words(n) === t) ? 0 : 1; };
+  const exact = (i) => { const p = C[i].properties; return [p.name, p.name_local, ...String(p.aka || "").split(" / "), p.name?.replace(/ City$/, "")].some((n) => n && words(n) === t) ? 0 : 1; };
   const r = is.map((i) => [exact(i), d3.geoDistance(C[i].geometry.coordinates, c), i]), only = r.some((x) => !x[0]) ? r.filter((x) => !x[0]) : r;
   return only.sort((a, b) => a[1] - b[1]).map((x) => x[2]);   // (any spelled exactly: only those -- "Nanning" named already is not Nanjing, the same key)
 }
