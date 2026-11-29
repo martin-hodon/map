@@ -52,10 +52,10 @@ export const loopsOf = (r) => {
 // a long edge along a parallel (where the IHO's Southern Ocean meets the oceans north of it: -60.5°, 146° in one step) is meant
 // along it: as the great circle between its ends it would dip across Antarctica and through the ring's own hole
 export const alongParallel = (r) => {
-  if (!r.some((q, j) => j && q[1] === r[j - 1][1] && Math.abs(q[0] - r[j - 1][0]) > 10 && Math.abs(q[0] - r[j - 1][0]) < 180)) return r;
-  return r.flatMap((q, j) => {
-    const o = r[j - 1], d = j && q[1] === o[1] ? q[0] - o[0] : 0, n = Math.abs(d) > 10 && Math.abs(d) < 180 ? Math.ceil(Math.abs(d) / 5) : 1;
-    return Array.from({ length: n }, (_, k) => k === n - 1 ? q : [o[0] + d * (k + 1) / n, q[1]]);
+  if (!r.some((q, j) => j && Math.abs(q[1] - r[j - 1][1]) <= 1 && Math.abs(q[0] - r[j - 1][0]) > 10 && Math.abs(q[0] - r[j - 1][0]) < 180)) return r;
+  return r.flatMap((q, j) => {                                       // (or nearly: within a degree, as build/small.py)
+    const o = r[j - 1], d = j && Math.abs(q[1] - o[1]) <= 1 ? q[0] - o[0] : 0, n = Math.abs(d) > 10 && Math.abs(d) < 180 ? Math.ceil(Math.abs(d) / 5) : 1;
+    return Array.from({ length: n }, (_, k) => k === n - 1 ? q : [o[0] + d * (k + 1) / n, o[1] + (q[1] - o[1]) * (k + 1) / n]);
   });
 };
 // a ring along the ±180° seam, there and back with different points (cut there in the source): each stretch cut at the
@@ -69,6 +69,20 @@ export const alongSeam = (r) => {
     const between = ys.filter((y) => (y - o[1]) * (y - q[1]) < 0).sort((u, w) => (u - o[1]) * (o[1] < q[1] ? 1 : -1) - (w - o[1]) * (o[1] < q[1] ? 1 : -1));
     return [...between.map((y) => [q[0], y]), q];
   });
+};
+// a ring that steps back along the line it came by (A B C on one line, C back towards A: the meridian 126.2° E at
+// Mindanao, 6.8° 6.3° 6.4°): a spike of no width that loopsOf does not see (C is not A), where the globe's edge crosses
+// twice at one point just the same -- B goes (build/small.py clean, build/lite.py unspike: the files' rings likewise)
+export const unspike = (r) => {
+  const out = [];
+  for (const q of r) {
+    while (out.length >= 2) {
+      const a = out[out.length - 2], b = out[out.length - 1], ux = b[0] - a[0], uy = b[1] - a[1], vx = q[0] - b[0], vy = q[1] - b[1];
+      if (Math.abs(ux * vy - uy * vx) <= 1e-9 * (Math.abs(ux) + Math.abs(uy)) * (Math.abs(vx) + Math.abs(vy)) && ux * vx + uy * vy < 0) out.pop(); else break;
+    }
+    out.push(q);
+  }
+  return out;
 };
 export const wound = (r) => d3.geoArea({ type: "Polygon", coordinates: [r] }) <= 2 * Math.PI;
 export function untangle(p) {
@@ -84,7 +98,7 @@ export function untangle(p) {
 export function keepPolygons(f) {
   const g = f.geometry;
   if (!g || (g.type !== "Polygon" && g.type !== "MultiPolygon")) return f;
-  const parts = (g.type === "Polygon" ? [g.coordinates] : g.coordinates).map((p) => p.map((r) => alongSeam(alongParallel(r)))).flatMap(untangle)
+  const parts = (g.type === "Polygon" ? [g.coordinates] : g.coordinates).map((p) => p.map((r) => alongSeam(alongParallel(unspike(r))))).flatMap(untangle)
     .map((p) => p.filter((r) => r.length >= 4 && !flat(r))).filter((p) => p.length && p[0].length >= 4)
     .filter((p) => d3.geoArea({ type: "Polygon", coordinates: p }) <= 2 * Math.PI);
   return { ...f, geometry: parts.length ? { type: "MultiPolygon", coordinates: parts } : null };

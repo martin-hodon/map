@@ -102,3 +102,48 @@ def key(lonlat, q=1e7):
     x = np.round(np.asarray(lonlat)[..., 0] * q).astype(np.int64) + 1800000000
     y = np.round(np.asarray(lonlat)[..., 1] * q).astype(np.int64) + 900000000
     return x * 1800000001 + y             # (x < 3.6e9, y < 1.8e9: fits in int64)
+
+
+def necks(lines, label, near_km, cell_km=2.0):
+    """where two different landmasses come within near_km of each other (an island over a channel bridged by a road --
+    Saint Martin's lagoon, cut at its two bridges; two islands across a narrow strait): of each pair of landmasses, in each
+    cell_km cell, the two vertices nearest each other -> {line index: set of its vertex indices}. Kept when the lines
+    are simplified, so the gap stays as narrow as it is: a simplification that drops a spit's or a sandbar's points
+    would otherwise draw an island that is one in all but a bridge as pieces apart. lines: coordinate arrays (lon/lat);
+    label: each line's landmass."""
+    from scipy.spatial import cKDTree
+    if not lines:
+        return {}
+    pts = np.vstack(lines)
+    li = np.repeat(np.arange(len(lines)), [len(c) for c in lines])
+    vi = np.concatenate([np.arange(len(c)) for c in lines])
+    lab = np.asarray(label)[li]
+    P = to_xyz(pts, np.float32)
+    r = 2 * np.sin(near_km / R_KM / 2)
+    # (one vertex a landmass in each cell of half that size: a dense coast's thousands of points in one spot are one)
+    cell3 = np.floor(P / (r / 2)).astype(np.int64)
+    _, rep = np.unique(np.column_stack((cell3, lab)), axis=0, return_index=True)
+    tree, found = cKDTree(P[rep]), []
+    for s in range(0, len(rep), 50_000):
+        hits = tree.query_ball_point(P[rep[s:s + 50_000]], r)
+        n = np.fromiter((len(h) for h in hits), np.int64, len(hits))
+        i = np.repeat(np.arange(s, s + len(hits)), n); j = np.fromiter((x for h in hits for x in h), np.int64, int(n.sum()))
+        i, j = rep[i], rep[j]
+        m = (i < j) & (lab[i] != lab[j])
+        found.append(np.column_stack((i[m], j[m])))
+    pairs = np.vstack(found) if found else np.zeros((0, 2), np.int64)
+    if not len(pairs):
+        return {}
+    d = np.linalg.norm(P[pairs[:, 0]] - P[pairs[:, 1]], axis=1)
+    a, b = np.minimum(lab[pairs[:, 0]], lab[pairs[:, 1]]), np.maximum(lab[pairs[:, 0]], lab[pairs[:, 1]])
+    cell = np.floor(pts[pairs[:, 0]] / (cell_km / 111.0)).astype(np.int64)
+    best = {}
+    for k in np.argsort(d):
+        key_ = (int(a[k]), int(b[k]), int(cell[k, 0]), int(cell[k, 1]))
+        if key_ not in best:
+            best[key_] = k
+    out = {}
+    for k in best.values():
+        for p in pairs[k]:
+            out.setdefault(int(li[p]), set()).add(int(vi[p]))
+    return out

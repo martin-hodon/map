@@ -29,7 +29,8 @@ async function roundsMax() {
 }
 export const rankWhere = () => flyWithin(GR);
 const MORE = { population: "more people", area: "the larger area", density: "more people per km²" };
-const question = () => GR.by === "length" ? "Which is longer?" : GR.by === "height" ? "Which is higher?" : `Which has ${MORE[GR.by]}?`;
+const question = () => GR.by === "length" ? "Which is longer?" : GR.by === "height" ? "Which is higher?"
+  : GR.list === "crops" ? `Which grows more ${GR.by.replace(/ \(.*\)$/, "")}?` : GR.list === "mining" ? `Which mines more ${GR.by}?` : `Which has ${MORE[GR.by]}?`;
 // (a name without its kind: "Amazon" for the Amazon River, "Everest" for Mount Everest, "Baffin" for Baffin Island)
 const BARE = /\b(river|rio|río|mount|mt|mountains|lake|sea|ocean|islands?|desert|gulf|bay|strait|of|the)\b/gi;
 const val = (r) => LISTS[game.rk.list].by[game.rk.by](r.v);

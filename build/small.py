@@ -92,16 +92,25 @@ def read(path, base=None):
 
 
 def clean(g):
-    """grid points -> without repeats and steps straight back (A B A -> A), its ends kept; None when one point is left"""
+    """grid points -> without repeats and steps straight back (A B A -> A), nor a step back along the same line (A B C
+    on one line, C between A and B: B goes -- a spike of no width, where the globe's edge would cross twice at one point
+    and d3's clip take the polygon inside out: Mindanao flooded the sea, 2026-11-28), its ends kept; None when one point
+    is left"""
     out = []
     for p in map(tuple, g.tolist()):
-        if out and p[:2] == out[-1][:2]:
-            continue
-        if len(out) >= 2 and p[:2] == out[-2][:2]:
-            out.pop()
-            continue
-        out.append(p)
+        while True:
+            if out and p[:2] == out[-1][:2]:
+                break
+            if len(out) >= 2 and back(out[-2], out[-1], p):
+                out.pop(); continue
+            out.append(p); break
     return np.array(out, dtype=np.int64) if len(out) >= 2 else None
+
+
+def back(a, b, c):
+    """does a -> b -> c turn straight back on itself (one line, the second step against the first)?"""
+    ux, uy, vx, vy = b[0] - a[0], b[1] - a[1], c[0] - b[0], c[1] - b[1]
+    return ux * vy - uy * vx == 0 and ux * vx + uy * vy < 0
 
 
 def prune(shapes, kinds, pts, min_km2, turn=None):
@@ -275,26 +284,71 @@ def inside(pt, ring):
     return bool(np.count_nonzero(x < a[hit, 0] + (y - a[hit, 1]) * (b[hit, 0] - a[hit, 0]) / (b[hit, 1] - a[hit, 1])) % 2)
 
 
+def joints(shapes, kinds, arcs):
+    """a spike at a junction (clean() sees one inside an arc): where a ring's arc ends at a node B and the next leaves it
+    back along the same line (A B C, C between A and B or A between C and B: Mindanao's 6.8 6.3 6.4 on 126.2 E, the node
+    a state's border), the neighbour nearer B goes from its arc -- an inner point, so the arc only loses a point, in
+    every ring that has it; if neither arc has one, B itself moves onto that neighbour, in every arc that ends at it
+    (its other rings a grid step off) -- until none is left (in place)"""
+    def ends(sa):
+        """an arc as the ring goes: (its point before the end, the index of it in arcs[a]), (the point after the start, its index)"""
+        a = ~sa if sa < 0 else sa; q = arcs[a]
+        if q is None or len(q) < 2: return None
+        return ((q[-2], len(q) - 2), (q[1], 1)) if sa >= 0 else ((q[1], 1), (q[-2], len(q) - 2))
+    n = 0
+    for _ in range(8):
+        changed = False
+        for k, s in shapes.items():
+            if kinds[k] != "polygon": continue
+            for poly in s:
+                for ring in poly:
+                    for j in range(len(ring)):
+                        p, c = ring[j - 1], ring[j]
+                        ep, ec = ends(p), ends(c)
+                        if not ep or not ec: continue
+                        a_, ia = ep[0]; c_, ic = ec[1]
+                        qp = arcs[~p if p < 0 else p]; B = qp[-1] if p >= 0 else qp[0]
+                        if not back(a_, B, c_): continue
+                        da, dc = abs(int(a_[0] - B[0])) + abs(int(a_[1] - B[1])), abs(int(c_[0] - B[0])) + abs(int(c_[1] - B[1]))
+                        opts = sorted([(dc, c, ic, c_), (da, p, ia, a_)], key=lambda o: o[0])
+                        for _, sa, i, pt in opts:
+                            x = ~sa if sa < 0 else sa
+                            if len(arcs[x]) > 2:
+                                arcs[x] = np.delete(arcs[x], i, axis=0); break
+                        else:                                   # (both two-point arcs, of nodes only: the node moved onto
+                            to, B0 = opts[0][3][:2].copy(), B[:2].copy()   # its nearer neighbour, in every arc ending there)
+                            for x, q in enumerate(arcs):
+                                if q is None: continue
+                                for e in (0, len(q) - 1):
+                                    if q[e, 0] == B0[0] and q[e, 1] == B0[1]: q[e, :2] = to
+                        changed = True; n += 1
+        if not changed: break
+    return n
+
+
 def mend(shapes, kinds, arcs, scale, t0, min_km2=0.0):
     """every polygon's rings as the globe's clip wants them (see the top) -> (shapes, arcs) anew; arcs: grid points, and
     what else a point carries in further columns"""
     X = int(round(360 / scale)); Y = int(round(180 / scale))
     arcs = list(arcs)
     deg = lambda q: q[:, :2] * scale + t0
+    joints(shapes, kinds, arcs)
     extra = next((q.shape[1] - 2 for q in arcs if q is not None), 0)
     used = {ix(a) for k, s in shapes.items() if kinds[k] == "polygon" for poly in s for ring in poly for a in ring}
     # an edge along a parallel: its points, as far apart as a view can tell
-    far = 10 / scale
+    # (or nearly along one: the IHO's line off Marie Byrd Land from -71.94 deg to -71.98, 78 deg long -- as a great circle it
+    #  crossed Antarctica and the polygon flooded the globe; within a degree, its latitude interpolated)
+    far, flat_ = 10 / scale, 1 / scale
     for a in used:
         q = arcs[a]
         dx = np.abs(np.diff(q[:, 0]))
-        if ((np.diff(q[:, 1]) == 0) & (dx > far) & (dx < X / 2)).any():
+        if ((np.abs(np.diff(q[:, 1])) <= flat_) & (dx > far) & (dx < X / 2)).any():
             out = [q[:1]]
             for i in range(1, len(q)):
-                d = q[i, 0] - q[i - 1, 0]
-                n = int(math.ceil(abs(d) * scale / 5)) if q[i, 1] == q[i - 1, 1] and far < abs(d) < X / 2 else 1
+                d, dy = q[i, 0] - q[i - 1, 0], q[i, 1] - q[i - 1, 1]
+                n = int(math.ceil(abs(d) * scale / 5)) if abs(dy) <= flat_ and far < abs(d) < X / 2 else 1
                 for j in range(1, n):
-                    out.append(np.array([[q[i - 1, 0] + int(round(d * j / n)), q[i, 1], *([-1] * extra)]], dtype=np.int64))
+                    out.append(np.array([[q[i - 1, 0] + int(round(d * j / n)), q[i - 1, 1] + int(round(dy * j / n)), *([-1] * extra)]], dtype=np.int64))
                 out.append(q[i:i + 1])
             arcs[a] = np.vstack(out)
     # a ring along the seam, there and back with different points: each stretch cut at the other's
@@ -422,6 +476,18 @@ def mend(shapes, kinds, arcs, scale, t0, min_km2=0.0):
             res[key] = [[of_edges(r) if isinstance(r[0], tuple) else [x for a in r for x in whole(a)] for r in poly] for poly in new[key]]
         else:
             res[key] = [[x for a in line for x in whole(a)] for line in s]
+    joints(res, kinds, out)                                 # (again: a ring cut at its loops can step back at the cut)
+    # a speck so changed may come out wound the other way -- and a ring of next to no area (under a grid cell: a bow tie
+    # whose two lobes cancel, 2026-11-29 off Sakha at 128.17 E 73.41 N, its plane area exactly 0) has no winding to trust:
+    # its sphere area a hair either side of 0, by the float the reader keeps its points in (here > 0; the page's Float32
+    # < 0, so 4 pi: Russia and Eurasia flooded the Mediterranean) -- both go; such a hole too
+    grid = lambda ring: np.vstack([out[a] if a >= 0 else out[~a][::-1] for a in ring])[:, :2].astype(np.float64)
+    def twice(ring):                                        # (twice the plane area on the grid: exact, its points whole numbers)
+        q = grid(ring); return abs(float((q[:-1, 0] * q[1:, 1] - q[1:, 0] * q[:-1, 1]).sum()))
+    for key in res:
+        if kinds[key] == "polygon":
+            res[key] = [[p[0]] + [h for h in p[1:] if twice(h) >= 2] for p in res[key]
+                        if len(grid(p[0])) >= 4 and twice(p[0]) >= 2 and ring_area([deg(grid(p[0]))]) <= 2 * math.pi]
     return res, out
 
 

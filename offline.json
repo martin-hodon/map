@@ -1,6 +1,6 @@
 {
- "version": "6d80affcd6",
- "made": "2026-11-28 22:44",
+ "version": "fc3974a5fe",
+ "made": "2026-11-29 20:43",
  "files": [
   "data/airports.csv",
   "data/bio.txt",
@@ -29,6 +29,7 @@
   "data/small/roads.txt",
   "data/small/transport.txt",
   "data/small/world.txt",
+  "data/stats.json",
   "data/timezones.csv",
   "data/transport.txt",
   "data/voyages.csv",

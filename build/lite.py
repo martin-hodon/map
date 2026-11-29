@@ -95,6 +95,25 @@ def keep_points(ll, height_km, tri_km2, fixed=None):
     return np.flatnonzero(alive)
 
 
+def unspike(q, k):
+    """the indices kept of an arc's grid points, less a point where the line turns straight back along itself (A B C on
+    one line, C back towards A: a spike of no width -- the globe's edge crossing it crosses twice at one point, and
+    d3's clip then takes the polygon inside out, flooding the sea); its ends stay"""
+    out = []
+    for i in k.tolist():
+        while len(out) >= 2:
+            a, b, c = q[out[-2]], q[out[-1]], q[i]
+            ux, uy, vx, vy = b[0] - a[0], b[1] - a[1], c[0] - b[0], c[1] - b[1]
+            if ux * vy - uy * vx == 0 and ux * vx + uy * vy < 0 and out[-1] != 0:
+                out.pop()
+            else:
+                break
+        if out and (q[out[-1]] == q[i]).all() and i != len(q) - 1:
+            continue
+        out.append(i)
+    return np.array(out, dtype=np.int64)
+
+
 def column_type(values):
     """a column's suffix from its values: # numbers, [] / []# lists, ? yes/no, {} anything else structured"""
     vs = [v for v in values if v is not None]
@@ -207,6 +226,30 @@ def renumber(objects, arc_lines):
     return objects, [arc_lines[k] for k in old]
 
 
+NECK_KM = 0.6     # (two landmasses this near: their nearest points kept -- geo.necks, as build/topology.py does at 0.5)
+
+
+def land_necks(t):
+    """the grid points of world's land rings (its continents and islands) where two landmasses come within NECK_KM
+    of each other: kept, so an island cut only by a bridged channel (Saint Martin) is not drawn as pieces apart"""
+    import geo
+    sc, tr = np.array(t["transform"]["scale"]), np.array(t["transform"]["translate"])
+    owner = {}
+    for k in ("continents", "islands"):
+        for n, g in enumerate(t["objects"].get(k, {"geometries": []})["geometries"]):
+            polys = [g["arcs"]] if g["type"] == "Polygon" else g["arcs"] if g["type"] == "MultiPolygon" else []
+            for p in polys:
+                for ring in p:
+                    for a in ring:
+                        owner.setdefault(a if a >= 0 else ~a, (k, n))
+    ids = sorted(owner)
+    label = {o: i for i, o in enumerate(sorted(set(owner.values())))}
+    near = geo.necks([t["arcs"][a] * sc + tr for a in ids], [label[owner[a]] for a in ids], NECK_KM)
+    out = {tuple(t["arcs"][ids[li]][v].tolist()) for li, vs in near.items() for v in vs}
+    print(f"{len(out):,} points kept where two landmasses come within {NECK_KM} km", flush=True)
+    return out
+
+
 def load(name):
     """full/NAME.topo.json, its arcs as absolute grid points (numpy) -> the topology, or None"""
     src = os.path.join(ROOT, "full", name + ".topo.json")
@@ -281,11 +324,11 @@ def lighten(name, height_km, tri_km2, base=None):
     sc, tr = np.array(scale), np.array(translate)
     before = after = 0
     lines = []
-    mouths = river_ends() if name == "world" else set()
+    mouths = river_ends() | land_necks(t) if name == "world" else set()
     stretches = share(base[1], base[2], t) if base else [[] for _ in t["arcs"]]
     kept, last_w = [], 0
     for q, rs in zip(t["arcs"], stretches):
-        k = keep_points(q * sc + tr, height_km, tri_km2, np.array([tuple(p) in mouths for p in q.tolist()]) if mouths else None)
+        k = unspike(q, keep_points(q * sc + tr, height_km, tri_km2, np.array([tuple(p) in mouths for p in q.tolist()]) if mouths else None))
         before += len(q)
         if not rs:
             kept.append(k); after += len(k)

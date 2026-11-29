@@ -30,6 +30,33 @@ SEA_KM = 160          # (a river's line may stop short of the coast: the Nile at
                       #  on no river longer than itself, is its mouth in the sea)
 FIX_KM = {"Q269710": 1375}
 SAME = {("r198716", "r199385")}   # (one river under two names: OSM's upper Congo, "Congo" / Lwalaba (the Lualaba), without an item, and its "River Congo")   # (Wikidata's own slips: the Fraser's 2,657 km)
+# ONE RIVER UNDER TWO NAMES (2026-11-28): a river whose line goes on under another name -- its name in the next
+# country's language (the Firat, the Cubango, the Cassai, the Rio Paraguai), or a stretch's own (the Tongtian, the
+# Nu, the Bahr al Jabal) -- made one, the second's lines the first's: {gone: kept} (found where one river's line ends
+# at the head of another's and nothing else meets there; the true confluences left as they are)
+SAME_INTO = {"r262199": "r263129",                       # Za (Za Qu, no item) -> Mekong
+             "r248812": "r247179",                       # Indus (in Urdu) -> Indus
+             "r261137": "r262938",                       # Nu River -> Salween
+             "r224874": "r220079",                       # Firat -> Euphrates
+             "r125546": "r123719",                       # Rio Paraguai -> Paraguay
+             "r190180": "r192852",                       # Cassai -> Kasai
+             "r184589": "r195268",                       # Cubango -> Okavango
+             "r211053": "r211101", "r210917": "r211101",  # Bahr al Jabal, Albert Nile -> White Nile
+             "r116114": "r118444",                       # Guaporé -> Guaporé River
+             "r229788": "r224799",                       # Webi Shabeelle -> Shebelle
+             "r109704": "r99746",                        # Rio Uaupés -> Uaupés
+             "r242331": "r244387",                       # "Amu  Darya" -> Amu Darya
+             "r253871": "r252791",                       # Mahäna Nadï -> Mahanadi
+             "r137485": "r144081",                       # Doce River (its upper item) -> Doce River
+             "r118141": "r118148",                       # Rio Grande -> Grande River (Bolivia)
+             "r122270": "r117701",                       # Fleuve Churchill -> Churchill River
+             "r116262": "r116248",                       # Rio Paraná Copeá -> Paraná Copeá
+             "r284983": "r291116",                       # Fuchun -> Qiantang
+             "r262205": "r263194", "r261152": "r263194",  # Tongtian, Tuotuo -> Yangtze
+             "r258916": "r262116", "r259384": "r262116",  # Jamuna, Yarlung Tsangpo -> Brahmaputra
+             "r190928": "r185102",                       # Chari (in Arabic) -> Chari River
+             "r261018": "r260073"}                       # Balak -> Balak
+NAME_FIX = {"r189533": "Ångermanälven", "r29209": "Río Grande de Santiago", "r291116": "Qiantang River"}   # (names OSM gave mangled, or not in English)
 GRID = 0.0025                                                           # (the topology's grid, degrees)
 UNIT_KM = {"Q828224": 1, "Q11573": 0.001, "Q253276": 1.609344, "Q93318": 1.852}   # (km, m, mile, nautical mile)
 
@@ -87,15 +114,27 @@ def merge_same(by, arcs):
         if a == b or (wd(a) and wd(b)):
             continue
         keep, gone = (a, b) if rank(a) >= rank(b) else (b, a)
-        k = by[keep][0]["properties"]
-        km = (k.get("river_km") or 0) + (by[gone][0]["properties"].get("river_km") or 0) if not k.get("wikidata") else k.get("river_km")
-        local = list(dict.fromkeys((k.get("names_local") or []) + [n for f in by[gone][:1] for n in f["properties"].get("names_local") or []]))
-        for f in by[gone]:
-            f["properties"] = {**k, "length_km": f["properties"].get("length_km", 0)}
-        by[keep].extend(by.pop(gone)); head[gone] = keep
-        for f in by[keep]:
-            f["properties"].update(river_km=km, **({"names_local": local} if local else {}))
-        print(f"  one river: {name(keep)} {keep} <- {gone}")
+        join(by, keep, gone); head[gone] = keep
+    for gone, keep in SAME_INTO.items():                                # (one river under two names, whatever the items say)
+        gone, keep = find(gone), find(keep)
+        if gone in by and keep in by and gone != keep:
+            join(by, keep, gone); head[gone] = keep
+    for rid, n in NAME_FIX.items():
+        for f in by.get(find(rid), []):
+            f["properties"]["name"] = n
+
+
+def join(by, keep, gone):
+    """river `gone` made part of `keep`: its lines take keep's properties (the length summed where keep has no item)"""
+    k = by[keep][0]["properties"]
+    km = (k.get("river_km") or 0) + (by[gone][0]["properties"].get("river_km") or 0) if not k.get("wikidata") else k.get("river_km")
+    local = list(dict.fromkeys((k.get("names_local") or []) + [n for f in by[gone][:1] for n in f["properties"].get("names_local") or []]))
+    for f in by[gone]:
+        f["properties"] = {**k, "length_km": f["properties"].get("length_km", 0)}
+    by[keep].extend(by.pop(gone))
+    for f in by[keep]:
+        f["properties"].update(river_km=km, **({"names_local": local} if local else {}))
+    print(f"  one river: {k.get('name')} {keep} <- {gone}")
 
 
 def main():

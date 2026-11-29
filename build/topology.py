@@ -29,6 +29,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 BOUNDARY = os.path.join(ROOT, "raw/divisions/division_boundary-*.parquet")
 AREA = os.path.join(ROOT, "raw/divisions/division_area-*.parquet")
 OUT = os.path.join(ROOT, "work/topology.pkl")
+NECK_KM = 0.5        # two landmasses this near: the vertices nearest each other kept (an island cut by a bridged channel)
 T0 = time.time()
 
 
@@ -463,8 +464,11 @@ def span(src, lo, hi):
     return np.vstack((src[lo:n], src[:hi + 1]))
 
 
-def coast_arcs(rings, lines):
-    """every ring cut at its nodes (the vertices where borders join it, and the antimeridian's), each piece an arc"""
+def coast_arcs(rings, lines, poly):
+    """every ring cut at its nodes (the vertices where borders join it, and the antimeridian's), each piece an arc --
+    simplified with the vertices where it comes within NECK_KM of another landmass kept (geo.necks)"""
+    neck = geo.necks(rings, poly, NECK_KM)
+    log(f"{sum(len(v) for v in neck.values())} vertices kept where two landmasses come within {NECK_KM} km")
     nodes = collections.defaultdict(set)
     for l in lines:
         for a in l["at"]:
@@ -480,7 +484,9 @@ def coast_arcs(rings, lines):
             sp = span(c, a, b)
             is_cut = len(sp) == 2 and all(abs(p[0]) == 180 or p[1] <= -89.9999 for p in sp) and (
                 sp[0][0] == sp[1][0] or (sp[0][1] <= -89.9999 and sp[1][1] <= -89.9999))
-            keep = np.arange(len(sp)) if is_cut else geo.simplify(geo.to_xyz(sp), config.EPS_KM)
+            n = len(c) - 1
+            local = [v - a if v >= a else n - a + v for v in neck.get(r, ()) if (a <= v <= b if b > a else (v >= a or v <= b))]
+            keep = np.arange(len(sp)) if is_cut else geo.simplify(geo.to_xyz(sp), config.EPS_KM, [v for v in local if 0 < v < len(sp) - 1] or None)
             ids.append(len(arcs))
             arcs.append(Arc(sp[keep].copy(), "coast", r, a, b, keep, ring=r, cut=is_cut))
         ring_arcs.append(ids)
@@ -755,7 +761,7 @@ def main():
     log(len(rings), "coast rings,", sum(len(r) for r in rings), "fine points")
     attach(lines, rings, E, cand)
     lines = prune(across_lakes(connect(joins(lines))))
-    arcs, ring_arcs = coast_arcs(rings, lines)
+    arcs, ring_arcs = coast_arcs(rings, lines, poly)
     first_line = len(arcs)
     arcs += line_arcs(lines)
     log(len(arcs), "arcs,", sum(len(a.c) for a in arcs), "points")

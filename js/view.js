@@ -122,9 +122,11 @@ export function drawMap(fast) {
   const m = mode(), geo = m === "geographical", political = m === "political", rk = rankMap(), tz = m === "timezones" && !rk;
   const themed = (m === "language" || m === "density") && !rk;     // (a ranking shown: its colours the only ones)
   const rankFill = (alpha) => {                                    // (ranks.js: what the list ranks, in its shades)
-    const F = L[rk.layer], seen = new Set(v(rk.layer));
-    ctx.globalAlpha = alpha;                                       // (the largest first: a gulf over its sea)
-    for (let s = 6; s >= 0; s--) fillAll(F, rk.by[s].filter((i) => seen.has(i) && F[i].has(lv)), rampColour(s));
+    ctx.globalAlpha = alpha;
+    for (const part of [...(rk.more || []).filter((m) => m.layer === "countries"), rk, ...(rk.more || []).filter((m) => m.layer !== "countries")]) {   // (a country whole under the states)
+      const F = L[part.layer], seen = new Set(v(part.layer));      // (the largest first: a gulf over its sea)
+      for (let s = 6; s >= 0; s--) fillAll(F, part.by[s].filter((i) => seen.has(i) && F[i].has(lv)), rampColour(s));
+    }
     ctx.globalAlpha = 1;
   };
   const themeFill = (name) => {                                     // countries, then the states over them, by language or density

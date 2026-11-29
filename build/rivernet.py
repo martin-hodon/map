@@ -52,6 +52,7 @@ PIECE_KM = 10.0      # a trunk's piece left shorter than this: dropped
 CLOSE_KM = 40.0      # a side arm's end that meets nothing: joined back along its own channels this far
 MOUTH_KM = 8.0       # a free downstream end this near the coast (and not at a lake): carried on into the sea
 LAKE_KM = 1.0        # ...unless a lake is this near, and nearer than the coast (not one whose shore is the coast: the Caspian)
+MOUTH_JOIN_KM = 30.0 # a river's free downstream end this near the river Wikidata says it flows into (P403): carried onto it
 ONWARD_KM = 50.0     # a free end short of the water: followed on along OSM's waterways this far, to find it
 STEP_KM = 0.5        # the samples along a line, for the distances
 CELL = SEP_KM / R    # the index's cells (on the unit sphere)
@@ -309,7 +310,7 @@ def free_ends(kept, attached):
     return lambda q: n[pkey(q)] == 1 and pkey(q) not in attached
 
 
-def joins(kept, inserts, idx, attached):
+def joins(kept, inserts, idx, attached, props):
     """free ends onto the line they are at: an end within TOUCH_KM, a downstream end (or a side arm's) within JOIN_KM -> {line: (point
     before its start, point after its end)} (kept apart: the points put into a line are counted on it as it was)"""
     free, ext, n = free_ends(kept, attached), {}, 0
@@ -328,7 +329,46 @@ def joins(kept, inserts, idx, attached):
             inserts[M].append((s, t, r)); attached.add(pkey(r))
             h, e = ext.get(L, (None, None)); ext[L] = (h, r) if last else (r, e); n += 1
     log(f"{n:,} free ends carried onto the line they are at")
+    # INTO THE RIVER IT FLOWS INTO: a trunk's downstream end still free, within MOUTH_JOIN_KM of a line of the river
+    # Wikidata gives as its mouth (P403: the Illinois into the Mississippi, the Havel into the Elbe), carried onto it
+    mouth = mouths_of({props[rid].get("wikidata") for _, rid, _ in kept} - {None})
+    lines_of = collections.defaultdict(list)
+    for M, (c, rid, _) in enumerate(kept):
+        if props[rid].get("wikidata"): lines_of[props[rid]["wikidata"]].append(M)
+    m = 0
+    for L, (c, rid, trunk) in enumerate(kept):
+        to = mouth.get(props[rid].get("wikidata"))
+        if not trunk or not to or not free(c[-1]) or ext.get(L, (None, None))[1] is not None:
+            continue
+        p, best = xyz(c[-1:]), None
+        for M in lines_of.get(to, []):
+            P = xyz(kept[M][0]); j = int(np.argmin(np.linalg.norm(P - p[0], axis=1)))
+            s, t, r = onto(kept[M][0], j, p[0]); d = km(np.array([c[-1], r]))
+            if best is None or d < best[0]: best = (d, M, s, t, r)
+        if best and 1e-3 < best[0] < MOUTH_JOIN_KM:
+            d, M, s, t, r = best
+            inserts[M].append((s, t, r)); attached.add(pkey(r))
+            h, _ = ext.get(L, (None, None)); ext[L] = (h, r); m += 1
+    log(f"{m:,} free mouths carried onto the river Wikidata says they flow into (within {MOUTH_JOIN_KM:.0f} km)")
     return ext
+
+
+def mouths_of(qids):
+    """each river's mouth (Wikidata P403, a river's item: where it flows into) -> {qid: qid} (cached: raw/wd_river_mouth.json)"""
+    path = os.path.join(ROOT, "raw/wd_river_mouth.json")
+    got = json.load(open(path)) if os.path.exists(path) else {}
+    todo = sorted(q for q in qids if q not in got)
+    if todo:
+        from fetch_points import sparql
+        for i in range(0, len(todo), 400):
+            vals = " ".join(f"wd:{q}" for q in todo[i:i + 400])
+            found = {}
+            for b in sparql(f"SELECT ?r ?m WHERE {{ VALUES ?r {{ {vals} }} ?r wdt:P403 ?m . }}"):
+                found.setdefault(b["r"]["value"].rsplit("/", 1)[1], b["m"]["value"].rsplit("/", 1)[1])
+            for q in todo[i:i + 400]:
+                got[q] = found.get(q)
+        json.dump(got, open(path, "w"))
+    return {q: m for q, m in got.items() if m}
 
 
 def apply_inserts(kept, inserts, ext):
@@ -543,7 +583,7 @@ def main():
     world = json.load(open(WORLD))
     water = water_of(world)
     kept = onward(kept, water, idx, props, attached)
-    ext = joins(kept, inserts, idx, attached)
+    ext = joins(kept, inserts, idx, attached, props)
     kept = apply_inserts(kept, inserts, ext)
     kept, into = mouths(kept, world, attached, water)
     coast_points(world, into)

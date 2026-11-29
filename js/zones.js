@@ -71,10 +71,18 @@ export function zoneInfo(z) {
   const now = clock(z.tzid);
   return [`${offText(z.utc)}${z.abbr ? " (" + z.abbr + ")" : ""}`, z.tzid, dst, now ? `now ${now}` : null];
 }
-// the units of an offset, of a zone: the countries in it, and the states of another zone that are
+// the units of an offset, of a zone: the countries in it -- of a country with states of another zone (Russia, the
+// United States, Australia...) only its states that keep the country's zone, not the whole of it -- and the states of
+// another zone that are
 function unitsWhere(test) {
-  const out = [];
-  for (const f of Map0.countries) { const z = Z.of.get(f.properties.iso); if (z && test(z)) out.push(f); }
+  const out = [], split = new Set();
+  for (const f of Map0.regions) if (Z.of.has(f.properties.iso) && f.properties.country) split.add(f.properties.country);
+  for (const f of Map0.countries) {
+    const iso = f.properties.iso, z = Z.of.get(iso);
+    if (!z || !test(z)) continue;
+    if (!split.has(iso)) { out.push(f); continue; }
+    for (const r of Map0.regions) if (r.properties.country === iso && !Z.of.has(r.properties.iso)) out.push(r);
+  }
   for (const f of Map0.regions) { const z = Z.of.get(f.properties.iso); if (z && test(z)) out.push(f); }
   return out;
 }
@@ -83,7 +91,7 @@ export function zoneHit(hits) {
   const u = hits.find((x) => x.cat === "region" && Z.of.has(x.feats[0].properties.iso)) || hits.find((x) => x.cat === "country" && Z.of.has(x.feats[0].properties.iso));
   if (!u) return null;
   const z = Z.of.get(u.feats[0].properties.iso);
-  return { cat: "zone", name: offText(z.utc), kind: `time zone · ${z.tzid}`, feats: unitsWhere((y) => y.utc === z.utc), at: u.at, info: zoneInfo(z).slice(1), offset: z.utc };
+  return { cat: "zone", name: offText(z.utc), kind: `time zone · ${z.tzid}`, feats: unitsWhere((y) => y.utc === z.utc), at: u.at, info: zoneInfo(z).slice(2), offset: z.utc };
 }
 // found by name: each offset with all its units, each zone by its id (and its city: "Berlin" -- below the city itself)
 function indexZones() {

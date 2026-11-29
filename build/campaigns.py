@@ -12,6 +12,7 @@ data/campaigns.json: {"groups": [...]}, one per war or campaign with at least tw
     parent  the index of the war it was part of, or -1
     events  its own events, as rows of data/events.csv (0 the first under the header), by date
     moves   pairs of those rows: from a battle to the next one its army is taken to have fought
+    ways    beside the moves: each its points between, over roads, valleys and short crossings (build/warways.py)
 
 A move: the events of one group are taken by date; each battle or siege joins the THREAD (an army, as far as one can
 tell) whose last battle is nearest -- within a march of it (MARCH_KM a day, and BASE_KM, plus the slack of a date known
@@ -187,6 +188,7 @@ def main():
         f.write('{"groups": [\n' + ",\n".join(json.dumps(g, ensure_ascii=False, separators=(",", ":")) for g in groups) + "\n]}\n")
     n_ev = sum(len(g["events"]) for g in groups); n_mv = sum(len(g["moves"]) for g in groups)
     print(f"campaigns.json: {len(groups)} wars and campaigns ({sum(g['parent'] < 0 for g in groups)} at the top), {n_ev} events in them, {n_mv} moves")
+    import warways; warways.main()        # (each move its way over the ground)
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ import { fetchText } from "./data.js";
 import { addToIndex } from "./search.js";
 import { shown, visible } from "./labels.js";
 
-S.wars = null;      // { G: the groups, kids: gi -> [gi], of: event row -> gi, moves: [[a, b, gi]], sorted: gi -> its rows by date }
+S.wars = null;      // { G: the groups, kids: gi -> [gi], of: event row -> gi, moves: [[a, b, gi, way]], sorted: gi -> its rows by date }
 S.war = null;       // the war drawn whole (a group's index), or null
 const COLOURS = ["#d7263d", "#1b6ca8", "#2e933c", "#e07a00", "#7b3fa0", "#00897b", "#a0522d", "#c2185b"];
 
@@ -37,7 +37,7 @@ export async function loadWars() {
   G.forEach((g, gi) => {
     if (g.parent >= 0) { if (!kids.has(g.parent)) kids.set(g.parent, []); kids.get(g.parent).push(gi); }
     for (const r of g.events) of.set(r, gi);
-    for (const [a, b] of g.moves) moves.push([a, b, gi]);
+    g.moves.forEach(([a, b], k) => moves.push([a, b, gi, g.ways?.[k] || []]));
   });
   S.wars = { G, kids, of, moves, sorted: new Map() };
   G.forEach((g, gi) => {
@@ -51,11 +51,13 @@ export async function loadWars() {
 }
 
 // ---- drawing (view.js, before the events' diamonds) -----------------------------------------------------------------
-// a move as a line over the globe, with an arrowhead short of its end (the battle's mark stays clear)
-function move(a, b, colour, width, head) {
-  ctx.beginPath(); S.path({ type: "LineString", coordinates: [a, b] }); ctx.strokeStyle = colour; ctx.lineWidth = width; ctx.stroke();
-  if (!visible(b)) return;
-  const pb = S.proj(b), pm = S.proj(d3.geoInterpolate(a, b)(0.85));
+// a move as a line over the globe -- by its way (build/warways.py: the points between, over the roads and valleys), else
+// straight -- with an arrowhead short of its end (the battle's mark stays clear)
+function move(a, b, colour, width, head, way = []) {
+  const coords = [a, ...way, b];
+  ctx.beginPath(); S.path({ type: "LineString", coordinates: coords }); ctx.strokeStyle = colour; ctx.lineWidth = width; ctx.stroke();
+  if (!visible(b) || !head) return;
+  const last = coords[coords.length - 2], pb = S.proj(b), pm = S.proj(d3.geoInterpolate(last, b)(way.length ? 0.3 : 0.85));
   if (!pb || !pm) return;
   const dx = pb[0] - pm[0], dy = pb[1] - pm[1], L = Math.hypot(dx, dy);
   if (L < head * 1.5) return;                                   // (too short to show which way)
@@ -68,12 +70,12 @@ export function drawWars(dk) {
   const { G, moves } = S.wars;
   if (S.war == null) {                                          // (the day's: between two events both shown)
     const now = histOn(), c = dk ? "#ff7a8acc" : "#b0124a99";
-    for (const [a, b] of moves) if (now.events.has(a) && now.events.has(b) && shown("events", a) && shown("events", b)) move(pointOf(a), pointOf(b), c, 1.3, 6);
+    for (const [a, b, , way] of moves) if (now.events.has(a) && now.events.has(b) && shown("events", a) && shown("events", b)) move(pointOf(a), pointOf(b), c, 1.3, 6, way);
     return;
   }
   const gs = within(S.war), colour = new Map(gs.map((g, k) => [g, COLOURS[k % COLOURS.length]]));
   ctx.save(); ctx.setLineDash([]);
-  for (const g of gs) for (const [a, b] of G[g].moves) { move(pointOf(a), pointOf(b), dk ? "#000a" : "#fffc", 4.5, 0); move(pointOf(a), pointOf(b), colour.get(g), 2.2, 8); }
+  for (const g of gs) G[g].moves.forEach(([a, b], k) => { const w = G[g].ways?.[k] || []; move(pointOf(a), pointOf(b), dk ? "#000a" : "#fffc", 4.5, 0, w); move(pointOf(a), pointOf(b), colour.get(g), 2.2, 8, w); });
   const rows = eventsOf(S.war);
   ctx.font = "600 9px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   rows.forEach((r, k) => {
