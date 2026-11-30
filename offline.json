@@ -1,6 +1,6 @@
 {
- "version": "fc3974a5fe",
- "made": "2026-11-29 20:43",
+ "version": "27caabb0f8",
+ "made": "2026-11-30 21:41",
  "files": [
   "data/airports.csv",
   "data/bio.txt",
@@ -12,6 +12,7 @@
   "data/flag_groups.json",
   "data/flags.txt",
   "data/history.txt",
+  "data/hubs.csv",
   "data/measures.json",
   "data/mines.csv",
   "data/monuments.csv",
@@ -32,6 +33,7 @@
   "data/stats.json",
   "data/timezones.csv",
   "data/transport.txt",
+  "data/unions.csv",
   "data/voyages.csv",
   "data/world.txt",
   "data/xsmall/bio.txt",

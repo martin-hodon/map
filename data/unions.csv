@@ -1,0 +1,39 @@
+# UNIONS OF COUNTRIES (2026-11-30, written by hand): political and economic unions, trade blocs, alliances and clubs --
+# each a set of the map's countries (ISO codes, space between), their full members as of November 2026 (a suspended
+# member kept: the African Union's Sahel states; none but full members: no observers, candidates, associates).
+# code: the union's code (its flag in data/flags.txt where there is one); short: its name in a country's list; kind: what it is; since: the year it
+# began as such. Palestine is the map's Gaza Strip and West Bank (XG XW); the Sahrawi Republic, the African Union's 55th,
+# has no country of its own on the map (Western Sahara is drawn as Morocco's), so its line lists 54.
+code,short,name,kind,since,members
+EU,EU,European Union,political and economic union,1993,AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE
+EZ,Eurozone,Eurozone,currency union (the euro),1999,AT BE BG HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES
+SCH,Schengen,Schengen Area,area without border controls,1995,AT BE BG HR CZ DK EE FI FR DE GR HU IS IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH
+EEA,EEA,European Economic Area,single market,1994,AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE
+EFTA,EFTA,European Free Trade Association,free trade area,1960,IS LI NO CH
+BNL,Benelux,Benelux,economic union,1944,BE NL LU
+V4,Visegrád Group,Visegrád Group,political alliance,1991,CZ HU PL SK
+NORD,Nordic Council,Nordic Council,interparliamentary forum,1952,DK FI IS NO SE
+NATO,NATO,North Atlantic Treaty Organization,military alliance,1949,AL BE BG CA HR CZ DK EE FI FR DE GR HU IS IT LV LT LU ME NL MK NO PL PT RO SK SI ES SE TR GB US
+EAEU,EAEU,Eurasian Economic Union,economic union,2015,AM BY KZ KG RU
+CSTO,CSTO,Collective Security Treaty Organization,military alliance,2002,AM BY KZ KG RU TJ
+SCO,SCO,Shanghai Cooperation Organisation,political and security forum,2001,BY CN IN IR KZ KG PK RU TJ UZ
+BRICS,BRICS,BRICS,forum of emerging economies,2009,BR RU IN CN ZA EG ET IR AE ID
+G7,G7,Group of Seven,forum of the largest advanced economies,1975,CA FR DE IT JP GB US
+G20,G20,Group of Twenty,forum of the largest economies (and the EU and the African Union),1999,AR AU BR CA CN FR DE IN ID IT JP KR MX RU SA ZA TR GB US
+OECD,OECD,Organisation for Economic Co-operation and Development,economic forum,1961,AU AT BE CA CL CO CR CZ DK EE FI FR DE GR HU IS IE IL IT JP KR LV LT LU MX NL NZ NO PL PT SK SI ES SE CH TR GB US
+OPEC,OPEC,Organization of the Petroleum Exporting Countries,oil cartel,1960,DZ CG GQ GA IR IQ KW LY NG SA AE VE
+ASEAN,ASEAN,Association of Southeast Asian Nations,political and economic union,1967,BN KH ID LA MY MM PH SG TH TL VN
+SAARC,SAARC,South Asian Association for Regional Cooperation,regional organisation,1985,AF BD BT IN MV NP PK LK
+GCC,GCC,Gulf Cooperation Council,political and economic union,1981,BH KW OM QA SA AE
+AL,Arab League,Arab League,regional organisation,1945,DZ BH KM DJ EG IQ JO KW LB LY MR MA OM XG XW QA SA SO SD SY TN AE YE
+AU,African Union,African Union,political union,2002,DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW
+ECOWAS,ECOWAS,Economic Community of West African States,economic union,1975,BJ CV CI GM GH GN GW LR NG SN SL TG
+AES,AES,Alliance of Sahel States,confederation,2024,BF ML NE
+SADC,SADC,Southern African Development Community,economic union,1992,AO BW KM CD SZ LS MG MW MU MZ NA SC ZA TZ ZM ZW
+EAC,EAC,East African Community,economic union,2000,BI CD KE RW SO SS TZ UG
+USMCA,USMCA,United States–Mexico–Canada Agreement,free trade area,2020,CA MX US
+MERCOSUR,Mercosur,Mercosur,customs union,1991,AR BO BR PY UY
+CAN,Andean Community,Andean Community,customs union,1969,BO CO EC PE
+CARICOM,CARICOM,Caribbean Community,economic union,1973,AG BS BB BZ DM GD GY HT JM MS KN LC VC SR TT
+PIF,Pacific Islands Forum,Pacific Islands Forum,regional organisation,1971,AU CK FJ PF KI MH FM NR NC NZ NU PW PG WS SB TO TV VU
+CW,Commonwealth,Commonwealth of Nations,association of states,1931,AG AU BS BD BB BZ BW BN CM CA CY DM SZ FJ GA GM GH GD GY IN JM KE KI LS MW MY MV MT MU MZ NA NR NZ NG PK PG RW KN LC VC WS SC SL SG SB ZA LK TG TO TT TV UG GB TZ VU ZM

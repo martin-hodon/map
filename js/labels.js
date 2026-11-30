@@ -105,6 +105,58 @@ export function cityDots(ids, states = false) {
   ctx.fillStyle = cap; ctx.lineWidth = 1.2;
   for (const [x, y, r] of caps) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke(); }
 }
+// CONURBATIONS (data/cities.csv "{Ruhr} ...", data.js citiesOf): a super-city shown as one -- from the zoom its people
+// would show a city from, until the first of its members shows on its own (then they do, and it is gone); a city's dot,
+// ringed in the city's colour, and its name in capitals' weight
+export function setsShown() {
+  const sets = S.src.cities?.sets || [];
+  for (const s of sets) if (s.from == null) {
+    const t = TIERS.cities; s.from = t.tiers.find(([min]) => s.population >= min)?.[1] ?? Infinity;
+    s.to = Math.min(...s.members.map((i) => shownFrom("cities", i)));
+  }
+  return sets.filter((s) => S.zoom >= s.from && S.zoom < s.to && visible(s.at));
+}
+// ...its area (data.js setArea), from the zoom it shows from on, also once its cities show: a light wash in the city's
+// colour, its edge dashed
+export function setAreas() {
+  const dk = dark(), city = dk ? "#e8c46a" : "#b03a2e";
+  for (const s of S.src.cities?.sets || []) {
+    if (s.from == null || S.zoom < s.from || !s.area || !visible(s.at)) continue;
+    ctx.beginPath(); S.path(s.area);
+    ctx.globalAlpha = dk ? 0.22 : 0.16; ctx.fillStyle = city; ctx.fill();
+    ctx.globalAlpha = 0.9; ctx.strokeStyle = city; ctx.lineWidth = 1.8; ctx.setLineDash([6, 3]); ctx.stroke();
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+  }
+}
+export function setDots(sets) {
+  const dk = dark(), city = dk ? "#e8c46a" : "#b03a2e", ring = dk ? "#11131a" : "#ffffff";
+  for (const s of sets) {
+    const [x, y] = S.proj(s.at), r = 1.5 + Math.sqrt(s.population / 1e6) * 0.75;
+    ctx.beginPath(); ctx.arc(x, y, r + 2.2, 0, 7); ctx.strokeStyle = city; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = city; ctx.fill(); ctx.strokeStyle = ring; ctx.lineWidth = 0.8; ctx.stroke();
+  }
+}
+export function setLabels(boxes, sets) {
+  ctx.font = "600 11px system-ui, sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.lineWidth = 3; ctx.strokeStyle = css("--land"); ctx.fillStyle = css("--ink");
+  for (const s of sets) {
+    const [x, y] = S.proj(s.at), w = ctx.measureText(s.name).width;
+    if (!place(boxes, x + 8 + w / 2, y, w, 11)) continue;
+    ctx.strokeText(s.name, x + 8, y); ctx.fillText(s.name, x + 8, y);
+  }
+}
+// ...and its name in its area while its cities show on their own (after theirs: where there is room left), in the
+// city's colour, italic, spaced
+export function setAreaNames(boxes) {
+  const dk = dark(); ctx.font = "italic 600 11px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  for (const s of S.src.cities?.sets || []) {
+    if (s.from == null || S.zoom < s.to || !visible(s.at)) continue;
+    const t = s.name.toUpperCase().split("").join("\u2009"), [x, y] = S.proj(s.at), w = ctx.measureText(t).width;
+    if (!place(boxes, x, y, w, 11)) continue;
+    ctx.lineWidth = 3; ctx.strokeStyle = css("--land"); ctx.strokeText(t, x, y);
+    ctx.fillStyle = dk ? "#e8c46a" : "#b03a2e"; ctx.fillText(t, x, y);
+  }
+}
 // the cities' names: of those given, where one does not overlap another
 export function cityLabels(boxes, ids) {
   ctx.font = "11px system-ui, sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";

@@ -63,6 +63,24 @@ export function buildIndex() {
   }
   indexAreas(L);
 }
+// UNIONS OF COUNTRIES (data/unions.csv, 2026-11-30): the EU, ASEAN, NATO... -- each found as one, its member countries
+// together (filled and flown to as a country's parts are); S.unions keeps them for a country's panel (select.js). A union
+// has a flag of its code's only where the code is no country's (the EU's; not the African Union's AU, Australia's)
+export function indexUnions(t) {
+  const rows = d3.csvParse(t.split("\n").filter((l) => l && l[0] !== "#").join("\n")), F = Map0.countries;
+  const at = new Map(F.map((f, i) => [f.properties.iso, i]));
+  S.unions = [];
+  for (const r of rows) {
+    const ids = r.members.split(/\s+/).filter(Boolean).map((c) => at.get(c)).filter((i) => i != null);
+    if (!ids.length) continue;
+    const feats = ids.map((i) => F[i]), people = d3.sum(feats, (f) => f.properties.population || 0), area = d3.sum(feats, (f) => f.properties.area_km2 || 0);
+    const u = { code: r.code, short: r.short || r.code, name: r.name, kind: r.kind, since: r.since, isos: feats.map((f) => f.properties.iso) };
+    S.unions.push(u);
+    addToIndex({ cat: "union", name: r.name, alt: [r.short, r.code].filter((x, k, a) => x && x !== r.name && a.indexOf(x) === k).join(" / ") || null, kind: `${r.kind} · since ${r.since}`, feats, ids, layer: "countries", mask: "land",
+                 weight: 1e10, union: r.code, flag: at.has(r.code) ? null : r.code,
+                 info: [`${ids.length} countries`, people ? `${fmtPop(people)} people` : null, area ? `${fmt(Math.round(area))} km²` : null] });
+  }
+}
 export function indexRivers(L) {                                           // a river: every line of one river (from where it is first wide to its end), together
   const add = addToIndex, rv = new Map();
   L.rivers.forEach((f, i) => { const p = f.properties; if (!p.name) return; const k = p.river || p.wikidata || p.name; if (!rv.has(k)) rv.set(k, []); rv.get(k).push(i); });
@@ -120,6 +138,12 @@ export function indexPoints(k) {
     [S.src.events, (p) => `${p.kind} · ${showDay(p.date)}`, (p) => (p.wikipedias || 0) * 100, (p) => [p.part_of, p.calendar === "julian" ? "Julian calendar" : null, p.place === "location" ? "at the place it happened in" : null, `${p.wikipedias} Wikipedias`]],
   ]) {
     if (!set || set !== S.src[k]) continue;
+    for (const c of set.sets || []) {                               // (a conurbation: found as one, its members listed -- data.js citiesOf)
+      const names = c.members.map((i) => set.features[i].properties).map((p) => p.country === c.country || countryName[p.country] === p.name ? p.name : `${p.name} (${countryName[p.country] || p.country})`);
+      add({ cat: "point", src: k, name: c.name, alt: c.aka || null, kind: `conurbation · ${c.country}`, at: c.at, weight: c.population,
+            feats: [{ type: "Feature", geometry: { type: "Point", coordinates: c.at }, properties: { name: c.name, population: c.population, country: c.country, region: c.region } }],
+            info: [`${fmtPop(c.population)} people`, countryName[c.country], `${names.length} cities: ${names.join(", ")}`] });
+    }
     for (const f of set.features) {
       const p = f.properties;
       add({ cat: "point", src: k, name: p.name, alt: [p.aka, p.name_local || p.name_en].filter(Boolean).join(" / ") || null, kind: kindOf(p), feats: [f], at: f.geometry.coordinates, weight: weight(p), info: info(p),   // (name_en: a peak's or cape's -- Cabo de Hornos, Cape Horn)
@@ -143,7 +167,7 @@ export function search(q) {
     let s = 9;
     e.keys.forEach((k, j) => {                                       // (its own name spelled as typed first, then another of its names: 0.5)
       const i = k.indexOf(n);
-      if (i >= 0) s = Math.min(s, k === n ? (j === 0 && norm(e.name) === k ? 0 : 0.5) : i === 0 ? 1 : /[\s\-'(]/.test(k[i - 1]) ? 2 : 3);
+      if (i >= 0) s = Math.min(s, k === n ? ((j === 0 && norm(e.name) === k) || (e.union && j === 1) ? 0 : 0.5) : i === 0 ? 1 : /[\s\-'(]/.test(k[i - 1]) ? 2 : 3);   // (a union's short name its own: NATO, not Åland's islet)
     });
     if (s === 9 && loose) for (const k of e.fkeys) { const i = k.indexOf(f); if (i >= 0) s = Math.min(s, k === f ? 4 : i === 0 ? 5 : 6); }
     if (s < 9) { out.push([s, -e.weight, e]); hits.push(e); }

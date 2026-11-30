@@ -280,6 +280,23 @@ def drop_inside_out(objects, qarcs, names=("continents", "islands", "lakes", "co
             log(f"  {name}: {dropped} parts left out, inside out on the grid")
 
 
+# a state Overture names by a claim on it, not by who holds it: the name and code its country gives it (2026-11-30: India's
+# Arunachal Pradesh, which Overture calls "South Tibet", China's name, and leaves without a code or a count).
+# `write.py fix` puts them into full/world.topo.json in place; then lite.py and small.py.
+REGION_FIX = {"6de4f1dc-7f1e-45d0-bd86-4578d17afbfa": {"iso": "IN-AR", "name": "Arunachal Pradesh", "name_local": "अरुणाचल प्रदेश",
+                                                       "population": 1_400_000, "population_year": 2011}}
+
+
+def fix_regions(objects):
+    for g in objects["regions"]["geometries"]:
+        p = g["properties"]
+        if (f := REGION_FIX.get(p.get("overture"))):
+            p.update(f)
+            g["id"] = p.get("iso", g.get("id"))
+            if p.get("population") and p.get("area_km2"):
+                p["density"] = round(p["population"] / p["area_km2"], 1)
+
+
 def division_names(ids):
     """{Overture division id: {language: name}} -- its names.common, read without the geometry"""
     import duckdb
@@ -489,7 +506,7 @@ def main():
     def rprops(d):
         v = info[d]
         return {"iso": v["region"], "name": v["name_en"] or v["name"], "name_local": local_of(d, v["country"]), "country": v["country"], "overture": v["id"],
-                **{k: v[k] for k in ("part_of", "part_iso") if k in v}}
+                **{k: v[k] for k in ("part_of", "part_iso") if k in v}, **REGION_FIX.get(v["id"], {})}
     objects["regions"] = {"type": "GeometryCollection", "geometries": units(T["region_faces"], T["region_labels"], rprops)}
     log(len(objects["regions"]["geometries"]), "regions")
 
@@ -526,6 +543,7 @@ def main():
     places(objects, qarcs)
     languages(objects, items)
     populations(objects, items)
+    fix_regions(objects)
     drop_unread(objects)
     out = {"type": "Topology",
            "bbox": [-180, -90, 180, 90],
@@ -703,6 +721,7 @@ def props_only():
     places(out["objects"], out["arcs"])
     languages(out["objects"], items)
     populations(out["objects"], items)
+    fix_regions(out["objects"])
     drop_unread(out["objects"])
     json.dump(out, open(path, "w"), separators=(",", ":"))
 
@@ -710,6 +729,12 @@ def props_only():
 if __name__ == "__main__":
     if sys.argv[1:] == ["props"]:
         props_only(); raise SystemExit
+    if sys.argv[1:] == ["fix"]:                             # (only REGION_FIX)
+        path = os.path.join(ROOT, "full/world.topo.json")
+        out = json.load(open(path))
+        fix_regions(out["objects"])
+        json.dump(out, open(path, "w"), separators=(",", ":"))
+        raise SystemExit
     if sys.argv[1:] == ["places"]:                          # (only the labels and continents: no Wikidata)
         path = os.path.join(ROOT, "full/world.topo.json")
         out = json.load(open(path))

@@ -11,7 +11,7 @@ import { loadWasm, attachRows, releaseRows, freeTree } from "./wasm.js";
 import { ROAD_TIERS } from "./labels.js";
 import { startOffline, showVersion } from "./offline.js";
 import { parseLite } from "./lite.js";
-import { addToIndex, buildIndex, indexRivers, indexLines, indexPoints, search } from "./search.js";
+import { addToIndex, buildIndex, indexRivers, indexLines, indexPoints, indexUnions, search } from "./search.js";
 import { select, identifyAt } from "./select.js";
 import { GROUP_COLOURS, idOf, groupsOn, renderGroups } from "./groups.js";
 import { showResults, modeChanged } from "./ui.js";
@@ -30,7 +30,7 @@ import { PARK_ZOOM } from "./parks.js";
 // of theirs, their layer switched on, a link)
 export const fetched = {};
 export const fetchText = (f) => fetched[f] ??= fetch("data/" + f).then((r) => r.ok ? r.text() : null).catch(() => null);
-export const getData = async (f, base) => { const t = await fetchText(f); delete fetched[f]; return t == null ? null : f === "cities.csv" ? pointsOf(citiesRows(t)) : f === "mines.csv" ? pointsOf(minesRows(t)) : f.endsWith(".csv") ? pointsOf(d3.csvParse(t)) : parseLite(t, base); };
+export const getData = async (f, base) => { const t = await fetchText(f); delete fetched[f]; return t == null ? null : f === "cities.csv" ? citiesOf(t) : f === "mines.csv" ? pointsOf(minesRows(t)) : f.endsWith(".csv") ? pointsOf(d3.csvParse(t)) : parseLite(t, base); };
 // data/cities.csv, grouped (build/citiescsv.py, 2026-11-27): "# " comments, the header, "[CZ] Czechia" a country, "[US-CA]
 // California" a state (GB, US, DE, IN, CN: its rows' `region` empty), then its cities -- the counts short, 1.4M, 65k, 4.2k.
 // Read back to the rows as they were, `country` and `region` filled, the biggest first (the labels' order: labels.js).
@@ -49,12 +49,14 @@ export function minesRows(t) {
   return out;
 }
 export function citiesRows(t) {
-  const out = [], long = (v) => { const m = { M: 1e6, k: 1e3 }[v.slice(-1)]; return m ? String(Math.round(parseFloat(v) * m)) : v; };
+  const out = [], sets = [], long = (v) => { const m = { M: 1e6, k: 1e3 }[v.slice(-1)]; return m ? String(Math.round(parseFloat(v) * m)) : v; };
   let cols = null, country = "", state = "";
   for (const line of t.split("\n")) {
     if (!line || line[0] === "#") continue;
     if (!cols) { cols = d3.csvParseRows(line)[0]; continue; }
     if (line[0] === "[") { const code = line.slice(1, line.indexOf("]")); if (code.includes("-")) state = code; else { country = code; state = ""; } continue; }
+    if (line[0] === "{") { const [name, ...aka] = line.slice(1, line.indexOf("}")).split("/");   // (a conurbation: its members' names, ";" between)
+      sets.push({ name, aka: aka.join(" / "), country, region: state, members: line.slice(line.indexOf("}") + 1).split(";").map((m) => m.trim()).filter(Boolean) }); continue; }
     const v = d3.csvParseRows(line)[0], r = {};
     cols.forEach((k, i) => { r[k] = v[i] ?? ""; });
     r.country = country; if (state) r.region = state; r.population = long(r.population);
@@ -63,7 +65,37 @@ export function citiesRows(t) {
   }
   out.sort((a, b) => b.population - a.population);   // (stable: of one count, the file's order)
   out.columns = [...cols.slice(0, cols.indexOf("region")), "country", ...cols.slice(cols.indexOf("region")), "aka"];
+  out.sets = sets;
   return out;
+}
+// ...as points, and its CONURBATIONS ("{Ruhr} Moers; Duisburg; ...", 2026-11-30): a super-city each -- its members' features
+// (by name, within its group), their people summed, at their middle weighted by them -- shown as one from afar (labels.js)
+// ...its AREA: the hull of its cities, 5 km beyond the outer ones and rounded at them (a circle of 5 km round each city,
+// the hull of them all), in km about its middle and back -- a polygon wound as d3 wants it (clockwise: the small side)
+const SET_PAD_KM = 5;
+function setArea(pts, [lon0, lat0]) {
+  const kx = 111.32 * Math.cos(lat0 * Math.PI / 180), ky = 110.57, ring = [];
+  for (const [lon, lat] of pts) for (let k = 0; k < 16; k++) { const a = k * Math.PI / 8;
+    ring.push([(lon - lon0) * kx + SET_PAD_KM * Math.cos(a), (lat - lat0) * ky + SET_PAD_KM * Math.sin(a)]); }
+  const hull = d3.polygonHull(ring).map(([x, y]) => [lon0 + x / kx, lat0 + y / ky]);
+  hull.reverse(); hull.push(hull[0]);                                 // (polygonHull: anticlockwise, north up)
+  const g = { type: "Polygon", coordinates: [hull] };
+  if (d3.geoArea(g) > 2 * Math.PI) hull.reverse();                    // (wound the wrong way: the rest of the globe)
+  return g;
+}
+export function citiesOf(t) {
+  const rows = citiesRows(t), d = pointsOf(rows), F = d.features;
+  d.sets = rows.sets.map((s) => {
+    const members = s.members.map((m) => {                            // ("Hong Kong [HK]": of that country or state -- citiescsv.member)
+      const k = m.indexOf("["), name = k < 0 ? m : m.slice(0, k).trim(), code = k < 0 ? "" : m.slice(k + 1, m.indexOf("]"));
+      const country = code ? code.split("-")[0] : s.country, region = code ? (code.includes("-") ? code : "") : s.region;
+      return F.findIndex((f) => f.properties.name === name && f.properties.country === country && (!region || f.properties.region === region));
+    }).filter((i) => i >= 0);
+    const people = members.reduce((a, i) => a + F[i].properties.population, 0) || 1;
+    const at = [0, 1].map((k) => members.reduce((a, i) => a + F[i].geometry.coordinates[k] * F[i].properties.population, 0) / people);
+    return { ...s, members, population: people, at, area: members.length ? setArea(members.map((i) => F[i].geometry.coordinates), at) : null };
+  }).filter((s) => s.members.length);
+  return d;
 }
 export const POINT_FILES = { cities: "cities.csv", monuments: "monuments.csv", nature: "natural_points.csv", airports: "airports.csv", events: "events.csv", mines: "mines.csv" };
 S.redrawing = false;
@@ -214,6 +246,7 @@ export async function load() {
     layerLoad("rivers"), layerLoad("transport"),
     ...Object.entries(POINT_FILES).map(([k, f]) => getData(f).then((d) => { if (!d) return; S.src[k] = d; points[k] = pointTree(d); indexPoints(k); showStats(); redraw();
       if (k === "events") return loadWars(); })),                // (the wars: groups of the events, found by name)
+    fetchText("unions.csv").then((t) => { if (t) { indexUnions(t); showResults(); } }),   // (the EU, ASEAN...: search.js)
     fetchText("flags.txt").then((t) => { if (!t) return; S.flagLib = Flags.library(t); if (S.flagLib.errors.length) console.warn("data/flags.txt:", S.flagLib.errors);
       showResults(); }),
   ]);

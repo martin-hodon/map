@@ -1,5 +1,5 @@
 """flagraster.py -- a flag's emblem traced colour by colour from its drawing, as `poly` layers of data/flags.txt
-(2026-11-29: Bermuda's arms, the Dominican Republic's). Where build/flagtrace.py takes an SVG's own paths (plain ones
+(a figure not made of parts: Andalusia's Hercules). Where build/flagtrace.py takes an SVG's own paths (plain ones
 only), this renders the drawing (rsvg-convert), gives each pixel its nearest colour, and traces each colour's pixels
 (potrace), simplified to fit.
 
@@ -16,7 +16,8 @@ only), this renders the drawing (rsvg-convert), gives each pixel its nearest col
     --per N    each layer simplified (from --tol 0.002 of the height up) to N characters at most
     --px N     the box rendered N pixels tall (900)
 Prints the box's ratio ("[h:w]"), then a "+ #hex poly ..." line per layer: group them into motifs of under 5,000
-characters (data/flags.txt bm-arms-a..d, do-arms-a..f) and stack those in the arms (BM-arms).
+characters (data/flags.txt es-an-*) and stack those in the arms (ES-AN-arms). Build of parts where the emblem has them
+(a shield, castles, rings, an eagle shared by others): smaller and better than any trace.
 """
 import sys, os, json, subprocess, tempfile
 import numpy as np

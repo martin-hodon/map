@@ -58,23 +58,31 @@ class FlagError extends Error { constructor(msg, at) { super(at == null ? msg : 
 //                       that starts and ends on the middle, x = 0.5, is joined to its mirror image as one)
 //   poly x,y x,y … [/ x,y x,y …]               outlines, filled even-odd (a / starts the next: a hole, or another piece)
 //   line x,y x,y … [/ x,y x,y …]               lines w wide, with round ends: a stroke of a pen
+//   steps x,y dy dx dy dx … [/ …]             outlines of right angles: from x,y down dy, across dx, down… (grid gx,gy: the
+//                                             numbers in those units -- a drawing's own: Belarus's ornament, grid 200,900)
+//   text "WORDS"                              letters (A-Z, 0-9, accents) drawn as strokes, size their height, w the pen's width;
+//                                             r bends their line round a circle that wide (of the height; minus: the other way)
+//   ribbon "WORDS"                            a band size length,width (of the field's width, height), its ends forked, r bent as
+//                                             text; its words on it in the second colour
 const SHAPES = ["rect", "shield", "iberian", "french", "pennant", "round"];
 const ARMS = new Set(["shield", "iberian", "french"]);    // (the shields: a coat of arms' shapes)
 const DIVISIONS = new Set(["quarterly", "up", "down", "x", "stripes", "pales", "checky", "lozengy"]);
 const BOXES = new Set(["canton", "box", "shield", "circle"]);
 const MODS_NUM = new Set(["size", "w", "n", "rot", "points", "r", "span", "t", "inner", "k", "d"]);
 const MODS_PAIR = new Set(["at", "from", "to", "grid"]);
+const WORDS = new Set(["text", "ribbon"]);                // (the charges that take "words")
 const MODS_FLAG = new Set(["ring", "row", "arc", "flip", "flipv", "outline", "smooth", "mirror"]);
 
 function tokenize(s) {
-  const out = [], re = /\s*(?:(#[0-9a-fA-F]{3,6}\b)|(-?\d*\.?\d+)|(@?[A-Za-z_][\w.-]*)|([|/+*(),\[\]:!]))/y;
+  const out = [], re = /\s*(?:(#[0-9a-fA-F]{3,6}\b)|(-?\d*\.?\d+)|(@?[A-Za-z_][\w.-]*)|([|/+*(),\[\]:!])|"([^"]*)")/y;
   let m, i = 0;
   while (i < s.length) {
     re.lastIndex = i;
     if (/^\s*$/.test(s.slice(i))) break;
     if (!(m = re.exec(s))) throw new FlagError(`can't read "${s.slice(i).trim().slice(0, 12)}"`, i);
-    const at = m.index + m[0].length - (m[1] || m[2] || m[3] || m[4]).length;
-    if (m[1]) out.push({ t: "word", v: m[1].toLowerCase(), at });
+    const at = m.index + m[0].length - (m[5] != null ? m[5].length + 2 : (m[1] || m[2] || m[3] || m[4]).length);
+    if (m[5] != null) out.push({ t: "str", v: m[5], at });
+    else if (m[1]) out.push({ t: "word", v: m[1].toLowerCase(), at });
     else if (m[2]) out.push({ t: "num", v: parseFloat(m[2]), at });
     else if (m[3]) out.push(m[3][0] === "@" ? { t: "ref", v: m[3].slice(1), at } : { t: "word", v: m[3].toLowerCase(), at });
     else out.push({ t: m[4], at });
@@ -144,7 +152,18 @@ function parse(text) {
     else if (x.t === "word" && CHARGES[x.v]) ch.shape = x.v;
     else throw new FlagError(`unknown charge ${show(x)}`, x.at);
     if (x.t === "word" && peek().t === "num" && (x.v === "stars" || x.v === "trigram")) ch.mods.n = next().v;   // (stars 12, trigram 101)
+    if (WORDS.has(ch.shape)) { const q = next(); if (q.t !== "str") throw new FlagError(`${ch.shape} wants its words in quotes: ${ch.shape} "…"`, q.at); ch.text = q.v; }
     modifiers();
+    if (ch.shape === "steps") {                                         // steps x,y dy dx dy …: from a corner, down, across, down…
+      ch.rings = [];
+      do {
+        const a = num(); want(","); const ring = [a, num()];
+        while (peek().t === "num") ring.push(num());
+        if (ring.length < 4) throw new FlagError("steps wants a corner and two moves or more", x.at);
+        ch.rings.push(ring);
+      } while (peek().t === "/" && peek(1).t === "num" && next());
+      modifiers();
+    }
     if (ch.shape === "poly" || ch.shape === "line") {                         // poly x,y x,y x,y ... (fractions of the field; x,y! a corner)
       ch.rings = [];
       do {
@@ -236,7 +255,7 @@ const CHARGES = {
   // shapes at a place (at: their middle) of a size
   disc: { size: 0.5 }, ring: { size: 0.5 }, star: { size: 0.3 }, stars: { size: 0.12 }, crescent: { size: 0.5 }, plus: { size: 0.6 },
   square: { size: 0.5 }, diamond: { size: [0.86, 0.8] }, sun: { size: 0.5 }, wheel: { size: 0.5 }, taegeuk: { size: 0.5 },
-  triangle: { size: 0.5 }, poly: {}, line: { w: 0.02 }, branch: { size: 0.08, w: 0.012 }, script: { size: [0.55, 0.22] }, triskele: { size: 0.7 }, trigram: { size: 0.25 },
+  triangle: { size: 0.5 }, poly: {}, line: { w: 0.02 }, branch: { size: 0.08, w: 0.012 }, steps: {}, text: { size: 0.1 }, ribbon: { size: [0.6, 0.08] }, script: { size: [0.55, 0.22] }, triskele: { size: 0.7 }, trigram: { size: 0.25 },
   // a field within the field: canton (from the top left: size its width and height), box, shield, circle (at their middle)
   canton: { size: [0.5, 0.5] }, box: { size: [0.5, 0.5] }, shield: { size: 0.5 }, circle: { size: 0.5 }, ref: { size: 0.5 },
 };
@@ -345,6 +364,7 @@ function compile(def, lib, x, y, w, h) {
     // local (x right, y down, both -0.5..0.5 of the charge's box) to the field
     const place = (pts, bx = cx, by = cy, w = sw, h = sh) => pts.map(([u, v]) => { u *= w * fx; v *= h * fy;
       return [bx + u * Math.cos(rot) - v * Math.sin(rot), by + u * Math.sin(rot) + v * Math.cos(rot)]; });
+    place.w = sw; place.h = sh;                                      // (so a point of the field can go through it: bender)
     const fillP = (polys, col = c0, eo = false) => ({ fill: col, d: polys.map(polyD).join(""), eo });
 
     if (D.line) return [{ stroke: c0, width: lw, d: D.line(R, [cx, cy], m).map(lineD).join(""), join: D.join }];
@@ -373,8 +393,8 @@ function compile(def, lib, x, y, w, h) {
         if (ARMS.has(shape)) o.push({ stroke: "#00000033", width: Math.max(0.3, h * 0.012), d: S.outline });
         return o;
       }
-      case "disc": return [fillP([arc(cx, cy, sw / 2, sh / 2, 0, 2 * Math.PI, 64)])];
-      case "ring": return [{ stroke: c0, width: m.w != null ? lw : sh * 0.12, d: polyD(arc(cx, cy, sw / 2, sh / 2, 0, 2 * Math.PI, 64)) }];
+      case "disc": return [fillP([place(arc(0, 0, 0.5, 0.5, 0, 2 * Math.PI, 64))])];
+      case "ring": return [{ stroke: c0, width: m.w != null ? lw : sh * 0.12, d: polyD(place(arc(0, 0, 0.5, 0.5, 0, 2 * Math.PI, 64))) }];   // (size w,h an ellipse; rot turns it)
       case "square": return [fillP([place([[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]])])];
       case "diamond": return [fillP([place([[0, -0.5], [0.5, 0], [0, 0.5], [-0.5, 0]])])];
       case "triangle": {                                            // from the hoist (flip: from the fly) to a point size of the width in
@@ -386,6 +406,28 @@ function compile(def, lib, x, y, w, h) {
         const closed = ch.shape === "poly", rings = (m.mirror ? ch.rings.flatMap((q) => mirrored(q, closed)) : ch.rings).map((q) => q.map(([u, v, c]) => [R.x + u * R.w, R.y + v * R.h, c]));
         const d = rings.map((q) => m.smooth ? curveD(q, closed) : closed ? polyD(q) : lineD(q)).join("");
         return closed ? [{ fill: c0, d, eo: true }] : [{ stroke: c0, width: lw, d, join: "round", cap: "round" }];
+      }
+      case "steps": {                                               // (each ring: corner, then moves down and across in turn)
+        const [gx, gy] = m.grid || [1, 1];
+        const rings = ch.rings.map((q) => { let px = q[0], py = q[1]; const o = [[px / gx, py / gy]];
+          for (let i = 2; i < q.length; i++) { if (i % 2) px += q[i]; else py += q[i]; o.push([px / gx, py / gy]); } return o; });
+        const all = (m.mirror ? rings.flatMap((q) => mirrored(q, true)) : rings).map((q) => q.map(([u, v]) => [R.x + u * R.w, R.y + v * R.h]));
+        return [{ fill: c0, d: all.map(polyD).join(""), eo: true }];
+      }
+      case "text": {                                                // (letters size high at `at`, along a line or bent round r)
+        const H = sh, d = words(ch.text, H, m.r != null ? m.r * R.h : 0, cx, cy, place);
+        return [{ stroke: c0, width: m.w != null ? lw : H * 0.13, d, join: "round", cap: "round" }];
+      }
+      case "ribbon": {                                              // (a band along the same line, its ends forked; its words on it)
+        const [L, Wd] = Array.isArray(size) ? [sw, sh] : [sh * 6, sh], rr = m.r != null ? m.r * R.h : 0, bend = bender(rr, cx, cy, place);
+        const band = [], n = 40, fork = Wd * 0.6;
+        for (let i = 0; i <= n; i++) band.push(bend(-L / 2 + L * i / n, Wd / 2));
+        band.push(bend(L / 2 + fork, Wd / 2), bend(L / 2 + fork * 0.3, 0), bend(L / 2 + fork, -Wd / 2));
+        for (let i = n; i >= 0; i--) band.push(bend(-L / 2 + L * i / n, -Wd / 2));
+        band.push(bend(-L / 2 - fork, -Wd / 2), bend(-L / 2 - fork * 0.3, 0), bend(-L / 2 - fork, Wd / 2));
+        const o = [fillP([band])], H = Wd * 0.56;
+        if (ch.text) o.push({ stroke: c1, width: m.w != null ? lw : H * 0.13, d: words(ch.text, H, rr, cx, cy, place, L * 0.94), join: "round", cap: "round" });
+        return o;
       }
       case "plus": { const t = (m.t ?? 0.3) / 2;
         return [fillP([place([[-t, -0.5], [t, -0.5], [t, -t], [0.5, -t], [0.5, t], [t, t], [t, 0.5], [-t, 0.5], [-t, t], [-0.5, t], [-0.5, -t], [-t, -t]])])]; }
@@ -474,6 +516,57 @@ function star(p, inner) {
   for (let i = 0; i < 2 * p; i++) { const a = -Math.PI / 2 + i * Math.PI / p, r = i % 2 ? 0.5 * k : 0.5; out.push([r * Math.cos(a), r * Math.sin(a)]); }
   return out;
 }
+// ---- letters: each a few strokes on a grid 4 wide, 6 high (y down); ~ a stroke drawn as a curve through its points
+// (x,y! a corner in it), o closed. Enough for a motto on a ribbon (the Dominican Republic's) -- not a typeface.
+const GLYPHS = {
+  A: "0,6 2,0 4,6|.7,4 3.3,4", B: "0,0 0,6|~0,0 2.6,0 3.7,1.5 2.6,3 0,3|~0,3 2.9,3 4,4.5 2.9,6 0,6", C: "~4,1 2.2,0 0,3 2.2,6 4,5",
+  D: "0,0 0,6|~0,0 1.8,0 4,3 1.8,6 0,6", E: "4,0 0,0 0,6 4,6|0,3 3,3", F: "4,0 0,0 0,6|0,3 3,3", G: "~4,1 2.2,0 0,3 2.2,6 4,4.6|4,6 4,3.4 2.3,3.4",
+  H: "0,0 0,6|4,0 4,6|0,3 4,3", I: "0,0 0,6", J: "~3,0 3,4.5 1.5,6 0,4.8", K: "0,0 0,6|4,0 0,3.6|1.3,2.6 4,6", L: "0,0 0,6 3.6,6",
+  M: "0,6 0,0 2,4 4,0 4,6", N: "0,6 0,0 4,6 4,0", O: "~o2,0 4,3 2,6 0,3", P: "0,6 0,0|~0,0 2.7,0 4,1.6 2.7,3.2 0,3.2",
+  Q: "~o2,0 4,3 2,6 0,3|2.6,4.6 4.2,6.2", R: "0,6 0,0|~0,0 2.7,0 4,1.6 2.7,3.2 0,3.2|2,3.2 4,6", S: "~4,.9 2,0 .2,1.5 2,3 3.8,4.5 2,6 0,5.1",
+  T: "0,0 4,0|2,0 2,6", U: "~0,0 0,4.2 2,6 4,4.2 4,0", V: "0,0 2,6 4,0", W: "0,0 1,6 2,2 3,6 4,0", X: "0,0 4,6|4,0 0,6",
+  Y: "0,0 2,3 4,0|2,3 2,6", Z: "0,0 4,0 0,6 4,6", "0": "~o2,0 4,3 2,6 0,3", "1": "1,1 2.5,0 2.5,6", "2": "~0,1.2 2,0 3.8,1.5 0,6!|0,6 4,6",
+  "3": "~0,.6 2,0 3.6,1.4 1.6,2.8|~1.6,2.8 3.8,4.2 2,6 0,5.3", "4": "3,6 3,0 0,4.2 4,4.2", "5": "3.8,0 .4,0 0,2.8|~0,2.8 2.2,2.4 4,4.2 2,6 0,5.4",
+  "6": "~3.6,.4 1.6,.6 0,4 2,6 4,4.4 2,2.8 0,4", "7": "0,0 4,0 1.4,6", "8": "~o2,0 3.4,1.5 2,3 .6,1.5|~o2,3 4,4.5 2,6 0,4.5", "9": "~.4,5.6 2.4,5.4 4,2 2,0 0,1.6 2,3.2 4,2",
+  ".": "2,5.8 2,6", "-": ".6,3.4 3.4,3.4", "'": "2,0 1.6,1.6",
+};
+const GLYPH = {};                                                   // (each letter's strokes as points, and its width)
+for (const [k, v] of Object.entries(GLYPHS)) { let x1 = 0;
+  const strokes = v.split("|").map((t) => { const smooth = t[0] === "~", closed = smooth && t[1] === "o";
+    const pts = t.replace(/^~o?/, "").split(" ").map((q) => { const c = q.endsWith("!"), [x, y] = q.replace("!", "").split(",").map(Number); x1 = Math.max(x1, x); return c ? [x, y, true] : [x, y]; });
+    return { smooth, closed, pts }; });
+  GLYPH[k] = { strokes, w: x1 }; }
+// a line bent round a circle of radius r through (cx, cy) -- r > 0 bowed up (its middle highest), r < 0 down, 0 straight:
+// (u along it, v up from it) to the field, by `place`'s turn and flips
+function bender(r, cx, cy, place) {
+  const P = (x, y) => place([[(x - cx) / place.w, (y - cy) / place.h]])[0];
+  if (!r) return (u, v) => P(cx + u, cy - v);
+  return (u, v) => { const a = u / Math.abs(r), k = Math.abs(r) + (r > 0 ? v : -v);
+    return r > 0 ? P(cx + k * Math.sin(a), cy + r - k * Math.cos(a)) : P(cx + k * Math.sin(a), cy - Math.abs(r) + k * Math.cos(a)); };
+}
+// words as stroke path data: letters H high, their middles on the line (bent by r), centred on (cx, cy); squeezed to fit `fit`
+function words(text, H, r, cx, cy, place, fit) {
+  const s = H / 6, gap = 1.5, chars = [...text.normalize("NFD")], lay = [];
+  let x = 0;
+  for (let i = 0; i < chars.length; i++) { const c = chars[i].toUpperCase();
+    if (c === " ") { x += 3; continue; }
+    if (/[\u0300-\u036f]/.test(c)) { if (lay.length) lay[lay.length - 1].mark = c; continue; }
+    const g = GLYPH[c] || GLYPH["-"]; lay.push({ g, x }); x += g.w + gap; }
+  const total = Math.max(0, x - gap), k = fit && total * s > fit ? fit / (total * s) : 1, bend = bender(r, cx, cy, place);
+  const at = (u, v) => bend((u - total / 2) * s * k, (3 - v) * s);
+  let d = "";
+  for (const { g, x: x0, mark } of lay) {
+    for (const st of g.strokes) { const q = st.pts.map(([u, v, c]) => [...at(x0 + u, v), c]);
+      d += st.smooth ? curveD(q, st.closed) : lineD(q); }
+    const m = g.w / 2 + x0;
+    if (mark === "\u0301") d += lineD([at(m - 0.4, -0.7), at(m + 0.8, -2)]);
+    else if (mark === "\u0300") d += lineD([at(m + 0.4, -0.7), at(m - 0.8, -2)]);
+    else if (mark === "\u0308") d += lineD([at(m - 1, -1.2), at(m - 1, -1)]) + lineD([at(m + 1, -1.2), at(m + 1, -1)]);
+    else if (mark === "\u0303") d += curveD([at(m - 1.5, -1), at(m - 0.5, -1.7), at(m + 0.5, -1), at(m + 1.5, -1.7)], false);
+  }
+  return d;
+}
+
 // where n stars go: a ring (r: its radius, of the height), a row or line (from x,y to x,y, else spread round `at`), an
 // arc (r, span degrees, over the top), or a grid r,c (every other place of r rows and c columns: the US 9,11)
 function starPlaces(n, m, R, cx, cy, sh) {

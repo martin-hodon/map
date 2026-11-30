@@ -7,7 +7,7 @@ import { COPIES, RING, POLY, geoAt, traceAll, traceArcs, Map0, coastAt, B0, sync
 import { W, painter, projParams, treeOfRows, treeOfPoints, queryTree } from "./wasm.js";
 import { rowsOf, rowCosts } from "./geom.js";
 import { histOn, histLines, pxKm } from "./history.js";
-import { bioLabels, histLabels, unitLabels, areaLabels, cityDots, cityLabels, pointLabels, riverLabels, shown, SIZE, natural, LINE_TIERS, ROAD_TIERS, visible } from "./labels.js";
+import { bioLabels, histLabels, unitLabels, areaLabels, cityDots, cityLabels, setsShown, setAreas, setDots, setLabels, setAreaNames, pointLabels, riverLabels, shown, SIZE, natural, LINE_TIERS, ROAD_TIERS, visible } from "./labels.js";
 import { loads, wanted } from "./data.js";
 import { groupsOn, drawGroups, game, bareGame, drawBare } from "./groups.js";
 import { drawWars } from "./wars.js";
@@ -256,7 +256,8 @@ export function drawMap(fast) {
   if (on("cities") && S.src.cities) {
     const ids = query(points.cities, boxes);
     const near = ids.filter((i) => shown("cities", i) && (!C || S.src.cities.features[i].properties.wikidata !== C.id));   // (!C first: a city without an item -- Fulda -- has no wikidata, and undefined !== undefined hid it everywhere off a city map, 2026-11-26)   // (in its own city map a city's name would sit on its middle's square: its districts' and stations' names say where)
-    cityDots(near, political); if (names) cityLabels(placed, near);
+    const sets = setsShown();                                      // (the conurbations shown as one: their names first)
+    setAreas(); setDots(sets); cityDots(near, political); if (names) { setLabels(placed, sets); cityLabels(placed, near); setAreaNames(placed); }
   }
   if (names && on("rivers") && L.rivers.length && !C) riverLabels(placed, L.rivers, v("rivers"), lv);   // (a city's: its own waterways')
   if (C) cityStations(C);

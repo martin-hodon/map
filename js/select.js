@@ -10,7 +10,7 @@ import { visible } from "./labels.js";
 import { LAYERS, FILE_OF, layerLoad, inSpan, wanted } from "./data.js";
 import { norm, collect, entriesAt } from "./search.js";
 import { flagCode, flagSvg } from "./flags.js";
-import { game, bareGame } from "./groups.js";
+import { game, bareGame, GROUP_COLOURS, saveGroups } from "./groups.js";
 import { showResults, modeChanged, levelShown, togglesShown } from "./ui.js";
 import { warInfo, eventWars, warList } from "./wars.js";
 import { welleLines } from "./welle.js";
@@ -48,6 +48,8 @@ export function select(e, { fly: flyTo = true } = {}) {
   if (e.war != null) warInfo(e.war, info, chooseWar, chooseEvent);
   else if (e.layer === "events" || (e.cat === "point" && e.span)) S.war = eventWars(S.src.events.features.indexOf(e.feats[0]), info, chooseWar);
   if (e.alt && norm(e.alt) !== norm(e.name)) info.append(make("div", { className: "kind", textContent: e.alt }));
+  if (e.union) unionInfo(e, info);
+  else if (e.cat === "country") memberOf(e.feats[0].properties.iso, info);
   const fc = flagCode(e);
   if (fc && S.flagLib?.has(fc)) info.append(make("a", { className: "flags", href: "flags.html#" + fc, target: "_blank",
     title: `${e.name}: its flag${S.flagLib.has(fc + "-arms") ? " and coat of arms" : ""}${e.span ? ` on ${showDay(inSpan(e) ? histDay() : e.span[0])}` : ""} (simplified; all of them: flags.html)`, innerHTML: flagSvg(fc, 40) + flagSvg(fc + "-arms", 48) }));
@@ -56,6 +58,28 @@ export function select(e, { fly: flyTo = true } = {}) {
   welleLines("place", [p.wikidata, (e.cat === "country" || e.cat === "region") && p.iso, `${e.name}|${e.cat}`].filter(Boolean)).then((w) => { if (w.total && S.sel === me) info.append(welleBox(w)); });
   history.replaceState(null, "", "#find=" + encodeURIComponent(e.name) + ($("proj").selectedIndex ? "&proj=" + encodeURIComponent($("proj").value) : "") + (e.span ? "&date=" + encodeURIComponent(histDay()) : ""));
   if (flyTo) fly(S.sel); else draw();
+}
+// a union's panel: its members, each to be chosen, and "make a group" -- the members as one of my groups (groups.js);
+// a country's: the unions it is in, each to be chosen (data/unions.csv: search.js indexUnions)
+const links = (items, label, pick) => {
+  const box = make("div", { className: "kind" }); box.append(label);
+  items.forEach((it, k) => { const a = make("a", { href: "#", textContent: it.short || it.name, title: it.short ? it.name : "" }); a.onclick = (ev) => { ev.preventDefault(); pick(it); }; box.append(k ? ", " : "", a); });
+  return box;
+};
+const chooseEntry = (x) => { if (x) { $("q").value = x.name; select(x); } };
+function unionInfo(e, info) {
+  const members = e.feats.map((f) => ({ name: f.properties.name, iso: f.properties.iso })).sort((a, b) => a.name.localeCompare(b.name));
+  info.append(links(members, "members: ", (m) => chooseEntry(index.find((x) => x.cat === "country" && x.feats[0].properties.iso === m.iso))));
+  const b = make("button", { className: "act", textContent: "make it a group", title: "Its members as one of my groups, coloured on the political map" });
+  b.onclick = () => {
+    S.groups.push({ name: e.name, color: GROUP_COLOURS[S.groups.length % GROUP_COLOURS.length], items: e.feats.map((f) => "countries:" + f.properties.iso) });
+    S.activeGroup = S.groups.length - 1; saveGroups(); b.disabled = true; b.textContent = "in my groups";
+  };
+  info.append(b);
+}
+function memberOf(iso, info) {
+  const us = (S.unions || []).filter((u) => u.isos.includes(iso));
+  if (us.length) info.append(links(us, "in: ", (u) => chooseEntry(index.find((x) => x.union === u.code))));
 }
 // the notes' lines naming it (../welle), under the panel's other facts: a link each into welle at that line
 function welleBox({ lines: ls, total }) {

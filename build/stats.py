@@ -7,6 +7,12 @@ over a 5' grid (about 9 km) by where each crop is grown, from the countries' own
 districts, land cover and irrigation. Each cell's tonnes go to the state and the country it lies in (a coast cell's
 centre in the sea: the nearest within 0.1 deg). SPAM 2020 is out, but behind a sign-in form.
 
+SMALLER CROPS (2026-11-30): FAOSTAT's production table (FAO, "Crops and livestock products", CC BY 4.0 -- the
+countries' own returns, FAO's estimates where none): fruit, nuts, spices and a few vegetables, each country's latest
+year to 2024, for the whole country only -- MapSPAM keeps them in its catch-alls (tropical and temperate fruit, the
+rest), and spreading a country's total over its states by those would put the United States' avocados in Florida
+and Hawaii, not California. "group" names the crops' kinds for the rankings' menu, "year" each country's year.
+
 MINING: a country's output (Our World in Data's minerals table: the USGS's and the BGS's, its latest year) shared out
 over its states by what its mines reported (an open database of mine production from the companies' reports,
 Jasansky et al. 2023, doi:10.5281/zenodo.7369478; CC BY 4.0: a mine's tonnes of the metal, of coal or of ore, the mean
@@ -23,6 +29,7 @@ figure is an estimate, its country's a count. "how" says for each country and ma
 
     .venv/bin/python build/stats.py          # -> data/stats.json (raw/spam/prod2010.csv.zip, raw/mineprod/ read)
     .venv/bin/python build/stats.py --mining # (the crops kept from data/stats.json: the mining only, in a minute)
+    .venv/bin/python build/stats.py --fao    # (SPAM's crops and the mining kept: FAOSTAT's crops anew, raw/fao/qcl.zip)
 """
 import os, sys, csv, io, json, math, time, zipfile, struct, collections
 import numpy as np
@@ -45,6 +52,39 @@ CROPS = {"wheat": ["whea"], "rice (paddy)": ["rice"], "maize": ["maiz"], "barley
          "sugarcane": ["sugc"], "sugar beet": ["sugb"], "cotton (seed cotton)": ["cott"], "coffee": ["acof", "rcof"],
          "cocoa": ["coco"], "tea": ["teas"], "tobacco": ["toba"], "bananas and plantains": ["bana", "plnt"],
          "vegetables": ["vege"], "fruit, temperate": ["temf"], "fruit, tropical": ["trof"]}
+# the smaller crops, by kind: name -> FAOSTAT's item (production, tonnes)
+FAO = {
+    "fruit": {"bananas": "Bananas", "plantains": "Plantains and cooking bananas", "avocados": "Avocados",
+              "mangoes and guavas": "Mangoes, guavas and mangosteens", "pineapples": "Pineapples", "papayas": "Papayas",
+              "oranges": "Oranges", "tangerines": "Tangerines, mandarins, clementines", "lemons and limes": "Lemons and limes",
+              "grapefruit": "Pomelos and grapefruits", "apples": "Apples", "pears": "Pears", "peaches": "Peaches and nectarines",
+              "cherries": "Cherries", "apricots": "Apricots", "plums": "Plums and sloes", "grapes": "Grapes", "kiwi": "Kiwi fruit",
+              "persimmons": "Persimmons", "figs": "Figs", "dates": "Dates", "olives": "Olives", "strawberries": "Strawberries",
+              "raspberries": "Raspberries", "blueberries": "Blueberries", "cranberries": "Cranberries",
+              "watermelons": "Watermelons", "melons": "Cantaloupes and other melons"},
+    "nuts": {"cashews": "Cashew nuts, in shell", "almonds": "Almonds, in shell", "walnuts": "Walnuts, in shell",
+             "hazelnuts": "Hazelnuts, in shell", "pistachios": "Pistachios, in shell", "chestnuts": "Chestnuts, in shell",
+             "Brazil nuts": "Brazil nuts, in shell", "areca nuts": "Areca nuts", "kola nuts": "Kola nuts",
+             "shea nuts": "Karite nuts (sheanuts)", "sesame": "Sesame seed"},
+    "spices and stimulants": {"black pepper": "Pepper (Piper spp.), raw", "chillies (dry)": "Chillies and peppers, dry (Capsicum spp., Pimenta spp.), raw",
+             "vanilla": "Vanilla, raw", "cloves": "Cloves (whole stems), raw", "cinnamon": "Cinnamon and cinnamon-tree flowers, raw",
+             "nutmeg and cardamom": "Nutmeg, mace, cardamoms, raw", "ginger": "Ginger, raw", "hops": "Hop cones", "maté": "Maté leaves"},
+    "vegetables": {"tomatoes": "Tomatoes", "onions": "Onions and shallots, dry (excluding dehydrated)", "garlic": "Green garlic",
+                   "cabbages": "Cabbages", "carrots": "Carrots and turnips", "cucumbers": "Cucumbers and gherkins",
+                   "aubergines": "Eggplants (aubergines)", "chillies (green)": "Chillies and peppers, green (Capsicum spp. and Pimenta spp.)",
+                   "pumpkins": "Pumpkins, squash and gourds", "lettuce": "Lettuce and chicory", "mushrooms": "Mushrooms and truffles"},
+}
+FAO_ZIP = os.path.join(ROOT, "raw/fao/qcl.zip")
+# FAOSTAT's names that are not the map's (China: the mainland, its whole a sum)
+FAO_NAME = {"United States of America": "US", "China, mainland": "CN", "China, Taiwan Province of": "TW", "China, Hong Kong SAR": "HK",
+            "China, Macao SAR": "MO", "Türkiye": "TR", "Iran (Islamic Republic of)": "IR", "Viet Nam": "VN", "Russian Federation": "RU",
+            "United Republic of Tanzania": "TZ", "Bolivia (Plurinational State of)": "BO", "Venezuela (Bolivarian Republic of)": "VE",
+            "Republic of Korea": "KR", "Democratic People's Republic of Korea": "KP", "Lao People's Democratic Republic": "LA",
+            "Republic of Moldova": "MD", "Syrian Arab Republic": "SY", "Côte d'Ivoire": "CI", "Democratic Republic of the Congo": "CD",
+            "Congo": "CG", "United Kingdom of Great Britain and Northern Ireland": "GB", "Netherlands (Kingdom of the)": "NL",
+            "Micronesia (Federated States of)": "FM", "Czechia": "CZ", "Cabo Verde": "CV", "Eswatini": "SZ",
+            "Timor-Leste": "TL", "Brunei Darussalam": "BN", "North Macedonia": "MK", "Gambia": "GM", "Bahamas": "BS", "Sao Tome and Principe": "ST", "Réunion": "RE"}
+FAO_NOT = {"China", "Palestine", "Belgium-Luxembourg", "Czechoslovakia", "Ethiopia PDR", "Serbia and Montenegro", "Sudan (former)", "USSR", "Yugoslav SFR"}   # (China: the sum of the mainland, Taiwan, Hong Kong and Macau; Palestine: the map's Gaza Strip and West Bank, not split; the others gone)
 # the materials: name -> (OWID's column, the mine database's (table, code), Wikidata's words in data/mines.csv)
 MINED = {
     "coal": ("production_coal_mine_tonnes", ("coal", None), ["coal", "lignite"]),
@@ -78,7 +118,7 @@ OWID_NAME = {"Democratic Republic of Congo": "CD", "Congo": "CG", "Cote d'Ivoire
              "South Korea": "KR", "Russia": "RU", "Vietnam": "VN", "Iran": "IR", "Syria": "SY", "Bolivia": "BO",
              "Venezuela": "VE", "Tanzania": "TZ", "Moldova": "MD", "Brunei": "BN", "United States": "US",
              "United Kingdom": "GB", "Bosnia and Herzegovina": "BA", "North Macedonia": "MK", "Kyrgyzstan": "KG",
-             "Myanmar": "MM", "Palestine": "PS", "Taiwan": "TW", "Turkey": "TR", "Gambia": "GM", "Bahamas": "BS",
+             "Myanmar": "MM", "Taiwan": "TW", "Turkey": "TR", "Gambia": "GM", "Bahamas": "BS",
              "Sao Tome and Principe": "ST", "Saint Kitts and Nevis": "KN", "Saint Lucia": "LC", "Kosovo": "XK"}
 
 
@@ -154,6 +194,30 @@ def crops(P):
     for j, n in enumerate(names):
         out[n] = {iso: sig(v[j]) for d in (co, st) for iso, v in sorted(d.items()) if v[j] >= 1}
     return out
+
+
+def fao(P):
+    """FAOSTAT's production -> ({crop: {iso: tonnes}}, {crop: {iso: year}}): each country's latest year to LAST_YEAR"""
+    item = {it: n for kind in FAO.values() for n, it in kind.items()}
+    best, unknown = {}, collections.Counter()
+    by_name = {**P.names, **FAO_NAME}
+    with zipfile.ZipFile(FAO_ZIP) as z, z.open("Production_Crops_Livestock_E_All_Data_(Normalized).csv") as f:
+        for r in csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig")):
+            if r["Element"] != "Production" or r["Item"] not in item or not r["Value"]: continue
+            y, v = int(r["Year"]), float(r["Value"])
+            if y > LAST_YEAR or v <= 0 or int(r["Area Code"]) >= 5000 or r["Area"] in FAO_NOT: continue
+            iso = by_name.get(r["Area"])
+            if not iso:
+                unknown[r["Area"]] += 1; continue
+            k = (item[r["Item"]], iso)
+            if k not in best or y > best[k][1]: best[k] = (v, y)
+    seen = {r for r in item.values()} - {n for n, _ in best}
+    if seen: say("FAOSTAT items not found:", ", ".join(sorted(seen)))
+    if unknown: say("FAOSTAT names not on the map:", ", ".join(sorted(unknown)))
+    out = {n: {} for kind in FAO.values() for n in kind}; years = {n: {} for n in out}
+    for (n, iso), (v, y) in sorted(best.items()):
+        if v >= 1: out[n][iso] = sig(v); years[n][iso] = y
+    return out, years
 
 
 def sig(v, n=3):
@@ -275,10 +339,14 @@ def mining(P):
 def main():
     P = Places()
     say(f"{len(P.states)} states, {len(P.countries)} countries")
-    C = json.load(open(OUT))["crops"] if "--mining" in sys.argv and os.path.exists(OUT) else crops(P)
-    M, how, years = mining(P)
-    res = {"crops": C, "mining": M, "how": how, "year": years,
-           "about": {"crops": "MapSPAM 2010 v2 (IFPRI): FAO's national production of 2009-2011 shared out over the land where each crop grows",
+    old = json.load(open(OUT)) if os.path.exists(OUT) else {}
+    keep = ("--mining" in sys.argv or "--fao" in sys.argv) and old
+    C = {n: v for n, v in old["crops"].items() if n in CROPS} if keep else crops(P)
+    F, fy = fao(P)
+    M, how, years = (old["mining"], old["how"], {n: old["year"][n] for n in MINED}) if "--fao" in sys.argv and old else mining(P)
+    res = {"crops": {**C, **F}, "mining": M, "how": how, "year": {**years, **fy},
+           "group": {"crops": {"field crops, by state (about 2010)": list(CROPS), **{k: list(v) for k, v in FAO.items()}}},
+           "about": {"crops": "MapSPAM 2010 v2 (IFPRI): FAO's national production of 2009-2011 shared out over the land where each crop grows; fruit, nuts, spices and vegetables: FAOSTAT, each country's latest year to 2024, whole countries",
                      "mining": "the country's output (USGS, BGS via Our World in Data; its latest year to 2024), shared out over its states by the reported output of its mines (Jasansky et al. 2023) or else by its mines known to Wikidata"}}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, separators=(",", ":"))
