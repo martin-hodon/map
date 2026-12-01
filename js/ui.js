@@ -142,6 +142,7 @@ export function tip(e) {
     ["monuments", (p) => `${p.name} · ${p.kind}` + (p.visitors ? ` · ${fmt(p.visitors)} visitors/yr` : "")],
     ["airports", (p) => `${p.name} (${p.iata})` + (p.passengers ? ` · ${fmtPop(p.passengers)} passengers/yr` : "")],
     ["mines", (p) => `${p.name} · ${p.type.replace(/\//g, ", ")}${p.status ? " · " + p.status : ""}`],
+    ["dams", (p) => `${p.name} · dam${p.height ? " · " + p.height + " m" : ""}${p.reservoir ? " · " + p.reservoir : ""}`],
     ["nature", (p) => `${p.name} · ${p.kind}${p.elevation_m != null ? " · " + fmt(p.elevation_m) + " m" : ""}`],
     ["events", (p) => `${p.name} · ${p.kind} · ${showDay(p.date)}`],
   ]) {

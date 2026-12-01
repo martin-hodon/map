@@ -17,7 +17,8 @@
 // country), or the countries, by the tonnes a year of a crop or a raw material (data/stats.json: build/stats.py --
 // crops MapSPAM's 2010 by state, and fruit, nuts, spices and vegetables FAOSTAT's by country (2026-11-30, grouped in the menu by stats.json "group"), the mined the USGS's and the BGS's for a country, shared out over its states by its mines'
 // reports). A country whose figure is not shared out over its states (none, or too little known of its mines) is
-// ranked among the states as itself, whole.
+// ranked among the states as itself, whole. Each list has only what makes 1 % of its first or more (stats.py prune);
+// stats.json "shared" names the countries shared out over their states, "how_crops" by what (2026-11-30).
 // AIRPORTS AND PORTS (2026-11-30): the map's cities by their airports' passengers a year, or by their container port's
 // TEU a year (data/hubs.csv: build/hubs.py -- an airport or a port is its city's, or its metropolis's, or none).
 import { S, $, index, fmt, fmtPop, dark, make } from "./state.js";
@@ -113,8 +114,8 @@ export function rows(R = RS) {
   }
   if (R.list === "crops" || R.list === "mining") {
     const T = S.stats?.[R.list]?.[R.by] || {}, how = R.list === "mining" ? S.stats.how[R.by] || {} : {}, [scope, code] = (R.within || "states:").split(":");
-    const val = (p) => T[p.iso || p.overture] || 0, covered = new Set();
-    const note = (iso) => /^country/.test(how[iso] || "") ? "the whole country (its mines too little known to share out)" : "the whole country";
+    const val = (p) => T[p.iso || p.overture] || 0, covered = new Set(S.stats?.shared?.[R.by] || []);   // (shared out over its states: not itself among them, though its states under 1 % of the first are gone)
+    const note = (iso) => /^country/.test(how[iso] || "") ? "the whole country (its mines too little known to share out)" : R.list === "crops" && S.stats.year?.[R.by] ? "the whole country (no map of where it grows)" : "the whole country";
     if (scope === "countries") for (const e of index) {
       if (e.cat !== "country" || e.kind === "continent") continue;
       const p = p0(e); out.push({ e, name: e.name, sub: p.continent, v: T[p.iso] });
@@ -131,7 +132,7 @@ export function rows(R = RS) {
         if (e.cat !== "country" || e.kind === "continent") continue;
         const p = p0(e);
         if (covered.has(p.iso) || !(T[p.iso] > 0) || (scope === "continent" && p.continent !== code) || (scope === "country" && p.iso !== code)) continue;
-        out.push({ e, name: e.name, sub: R.list === "crops" && S.stats.year?.[R.by] ? p.continent : note(p.iso), v: T[p.iso] });   // (a crop known by country only: all whole)
+        out.push({ e, name: e.name, sub: note(p.iso), v: T[p.iso] });
       }
     }
   }
@@ -287,7 +288,7 @@ export function render() {
   $("rk-sum").textContent = `${fmt(shown.length)} ${L.noun || R.within}` + (add && shown.length ? ` · ${L.by[R.by](sum)} in all` : "")
     + (R.list === "rivers" ? " · the whole river's length (Wikidata)" : R.list === "water" || R.list === "land" ? " · area (Wikidata)"
       : R.list === "airports" ? " · a year, each airport's latest known (Wikidata); a city's airports summed" : R.list === "ports" ? " · a year, 2024 (Lloyd's List, via Wikipedia): the 70 busiest container ports"
-      : R.list === "crops" ? (S.stats?.year[R.by] ? ` · a year to ${Math.max(...Object.values(S.stats.year[R.by]))} (FAOSTAT), whole countries` : " · a year about 2010 (MapSPAM)") : R.list === "mining" ? ` · a year to ${Math.max(...Object.values(S.stats?.year[R.by] || { a: 2024 }))} (USGS, BGS); a state's estimated from its mines` : "");
+      : R.list === "crops" ? (S.stats?.year[R.by] ? ` · a year to ${Math.max(...Object.values(S.stats.year[R.by]))} (FAOSTAT)${Object.keys(S.stats.how_crops?.[R.by] || {}).length ? `; by state in ${Object.keys(S.stats.how_crops[R.by]).length === 1 ? "1 country" : Object.keys(S.stats.how_crops[R.by]).length + " countries"} (${[...new Set(Object.values(S.stats.how_crops[R.by]))].join(", ")})` : ", whole countries"}` : " · a year about 2010 (MapSPAM)") : R.list === "mining" ? ` · a year to ${Math.max(...Object.values(S.stats?.year[R.by] || { a: 2024 }))} (USGS, BGS); a state's estimated from its mines` : "");
   painted = paintOf(); key(); $("rk-paint").checked = R.paint;
   fill(); draw();
 }

@@ -134,6 +134,7 @@ export function indexPoints(k) {
     [S.src.monuments, (p) => `${p.kind} · ${p.country || "?"}`, (p) => (4 - (p.level ?? 3)) * 2e4 + (p.visitors || 0) / 1e3, (p) => [p.visitors ? `${fmt(p.visitors)} visitors/yr${p.visitors_year ? " (" + p.visitors_year + ")" : ""}` : null, countryName[p.country]]],
     [S.src.airports, (p) => `airport · ${p.country || "?"}`, (p) => (p.passengers || 0) / 10, (p) => [[p.iata, p.icao].filter(Boolean).join(" / "), p.city, p.passengers ? `${fmtPop(p.passengers)} passengers/yr${p.passengers_year ? " (" + p.passengers_year + ")" : ""}` : null]],
     [S.src.mines, (p) => `${p.type.replace(/\//g, ", ")} mine · ${p.country || "?"}`, (p) => 50 - (p.rank || 0), (p) => [p.status, p.opened && `opened ${p.opened}`, countryName[p.country]]],
+    [S.src.dams, (p) => `dam · ${p.country || "?"}`, (p) => 40 - (p.rank || 0), (p) => [p.height && `${fmt(+p.height)} m high`, p.river && `on the ${p.river}`, p.reservoir, p.opened && `opened ${p.opened}`, countryName[p.country]]],
     [S.src.nature, (p) => p.kind, (p) => (p.elevation_m || 0) * 100, (p) => [p.elevation_m != null && `${fmt(p.elevation_m)} m`]],
     [S.src.events, (p) => `${p.kind} · ${showDay(p.date)}`, (p) => (p.wikipedias || 0) * 100, (p) => [p.part_of, p.calendar === "julian" ? "Julian calendar" : null, p.place === "location" ? "at the place it happened in" : null, `${p.wikipedias} Wikipedias`]],
   ]) {

@@ -26,6 +26,7 @@ applied, so any projection can draw it. `index.html` shows it in nine projection
 | 19 | voyages of discovery | `data/voyages.csv` | twelve voyages from Leif Erikson to Cook, each its route place by place, the known days dated, drawn on the historical map as far as they have come on the day shown (see below) |
 | 20 | mines | `data/mines.csv` | 2,399 mines of raw materials in 121 countries (Wikidata): `name,lon,lat,type,status,opened,wikidata`, grouped by country |
 | 21 | ocean currents | `data/currents.csv` | 32 main surface currents, warm or cold, each its course the way it flows |
+| 22 | dams | `data/dams.csv` | about 2,900 dams in 144 countries (Wikidata: in 4+ Wikipedias or 100 m+ tall): `name,lon,lat,height,river,reservoir,opened,wikidata`, grouped by country |
 | 5a | parks' areas | `full/parks.topo.json` · `parks` | the outlines of layer 5's national parks and protected areas, from OSM: `name`, `wikidata` (the monument's), `kind`, `level`, `area_km2`, `osm` -- drawn with the monuments where more than a few pixels across (below) |
 
 Layers 1–4, 7, 10–14 (and the parks' areas) are **TopoJSON**: every line is stored once. The coast bounds a continent or an island, a country, a state, a
@@ -44,7 +45,7 @@ R-tree), from the coarsest of the layer's three copies still about as fine as a 
 while the map moves from one about as fine as a few pixels, and without labels, once a frame at where it has got to (whole
 again once the movement pauses -- a pinch once its fingers are lifted; a pinch is drawn anew only at steps of √2 in zoom, the picture
 last drawn scaled with the fingers in between); it zooms to 300x (100 m a pixel). Points come by zoom, in tiers (`TIERS`): at the whole globe only
-the cities of 10 million (a capital counts three times its people, and is drawn in blue, ringed; on the political map a state's capital teal, more thinly ringed (only where the map has the country's states: not Israel's or Lebanon's; OSM's `capital=4`, with `build/points.py` `STATE_CAPITAL` adding those it misses -- Uzbekistan's Termez and Karshi, Kazakhstan's Aktobe, Taraz, Semey, Kyzylorda, Aktau, Turkistan, Taldykorgan, Jezkazgan and Qonaev -- and `NO_STATE_CAPITALS` naming countries that show none -- where the map would show one or two: Denmark, Kyrgyzstan, Armenia, Georgia; 98 countries show them) -- the others' dots red, gold in the dark), from 2.5x those of 3 million, 5x 1 million, 8x
+the cities of 10 million (a capital counts three times its people, and is drawn in blue, ringed; on the political map a state's capital teal, more thinly ringed (only where the map has the country's states: not Israel's or Lebanon's; OSM's `capital=4`, with `build/points.py` `STATE_CAPITAL` adding those it misses -- Uzbekistan's Termez and Karshi, Spain's Valladolid, Toledo and Vitoria-Gasteiz (seats of their regions' governments, untagged in OSM), Kazakhstan's Aktobe, Taraz, Semey, Kyzylorda, Aktau, Turkistan, Taldykorgan, Jezkazgan and Qonaev -- and `NO_STATE_CAPITALS` naming countries that show none -- where the map would show one or two: Denmark, Kyrgyzstan, Armenia, Georgia; 98 countries show them) -- the others' dots red, gold in the dark), from 2.5x those of 3 million, 5x 1 million, 8x
 300,000, 14x all; the monuments of level 1 (by their visitors) from 5x (2 from 9x, 3 from 15x), the highest-ranked
 peaks and capes from 4x, the airports of level 1 (by their passengers) from 4x (2 from 7x, 3 from 11x), the day's 15
 best-known events from 4x (60 from 6x, 250 from 10x, all from 18x). The main lines come so too, in three tiers
@@ -437,7 +438,7 @@ its states is ranked among them whole. THE CROPS are MapSPAM 2010's: FAO's natio
 by IFPRI over a 5' grid (about 9 km) by where each crop grows (from each country's statistics of its states and
 districts, land cover, irrigation); each cell goes to the state and the country it lies in (a coast cell's centre in
 the sea: the nearest within 0.1°) -- the maize of Iowa (59 Mt), Illinois, Nebraska; the wheat of Henan, Uttar Pradesh,
-Shandong, Punjab. (SPAM 2020 is out but behind a sign-in form.) THE SMALLER CROPS (2026-11-30) -- 28 fruits (bananas, avocados, mangoes, citrus, apples to cranberries, melons), 11 nuts and seeds (cashews, almonds, walnuts, hazelnuts, pistachios, Brazil, areca, kola and shea nuts, sesame), 9 spices and stimulants (pepper, chillies, vanilla, cloves, cinnamon, nutmeg and cardamom, ginger, hops, maté), 11 vegetables -- are FAOSTAT's (`raw/fao/qcl.zip`, each country's latest year to 2024), for whole countries only: SPAM keeps them in its catch-alls, and spreading a country's total by those would put the United States' avocados in Florida and Hawaii; Palestine (one figure for the map's Gaza Strip and West Bank) is left out. The menu groups them by kind (`stats.json` "group"); `build/stats.py --fao` redoes them alone. THE MINED: each country's output is the USGS's and the
+Shandong, Punjab. (SPAM 2020 is out but behind a sign-in form.) THE SMALLER CROPS (2026-11-30) -- 28 fruits (bananas, avocados, mangoes, citrus, apples to cranberries, melons), 11 nuts and seeds (cashews, almonds, walnuts, hazelnuts, pistachios, Brazil, areca, kola and shea nuts, sesame), 9 spices and stimulants (pepper, chillies, vanilla, cloves, cinnamon, nutmeg and cardamom, ginger, hops, maté), 11 vegetables -- are FAOSTAT's (`raw/fao/qcl.zip`, each country's latest year to 2024), each country's total shared out over its states only by a map of that very crop (never SPAM's catch-alls, which would put the United States' avocados in Florida and Hawaii): Brazil's IBGE (Produção Agrícola Municipal 2023, tonnes by state, 24 of the crops: `raw/subnat/br1612.json`, `br1613.json`), Eurostat's area by NUTS 2 region (`apro_cpshr`: vineyards for grapes, olive groves, citrus orchards for the four citrus, hops -- only in the 12 countries whose regions are about as many as their states or more: Spain, Italy, France, Greece, Germany...), or SPAM's own bananas, plantains and sesame (66-78 countries). The United States (NASS: an API key), Mexico (SIAP), India and China (their portals refuse this client) are not there yet; Palestine (one figure for the map's Gaza Strip and West Bank) is left out. The menu groups them by kind (`stats.json` "group"); `build/stats.py --fao` redoes the crops (not the mining). EVERY LIST KEEPS EACH COUNTRY'S TOTAL beside its states', and only what makes 1 % of its first or more (`MIN_SHARE`: the states by the first state, the countries by the first country): stats.json 215 kB instead of 655; "shared" names the countries shared out over their states (so a country whose states all fall under 1 % is not taken for an unshared one), "how_crops" by what. THE MINED: each country's output is the USGS's and the
 BGS's (Our World in Data's minerals table, its latest year to 2024), shared out over its states by what its mines
 reported (an open database of mine production from company reports, Jasansky et al. 2023: each mine its own tonnes,
 the mean of its years since 2015) and the rest over its mines known to Wikidata (`data/mines.csv`) -- but only where
@@ -697,6 +698,13 @@ the land, written into the file) -- most of the routes' coast-hugging points are
 the undated places between the dated ones by the distance sailed; on the day shown a voyage under way is drawn as far
 as it has come, its ship where it is that day, the rest faint ahead; one chosen (by name, or a click on its line) is
 drawn whole with arrows, its places named and dated and listed in the panel (a click there goes to the place on its day).
+
+THE DAMS (layer 22, `data/dams.csv`, `build/dams.py`, 2026-11-30): Wikidata's dams (Q12323 or a kind of it) with a place
+and a country, written about in 4 Wikipedias or more or 100 m tall or more (most of Wikidata's 60,000 are imported from
+national lists, with no article) -- grouped by country, the best known first, each with its height (the least Wikidata
+gives), its river, its reservoir and its year; a dam and its power station within 2 km one. Names from Wikidata's API
+(the query's labels come back empty for some: Hoover Dam). Drawn as a dam's wall bowed against a blue wedge of water,
+the taller the larger; a country's first from about 4x, as the mines. (The 245 dams among the monuments stay there.)
 
 THE MINES (layer 20, `data/mines.csv`, `build/mines.py`): Wikidata's mines (Q820477 or a kind of it) with a place, a
 country and what they yield (P1056) and an article in at least one Wikipedia -- of the raw materials, not the quarries
@@ -1180,6 +1188,8 @@ one it is. Europe first, by international arrivals, then the world (the order: t
 | mines | [Wikidata](https://www.wikidata.org) (mines with a place, a country, what they yield and a Wikipedia article) | CC0 |
 | crops grown (states, countries) | [MapSPAM 2010 v2.0](https://doi.org/10.7910/DVN/PRFF8V) (IFPRI 2019, *Global Spatially-Disaggregated Crop Production Statistics Data for 2010*), production, all systems, `build/stats.py` | CC BY 4.0 |
 | smaller crops: fruit, nuts, spices, vegetables (countries) | [FAOSTAT](https://www.fao.org/faostat/en/#data/QCL) (FAO, *Crops and livestock products*, bulk download of December 2025), production, latest year to 2024, `build/stats.py` | CC BY 4.0 |
+| smaller crops (shares of states) | [IBGE SIDRA](https://sidra.ibge.gov.br) tables 1612, 1613 (Brazil, 2023); [Eurostat apro_cpshr](https://ec.europa.eu/eurostat/databrowser/view/apro_cpshr/default/table) with GISCO's NUTS 2021 label points | IBGE open data; CC BY 4.0 |
+| dams | [Wikidata](https://www.wikidata.org) (dams with a place and a country, in 4+ Wikipedias or 100 m+ tall) | CC0 |
 | mined (countries) | USGS Mineral Commodity Summaries and BGS World Mineral Statistics via [Our World in Data](https://ourworldindata.org/explorers/minerals) (minerals, 2026-11-09) | CC BY 4.0 |
 | mined (shares of states) | Jasansky, Lieber, Giljum, Maus 2023, *An open database on global coal and metal mine production*, Scientific Data 10:52 ([Zenodo 7369478](https://doi.org/10.5281/zenodo.7369478)) | CC BY 4.0 |
 | voyages, ocean currents | written by hand from the voyages' accounts and the standard maps of the surface currents | -- |
@@ -1236,6 +1246,7 @@ build/capped.sh .venv/bin/python build/history.py    # stage 10: full/history.to
 .venv/bin/python build/small.py              # data/*.txt mended, data/small/, data/xsmall/: every layer for small maps (~3 min)
 .venv/bin/python build/timezones.py         # data/timezones.csv (raw/timezones/ zip + full/world.topo.json + data/cities.csv; ~60 s, 0.6 GB)
 .venv/bin/python build/mines.py             # data/mines.csv (Wikidata, raw/mines.json cache; --fetch asks again)
+.venv/bin/python build/dams.py              # data/dams.csv (Wikidata, raw/dams.json + raw/dams_labels.json caches; --fetch asks again)
 .venv/bin/python build/voyages.py           # checks data/voyages.csv (--route: legs over land sent round by sea; --currents: data/currents.csv)
 .venv/bin/python build/parks.py             # full/parks.topo.json (QLever's OSM planet; raw/parks/ caches)
 .venv/bin/python build/lite.py 1 25 parks && .venv/bin/python build/small.py parks   # their copies alone

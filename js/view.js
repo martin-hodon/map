@@ -284,12 +284,12 @@ export function drawMap(fast) {
 export const MINE_COLOURS = { gold: "#d4a017", silver: "#9aa3ad", platinum: "#7f8c99", copper: "#c0622d", iron: "#8b3a2b", coal: "#2b2b2b", lignite: "#7a5a32",
   diamond: "#2bb3d9", gems: "#c2185b", uranium: "#6dbb2a", nickel: "#5f8f7a", cobalt: "#2f55c4", lithium: "#a55bd6", "rare earths": "#8e44ad", zinc: "#6b8ea6", lead: "#55606b",
   tin: "#a8a8a0", salt: "#e8e2d0", potash: "#e07a5f", phosphate: "#c9b458", bauxite: "#b5523b", chromium: "#3d8c6e", manganese: "#7d4e6f" };
-// the icons of the point layers -- monuments, nature, airports, mines -- and, with `placed` (names shown), their names
+// the icons of the point layers -- monuments, nature, airports, mines, dams -- and, with `placed` (names shown), their names
 function iconLayers(boxes, placed, dk, city, bigParks) {
   // (one layer: its points in view and shown, each drawn at its place, then their names -- in a city map its monuments
   //  and airport whatever the switch: city.js)
   const each = (layer, ink, draw) => {
-    if (!(on(layer) || (city && layer !== "nature" && layer !== "mines")) || !S.src[layer]) return;
+    if (!(on(layer) || (city && layer !== "nature" && layer !== "mines" && layer !== "dams")) || !S.src[layer]) return;
     const F = S.src[layer].features, seen = [];
     for (const i of query(points[layer], boxes)) {
       const f = F[i];
@@ -325,6 +325,13 @@ function iconLayers(boxes, placed, dk, city, bigParks) {
   each("airports", airInk, (f, x, y) => {
     ctx.font = `${Math.round(11 * (SIZE[f.properties.level] ?? 1))}px system-ui, sans-serif`;
     ctx.fillText("✈", x, y);
+  });
+  // (a dam: its wall, a thick arc bowed against the water, the water a blue wedge behind it -- the taller, the larger)
+  const damInk = dk ? "#7fb8e6" : "#1f5f99";
+  each("dams", damInk, (f, x, y) => {
+    const s = f.properties.height >= 150 ? 1.3 : f.properties.height >= 60 ? 1.1 : 0.9;
+    ctx.fillStyle = dk ? "#2f6d9e" : "#7fb3dc"; ctx.beginPath(); ctx.moveTo(x - 4 * s, y - 3 * s); ctx.lineTo(x + 4 * s, y - 3 * s); ctx.lineTo(x, y + 0.5 * s); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = damInk; ctx.lineWidth = 2.2 * s; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(x, y - 6 * s, 6.5 * s, 0.25 * Math.PI, 0.75 * Math.PI); ctx.stroke(); ctx.lineCap = "butt";
   });
   // (a mine a small diamond in the colour of what it yields, its main thing; one closed hollow)
   each("mines", dk ? "#d8c9b0" : "#5a4632", (f, x, y) => {

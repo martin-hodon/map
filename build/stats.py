@@ -9,9 +9,13 @@ centre in the sea: the nearest within 0.1 deg). SPAM 2020 is out, but behind a s
 
 SMALLER CROPS (2026-11-30): FAOSTAT's production table (FAO, "Crops and livestock products", CC BY 4.0 -- the
 countries' own returns, FAO's estimates where none): fruit, nuts, spices and a few vegetables, each country's latest
-year to 2024, for the whole country only -- MapSPAM keeps them in its catch-alls (tropical and temperate fruit, the
-rest), and spreading a country's total over its states by those would put the United States' avocados in Florida
-and Hawaii, not California. "group" names the crops' kinds for the rankings' menu, "year" each country's year.
+year to 2024 -- shared out over the states only by a map of that very crop (see SUB below: Brazil's IBGE, Eurostat's
+areas, MapSPAM's bananas, plantains and sesame), never by MapSPAM's catch-alls (tropical and temperate fruit, the
+rest): those would put the United States' avocados in Florida and Hawaii, not California.
+THE COUNTRIES KEPT, AND ONLY WHAT MATTERS (2026-11-30): every list keeps each country's total beside its states';
+"shared" names, for each crop and material, the countries shared out over their states (before the pruning); and
+each list keeps only what makes MIN_SHARE (1 %) of its first or more -- the states by the first state, the
+countries by the first country. "group" names the crops' kinds for the rankings' menu, "year" each country's year.
 
 MINING: a country's output (Our World in Data's minerals table: the USGS's and the BGS's, its latest year) shared out
 over its states by what its mines reported (an open database of mine production from the companies' reports,
@@ -29,7 +33,7 @@ figure is an estimate, its country's a count. "how" says for each country and ma
 
     .venv/bin/python build/stats.py          # -> data/stats.json (raw/spam/prod2010.csv.zip, raw/mineprod/ read)
     .venv/bin/python build/stats.py --mining # (the crops kept from data/stats.json: the mining only, in a minute)
-    .venv/bin/python build/stats.py --fao    # (SPAM's crops and the mining kept: FAOSTAT's crops anew, raw/fao/qcl.zip)
+    .venv/bin/python build/stats.py --fao    # (the mining kept: the crops anew -- SPAM read again for its maps of bananas, plantains, sesame)
 """
 import os, sys, csv, io, json, math, time, zipfile, struct, collections
 import numpy as np
@@ -75,6 +79,31 @@ FAO = {
                    "pumpkins": "Pumpkins, squash and gourds", "lettuce": "Lettuce and chicory", "mushrooms": "Mushrooms and truffles"},
 }
 FAO_ZIP = os.path.join(ROOT, "raw/fao/qcl.zip")
+# THE SMALLER CROPS BY STATE (2026-11-30): a country's FAOSTAT total shared out over its states by a source of where it
+# grows, the first there is: the country's own statistics (Brazil's IBGE, its states' tonnes), Eurostat's area by
+# region (vineyards, olive groves, citrus orchards, hops: the area as the share), MapSPAM's own map of the crop
+SUB = os.path.join(ROOT, "raw/subnat")
+# IBGE, Produção Agrícola Municipal 2023, by state: (table: 1613 the permanent crops, 1612 the temporary ones) and its
+# products (codes) -- raw/subnat/br1613.json, br1612.json (apisidra.ibge.gov.br/values/t/<t>/n3/all/v/214/p/2023/...)
+BR_PAM = {"avocados": (1613, ["2717"]), "olives": (1613, ["2719"]), "bananas": (1613, ["2720"]), "persimmons": (1613, ["2724"]),
+          "cashews": (1613, ["2725"]), "figs": (1613, ["2730"]), "mangoes and guavas": (1613, ["2737", "2731"]),
+          "oranges": (1613, ["2733"]), "lemons and limes": (1613, ["2734"]), "apples": (1613, ["2735"]), "papayas": (1613, ["2736"]),
+          "walnuts": (1613, ["2740"]), "pears": (1613, ["2741"]), "peaches": (1613, ["2742"]), "black pepper": (1613, ["2743"]),
+          "tangerines": (1613, ["2745"]), "grapes": (1613, ["2748"]), "maté": (1613, ["2729"]),
+          "pineapples": (1612, ["2688"]), "garlic": (1612, ["2690"]), "onions": (1612, ["2697"]), "watermelons": (1612, ["2709"]),
+          "melons": (1612, ["2710"]), "tomatoes": (1612, ["2715"])}
+BR_UF = {"11": "RO", "12": "AC", "13": "AM", "14": "RR", "15": "PA", "16": "AP", "17": "TO", "21": "MA", "22": "PI", "23": "CE",
+         "24": "RN", "25": "PB", "26": "PE", "27": "AL", "28": "SE", "29": "BA", "31": "MG", "32": "ES", "33": "RJ", "35": "SP",
+         "41": "PR", "42": "SC", "43": "RS", "50": "MS", "51": "MT", "52": "GO", "53": "DF"}
+# Eurostat apro_cpshr (crops by NUTS 2 region): the main area of a permanent crop, each region's latest year since 2019
+# -- raw/subnat/eu_<code>.json; the regions placed by their label points (GISCO NUTS 2021, nuts2_lb.geojson). Only in a
+# country whose NUTS 2 regions are about as many as its states or more (Spain, Italy, France, Greece, Germany...):
+# where the states are finer (Portugal's districts) a region's area would go all to one of them
+EU_AREA = {"grapes": "W1000", "olives": "O1000", "hops": "I4000", "oranges": "T0000", "tangerines": "T0000",
+           "lemons and limes": "T0000", "grapefruit": "T0000"}
+# MapSPAM 2010's own crops among the smaller ones (its map of where each grows, for every country)
+SPAM_SHARE = {"bananas": ["bana"], "plantains": ["plnt"], "sesame": ["sesa"]}
+MIN_SHARE = 0.01            # (a list keeps what makes 1 % of its first or more: the states by the first state, the countries by the first country)
 # FAOSTAT's names that are not the map's (China: the mainland, its whole a sum)
 FAO_NAME = {"United States of America": "US", "China, mainland": "CN", "China, Taiwan Province of": "TW", "China, Hong Kong SAR": "HK",
             "China, Macao SAR": "MO", "Türkiye": "TR", "Iran (Islamic Republic of)": "IR", "Viet Nam": "VN", "Russian Federation": "RU",
@@ -166,12 +195,14 @@ class Places:
 
 
 def crops(P):
-    names = list(CROPS)
+    """SPAM -> ({crop: {iso: tonnes}} for CROPS, {smaller crop: {state: tonnes}} for SPAM_SHARE: its map, to share by)"""
+    ALL = {**CROPS, **SPAM_SHARE}
+    names = list(ALL)
     st = collections.defaultdict(lambda: np.zeros(len(names))); co = collections.defaultdict(lambda: np.zeros(len(names)))
     with zipfile.ZipFile(SPAM) as z, z.open("spam2010V2r0_global_P_TA.csv") as f:
         rd = csv.reader(io.TextIOWrapper(f, encoding="latin-1"))
         head = next(rd); col = {c: k for k, c in enumerate(head)}
-        cols = [[col[c + "_a"] for c in CROPS[n]] for n in names]
+        cols = [[col[c + "_a"] for c in ALL[n]] for n in names]
         flat = [k for cs in cols for k in cs]; spans = np.cumsum([0] + [len(cs) for cs in cols])
         XY, V, buf = [], [], []
         def flush():
@@ -190,10 +221,83 @@ def crops(P):
         for j in np.nonzero(acc.sum(axis=1))[0]: d[names_[j][0]] = acc[j]
     lost = V[ci < 0].sum(axis=0)
     say(f"crops: {len(st)} states, {len(co)} countries; in no country {lost.sum() / V.sum() * 100:.2f} %")
-    out = {}
+    out, shares = {}, {}
     for j, n in enumerate(names):
-        out[n] = {iso: sig(v[j]) for d in (co, st) for iso, v in sorted(d.items()) if v[j] >= 1}
+        if n in CROPS: out[n] = {iso: sig(v[j]) for d in (co, st) for iso, v in sorted(d.items()) if v[j] >= 1}
+        else: shares[n] = {iso: float(v[j]) for iso, v in st.items() if v[j] > 0}
+    return out, shares
+
+
+def br_shares():
+    """IBGE's tonnes by state -> {crop: {"BR-XX": tonnes}}"""
+    T = {t: json.load(open(os.path.join(SUB, f"br{t}.json")))[1:] for t in (1612, 1613)}
+    out = {}
+    for n, (t, codes) in BR_PAM.items():
+        d = collections.defaultdict(float)
+        for r in T[t]:
+            if r["D4C"] in codes and r["V"].isdigit(): d["BR-" + BR_UF[r["D1C"]]] += int(r["V"])
+        if d: out[n] = dict(d)
     return out
+
+
+def eu_shares(P):
+    """Eurostat's area by NUTS 2 region -> {crop: {state: hectares}}, in the countries whose states are no finer"""
+    lb = json.load(open(os.path.join(SUB, "nuts2_lb.geojson")))["features"]
+    ids = [f["properties"]["NUTS_ID"] for f in lb]
+    si, _ = P.locate(np.array([f["properties"]["LON"] for f in lb]), np.array([f["properties"]["LAT"] for f in lb]))
+    state = {i: P.states[s][0] for i, s in zip(ids, si) if s >= 0}
+    n2 = collections.Counter(P.parent.get(st) for st in state.values())
+    nst = collections.Counter(c for c in P.parent.values())
+    ok = {c for c in n2 if c and n2[c] >= 0.9 * nst[c] and len({st for st in state.values() if P.parent.get(st) == c}) > 1}
+    area = {}
+    for code in set(EU_AREA.values()):
+        d = json.load(open(os.path.join(SUB, f"eu_{code}.json")))
+        dims = d["id"]; size = d["size"]; inv = {k: {i: c for c, i in d["dimension"][k]["category"]["index"].items()} for k in dims}
+        best = {}
+        for k, v in d["value"].items():
+            k = int(k); at = {}
+            for dim, n in zip(reversed(dims), reversed(size)): at[dim] = inv[dim][k % n]; k //= n
+            g, y, sp = at["geo"], int(at["time"]), at["strucpro"]
+            if len(g) != 4 or g not in state or P.parent.get(state[g]) not in ok or not v: continue
+            rank = (sp == "MAR_THS_HA", y)                  # (the main area first, then the latest year)
+            if g not in best or rank > best[g][0]: best[g] = (rank, v)
+        a = collections.defaultdict(float)
+        for g, (_, v) in best.items(): a[state[g]] += v * 1000
+        area[code] = dict(a)
+    say(f"Eurostat: regional areas in {', '.join(sorted(ok))}")
+    return {n: area[c] for n, c in EU_AREA.items() if area.get(c)}
+
+
+def share_out(F, P, spam):
+    """the smaller crops' country totals shared out over the states -> (F with the states, {crop: {country: source}})"""
+    srcs = [("IBGE 2023", br_shares()), ("Eurostat area", eu_shares(P)), ("MapSPAM 2010", spam)]
+    how = {}
+    for n, d in F.items():
+        hw = {}
+        for cc, t in list(d.items()):
+            if P.parent.get(cc): continue                    # (a state already)
+            for name, S in srcs:
+                w = {s: v for s, v in S.get(n, {}).items() if P.parent.get(s) == cc}
+                tot = sum(w.values())
+                if len(w) < 2 or not tot: continue
+                for s, v in w.items():
+                    if t * v / tot >= 1: d[s] = sig(t * v / tot)
+                hw[cc] = name; break
+        how[n] = hw
+    say("smaller crops shared out by state: " + ", ".join(f"{n} {len(h)}" for n, h in how.items() if h))
+    return F, how
+
+
+def prune(D, P):
+    """each list's numbers: only what makes MIN_SHARE of its first or more (the states by the first state, the
+    countries by the first country) -> (D pruned, {item: [the countries shared out over their states]})"""
+    shared = {}
+    for n, d in D.items():
+        shared[n] = sorted({P.parent[k] for k in d if P.parent.get(k)})
+        top_s = max((v for k, v in d.items() if P.parent.get(k)), default=0)
+        top_c = max((v for k, v in d.items() if not P.parent.get(k)), default=0)
+        D[n] = {k: v for k, v in d.items() if v >= MIN_SHARE * (top_s if P.parent.get(k) else top_c)}
+    return D, shared
 
 
 def fao(P):
@@ -340,13 +444,17 @@ def main():
     P = Places()
     say(f"{len(P.states)} states, {len(P.countries)} countries")
     old = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    keep = ("--mining" in sys.argv or "--fao" in sys.argv) and old
-    C = {n: v for n, v in old["crops"].items() if n in CROPS} if keep else crops(P)
+    keep = "--mining" in sys.argv and old
+    C, spam = ({n: v for n, v in old["crops"].items() if n in CROPS}, None) if keep else crops(P)
     F, fy = fao(P)
+    if keep: F = {n: v for n, v in old["crops"].items() if n not in CROPS}; chow = old.get("how_crops", {})
+    else: F, chow = share_out(F, P, spam)
     M, how, years = (old["mining"], old["how"], {n: old["year"][n] for n in MINED}) if "--fao" in sys.argv and old else mining(P)
-    res = {"crops": {**C, **F}, "mining": M, "how": how, "year": {**years, **fy},
-           "group": {"crops": {"field crops, by state (about 2010)": list(CROPS), **{k: list(v) for k, v in FAO.items()}}},
-           "about": {"crops": "MapSPAM 2010 v2 (IFPRI): FAO's national production of 2009-2011 shared out over the land where each crop grows; fruit, nuts, spices and vegetables: FAOSTAT, each country's latest year to 2024, whole countries",
+    C = {**C, **F}
+    C, cs = prune(C, P); M, ms = prune(M, P)
+    res = {"crops": C, "mining": M, "how": how, "how_crops": chow, "shared": {**cs, **ms}, "year": {**years, **fy},
+           "group": {"crops": {"field crops (about 2010)": list(CROPS), **{k: list(v) for k, v in FAO.items()}}},
+           "about": {"crops": "MapSPAM 2010 v2 (IFPRI): FAO's national production of 2009-2011 shared out over the land where each crop grows; fruit, nuts, spices and vegetables: FAOSTAT, each country's latest year to 2024, shared out over the states by Brazil's IBGE (2023), Eurostat's areas by region (vineyards, olive groves, citrus, hops) or MapSPAM's map (bananas, plantains, sesame) where there is one; each list only what makes 1 % of its first or more",
                      "mining": "the country's output (USGS, BGS via Our World in Data; its latest year to 2024), shared out over its states by the reported output of its mines (Jasansky et al. 2023) or else by its mines known to Wikidata"}}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, separators=(",", ":"))

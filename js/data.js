@@ -30,11 +30,11 @@ import { PARK_ZOOM } from "./parks.js";
 // of theirs, their layer switched on, a link)
 export const fetched = {};
 export const fetchText = (f) => fetched[f] ??= fetch("data/" + f).then((r) => r.ok ? r.text() : null).catch(() => null);
-export const getData = async (f, base) => { const t = await fetchText(f); delete fetched[f]; return t == null ? null : f === "cities.csv" ? citiesOf(t) : f === "mines.csv" ? pointsOf(minesRows(t)) : f.endsWith(".csv") ? pointsOf(d3.csvParse(t)) : parseLite(t, base); };
+export const getData = async (f, base) => { const t = await fetchText(f); delete fetched[f]; return t == null ? null : f === "cities.csv" ? citiesOf(t) : f === "mines.csv" || f === "dams.csv" ? pointsOf(minesRows(t)) : f.endsWith(".csv") ? pointsOf(d3.csvParse(t)) : parseLite(t, base); };
 // data/cities.csv, grouped (build/citiescsv.py, 2026-11-27): "# " comments, the header, "[CZ] Czechia" a country, "[US-CA]
 // California" a state (GB, US, DE, IN, CN: its rows' `region` empty), then its cities -- the counts short, 1.4M, 65k, 4.2k.
 // Read back to the rows as they were, `country` and `region` filled, the biggest first (the labels' order: labels.js).
-// data/mines.csv (build/mines.py): grouped by country as the cities, the best known first in each -- `rank` its place there
+// data/mines.csv (build/mines.py), data/dams.csv (build/dams.py): grouped by country as the cities, the best known first in each -- `rank` its place there
 export function minesRows(t) {
   const out = []; let cols = null, country = "", rank = 0;
   for (const line of t.split("\n")) {
@@ -97,7 +97,7 @@ export function citiesOf(t) {
   }).filter((s) => s.members.length);
   return d;
 }
-export const POINT_FILES = { cities: "cities.csv", monuments: "monuments.csv", nature: "natural_points.csv", airports: "airports.csv", events: "events.csv", mines: "mines.csv" };
+export const POINT_FILES = { cities: "cities.csv", monuments: "monuments.csv", nature: "natural_points.csv", airports: "airports.csv", events: "events.csv", mines: "mines.csv", dams: "dams.csv" };
 S.redrawing = false;
 export const redraw = () => { if (S.redrawing) return; S.redrawing = true;                // (a layer come: drawn once, not while the map is moved)
   requestAnimationFrame(() => { S.redrawing = false; if (!S.drag && !S.moving) draw(); }); };
@@ -106,7 +106,7 @@ export function showStats() {
   let t = `${Map0.countries.length} countries · ${Map0.regions.length} states · ${Map0.lakes.length} lakes · ${Map0.areas.length} areas · ` +
     `${(S.src.world.xy.length / 2).toLocaleString("en")} points` +
     (Map0.rivers.length ? ` · ${new Set(Map0.rivers.map((f) => f.properties.river)).size} rivers` : "") +
-    n("cities", "cities") + n("monuments", "monuments") + n("nature", "peaks, capes…") + n("airports", "airports") + n("mines", "mines") + n("events", "historical events");
+    n("cities", "cities") + n("monuments", "monuments") + n("nature", "peaks, capes…") + n("airports", "airports") + n("mines", "mines") + n("dams", "dams") + n("events", "historical events");
   if (B0.realms.length) t += ` · ${B0.ecoregions.length} ecoregions in ${B0.biomes.length} biomes, ${B0.realms.length} realms`;
   if (S.H0) t += ` · ${S.H0.periods.length} country-periods ${showYear(Math.min(...S.H0.periods.map((p) => yearOf(p.from))))}–2019 in ${S.H0.regions.length} regions`;
   $("stats").textContent = t;

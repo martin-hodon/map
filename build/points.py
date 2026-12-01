@@ -45,6 +45,33 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 RAW = os.path.join(ROOT, "raw")
 MIN_POP = 100_000
 ALSO_CITIES = {"Q4011", "Q4074",   # (2026-11-30: Wesel, Euskirchen)
+    "Q202158", "Q103717", "Q6157", "Q190583", "Q207891",   # (2026-12-01: Finland's Hämeenlinna, Rovaniemi, Seinäjoki, Mikkeli, Kokkola -- regional capitals of 48-69k)
+    "Q26518", "Q26040", "Q26152", "Q26521", "Q26498", "Q26515",   # (2026-12-01: Sweden's Södertälje, Borås, Växjö, Halmstad, Eskilstuna, Östersund -- 44-70k)
+    "Q26345", "Q200733",   # (2026-12-01: Sweden's Kalmar, Montenegro's Nikšić)
+    "Q93347",   # (2026-12-01: Bosnia's Mostar)
+    "Q13320", "Q33962",   # (2026-12-01: Liguria's Savona, Sanremo -- 55-61k)
+    "Q6231", "Q40832",   # (2026-12-01: Lombardy's Cremona, Vigevano -- 58-60k)
+    "Q50195", "Q52981",   # (2026-12-01: Emilia-Romagna's Imola, Faenza -- 59-70k)
+    "Q13370",   # (2026-12-01: Tuscany's Massa -- 66k)
+    "Q3437", "Q13142", "Q3476",   # (2026-12-01: Perugia, Umbria's capital; Fano; L'Aquila, Abruzzo's capital)
+    "Q13395", "Q241717", "Q243172", "Q159605",   # (2026-12-01: Lazio's Viterbo, Anzio, Pomezia, Tivoli -- 54-67k)
+    "Q3497",   # (2026-12-01: Campobasso, Molise's capital -- 47k)
+    "Q13437",   # (2026-12-01: Benevento -- 60k)
+    "Q19300", "Q19277",   # (2026-12-01: Apulia's Molfetta, Cerignola -- 57-60k)
+    "Q13616", "Q3543", "Q53643", "Q6681", "Q13619",   # (2026-12-01: Basilicata's Matera and Potenza, its capital; Calabria's Lamezia Terme, Crotone, Cosenza -- 60-67k)
+    "Q13630", "Q3040241", "Q13678", "node/67256910", "Q13680",   # (2026-12-01: Sardinia's Olbia; Sicily's Trapani, Agrigento, Vittoria -- no Wikidata item on its node --, Caltanissetta -- 55-65k)
+    "Q130994", "Q132404", "Q5489", "Q71724", "Q165090", "Q184159", "Q172593", "Q8848",   # (2026-12-01: France's Colmar, Bourges, Troyes, Lorient, Chambéry, Niort, Montauban, Valence -- 58-68k)
+    "Q24012545", "Q24014203",   # (2026-12-01: Spain's Lorca, Pontevedra -- 64k each)
+    "Q488869", "Q13148", "Q210093",   # (2026-12-01: Andalusia's Benalmádena, La Línea de la Concepción, Motril)
+    "Q494777", "Q47483", "Q15098", "Q11967", "Q12164", "Q31916306",   # (2026-12-01: Spain's Alcoy, Sagunto, Cuenca, Huesca, Ponferrada, Ferrol)
+    "Q159457",   # (2026-12-01: Portugal's Faro)
+    "Q485581", "Q117676",   # (2026-12-01: Portugal's Aveiro, Viseu)
+    "Q208403",   # (2026-12-01: Greece's Komotini)
+    "Q641",   # (2026-12-01: Venice -- OSM's node counts the old city on its islands, 43,879; Veneto's capital)
+    "Q208038", "Q192606", "Q190774", "Q201125", "Q206317", "Q201442", "Q211645", "Q208015",   # (2026-12-01: Serbia's Čačak, Leskovac, Smederevo, Zrenjanin, Kraljevo, Kruševac, Vranje, Valjevo -- 51-70k)
+    "Q181276", "Q187821", "Q178878", "Q60037", "Q167109",   # (2026-12-01: Hungary's county seats Szolnok, Tatabánya, Békéscsaba, Zalaegerszeg, Eger -- 49-66k)
+    "Q52845", "Q158004", "Q378821", "Q236083", "Q106268", "Q51432", "Q730929", "Q66013", "Q52892",   # (2026-12-01: Poland's Konin, Piotrków Trybunalski, Inowrocław, Suwałki, Stargard, Gniezno, Ostrowiec Świętokrzyski, Głogów, Leszno,
+    "Q393171", "Q145972", "Q215633", "Q61480", "Q234184", "Q157994", "Q658861", "Q208473", "Q751140",   #  Żory, Zamość, Łomża, Ełk, Chełm, Tomaszów Mazowiecki, Mielec, Przemyśl, Stalowa Wola -- 57-70k)
     "Q488987", "Q812715", "Q1983850", "Q115864157",   # (2026-11-30: Türkmenbaşy, Baýramaly, Tejen, Arkadag)
     "Q8066566", "Q609649", "Q486195", "Q422197",   # (2026-11-30: Zarafshon, Guliston, Khiva, Kattakurgan)
     "Q936510", "Q891949",   # (2026-11-30: Istaravshan; Nurafshon, Tashkent Region's capital)
@@ -62,8 +89,8 @@ ALSO_CITIES = {"Q4011", "Q4074",   # (2026-11-30: Wesel, Euskirchen)
                "Q4190", "Q4045", "Q33581", "Q2751", "Q155993", "Q483522", "Q178582", "Q82500", "Q29303", "Q6454", "Q157032", "Q9125", "Q7024", "Q133315", "Q183551", "Q179815", "Q209055", "Q776662", "Q204720", "Q549761", "Q180918", "Q5420", "Q3617", "Q4686", "Q205905", "Q27168", "Q190235", "Q27119", "Q27116", "Q102158", "Q194452", "Q230628", "Q235571", "Q1722", "Q542678", "Q225376", "Q737270", "Q2320876", "Q27176", "Q27274", "Q7672929", "Q276747", "Q1683958", "Q867586"}   # (2026-11-28: Mafraq, 60,000, Madaba, 65,000, As-Salt, 89,000 -- Jordan; Dubrovnik, 42,000; Rustaq, 56,000, Ibri, 98,000, Sur, 120,000 -- Oman; Seiyun, Yemen, 120,000; Al-Baha, 95,000, Rabigh, 92,000, Tabarjal, 49,000 -- Saudi Arabia) (2026-11-27: Erdenet, 87,000, Darkhan, 75,000 -- Mongolia; Karakol, Kyrgyzstan, 84,000; Narva, 53,000; Randers, Horsens, Kolding, Vejle, 59-63,000; Lancaster, 46,000; Varaždin, 36,000; Karlovac, 42,000; Slavonski Brod, 45,000; Paphos; Canterbury, 43,000; Durham, 42,000; Hereford, 59,000; Warwick, 31,000; Torquay, 65,000; Paignton, 50,000; Calais, 67,000; Prilep, 63,000; Lugano, 67,000; Limerick, 58,000; Waterford, 60,000; Sloviansk, 40,000 by OSM now, 106,000 before the war; Siena, 54,000; Kladno, 67,000; Villach, Wels, St. Pölten -- Lower Austria's capital --, 60,000 each) (2026-11-26: Fujairah, OSM's 94,000 -- an emirate's capital; Zamora, Ávila, Segovia, Mérida -- Spanish provincial and regional capitals of 50-60,000, by OSM node: Zamora's and Ávila's items there are their towns'; Passau, 54,000)   # (2026-11-09: Kalamata, Serres, Katerini, Xanthi, Rhodes, Chania, Trikala, Alexandroupolis -- Greek cities of 45-62,000 wanted on the map)   # (under the floor, wanted all the same, by Wikidata item -- or by OSM node, where the node names none: Zadar, Pula, Martin, Trnava, Trenčín, Poprad, Chalcis, Nizwa, Karlovy Vary, Jihlava, Pisa, Fulda)
 MONUMENT_NAMES = {"Q3491338": "Bohemian Switzerland National Park"}   # (the English name wanted, over Wikidata's label: České Švýcarsko)
 CITY_ALIAS = {"Q4702167": "Hofuf", "Q487689": "Jalal-Abad", "Q2773": "Braunschweig", "Q4062": "Hameln"}   # (2026-11-28) other names a city goes by, written after a slash in data/cities.csv ("Al Ahsa/Hofuf"): in its tooltip, matched by search and the games
-CITY_ITEM = {"node/240126519": "Q3994", "node/240047795": "Q3942", "node/246974873": "Q4178"}   # (2026-11-29) the Wikidata item a node should name: Kempten's and Aschaffenburg's name their inner towns' items, Wetzlar's none (its population then Wikidata's)
-CITY_NAMES = {"Q487070": "Dessau-Roßlau", "Q4062": "Hamelin", "Q986429": "Olmaliq", "Q8066566": "Zarafshon", "Q609649": "Guliston", "Q486195": "Khiva", "Q422197": "Kattakurgan", "Q891949": "Nurafshon", "Q740832": "Jezkazgan", "Q1816833": "Qonaev", "Q40811": "Sukhumi", "Q234783": "Shaki", "Q31026": "Yaren", "Q276747": "Mafraq", "Q867586": "As-Salt", "Q466216": "Taiz", "Q182640": "Taif", "Q27430": "Jubail", "Q626199": "Arar", "Q27359": "Majmaah", "Q27176": "Al-Baha", "Q2320876": "Seiyun", "Q542678": "Rustaq", "Q7672929": "Tabarjal", "Q135617761": "Kolar", "Q956371": "Mirzapur", "Q16121944": "Jebrat El Sheikh", "Q740687": "Guéckédou", "Q16251875": "Mardin", "Q107658630": "Zamora", "Q55695431": "Ávila", "Q83069": "Sakarya", "Q200133": "Chalcis", "Q466027": "Yanbu"}   # (the English name wanted, over OSM's and Wikidata's: Chalkida; OSM's `Yanbu`` with a stray backtick)
+CITY_ITEM = {"node/163298513": "Q12164", "node/11092959754": "Q488869", "node/240126519": "Q3994", "node/240047795": "Q3942", "node/246974873": "Q4178"}   # (2026-11-29) the Wikidata item a node should name: Kempten's and Aschaffenburg's name their inner towns' items, Wetzlar's none (its population then Wikidata's); 2026-12-01: Arroyo de la Miel-Benalmádena Costa's node is Benalmádena's, Ponferrada's its municipality's (63,186; the town item 38,961)
+CITY_NAMES = {"Q31925679": "Valladolid", "Q494777": "Alcoy", "Q47483": "Sagunto", "Q488869": "Benalmádena", "Q24014203": "Pontevedra", "Q13630": "Olbia", "Q161595": "Mysłowice", "Q61480": "Ełk", "Q487070": "Dessau-Roßlau", "Q4062": "Hamelin", "Q986429": "Olmaliq", "Q8066566": "Zarafshon", "Q609649": "Guliston", "Q486195": "Khiva", "Q422197": "Kattakurgan", "Q891949": "Nurafshon", "Q740832": "Jezkazgan", "Q1816833": "Qonaev", "Q40811": "Sukhumi", "Q234783": "Shaki", "Q31026": "Yaren", "Q276747": "Mafraq", "Q867586": "As-Salt", "Q466216": "Taiz", "Q182640": "Taif", "Q27430": "Jubail", "Q626199": "Arar", "Q27359": "Majmaah", "Q27176": "Al-Baha", "Q2320876": "Seiyun", "Q542678": "Rustaq", "Q7672929": "Tabarjal", "Q135617761": "Kolar", "Q956371": "Mirzapur", "Q16121944": "Jebrat El Sheikh", "Q740687": "Guéckédou", "Q16251875": "Mardin", "Q107658630": "Zamora", "Q55695431": "Ávila", "Q83069": "Sakarya", "Q200133": "Chalcis", "Q466027": "Yanbu"}   # (the English name wanted, over OSM's and Wikidata's: Chalkida; OSM's `Yanbu`` with a stray backtick)
 MIN_POP_BY = {"Europe": 70_000}   # ...or this many in these continents (by the city's state's continent, else its country's)
 MIN_VISITORS = 100_000
 POP_STEP = 5_000
@@ -101,6 +128,12 @@ METRO_NOT = {"Q26590", "Q738353", "Q328846"}
 # OSM places that are no towns, without a Wikidata item (hidden till 2026-11-26 by a filter's slip, view.js): a node named
 # CAPITAL RIFT on Bouvet Island, Chinese development zones, Indian villages with a district's count
 NOT_CITIES = {"node/10060610996", "node/246215983", "node/246987846",   # (2026-11-30: Uzbekistan's Pskent, Quva, Asaka)
+    "node/31264129", "node/33767375", "node/25963545", "node/30871749",   # (2026-12-01: Oslo's Sandvika and Asker, Helsinki's Espoo and Vantaa -- its suburbs)
+    "node/62517071",   # (2026-12-01: Busto Arsizio, among Milan's northern towns)
+    "node/68580454", "node/68580893", "node/68581163", "node/68581423",   # (2026-12-01: Naples's Casoria, Pozzuoli, Giugliano in Campania, Torre del Greco)
+    "node/26692357",   # (2026-12-01: Boulogne-sur-Mer)
+    "node/10837737854",   # (2026-12-01: Albania's Korçë)
+    "node/158223559",   # (2026-12-01: Columbia, Maryland -- a planned community between Baltimore and Washington)
     "node/240054393", "node/1583777951", "node/1918903451",   # (2026-11-30: Marl, Dorsten, Velbert)
     "node/258398514", "node/21452708", "node/1587464574", "node/60573962", "node/228821181",   # (2026-11-30: the Ruhr's Witten, Lünen, Gladbeck, Castrop-Rauxel, and Viersen -- towns among bigger ones)
     "node/244080654", "node/4793209056", "node/3424558254",   # (2026-11-29: Sichuan's Huili, Jintang, Pengzhou)
@@ -143,8 +176,8 @@ GREATER_KM = 150
 # counts off its, and the rest within 50 km go -- Kawaguchi, Funabashi, Hachiōji, Fujisawa; Tsukuba, Hiratsuka stay)
 # Madrid's urban figure, 6.2 million, is its whole urban area: the places within 35 km go, all of them -- Móstoles,
 # Alcalá de Henares, Leganés, Getafe; Guadalajara stays)
-# Barcelona's, 4.8 million, likewise: within 30 km all go -- L'Hospitalet, Badalona, Sabadell, Terrassa, Mataró;
-# Vilanova i la Geltrú and Manresa stay)
+# Barcelona's, 4.8 million, likewise: within 30 km all go but Terrassa, Sabadell and Mataró, their counts off it
+# (2026-12-01) -- L'Hospitalet, Badalona, Cornellà; Vilanova i la Geltrú and Manresa stay)
 # Seoul's metro figure, 26 million, is the Capital Area's: within 50 km all go but Incheon and Suwon, the two state
 # capitals, their counts off it -- Goyang, Seongnam, Bucheon, Yongin; Pyeongtaek and Icheon stay. Jakarta's, 42
 # million, is Jabodetabek's: within 65 km all go -- Bekasi, Tangerang, Depok, Bogor and Bogor Regency's districts;
@@ -166,7 +199,7 @@ GREATER_KM = 150
 # urban: Henderson, North Las Vegas, Paradise), Denver (2.7, urban: Aurora, Lakewood; Boulder stays), Seattle (3.5,
 # the Seattle-Tacoma urban area: Bellevue, Kent, Renton; Tacoma and Everett stay, their counts off it), Vancouver
 # (2.6, Metro Vancouver: Surrey, Burnaby, Richmond, Langley; Abbotsford stays).)
-GREATER_ROUND = {"Q1490": (50, {"Q164234", "Q209779", "Q134635", "Q38283", "Q170616"}), "Q2807": (35, set()), "Q1492": (30, set()),
+GREATER_ROUND = {"Q1490": (50, {"Q164234", "Q209779", "Q134635", "Q38283", "Q170616"}), "Q2807": (35, set()), "Q1492": (30, {"Q13939", "Q12258", "Q11492"}),
                  "Q8684": (50, {"Q20934", "Q20714"}), "Q3630": (65, set()), "Q1861": (30, set()),
                  "Q16556": (55, set()), "Q16557": (55, {"Q16558"}),
                  "Q81033": (35, set()), "Q36947": (40, set()), "Q48344": (43, set()), "Q2933": (25, set()),
@@ -224,12 +257,23 @@ CITY_PLACE = {"Q199440": ("MX", "MX-BCN"), "Q923525": ("CO", "CO-NSA"), "Q14773"
 # 60,505, Tarragona 69,000), Wikidata's the municipality's (87,000; 144,000) -- of the same year. Here the larger.
 MUNICIPAL_BY_WIKIDATA = {"ES"}
 COUNTY_MAX = 500_000
-STATE_CAPITAL = {"Q491879", "Q644008",   # (2026-11-30: Termez, Surxondaryo's; Karshi, Qashqadaryo's -- OSM tags neither)
+STATE_CAPITAL = {"Q31925679", "Q5836", "Q24008392",   # (2026-11-30: Valladolid, Castile and León's seat; Toledo, Castilla-La Mancha's; Vitoria-Gasteiz, the Basque Country's -- OSM tags none)
+                 "Q491879", "Q644008",   # (2026-11-30: Termez, Surxondaryo's; Karshi, Qashqadaryo's -- OSM tags neither)
+                 "Q79880", "Q102397", "Q130212", "Q45779", "Q134494", "Q81581", "Q171223", "Q171357", "Q42007", "Q146317", "Q184998",   # (2026-12-01: Hungary's county seats -- OSM tags them capital=6, its counties' level: Debrecen, Miskolc, Székesfehérvár, Pécs, Győr, Szeged, Nyíregyháza, Kecskemét, Szombathely, Veszprém, Kaposvár,
+                 "Q181276", "Q187821", "Q178878", "Q60037", "Q167109",   #  Szolnok, Tatabánya, Békéscsaba, Zalaegerszeg, Eger; Salgótarján and Szekszárd, ~30k, are not on the map)
+                 "Q598", "Q102317", "Q82765", "Q92212", "Q104731",   # (2026-12-01: Poland's voivodeship seats OSM tags none of: Rzeszów, Kielce, Olsztyn, Opole, Gorzów -- Lubusz's voivode's)
                  "Q477232", "Q486545", "Q61944", "Q491123", "Q198989", "Q848638", "Q491102", "Q740832", "Q1816833"}   # (2026-11-30: Kazakhstan's Aktobe, Taraz, Semey (Abai), Kyzylorda, Aktau (Mangystau), Turkistan, Taldykorgan (Jetisu), Jezkazgan (Ulytau), Qonaev (Almaty Region))
 # countries whose states' capitals are not marked, the map showing one or two of them (2026-11-30; before, by city):
 # Denmark (Aalborg only), Kyrgyzstan (Karakol only, the others too small), Armenia (Gyumri only), Georgia (Batumi only)
 NO_STATE_CAPITALS = {"DK", "KG", "AM", "GE"}
-CITY_POPULATION = {"Q891949": 60_000, "Q487070": 74_000, "Q211037": 65_000, "Q189692": 67_000, "Q52101": 49_000, "Q988": 74_000, "Q6903267": 78_000, "Q9799": 87_000, "Q3322237": 103_000, "Q239": 1_250_000, "Q2088506": 104_083, "Q205905": 87_246, "Q662291": 118_632, "Q1722": 41_562, "Q225376": 98_000, "Q737270": 120_000, "Q2320876": 120_137, "Q27274": 92_072, "Q867586": 88_900}   # (2026-11-28: As-Salt -- OSM has none --; Wikidata's over OSM's older or smaller figures: Dubrovnik 2021, Ibri 2006, Sur 2017, Seiyun 2005, Rabigh -- its governorate -- 2010) (2026-11-27: Rundu, Namibia -- its 2023 census, Wikidata; OSM has 2011's 63,431; Lancaster with Morecambe, 52,660 + 34,586, both 2021 by Wikidata; Nkayi, Congo -- its 2023 count, Wikidata; OSM has 2007's 71,620) (the population wanted, over OSM's, Wikidata's and Wikipedia's: Brussels -- OSM's node is the City of Brussels, a municipality of 200,000; its article gives the Region's 1.25 million and no urban figure)
+# cities OSM tags a state's capital that are none of the map's states (2026-12-01: Mostar, capital=4 as
+# Herzegovina-Neretva canton's seat -- the map's Bosnian states are its entities, the Federation's seat Sarajevo;
+# Besançon, Wikidata's second capital of Bourgogne-Franche-Comté for its regional council -- the prefecture is Dijon;
+# a state's government counts, not where its assembly sits: Toruń and Zielona Góra -- Kuyavia-Pomerania's and Lubusz's
+# assemblies, their voivodes in Bydgoszcz and Gorzów --, Nagpur and Belagavi -- Maharashtra's and Karnataka's winter
+# sessions, their capitals Mumbai and Bengaluru)
+NOT_STATE_CAPITAL = {"Q93347", "Q37776", "Q47554", "Q104720", "Q1513", "Q270176"}
+CITY_POPULATION = {"Q641": 249_881, "Q3437": 162_529, "Q891949": 60_000, "Q487070": 74_000, "Q211037": 65_000, "Q189692": 67_000, "Q52101": 49_000, "Q988": 74_000, "Q6903267": 78_000, "Q9799": 87_000, "Q3322237": 103_000, "Q239": 1_250_000, "Q2088506": 104_083, "Q205905": 87_246, "Q662291": 118_632, "Q1722": 41_562, "Q225376": 98_000, "Q737270": 120_000, "Q2320876": 120_137, "Q27274": 92_072, "Q867586": 88_900}   # (2026-11-28: As-Salt -- OSM has none --; Wikidata's over OSM's older or smaller figures: Dubrovnik 2021, Ibri 2006, Sur 2017, Seiyun 2005, Rabigh -- its governorate -- 2010) (2026-11-27: Rundu, Namibia -- its 2023 census, Wikidata; OSM has 2011's 63,431; Lancaster with Morecambe, 52,660 + 34,586, both 2021 by Wikidata; Nkayi, Congo -- its 2023 count, Wikidata; OSM has 2007's 71,620) (the population wanted, over OSM's, Wikidata's and Wikipedia's: Brussels -- OSM's node is the City of Brussels, a municipality of 200,000; its article gives the Region's 1.25 million and no urban figure)   (2026-12-01: Venice, its comune with Mestre by Wikidata -- OSM's node has the islands' 43,879; Perugia's comune -- OSM's 68,946)
 ALSO_MONUMENTS = {"Q857763": ("Caminito del Rey", "landform", -4.773, 36.916, 25, "relation/4678863")}   # (wanted all the same, though of no kind KINDS knows and with no count, by Wikidata item: its name, kind, lon, lat, Wikipedias, OSM -- a walkway in a gorge)
 MIN_HERITAGE_WIKIPEDIAS = 10   # a World Heritage Site's item is kept when this many Wikipedias write about it (not each part)
 CATALOGUE = re.compile(r"[A-Z]{1,4} ?\d+[A-Za-z]?")     # a name that is only a number in a list: the Valley of the
@@ -410,6 +454,22 @@ def wp_urban(qids):
         m = re.search(r"\|\s*population_urban\s*=([^\n]*)", text)
         return infobox_number(m.group(1)) if m else None
     return wp_infobox(qids, "wp_urban2.json", read, "urban populations")   # (2026-11-22: refetched; wp_urban.json had Paris and Lyon without one)
+
+
+def region_capitals():
+    """{ISO 3166-2 code: [items]} -- each region's capital now by Wikidata (P36 without an end, not deprecated, of a
+    region not dissolved): a city of the list that is its own region's is marked its state's capital, whatever OSM
+    tags it (2026-12-01: Hungary's county seats carry capital=6, Poland's Rzeszów none, Turkey's 55 provinces' seats
+    nothing that read as a state's). Cached in raw/wd_region_capitals.json."""
+    path = os.path.join(RAW, "wd_region_capitals.json")
+    if not os.path.exists(path):
+        have = collections.defaultdict(list)
+        for b in sparql("""SELECT ?code ?cap WHERE { ?r wdt:P300 ?code; p:P36 ?st. ?st ps:P36 ?cap.
+                                   FILTER NOT EXISTS { ?st pq:P582 ?end } FILTER NOT EXISTS { ?r wdt:P576 ?gone }
+                                   FILTER NOT EXISTS { ?st wikibase:rank wikibase:DeprecatedRank } }"""):
+            have[b["code"]["value"]].append(b["cap"]["value"].rsplit("/", 1)[-1])
+        json.dump(have, open(path, "w"))
+    return json.load(open(path))
 
 
 def national_capitals(rows, where):
@@ -894,7 +954,8 @@ def cities(where):
     en = wdnames.english([r["wikidata"] for r in rows])
     for r, c, g in zip(rows, cc, rc):
         t = r.pop("_tags")
-        local = wdnames.local_name(t, c)
+        # (a node named for another item and renamed: its own name is its settlement's -- Arroyo de la Miel, not Benalmádena)
+        local = None if r["osm"] in CITY_ITEM and r["wikidata"] in CITY_NAMES else wdnames.local_name(t, c)
         r["name"] = CITY_NAMES.get(r["wikidata"]) or t.get("name:en") or en.get(r["wikidata"]) or local or t.get("name")
         r["name_local"] = local if local and local != r["name"] else None
         r["country"], r["region"] = CITY_PLACE.get(r["wikidata"], (c, g))
@@ -913,10 +974,11 @@ def cities(where):
     n = len(rows)
     rows = [r for r in rows if not (r["country"] == "CN" and (r.get("name_local") or "").endswith("县") and r["population"] <= COUNTY_MAX)]
     print(f"  {n - len(rows)} Chinese county seats (县) left out; kept, over {COUNTY_MAX:,}:", ", ".join(f"{r['name']} {r['name_local']} {r['population']:,}" for r in big) or "none")
+    seats = region_capitals()
     for r in rows:
-        if not r["capital"] and r["wikidata"] in STATE_CAPITAL:
+        if not r["capital"] and (r["wikidata"] in STATE_CAPITAL or r["wikidata"] in seats.get(r.get("region") or "", ())):
             r["capital"] = "state"
-        if r["capital"] == "state" and (r["country"] not in stated or r["country"] in NO_STATE_CAPITALS):
+        if r["capital"] == "state" and (r["country"] not in stated or r["country"] in NO_STATE_CAPITALS or r["wikidata"] in NOT_STATE_CAPITAL):
             r["capital"] = ""
     citiescsv.write([wdnames.drop_unread({**r, "name": "/".join([r["name"]] + ([CITY_ALIAS[r["wikidata"]]] if r["wikidata"] in CITY_ALIAS else []))}) for r in rows], path, coord=lambda v: round(v, COORD_DECIMALS) + 0.0)   # (grouped by country, and state: citiescsv.py)
     # (where each figure came from -- osm, wikidata, wikipedia-urban, wikipedia-metro, city-proper, set -- and the

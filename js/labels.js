@@ -250,6 +250,7 @@ export const TIERS = {
   nature:    { by: (p) => -(p.rank ?? 9), tiers: [[-2, 4], [-4, 6], [-6, 10], [-Infinity, 16]] },
   airports:  { by: (p) => -(p.level ?? 3), tiers: [[-1, 4], [-2, 7], [-Infinity, 11]] },
   mines:     { by: (p) => -(p.rank ?? 99), tiers: [[-2, 4], [-6, 7], [-20, 10], [-Infinity, 13]] },   // (a country's best known first)
+  dams:      { by: (p) => -(p.rank ?? 99), tiers: [[-1, 4], [-4, 7], [-15, 10], [-Infinity, 13]] },   // (as the mines: a country's best known first)
   events:    { by: (p, i) => -histOn().events.get(i), tiers: [[-15, 4], [-60, 6], [-250, 10], [-Infinity, 18]] },   // (not of the day: NaN, none)
 };
 export function shownFrom(layer, i) {

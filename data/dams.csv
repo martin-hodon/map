@@ -1,0 +1,3045 @@
+# data/dams.csv -- the world's dams: Wikidata's written about in 4 Wikipedias or more, or 100 m tall or more (build/dams.py)
+# [XX] Name: a country, its dams under it, the best known first; height: metres; river: what it dams; reservoir: the lake it makes; opened: the year
+name,lon,lat,height,river,reservoir,opened,wikidata
+[AF] Afghanistan
+Kajaki Dam,65.118,32.323,,Helmand River,,1953,Q1721841
+Salma Dam,63.825,34.331,,,,2016,Q7405357
+Naghlu Dam,69.717,34.641,,Kabul River,,1960,Q4755783
+Darunta Dam,70.363,34.485,,Kabul River,,,Q5225803
+Dahla Dam,65.892,31.856,,Arghandab River,,,Q5208867
+Band E Sardeh Dam,68.634,33.294,,,,,Q4854216
+Band-e Qarghah,69.034,34.553,,Qargha Reservoir,,,Q21748665
+Grishk Dam,64.204,31.188,,,,,Q5609647
+Kamal Khan Dam,61.917,30.35,,,,,Q33106226
+Shah wa Arus Dam,69.019,34.688,,,,,Q7461387
+Chak E Wardak Dam,68.578,34.107,,,,,Q5068203
+Sarobi Dam,69.776,34.586,,Kabul River,,,Q21825719
+Shahtoot Dam,68.834,34.432,,,,,Q7462316
+[AL] Albania
+Fierza Hydroelectric Power Station,20.042,42.25,,Drin,Fierza Reservoir,1971,Q696290
+Koman Hydroelectric Power Station,19.822,42.103,,,Lake Koman,1979,Q1127602
+Vau i Dejës Hydroelectric Power Station,19.636,42.014,,,Lake Vau i Dejës,1967,Q1143176
+Moglicë Hydro Power Plant,20.44,40.69,,,,2015,Q24911224
+Banjë Hydro Power Plant,20.068,40.964,,,,2016,Q4958017
+[DZ] Algeria
+Djorf Torba Dam,-2.771,31.512,,,,,Q5285370
+Koudiat Acerdoune Dam,3.592,36.488,121,,,,Q3199240
+Keddara Dam,3.416,36.651,106,,,,Q6382555
+Tichy-Haf Dam,4.69,36.42,90,,,,Q3528156
+Ain Zada Dam,5.149,36.174,,,,1986,Q4697367
+Beni Haroun Dam,6.275,36.567,118,,,,Q612775
+Gargar Dam,0.988,35.931,,,,,Q23837409
+Ghrib Dam,2.561,36.163,,,,,Q20743135
+Erraguene Dam,5.577,36.582,83,,,,Q12215567
+Tabellout Dam,5.84,36.614,115,,,,Q98380389
+[AO] Angola
+Capanda Dam,15.467,-9.795,110,Cuanza River,,2004,Q2885177
+Gove Dam,15.868,-13.451,,,,1975,Q17018454
+Laúca Dam,15.126,-9.743,,Cuanza River,,2017,Q24893039
+Calueque Dam,14.544,-17.273,,,,,Q493780
+Caculo Cabaça Hydroelectric Power Station,14.986,-9.685,,Cuanza River,,,Q97356365
+[AR] Argentina
+Yacyretá Dam,-56.736,-27.483,,Paraná River,,1983,Q1432818
+Salto Grande Dam,-57.939,-31.275,,,Salto Grande reservoir,1974,Q2116393
+El Chocón Dam,-68.757,-39.266,,Limay River,,,Q1287364
+Florentino Ameghino Dam,-66.484,-43.7,,Embalse Florentino Ameghino,Embalse Florentino Ameghino,,Q3214885
+Los Molinos Dam,-64.503,-31.818,,,,,Q2884122
+Quebrada de Ullum Dam,-68.667,-31.467,,San Juan River,,,Q3091391
+Arroyito Dam,-68.58,-39.116,,Limay River,Arroyito Reservoir,,Q1806518
+La Viña Dam,-65.035,-31.871,,Río de Los Sauces,,,Q8560244
+Los Reyunos Dam,-68.642,-34.602,,Diamante River,,,Q9068117
+Piedra del Águila Dam,-69.992,-40.192,,,,,Q1477845
+Agua del Toro Dam,-69.036,-34.584,,Diamante River,,1982,Q16492587
+Alicurá Dam,-70.75,-40.583,,,Alicura Reservoir,1979,Q1786179
+Los Caracoles Dam,-68.985,-31.519,,San Juan River,,,Q2884973
+El Carrizal Dam,-68.722,-33.299,,Tunuyán River,,,Q3444152
+Pichi Picún Leufú Dam,-69.991,-40.012,,Limay River,,,Q1806556
+Punta Negra Dam,-68.818,-31.519,,San Juan River,,2008,Q536482
+Garabí Dam,-55.716,-28.227,,,,,Q3435750
+Potrerillos,-69.126,-32.995,,Rio Mendoza,,1998,Q15268215
+Cuesta del Viento Dam,-69.067,-30.183,,,,,Q2885104
+Dique El Cadillal,-65.194,-26.616,,Dulce River,,,Q16557195
+El Cajón Dam,-64.55,-30.853,,,,,Q3374725
+Futaleufú Dam,-71.651,-43.109,,Futaleufú River,Amutui Quimey Reservoir,,Q3214711
+Ingeniero Ballester Dam,-68.173,-38.726,,,,,Q4563115
+Los Quiroga Dam,-64.308,-27.692,,Dulce River,,,Q3443730
+Urugua-í Dam,-54.569,-25.877,,Urugua-í River,,1985,Q6105904
+Casa de Piedra Dam,-67.191,-38.213,,Colorado River,Casa de Piedra Reservoir,,Q3214791
+Condor Cliff Dam,-70.775,-50.212,,,,2017,Q3798469
+[AM] Armenia
+Meghri Dam,46.246,38.903,40,Aras River,,2017,Q2081671
+[AU] Australia
+Gordon Dam,145.976,-42.73,140,Gordon River,Lake Gordon,1964,Q3287395
+Warragamba Dam,150.583,-33.883,,,Lake Burragorang,,Q1210927
+Cordeaux Dam,150.743,-34.34,58,,Lake Cordeaux,1926,Q21942116
+Woronora Dam,150.934,-34.111,,,Lake Woronora,,Q1381576
+Avon Dam,150.641,-34.351,,,Lake Avon,,Q21957612
+Blowering Dam,148.248,-35.401,,,,1962,Q885491
+Fairbairn Dam,148.069,-23.655,,,,1972,Q1800993
+Trevallyn Dam,147.086,-41.448,,,,1955,Q1801095
+Burrendong Dam,149.107,-32.668,,,Lake Burrendong,,Q5000426
+Cataract Dam,150.803,-34.266,,Cataract River,Lake Cataract,,Q5051460
+Chichester Dam,151.684,-32.232,,,Chichester Storage Reservoir,,Q1800891
+Glennies Creek Dam,151.251,-32.348,,,,,Q3215180
+Nepean Dam,150.618,-34.332,,,Lake Nepean,,Q21946654
+Ross River Dam,146.736,-19.411,,Ross River,Lake Ross,1971,Q4116458
+Wivenhoe Dam,152.608,-27.394,,,,1984,Q1801107
+Aroona Dam,138.358,-30.585,,,,1957,Q21945512
+Bendora Dam,148.828,-35.447,,,,1961,Q4887156
+Borumba Dam,152.579,-26.512,,,,,Q4946811
+Burdekin Dam,147.138,-20.643,,,Lake Dalrymple,1987,Q1562472
+Carcoar Dam,149.179,-33.617,,,,,Q1035621
+Churchman Brook Dam,116.078,-32.15,,,,,Q5118250
+Clarendon Weir,138.635,-35.112,,,,,Q5126893
+Connolly Dam,151.998,-28.356,,,,,Q7349850
+Cooloolabin Dam,152.88,-26.55,,,,,Q5167526
+Copeton Dam,150.927,-29.906,,,,,Q5168547
+Cressbrook Dam,152.206,-27.263,,,,1983,Q5184489
+Dartmouth Dam,147.524,-36.558,,,Lake Dartmouth,1971,Q1166802
+Darwin River Dam,130.972,-12.83,,,,1972,Q21944626
+Eungella Dam,148.389,-21.141,,,,,Q5409721
+Goulburn Weir,145.17,-36.717,,,Goulburn Reservoir,,Q5588259
+Logue Brook Dam,115.963,-33.002,,,,1963,Q6667897
+Manly Dam,151.256,-33.781,,,,,Q21946714
+McCauley Weir,152.08,-26.754,,Cooyar Creek,,,Q6800252
+Mundaring Weir,116.165,-31.957,,Helena River,Lake C Y O'Connor,1903,Q1800878
+North Dandalup Dam,116.016,-32.518,,,,1994,Q21950535
+Rifle Creek Dam,139.59,-20.957,,,,,Q1639302
+Scrivener Dam,149.072,-35.3,,,Lake Burley Griffin,,Q2884986
+South Dandalup Dam,116.039,-32.647,,,,,Q7567014
+Southedge Dam,145.307,-16.787,,,,,Q1370082
+Splityard Creek Dam,152.637,-27.371,,,,1980,Q7349566
+Storm King Dam,151.994,-28.713,,,,,Q21954543
+Thomson River Dam,146.399,-37.843,,,,1983,Q1255688
+Tinaroo Falls Dam,145.546,-17.164,,,Lake Tinaroo,1958,Q21960070
+Victoria Dam,116.067,-32.042,,,,1991,Q7926679
+Wappa Dam,152.922,-26.57,,,,1963,Q7349465
+Wyangala Dam,148.983,-33.95,,,,,Q2885332
+Ben Chifley Dam,149.637,-33.556,,,,,Q4885422
+Berembed Weir,146.837,-34.879,,,,,Q21917898
+Canning Dam,116.128,-32.153,,,,,Q1033406
+Chaffey Dam,151.13,-31.36,,,,,Q5066796
+Clarrie Hall Dam,153.305,-28.438,,,,1982,Q5127753
+Cochrane Dam,149.451,-36.565,,,,,Q4976218
+Coolmunda Dam,151.221,-28.431,,,,,Q5167520
+Cotter Dam,148.939,-35.32,,,,1912,Q15211794
+Crotty Dam,145.617,-42.16,,,Lake Burbury,1991,Q5189008
+Darwin Dam,145.618,-42.218,,,Lake Burbury,,Q5225961
+Edgar Dam,146.347,-43.029,,,Lake Pedder,,Q5337202
+Ewen Maddock Dam,153.006,-26.781,,,,1973,Q5418990
+Glenbawn Dam,150.984,-32.098,,,,,Q1691007
+Glenlyon Dam,151.465,-28.97,,,,1976,Q5568600
+Gogeldrie Weir,146.251,-34.615,,Murrumbidgee River,,1959,Q21942072
+Googong Dam,149.251,-35.415,,,,,Q14934812
+Gordonbrook Dam,151.736,-26.435,,,Gordonbrook Reservoir,1941,Q5586044
+Guthega Dam,148.369,-36.381,,,,1955,Q14934817
+Hume Dam,147.032,-36.108,,,Lake Hume,,Q21946958
+Jindabyne Dam,148.635,-36.432,,,Lake Jindabyne,,Q21946756
+Koombooloomba Dam,145.605,-17.835,,,,,Q6430655
+Little Nerang Dam,153.285,-28.144,,,,,Q6651127
+Meander Dam,146.62,-41.692,,,,,Q18165672
+Oberon Dam,149.867,-33.717,,,,,Q14934964
+Paluma Dam,146.148,-18.954,,,,,Q7128824
+Pine Tier Dam,146.487,-42.1,,,,,Q7195371
+Serpentine Dam,116.099,-32.404,,,,,Q7455118
+Serpentine Pipehead Dam,116.059,-32.374,,,,,Q7455125
+Sorell Causeway,147.544,-42.798,,,,1872,Q2303244
+Talbingo Dam,148.301,-35.615,,,,,Q2389930
+Tallebudgera Creek Dam,153.36,-28.178,,,,,Q7349766
+Tallowa Dam,150.313,-34.773,,,,,Q18387787
+Tantangara Dam,148.668,-35.798,,,Tantangara Reservoir,,Q1496015
+Theresa Creek Dam,147.556,-22.976,,,,,Q7349590
+Tooma Dam,148.268,-36.048,,,Tooma Reservoir,,Q2442988
+Toonumbar Dam,152.791,-28.621,,,,,Q7358803
+Winburndale Dam,149.777,-33.39,,,,,Q8023692
+Wingecarribee Dam,150.48,-34.544,,,,,Q18395121
+Yanco Weir,146.417,-34.703,,Murrumbidgee River,,,Q21950314
+[AT] Austria
+Kölnbrein Dam,13.34,47.079,,,Kölnbrein Reservoir,1977,Q378432
+Nußdorf weir and lock,16.369,48.259,,Donaukanal,,1894,Q2005525
+Zillergründl Dam,12.062,47.121,,Ziller,Zillergründl reservoir,1988,Q8071913
+Kreuzbergmaut Hydroelectric Power Station,13.21,47.441,,Salzach,,1995,Q26834581
+Hadnmauer,13.246,46.617,,,,,Q27499955
+Staudamm Schlegeisspeicher,11.707,47.038,,,,,Q21877806
+[AZ] Azerbaijan
+Mingechevir Hydro Power Plant,47.028,40.79,,Kura River,Mingachevir reservoir,1954,Q2505221
+Aras Dam,45.402,39.091,,Aras River,Aras Reservoir,,Q3380358
+Giz Galasi Dam,47.033,39.179,,Aras River,Giz Galasi Reservoir,2024,Q20110407
+Khudafarin Dam,46.935,39.16,64,Aras River,Khudafarin Reservoir,2008,Q6401941
+[BH] Bahrain
+King Fahd Causeway,50.336,26.183,,Persian Gulf,,1986,Q827735
+[BD] Bangladesh
+Kaptai Dam,92.225,22.495,,,Kaptai Lake,1962,Q1734089
+[BE] Belgium
+Gileppe Dam,5.974,50.588,52,,Lake Gileppe,1867,Q1369505
+Nisramont Dam,5.669,50.144,,,Lake Nisramont,,Q2885248
+[BO] Bolivia
+Misicuni Dam,-66.33,-17.097,,Misicuni River,,1997,Q6875655
+Inkachaka Dam,-68.047,-16.407,,,,,Q1195935
+[BA] Bosnia and Herzegovina
+Rama Hydroelectric Power Station,17.669,43.748,,,Rama Lake,1964,Q3438079
+Trebinje 1 Hydroelectric Power Station,18.497,42.734,,,Bilećko Lake,,Q7837375
+Salakovac Hydroelectric Power Station,17.837,43.448,,Neretva,,1977,Q11999146
+Zvornik Hydroelectric Power Station,19.107,44.368,45,,Zvornik Lake,1955,Q12011284
+Bajina Bašta Hydroelectric Power Plant,19.41,43.964,,,Perućac lake,1966,Q30974191
+Jablanica Dam,17.733,43.692,,,Jablaničko Lake,1955,Q6110227
+[BW] Botswana
+Gaborone Dam,25.926,-24.7,,,,,Q5515478
+Shashe Dam,27.428,-21.367,,,,,Q7490545
+Dikgatlhong Dam,27.981,-21.549,,,,,Q5276524
+Mogobane Dam,25.701,-24.973,,,,,Q6890659
+Thune Dam,28.702,-22.181,,,,,Q7799188
+Ntimbale Dam,27.449,-20.868,,,,,Q7067629
+Bokaa Dam,26.02,-24.438,,,,,Q4938709
+Nnywane Dam,25.69,-25.115,,,,,Q15262427
+[BR] Brazil
+Itaipu Hydroelectric Power Plant,-54.59,-25.408,,Paraná River,Itaipu Reservoir,1982,Q244169
+Belo Monte Hydroelectric Power Plant,-51.776,-3.128,,Xingu River,,2011,Q816119
+Tucuruí Hydroelectric Power Plant,-49.649,-3.832,,,,1976,Q1475210
+Ilha Solteira Hydroelectric Power Plant,-51.35,-20.383,76,Paraná River,,1973,Q574608
+Jupiá Hydroelectric Power Plant,-51.629,-20.779,,Paraná River,Represa de Jupiá,,Q1713762
+Santo Antônio Hydroelectric Power Plant,-63.951,-8.802,,Madeira River,,2008,Q1510066
+Balbina Hydroelectric Power Plant,-59.474,-1.917,,Uatumã River,,1981,Q804681
+Jirau Hydroelectric Power Plant,-64.648,-9.266,,Madeira River,,2016,Q1327802
+Sobradinho Hydroelectric Power Plant,-40.825,-9.425,,São Francisco River,Sobradinho Reservoir,1982,Q45628
+Billings Reservoir,-46.584,-23.787,,,,,Q3070845
+Furnas Hydroelectric Power Plant,-46.318,-20.67,,Grande River,Furnas Reservoir,1963,Q1475039
+Três Irmãos Hydroelectric Power Plant,-51.3,-20.669,,Tietê River,,1991,Q1784127
+Xingó Hydroelectric Power Plant,-37.791,-9.621,,São Francisco River,,1987,Q501132
+Engenheiro Sérgio Motta Hydroelectric Power Plant,-52.958,-22.475,,Paraná River,,,Q1784942
+Itumbiara Hydroelectric Power Plant,-49.098,-18.408,,Paranaíba River,,1974,Q1467568
+Barra Grande Hydroelectric Power Plant,-51.19,-27.777,,Pelotas River,,,Q808770
+Capivara Hydroelectric Power Plant,-51.358,-22.66,,Paranapanema River,,1970,Q3435263
+Itá Hydroelectric Power Plant,-52.383,-27.277,,Uruguay River,,,Q1142762
+Luiz Gonzaga Hydroelectric Power Plant,-38.31,-9.143,,,,1988,Q624950
+Luís Carlos Barreto de Carvalho Hydroelectric Power Plant,-47.279,-20.153,,Grande River,,1963,Q10388374
+Serra da Mesa Hydroelectric Power Plant,-48.306,-13.829,,Tocantins River,,,Q1460686
+Governador Jayme Canet Júnior Hydroelectric Power Plant,-50.694,-24.042,,,,2008,Q1849042
+Irapé Hydroelectric Power Plant,-42.575,-16.738,,,,2002,Q1360706
+Jaguara Hydroelectric Power Plant,-47.434,-20.024,,Grande River,,,Q10388418
+José Richa Hydroelectric foda,-53.497,-25.543,,,,1995,Q1630139
+Machadinho Hydroelectric Power Plant,-51.785,-27.525,,,,,Q1142943
+Marimbondo Hydroelectric Power Plant,-49.198,-20.303,,Grande River,,1971,Q10388425
+Ney Braga Hydroelectric Plant,-52.112,-25.79,,,,1987,Q3434883
+Orós Dam,-38.925,-6.239,,Jaguaribe River,Orós Reservoir,1961,Q1359861
+Salto Santiago Hydroelectric Power Plant,-52.613,-25.618,,,,1980,Q3366859
+São Simão Hydroelectric Power Plant,-50.5,-19.019,,,,,Q2378013
+Três Marias Dam,-45.261,-18.213,,São Francisco River,Três Marias Reservoir,,Q1457581
+Água Vermelha Dam,-50.343,-19.858,,Grande River,Água Vermelha Reservoir,1974,Q249680
+Boa Esperança Hydroelectric Power Plant,-43.566,-6.749,,,,1970,Q887463
+Campos Novos Dam,-51.326,-27.604,,,,,Q1031570
+Cedro's Dam,-39.064,-4.978,,,,1906,Q2223981
+Itupararanga Dam,-47.397,-23.612,,,,1911,Q6095151
+Jurumirim Hydroelectric Power Plant,-49.23,-23.21,,Paranapanema River,,1956,Q10359521
+Mascarenhas de Morais Hydroelectric Power Plant,-47.064,-20.286,,Grande River,,,Q15265828
+Nova Avanhandava Hydroelectric Power Plant,-50.201,-21.118,,Tietê River,,1982,Q4130811
+Salto Osório Hydroelectric Power Plant,-53.009,-25.535,,,,,Q3366872
+Teles Pires Hydroelectric Power Plant,-56.776,-9.35,,Teles Pires River,,2011,Q7696787
+Aimorés Hydroelectric Power Plant,-41.024,-19.499,,,,2006,Q10388396
+Açude Araras,-40.45,-4.21,,,,1958,Q9641516
+Açude Brumado,-41.828,-13.535,,,,,Q9641535
+Emborcação Hydroelectric Power Plant,-47.987,-18.451,,,,1983,Q1335053
+Henry Borden Hydroelectric Power Plant,-46.454,-23.87,,,,1926,Q20059654
+Samuel Hydroelectric Power Plant,-63.455,-8.752,,,,1982,Q10388441
+Volta Grande Hydroelectric Power Plant,-48.221,-20.032,,Grande River,,1970,Q10388450
+Banabuiú Dam,-39.0,-5.333,,,,1966,Q16496400
+Bariri Hydroelectric Power Plant,-48.754,-22.154,,Tietê River,,,Q979878
+Castanhão Dam,-38.447,-5.497,,,,,Q9641551
+Coaracy Nunes Hydroelectric Power Plant,-51.26,0.904,,,,1970,Q10388354
+Colíder Hydroelectric Power Plant,-55.766,-10.982,,Teles Pires River,,,Q10388409
+Dona Francisca Hydroelectric Plant,-53.285,-29.448,,,,1998,Q10388355
+Foz do Chapecó Hydroelectric Power Plant,-53.061,-27.15,,Uruguay River,,2007,Q11969815
+Itutinga Hydroelectric Power Plant,-44.625,-21.293,,Grande River,,,Q10388417
+Luís Eduardo Magalhães (Lajeado) Hydroelectric Power Plant,-48.373,-9.756,,,,,Q10388373
+Manso Hydroelectric Power Plant,-55.785,-14.871,,Manso River,,1999,Q10388423
+Marmelos Zero Power Plant,-43.308,-21.787,,,,,Q6772135
+Pedras Brancas Dam,-38.879,-5.15,,,,1978,Q9641660
+Peixe Angical Hydroelectric Power Plant,-48.387,-12.234,,Tocantins River,,2002,Q11995062
+Salão Dam,-39.312,-4.408,,,,,Q9641681
+São Luiz do Tapajós Hydroelectric Power Plant,-56.258,-4.516,,Tapajós River,,,Q2885308
+Usina Hidrelétrica de Moxotó,-38.208,-9.358,,São Francisco River,,1971,Q10388426
+Barragem Germano,-43.467,-20.216,165,,,,Q62012785
+Sistema Palmital,-47.248,-23.542,100,,,,Q62012474
+[BG] Bulgaria
+Ivailovgrad Hydroelectric Power Station,26.107,41.584,,Arda,Ivaylovgrad reservoir,,Q12274444
+Krichim Dam,24.468,41.992,,Vacha,Krichim Reservoir,,Q12284112
+Tsankov Dam,24.442,41.822,,Vacha,Tsankov Kamak Reservoir,,Q7849376
+[BF] Burkina Faso
+Bagre Dam,-0.547,11.477,,,,,Q20089011
+Oumarou Kanazoé Dam,-2.06,13.021,,,,,Q85791389
+Kompienga Dam,0.7,11.082,,,,,Q6428603
+[BI] Burundi
+Akanyaru Multipurpose Dam,29.931,-2.624,,,,,Q105972846
+[KH] Cambodia
+Lower Se San 2 Dam,106.264,13.55,,,,2015,Q6693789
+Stung Treng Dam,105.983,13.059,,,,,Q7628752
+[CM] Cameroon
+Edea Hydroelectric Power Station,10.128,3.813,,Sanaga,,,Q5336726
+Lom Pangar Dam,13.512,5.371,,Lom,,,Q16894277
+Song Loulou Hydroelectric Power Station,10.465,4.078,,Sanaga,,1976,Q7561017
+Barrage de Bamendjing,10.5,5.7,,,Bamendjing Reservoir,,Q23677420
+Nachtigal Hydroelectric Power Station,11.716,4.38,,,,2017,Q100344657
+Kikot Hydroelectric Power Station,11.024,4.171,,,,,Q123058670
+Mbakaou Hydroelectric Power Station,12.809,6.305,,,,2021,Q111730455
+[CA] Canada
+Gardiner Dam,-106.871,51.27,,,Lake Diefenbaker,,Q398981
+Mica Dam,-118.566,52.078,,,Kinbasket Lake,,Q1761614
+Revelstoke Dam,-118.194,51.049,,,Lake Revelstoke,1977,Q1433635
+W. A. C. Bennett Dam,-122.201,56.017,,,Williston Lake,1961,Q1758688
+Daniel-Johnson Dam,-68.724,50.647,214,Rivière Manicouagan,Manicouagan Reservoir,1968,Q27975180
+La Grande-3 generating station,-75.968,53.73,,,,1982,Q1339454
+Brisay Generating Station,-70.513,54.449,,Rivière Laforge,Caniapiscau Reservoir,1993,Q1338361
+Hugh Keenleyside Dam,-117.772,49.339,,,,1999,Q2885187
+Mactaquac Dam,-66.868,45.954,,,,,Q2944485
+Moses-Saunders Power Dam,-74.795,45.006,,,,1954,Q12062076
+The Barrier,-123.08,49.935,,,,,Q6966022
+Bighorn Dam,-116.329,52.309,94,,,1972,Q4906957
+Barrage Gouin,-74.099,48.353,26,Saint-Maurice river,Gouin Reservoir,1918,Q22525215
+Laforge-1 generating station,-72.617,54.167,,,,,Q1338720
+Qu'Appelle River Dam,-106.433,50.983,,,Lake Diefenbaker,,Q1567085
+Site C dam,-120.914,56.195,,,,2015,Q7531754
+Syncrude Tailings Dam,-111.602,57.058,,,,,Q1826846
+Barrage Mékinac,-72.655,46.975,7,,Lac Mékinac,2011,Q15040654
+Abitibi Canyon Generating Station,-81.571,49.878,,,,1930,Q4667986
+Barrage Saint-Martin,-70.876,49.281,,,Lac Saint-Martin,,Q2884985
+Cleveland Dam,-123.111,49.36,,,Capilano Lake,,Q5132120
+Duncan Dam,-116.946,50.252,,,Duncan Lake,,Q2884938
+Grand Falls Generating Station,-67.74,47.051,,,,,Q5420994
+Jordan River Dam,-123.993,48.496,,,,,Q6276934
+Peace Canyon Dam,-121.994,55.982,,,,1975,Q7157342
+Seven Mile Dam,-117.504,49.03,,,,1975,Q7457335
+Waneta Dam,-117.612,49.004,,Pend Oreille River,,1951,Q7967344
+Barrage La Loutre,-74.049,48.333,,Saint-Maurice river,,,Q22525637
+Denis-Perron Dam,-66.792,50.79,,Rivière Sainte-Marguerite,Réservoir de la Sainte-Marguerite 3,,Q22523675
+Iroquois Dam,-75.302,44.835,,,,,Q1226027
+Kenney Dam,-124.95,53.579,,,Nechako Reservoir,,Q3429248
+Lajoie Dam,-122.858,50.839,,,Downton Lake,,Q6474346
+Menihek Hydroelectric Generating Station,-66.612,54.471,,,,1954,Q6817052
+Otter Rapids Generating Station,-81.636,50.184,,,,1958,Q7109418
+Ruskin Dam,-122.408,49.196,,,Hayward Lake,1929,Q7380953
+Shipshaw Dam,-71.215,48.448,,Saguenay River,,2011,Q3482327
+Terzaghi Dam,-122.222,50.789,,,Carpenter Lake,,Q7705386
+Robert-Bourassa Dam,-77.452,53.786,168,La Grande River,Robert-Bourassa Reservoir,1979,Q11998069
+La Grande-4 dam,-73.462,53.886,128,La Grande River,La Grande 4 Reservoir,,Q22525627
+Barrage Manic-3,-68.607,49.753,107,,Manic 3 Reservoir,1975,Q22526009
+[CV] Cape Verde
+Barragem de Poilão,-23.554,15.076,,,,,Q9649141
+[TD] Chad
+Maga Dam,15.066,10.828,,,,,Q6729568
+[CL] Chile
+Puclaro Dam,-70.82,-30.01,,Elqui River,Puclaro Reservoir,,Q4563005
+Rapel Dam,-71.589,-34.041,,Rapel River,Lake Rapel,,Q4563104
+[CN] China
+Three Gorges Dam,111.004,30.824,181,Yangtze River,Three Gorges Reservoir Region,2003,Q12514
+Banqiao Dam,113.623,32.983,,,Banqiao Reservoir,1993,Q595288
+Jinping-I Hydropower Station,101.631,28.182,,,,2005,Q488033
+Sup'ung Dam,124.962,40.461,,,Supung Lake,1943,Q708579
+Xiluodu Dam,103.65,28.259,,,,2005,Q915359
+Baihetan Dam,102.903,27.223,,,,,Q803757
+Sanmenxia Dam,111.345,34.829,,Yellow River,,,Q1555047
+Gezhouba Dam,111.272,30.74,,Yangtze River,,1970,Q1521211
+Longtan Dam,107.041,25.027,,Hongshui River,,2009,Q1869608
+Wudongde Hydropower Station,102.634,26.325,,,,,Q908346
+Xiaowan Dam,100.092,24.705,,Mekong River,Xiaowan Reservoir,2009,Q83532
+Xiangjiaba Dam,104.393,28.644,,,,2012,Q1155917
+Zipingpu Dam,103.575,31.036,,,,,Q205455
+Nuozhadu Dam,100.431,22.637,,,,,Q1256524
+Unbong Dam,126.514,41.381,,,,1967,Q8061247
+Shuangjiangkou Dam,101.923,31.793,312,,,,Q1337221
+Fengman Dam,126.686,43.719,,,,,Q1404702
+Geheyan Dam,111.138,30.468,,,,,Q1057657
+Jinghong Dam,100.766,22.052,,,,2005,Q1355376
+Laxiwa Dam,101.187,36.072,,,,2004,Q1432653
+Manwan Dam,100.449,24.622,,,,1986,Q584245
+Zangmu Dam,92.517,29.185,,,,,Q3376652
+Ertan Dam,101.781,26.821,,,,,Q1362429
+Huangdeng Dam,99.117,26.56,,,,2010,Q6650802
+Liujiaxia Dam,103.343,35.934,,,Liujiaxia Reservoir,,Q947988
+Medog Hydropower Station,95.002,29.302,,Brahmaputra River,,,Q131619012
+Xiaolangdi,112.365,34.924,,,,2005,Q1458809
+Danjiangkou Dam,111.488,32.556,,,Danjiangkou Reservoir,1973,Q910573
+Goupitan Dam,107.633,27.375,,,,,Q474804
+Guangzhao Dam,105.251,25.959,,,,,Q1552759
+Guanyinyan Dam,101.438,26.521,,,,,Q1552796
+Jinanqiao Dam,100.446,26.809,,,,,Q1281435
+Jinping-II Dam,101.791,28.139,,,,,Q2390839
+Lianghekou Dam,101.014,30.163,,,,,Q1651356
+Lijiaxia Dam,101.808,36.119,,,Lijiaxia Reservoir,2001,Q782413
+Longyangxia Dam,100.918,36.122,,Yellow River,Longyangxia Reservoir,1992,Q638545
+Ludila Dam,100.817,26.201,,,,,Q1873887
+Pubugou Dam,102.838,29.209,,,,2004,Q1549749
+Baise Dam,106.456,23.926,,,,2006,Q1088112
+Changheba Dam,102.196,30.262,,,,,Q1062031
+Dagangshan Dam,102.219,29.449,,,,,Q2546802
+Jinshuitan Reservoir,119.536,28.212,,,,1988,Q6202776
+Mianhuatan Dam,116.596,24.661,,Ting River,,2001,Q3376729
+Shuibuya Dam,110.334,30.437,,,,,Q1459926
+Tianshengqiao-I Dam,105.107,24.941,,Nanpan River,Wanfeng lake,,Q84764238
+Ahai Dam,100.506,27.349,,,,,Q399856
+Baishan Dam,127.224,42.726,,,Baishan Reservoir,1994,Q803971
+Bikou Dam,105.224,32.76,,,Bikou Reservoir,1969,Q4907433
+Gongguoqiao Dam,99.336,25.586,,,,2007,Q17265739
+Guandi Dam,101.881,27.822,,,,,Q1552726
+Hongjiadu Dam,105.859,26.87,,,,2004,Q976336
+Hongshi Dam,127.132,42.95,,,,1987,Q3376746
+Houziyan Dam,102.052,30.556,,,,,Q1631535
+Jiangpinghe Dam,110.347,29.738,,,,2012,Q1688882
+Jilintai I Dam,82.847,43.861,,,,,Q1688981
+Liyuan Dam,100.293,27.676,,,,,Q1866581
+Longkaikou Dam,100.414,26.531,,,,,Q1869558
+Maerdang Dam,100.692,34.673,,,,2013,Q11987730
+Malutang Dam,104.744,23.017,,,,2002,Q1887914
+Miaowei Dam,99.164,25.855,,,,2010,Q17242239
+Pengshui Dam,108.197,29.201,,,,,Q1654831
+Shatuo Dam,108.472,28.496,,,,,Q5422849
+Taipingwan Dam,124.735,40.352,,,,1987,Q13511810
+Tankeng Dam,120.038,28.12,,Ou River,Tankeng reservoir,2009,Q84765502
+Wanjiazhai Dam,111.428,39.578,,,,,Q7967959
+Wiwon Dam,125.973,40.902,,,,1987,Q16903060
+Wuluwati Dam,79.451,36.825,,,,,Q1244483
+Wunonglong Dam,98.924,27.939,,,,,Q12010812
+Yantan Dam,107.512,24.041,,,,,Q8048976
+Zhexi Dam,111.127,28.329,,Zi River,,,Q18208560
+Ankang Dam,108.892,32.604,,Han River,Ankang Reservoir,1992,Q4765964
+Bashan Dam,108.462,32.103,,,,,Q809956
+Daguangba Dam,108.979,19.019,,,Daguangba Reservoir,1995,Q5208671
+Dongfeng Dam,106.155,26.855,,,,1995,Q1241341
+Dongqing Dam,105.765,25.524,,,,,Q2484471
+Gongboxia Dam,102.23,35.877,,Yellow River,,,Q1537139
+Hongkou Dam,119.328,26.893,,,,2008,Q3375289
+Lianhua Dam,129.795,45.427,,,,1998,Q11983903
+Liuxihe Dam,113.769,23.75,,,,1958,Q6654107
+Longjiang Dam,98.111,24.24,,,,2010,Q11986750
+Lubuge Dam,104.54,24.79,,,Lubuge Reservoir,1991,Q17151997
+Madushan Dam,103.285,23.046,,,,2007,Q17323768
+Nierji Dam,124.527,48.492,,,,2005,Q11040878
+Qiaoqi Dam,102.747,30.692,,,,,Q11996683
+Sanbanxi Dam,109.048,26.606,,,,,Q2646228
+Shuikou Dam,118.812,26.303,,Min River,,1996,Q7504764
+Silin Dam,108.186,27.802,,,,2008,Q7515080
+Tuoshan Weir,121.347,29.77,,,,,Q10946122
+Wujiangdu Dam,106.76,27.319,,,Wujiangdu Reservoir,1982,Q689649
+Yanggong Causeway,120.128,30.243,,,,1508,Q10341307
+Baozhusi Dam,105.61,32.52,,,Baozhusi Reservoir,1984,Q3376705
+Burqin Shankou Dam,87.204,47.904,,,,,Q16259031
+Chonghu'er Dam,87.151,48.183,,,,,Q16829495
+Dahuaqiao Dam,99.14,26.307,,,,,Q11964555
+Dongjiang Dam,113.309,25.873,,,Dongjiang Lake,1992,Q1241395
+Dongping Dam,109.622,30.141,,,,,Q5295997
+Fengshuba Dam,115.36,24.412,,Dong River,Fengshuba Reservoir,1974,Q11968703
+Fengtan Dam,110.274,28.72,,,Fengtan Reservoir,1979,Q3376645
+Gelantan Dam,102.057,22.703,,,,2003,Q5530364
+Gezhen Dam,108.966,19.18,,Changhua River,,,Q5555080
+Guxian Dam,111.277,34.24,,,Guxian Reservoir,1993,Q3375216
+Huanglongtan Dam,110.522,32.678,,,,,Q84811629
+Hunanzhen Dam,118.836,28.69,,,Hunanzhen Reservoir,,Q46657500
+Jiemian Dam,118.044,25.938,,,Jiemian Reservoir,,Q17299727
+Jufudu Dam,101.773,22.903,,,,2003,Q11979443
+Longma Dam,101.647,22.875,,,,2003,Q6674082
+Longshou II Dam,100.114,38.771,,,,,Q11158134
+Niululing Dam,110.196,19.007,,,,1982,Q11273176
+Pangduo Hydro Power Station,91.345,30.186,,,,,Q18653580
+Panjiakou Dam,118.28,40.389,,,Panjiakou Reservoir,1985,Q3376682
+Pankou Dam,110.152,32.212,,,,,Q17305372
+Shapai Dam,103.369,31.315,,,,2002,Q7489202
+Shimenkan Dam,101.503,23.022,,,,2007,Q389173
+Shiyazi Dam,107.967,28.642,,,,2007,Q7499458
+Sinanjiang Dam,101.873,23.094,,,,2003,Q12000558
+Suofengying Dam,106.372,26.969,,,,,Q7641798
+Tingzikou Dam,105.869,31.818,,Jialing River,,,Q7808218
+Tukahe Dam,102.255,22.609,,,,2003,Q7851808
+Wuqiangxi Dam,110.924,28.776,,Yuan River,Wuqiangxi Reservoir,1996,Q8039280
+Xin'anjiang Hydropower Station,119.214,29.484,,,Qiandao Lake,,Q19398785
+Xinfengjiang Dam,114.649,23.727,,,Xinfengjiang Reservoir,,Q16925227
+Yangqu Dam,100.269,35.701,,,,,Q18208457
+Yele Dam,102.218,28.919,,Nanya River,Yele Reservoir,,Q8051463
+Yingzidu Dam,106.145,26.59,,,,,Q17305425
+Yinpan Dam,107.888,29.273,,,,,Q17303441
+[CO] Colombia
+Ituango D,-75.662,7.134,,,,2011,Q1675339
+Sogamoso Dam,-73.407,7.101,,,,2009,Q1360413
+El Quimbo Dam,-75.563,2.451,,,,2011,Q2884944
+Miel I hydro power station,-74.883,5.567,,,,2002,Q1398455
+Porce III Dam,-75.139,6.939,,,,2004,Q1742615
+Punchiná Dam,-74.841,6.211,,,,,Q7260005
+Salvajina Dam,-76.706,2.941,,,Lake Salvajina,1985,Q1632104
+Alberto Lleras Dam,-73.484,4.726,,,Guavio Reservoir,,Q101069198
+Chingaza Dam,-73.705,4.599,,,,,Q542599
+La Esmeralda Dam,-73.297,4.901,,,,1998,Q1431849
+[CR] Costa Rica
+Reventazón Dam,-83.58,10.066,,Reventazón River,,2010,Q21159726
+[HR] Croatia
+Kaše,18.113,42.641,,,,1487,Q12644339
+[CU] Cuba
+Hanabanilla Dam,-80.067,22.094,,,,1961,Q17004157
+[CY] Cyprus
+Kouris Dam,32.918,34.727,110,,Kouris Reservoir,1988,Q62511184
+Geçitköy Dam,33.071,35.329,,,,,Q21281994
+[CZ] Czechia
+Seč Dam,15.653,49.836,42,,Vodní nádrž Seč,1925,Q821661
+Desná Dam,15.277,50.801,,,,1910,Q1260117
+Josefův Důl dam,15.195,50.795,,Kamenice,vodní nádrž Josefův Důl,1976,Q2390842
+Žermanice Dam,18.446,49.732,,,Žermanice Reservoir,,Q102109360
+Lenora wooden bridge,13.806,48.922,,Teplá Vltava,,1870,Q12049026
+Rechle,14.314,48.8,,Vltava,,1790,Q12034555
+[CD] Democratic Republic of the Congo
+Grand Inga Dam,13.557,-5.546,,,,,Q2884957
+Ruzizi III Hydroelectric Power Station,28.966,-2.701,,,,,Q38250595
+Inga I Dam,13.622,-5.516,,,,1977,Q2884960
+Kiymbi Dam,28.949,-5.034,,,,,Q15238636
+Tshopo dam,25.196,0.519,,,,,Q106916981
+[DK] Denmark
+Tangevaerket Dam,9.602,56.354,,Gudenå,,1921,Q12005185
+[DJ] Djibouti
+Red Sea Dam,43.372,12.557,,,,,Q1143421
+[DO] Dominican Republic
+Hatillo Dam,-70.199,19.034,,,,,Q16621734
+Bao-Tavera Dams,-70.744,19.31,,,,1969,Q17002125
+[TL] East Timor
+Gariuai Hydroelectric Plant,126.426,-8.577,,,,2006,Q16839683
+[EC] Ecuador
+Coca Codo Sinclair Dam,-77.685,-0.198,,Coca River,,2016,Q19277520
+Paute Dam,-78.567,-2.594,,,,,Q453432
+Mazar Dam,-78.622,-2.595,,,,2004,Q1751861
+[EG] Egypt
+Aswan Dam,32.88,23.971,,Nile,Lake Nasser,1960,Q38891
+Aswan Low Dam,32.866,24.034,,,,1902,Q921582
+Sadd el-Kafara,31.432,29.796,,,,,Q1720687
+Delta Barrage,31.117,30.184,,,,1930,Q5254573
+Assiut Barrage,31.19,27.203,,,,2012,Q4809094
+Saudi–Egypt Causeway,34.5,28.1,,Straits of Tiran,,,Q1702493
+Old Esna dam,32.558,25.307,,,,,Q16120449
+Ruafa dam,34.14,30.828,,,,,Q12215572
+[SV] El Salvador
+Cerrón Grande Dam,-88.901,13.939,,,Lake Suchitlán,,Q3433688
+[GQ] Equatorial Guinea
+Djibloho Dam,10.591,1.633,,Benito River,,2009,Q16829884
+[ER] Eritrea
+Mai Nefhi,38.784,15.252,,,,,Q6735165
+Toker Dam,38.836,15.437,,,,,Q7813551
+[EE] Estonia
+Väinatamm,23.152,58.56,,,,,Q3744704
+[SZ] Eswatini
+Maguga Dam,31.26,-26.076,,,,,Q6732509
+[ET] Ethiopia
+Grand Ethiopian Renaissance Dam,35.093,11.214,155,Blue Nile,Lake Nigat,2022,Q1542454
+Tekezé Dam,38.743,13.347,,,,,Q1126184
+Gilgel Gibe III Dam,37.301,6.848,,Omo River,,2008,Q1136922
+Gilgel Gibe I Power Station,37.322,7.831,,,,2004,Q902477
+Koysha Dam,36.565,6.584,,,,,Q24032655
+Alwero Dam,34.509,7.859,,,,,Q2885012
+[FJ] Fiji
+Monasavu Dam,178.05,-17.757,,,,1978,Q16895309
+[FI] Finland
+Isohaara Power Plant,24.546,65.793,,Kemijoki,,1948,Q18659395
+[FR] France
+Malpasset Dam,6.756,43.512,,Reyran,,,Q808809
+Marèges Dam,2.364,45.392,,,,1931,Q1583460
+Petit-Saut Dam,-53.05,5.062,,,retenue du barrage de Petit Saut,,Q2885258
+Tignes Dam,6.932,45.495,180,,Lac du Chevril,1952,Q2432944
+Roselend Dam,6.617,45.683,150,Lac de Roselend,Lac de Roselend,1962,Q467537
+Génissiat Dam,5.813,46.052,104,,,1937,Q681294
+Grandval Dam,3.075,44.922,,Truyère,Lac de Grandval,1955,Q2885135
+Sivens Dam,1.769,43.917,,,,,Q17917227
+Barrage de l'Aigle,2.225,45.244,,,,1946,Q11982847
+Donzère-Mondragon Dam,4.743,44.304,,,,,Q2885111
+Grand'Maison Dam,6.117,45.203,140,,Lac de Grand Maison,1985,Q505304
+Barrage du Chastang,2.01,45.152,85,,,1947,Q808808
+Barrage de Sainte-Croix,6.134,43.737,,,Lake of Sainte-Croix,1971,Q256780
+Barrage de Serre-Ponçon,6.271,44.472,,,Lac de Serre-Ponçon,1955,Q9386984
+Barrage du Chambon,6.138,45.046,,,Lac du Chambon,1929,Q2885404
+Bissorte Dam,6.579,45.18,,,Bissorte Lake,,Q2885058
+Glanum Dam,4.829,43.771,,,,,Q605399
+Zola Dam,5.511,43.532,,,,1847,Q1450866
+dam of Bort-les-Orgues,2.498,45.413,120,,Lac de Bort-les-Orgues,1952,Q808803
+Barrage de Couesques,2.586,44.696,70,,,1950,Q19060275
+Barrage de Guerlédan,-3.018,48.195,47,,Lake Guerlédan,1923,Q2885142
+Barrage de Mauzac,0.803,44.862,,,,,Q2885224
+Barrage de Monteynard,5.688,44.961,,Drac,Lac de Monteynard-Avignonet,1955,Q1664867
+Barrage de Sarrans,2.74,44.83,,,,,Q2885279
+Barrage de la Valette,1.997,45.248,,,,,Q808806
+Eguzon Dam,1.614,46.454,,,Lac de Chambon,1922,Q2885039
+Pinet,2.81,44.07,,,,,Q264301
+Vouglans,5.666,46.397,,,Lac de Vouglans,1963,Q2885331
+Yaté Dam,166.881,-22.151,,,Lac de Yaté,,Q2885333
+Sautet Dam,5.908,44.817,128,Drac,Sautet Lake,1930,Q110283905
+Barrage de la Girotte,6.647,45.765,48,,Lac de la Girotte,1948,Q2885352
+Barrage d'Argentat,1.954,45.104,31,,,,Q2367090
+Barrage d'Enchanet,2.194,45.082,,,,,Q2885027
+Barrage de Bergerac,0.455,44.846,,,,,Q19950893
+Barrage de Cambeyrac,2.574,44.655,,,,,Q31516139
+Barrage de Castillon,6.537,43.879,,Verdon,Lac de Castillon,1928,Q32827295
+Barrage de Hautefage,1.998,45.064,,,,,Q656418
+Barrage de Saint-Étienne-Cantalès,2.219,44.945,,,Lac de Saint-Étienne-Cantalès,1940,Q2885276
+Barrage de Tuilières,0.633,44.845,,,,,Q2885320
+Beaucaire hydro power station,4.643,43.824,,,,1967,Q2885316
+La Jourdanie,2.714,44.018,,,,,Q6463258
+Le Truel,2.769,44.06,,,,,Q6507816
+Ouvrages du Libron,3.404,43.301,,Libron,,,Q7113153
+[GA] Gabon
+Grand Poubara Dam,13.551,-1.773,,,,2008,Q16247599
+[GE] Georgia
+Enguri Arch Dam,42.032,42.759,272,Enguri,Enguri Reservoir,,Q42767850
+Zhinvali Dam,44.773,42.136,102,,Zhinvali Reservoir,,Q141106280
+[DE] Germany
+Syltdamm,8.524,54.884,,North Sea,,1927,Q481593
+Edersee Dam,9.059,51.183,,,Edersee,,Q3239281
+Rappbode Dam,10.893,51.74,,Bode,Rappbode Reservoir,1952,Q314596
+Rur Dam,6.442,50.637,,,Rur Reservoir,,Q75515644
+Sorpe Dam,7.969,51.351,,,Sorpe Reservoir,,Q32744446
+Eschbach Dam,7.231,51.16,,,Eschbach Reservoir,1891,Q896077
+Oleftalsperre,6.406,50.503,,,,,Q2019122
+Steinbach Dam,6.837,50.591,,,,,Q1670739
+Witznau power station,8.251,47.688,,Witznau reservoir,,1939,Q1786234
+Agger Dam,7.633,51.036,,,Agger Reservoir,,Q393207
+Bleiloch Dam,11.714,50.525,,Saale,Bleiloch Reservoir,1925,Q883654
+Cranzahl Dam,13.003,50.505,,,,,Q2390753
+Eibenstock Dam,12.589,50.523,,,,,Q607636
+Gottleuba Dam,13.932,50.838,,,,,Q2390787
+Königshütte Dam,10.805,51.736,,,,,Q882286
+Oder Dam,10.505,51.646,,Oder,Oderstausee,,Q882562
+Oker Dam,10.458,51.851,,,Okerstausee,,Q896437
+Rappbode Auxiliary Dam,10.794,51.706,,,,,Q879371
+Rendsburg Loop,9.691,54.302,,,,,Q1485471
+Saidenbach Dam,13.22,50.733,,,Saidenbach Reservoir,1929,Q49456285
+Schwarzenbach Dam,8.33,48.654,,,Schwarzenbach Reservoir,,Q1485741
+Spremberg Dam,14.394,51.625,,,Spremberg Reservoir,,Q150046
+Söse Dam,10.31,51.739,,,Sösestausee,1928,Q882318
+Wehra Dam,7.918,47.646,,Wehra,Wehra Reservoir,1975,Q2554517
+Wippra Dam,11.206,51.567,,Wipper,Wippra Reservoir,,Q316294
+Zillierbach Dam,10.777,51.789,,,Zillierbachtal reservoir,,Q896824
+Dhünntalsperre,7.214,51.074,,,,,Q1548167
+Egglfing-Obernberg Hydropower Plant,13.32,48.319,,Inn,,1941,Q18022427
+Einsiedel Dam,12.981,50.775,,,,,Q2390765
+Frauenau Dam,13.333,49.014,,,,,Q1676438
+Gambsheim barrage,7.915,48.685,,Upper Rhine,,,Q15130268
+Grane Dam,10.378,51.912,,Grane,Grane Reservoir,,Q896833
+Hassel Auxiliary Dam,10.83,51.706,,,,,Q879343
+Kleine Kinzig Dam,8.366,48.399,,,,,Q2390846
+Mandelholz Dam,10.736,51.746,,,Mandelholz reservoir,1952,Q882544
+Nagold Dam,8.494,48.553,,,,,Q1603051
+Neustadt Dam,10.865,51.579,,,,,Q896082
+Ohratalsperre,10.717,50.763,,,,,Q2016703
+Sosa Dam,12.644,50.49,,,,,Q2390960
+Staustuf Stadbriedemes-Palzem,6.365,49.568,,Moselle,,1964,Q13105109
+Stauwehr Oberföhring,11.616,48.169,,Isar,,1924,Q1291375
+Steina Dam,10.506,51.612,,,,,Q2118119
+Wahnbach Dam,7.284,50.805,,,Wahnbach Reservoir,,Q896697
+[GH] Ghana
+Akosombo Dam,0.059,6.3,114,Volta River,Lake Volta,1965,Q1282314
+Bui Dam,-2.236,8.278,,Bui National Park,,2013,Q4986338
+Kpong Dam,0.125,6.12,,,,,Q6435738
+Barekese Dam,-1.722,6.835,,,,1969,Q19811601
+Weija Dam,-0.344,5.57,,Densu River,,1974,Q19975535
+Pwalugu Multipurpose Dam,-0.842,10.586,,,,,Q108551368
+[GR] Greece
+Messochora Dam,21.304,39.465,,,,,Q1264547
+Marathon Dam,23.905,38.167,54,,Lake Marathon,1929,Q6755005
+Thisavros Dam,24.367,41.356,,,Thisavros lake,1997,Q1667666
+Aposelemis Dam,25.401,35.249,,,Aposelemis lake,,Q72187480
+Kremasta Dam,21.495,38.887,,,Kremasta lake,1967,Q15240470
+Sykia Dam,21.413,39.311,,,,,Q2373869
+Plastiras Dam,21.746,39.236,,,Lake Plastiras,,Q15266988
+Stratos Dam,21.336,38.676,,,Stratos lake,1989,Q15613333
+[GL] Greenland
+Qorlortorsuaq Dam,-45.239,60.779,,,,,Q7268119
+[GT] Guatemala
+Chixoy Hydroelectric Dam,-90.611,15.493,,Chixoy River,,,Q2885449
+Santa María Hydroelectric Dam,-91.455,14.803,,,,,Q7419753
+[GN] Guinea
+Garafiri Dam,-12.663,10.53,,,Garafiri Reservoir,1995,Q17015499
+Souapiti Dam,-13.251,10.425,,,,2017,Q46963910
+Banieya Dam,-12.996,10.007,,,Baneah Reservoir,,Q11971557
+Koukoutamba Hydroelectric Power Station,-11.346,11.268,,,,,Q108502779
+[HT] Haiti
+Péligre Dam,-72.039,18.9,,,Lake Péligre,,Q2885443
+[HN] Honduras
+El Cajón Dam,-87.75,15.033,,,,1980,Q1242251
+[HU] Hungary
+Tisza Dam,20.516,47.493,,,Lake Tisza,1968,Q17025650
+[IN] India
+Bhakra Dam,76.433,31.411,226,,Gobind Sagar,1948,Q83436
+Tehri Dam,78.481,30.378,,Bhagirathi River,,,Q69091
+Hirakud Dam,83.872,21.531,61,,,1949,Q1940209
+Sardar Sarovar Dam,73.747,21.83,163,,,,Q2120392
+Farakka Barrage,87.933,24.804,,Ganges,,,Q2638941
+Nagarjuna Sagar Dam,79.312,16.577,,,,,Q1112896
+Koyna Dam,73.689,17.442,,Koyna River,Shivasagar lake,,Q1785742
+Srisailam Dam,78.897,16.087,145,,Srisailam Reservoir,1960,Q1552235
+Tungabhadra Dam,76.338,15.261,49,,,,Q7853026
+Almatti Dam,75.888,16.331,49,,,2000,Q3444765
+Idukki Dam,76.967,9.85,169,,Idukki Reservoir,1974,Q1656950
+Indirasagar Dam,76.471,22.284,91,,,,Q1815211
+Gandhi Sagar Dam,75.553,24.707,62,,,,Q1493374
+Baglihar Dam,75.316,33.181,143,,,1999,Q460350
+Bansagar Dam,81.287,24.192,68,,,,Q3445871
+Maithon Dam,86.812,23.785,56,,,,Q3445863
+Malampuzha Dam,76.684,10.831,38,,Malampuzha Reservoir,1966,Q3530977
+Bargi Dam,79.925,22.942,,Narmada,Bargi Dam Reservoir,,Q2271770
+Kaushalya Dam,76.915,30.775,34,,,,Q18126675
+Kallanai Dam,78.819,10.831,,,,,Q3534498
+Rengali Dam,85.032,21.277,,,,1976,Q7313195
+Ranjit Sagar Dam,75.731,32.443,160,Ravi River,,2001,Q2131032
+Pong Dam,75.947,31.971,133,,Maharana Pratap Sagar,,Q7227766
+Subansiri Lower Dam,94.259,27.552,130,,,,Q1872594
+Parambikulam Dam,76.764,10.378,73,,,1967,Q3446082
+Mullaperiyar Dam,77.144,9.529,54,,,1895,Q2723522
+Khadakwasla Dam,73.768,18.442,,,,,Q2049815
+Lakhwar Dam,77.795,30.504,86,,,,Q1310412
+Ukai Dam,73.589,21.248,81,Tapti River,Ukāi Reservoir,1964,Q5264888
+Pandoh Dam,77.067,31.671,76,Beas River,Pandoh Lake,,Q7130687
+Nathpa Jhakri Dam,77.98,31.564,68,Sutlej,,,Q11990941
+Linganamakki Dam,74.846,14.176,61,Sharavathi,,,Q3536409
+Panchet Dam,86.747,23.678,45,,,1959,Q7130315
+Jayakwadi Dam,75.37,19.486,41,,,,Q6167482
+Peechi Dam,76.37,10.53,41,,,2013,Q6808071
+Kanhira Puzhan Dam,76.538,10.986,31,,,1983,Q24284760
+Kalpasar Project,72.416,21.456,,,,,Q6354384
+Matatila Dam,78.373,25.098,,Betwa River,Matatila Reservoir,,Q6786153
+Pothundi Dam,76.625,10.545,,,Pothundi Reservoir,1971,Q3512097
+Rihand Dam,83.008,24.203,,,,,Q1735166
+Salal Hydroelectric Power Station,74.81,33.14,,,,,Q7403509
+Supa Dam,74.527,15.276,101,,,1974,Q7641875
+Karcham Wangtoo Hydroelectric Plant,78.015,31.543,88,,,2005,Q13447506
+Omkareshwar Dam,76.163,22.244,64,,,,Q19320716
+Bhavanisagar Dam,77.114,11.471,62,,,1929,Q4901532
+Jalaput Dam,82.547,18.454,61,,,1948,Q6126664
+Konar Dam,85.775,23.941,58,,,,Q6428789
+Pamba Dam,77.16,9.39,57,,,1966,Q61372507
+Neyyar Dam,77.146,8.535,56,,,1958,Q7021500
+Vazhani Dam,76.307,10.637,27,,,1959,Q7917603
+Tandula Dam,81.218,20.703,25,,,,Q7682513
+Chamera Dam,75.986,32.597,,Ravi River,,,Q5069772
+Chimmini Dam,76.46,10.439,,,,1996,Q5099381
+Dowleswaram Barrage,81.756,16.936,,,,1852,Q5302740
+Indrapuri Barrage,84.134,24.837,,,,,Q6026995
+Indravati Dam,82.828,19.276,,,,1978,Q22952129
+Jawai Dam,73.157,25.071,,,,,Q6166012
+Kolkewadi Dam,73.643,17.476,,Koyna River,,,Q6427328
+Mulshi Dam,73.465,18.544,,,,,Q6934337
+Nizam Sagar,77.924,18.203,,,,,Q7042101
+Panshet Dam,73.613,18.378,,,,,Q3532394
+Peringalkuthu Dam,76.634,10.315,,,,1957,Q15265972
+Solaiyar Dam,76.88,10.299,,,,,Q3446230
+Ujjani Dam,75.12,18.074,,,,,Q7878222
+Idamalayar Dam,76.706,10.222,102,,,1987,Q5987627
+Mattupetty Dam,77.124,10.106,85,,,,Q3531035
+Mettur Dam,77.81,11.801,70,,Stanley Reservoir,1934,Q14772349
+Sholayar Dam,76.735,10.321,66,,,1965,Q17089992
+Raja Lakhamagowda dam,74.643,16.143,62,,,,Q28172937
+Siruvani Dam,76.642,10.977,57,,,,Q7530696
+Harangi Dam,75.906,12.492,53,,,,Q16347133
+Amaravathi Dam,77.26,10.411,50,,Amaravathi Reservoir,1958,Q4740201
+Massanjore Dam,87.308,24.107,47,,,1955,Q30623350
+Salaulim Dam,74.179,15.213,42,,,,Q7403717
+Peppara Dam,77.138,8.623,36,,,,Q48725503
+Perunchani Dam,77.358,8.364,36,,,1952,Q3446227
+Peruvannamuzhi Dam,75.824,11.63,35,,,,Q13113466
+Malankara Dam,76.745,9.853,35,,,1994,Q16135102
+Krishnagiri Dam,78.185,12.476,29,,,1958,Q6437518
+Ramtek Dam,79.378,21.381,22,,,,Q7290325
+Walayar Dam,76.852,10.844,20,,,1956,Q7961298
+Pazhassi Dam,75.612,11.978,18,,,1979,Q16137945
+Banasura Sagar Dam,75.956,11.67,,,,,Q3532983
+Dhauliganga Dam,80.572,29.979,,,,2000,Q5269446
+Gangrel Dam,81.57,20.617,,,,,Q5521182
+Hasdeo Bango Dam,82.598,22.605,,,,,Q5678703
+Kandaleru Dam,79.625,14.335,,,Kandaleru Reservoir,,Q6361260
+Kolab Dam,82.6,18.788,,,,,Q60774833
+Madikheda Dam,77.853,25.556,,,,,Q6727748
+Mukutmanipur Dam,86.77,22.971,,,,,Q28180176
+Pathrala barrage,77.394,30.216,,,,,Q24950029
+Singur Dam,77.928,17.75,,,,,Q7524285
+Sukwa Dukwa Dam,78.543,25.19,,Betwa River,Sukwa Dukwa Reservoir,,Q26809085
+Tipaimukh Dam,93.015,24.236,,,,,Q2884997
+Kakki Dam,77.142,9.325,116,,Kakki Reservoir,1966,Q56234945
+Kulamavu Dam,76.896,9.803,100,,,,Q16136767
+Ichari Dam,77.791,30.614,59,,,,Q5986057
+Ponmudi Dam,77.057,9.96,59,,,1963,Q7227882
+Sothuparai Dam,77.464,10.131,58,,,2001,Q16310015
+Chandil Dam,86.02,22.975,57,,,,Q109974875
+Veligallu Dam,78.477,14.031,45,,Veligallu Reservoir,,Q24938868
+Pambla Dam,76.957,9.962,41,,,1997,Q13114475
+Somasila Dam,79.305,14.489,39,,Somasila Reservoir,,Q21855118
+Vaigai Dam,77.59,10.053,34,,,1959,Q3569076
+Mitti Dam,68.831,23.338,32,,,,Q15253744
+Itiadoh Dam,80.167,20.801,30,,,1970,Q6094688
+Karapuzha Dam,76.172,11.618,28,,,2004,Q12060960
+Thunakkadavu Dam,76.782,10.434,27,,,1965,Q18394303
+Sondur Dam,82.103,20.227,27,,,,Q7560914
+Prakasam Barrage,80.605,16.506,22,,,,Q7238160
+Upper Moozhiyar Dam,77.066,9.308,19,,,1979,Q13114203
+Papanasam Dam,77.311,8.651,18,,,1944,Q7132471
+Mangalam Dam,76.535,10.509,17,,,1966,Q6748677
+Nayka Dam,71.475,22.673,15,,,,Q6983148
+Waghur Dam,75.71,20.927,14,,,,Q7959567
+Anagpur Dam,77.276,28.473,,,,,Q4750846
+Bardha Dam,75.693,25.251,,,,,Q124618375
+Bhatsa Dam,73.417,19.513,,,,,Q4901429
+Bhoothathankettu,76.662,10.136,,,,,Q4901990
+Bhushi Dam,73.397,18.723,,,,,Q18601901
+Gangapur Dam,73.667,20.026,,,,,Q5521057
+Getalsud Dam,85.555,23.457,,,,,Q15221584
+Hathnikund Barrage,77.584,30.314,,,,,Q15223285
+Kadana Dam,73.827,23.307,,,,,Q16893006
+Kaddam Dam,78.791,19.108,,,Kaddam Reservoir,,Q18386615
+Kakkayam Dam,75.924,11.551,,,,,Q13110873
+Kishau Dam,77.704,30.75,,,,,Q17065743
+Koldam Dam,76.871,31.383,,,,,Q390763
+Kullar Dam,77.165,9.45,,,,,Q61372548
+Maneri Dam,78.529,30.739,,,,,Q6748424
+Morbe Dam,73.246,18.926,,,,,Q6909472
+Narayanpur Dam,76.224,16.178,,,,,Q6965574
+Poomala Dam,76.245,10.6,,,,,Q15267453
+Pulichinthala Project,80.057,16.771,,,,,Q7259321
+R. A. Headworks,77.067,10.068,,,,,Q61372568
+Ramganga Dam,78.759,29.519,,,,,Q7289490
+Susri Dam,74.497,21.597,,,,,Q7649376
+Tajewala Barrage,77.563,30.296,,,,,Q7676800
+Tansa Dam,73.262,19.559,,,,,Q7683755
+Tapovan Vishnugad Hydropower Plant,79.628,30.494,,,,2013,Q24948031
+Temghar Dam,73.556,18.453,,,,,Q3524345
+Thanneermukkom Bund,76.4,9.674,,Vembanad,,,Q7710608
+Thenmala Dam,77.07,8.955,,,,,Q7781386
+Tigra Dam,78.002,26.221,,,,,Q2432953
+Tilaiya Dam,85.521,24.324,,,,,Q7802028
+Vaitarna Dam,73.291,19.671,,,,,Q7908887
+Viripara Weir,76.962,10.078,,,,,Q108044143
+Ratle Hydroelectric Plant,75.808,33.177,133,,,2018,Q16249756
+Alala Anicut,76.24,12.521,,,,,Q31858981
+Sri Ramadeva Dam,76.196,12.812,,Hemavati River,,,Q31858973
+[ID] Indonesia
+Jatiluhur Dam,107.389,-6.524,,Ci Tarum,Jatiluhur Reservoir,1957,Q25165545
+Kampung Bandan railway station,106.829,-6.133,,,,,Q2719478
+Saguling Dam,107.366,-6.912,,,Saguling Reservoir,,Q25162574
+Bili-Bili Dam,119.581,-5.277,,,,1998,Q12475723
+Cirata Dam,107.367,-6.701,,Ci Tarum,,,Q3438994
+Jatigede Lake,108.095,-6.856,,,,,Q6164572
+Commander in Chief Sudirman Dam,109.606,-7.394,,,,1982,Q12003907
+Balambano,121.22,-2.645,,,,1995,Q804612
+Bendungan Wonorejo,111.808,-8.024,,,Waduk Wonorejo,,Q12475724
+Sempor Dam,109.486,-7.567,,,Sempor Reservoir,,Q13098332
+Wlingi Dam,112.248,-8.142,,,,1975,Q25294782
+[IR] Iran
+Band-e Kaisar,48.849,32.054,,Karun River,,265,Q806225
+Dez Dam,48.463,32.605,,Dez River,,1959,Q1207298
+Karun-3 Dam,50.095,31.802,,Karun River,,,Q1734696
+Karun-4 Dam,50.472,31.599,,Karun River,,2010,Q1504844
+Amir Kabir Dam,51.091,35.957,180,Karaj River,Amir Kabir Lake,1961,Q471942
+Latyan Dam,51.678,35.79,107,Jajrud River,Latyan Lake,1967,Q2885209
+Shahid Kazemi Dam,46.531,36.421,,Zarrineh River,,,Q5721394
+Masjed Soleyman Dam,49.401,32.028,,,,2002,Q689554
+Karkheh Dam,48.127,32.489,,,,1991,Q1575398
+Lar Dam,51.997,35.889,107,Lar River,Lar Lake,1982,Q2885207
+Sefid-Rud Dam,49.388,36.759,106,Sefid Rud,,1962,Q1163313
+Gotvand Dam,48.937,32.267,,Karun River,,2004,Q764210
+Sadd-e Ekbatan,48.6,34.757,,,,,Q5684537
+Shahid Abbaspour Dam,49.607,32.052,,Karun River,,,Q478827
+Iran–Turkmenistan Friendship Dam,61.163,35.949,78,Hari River,,2005,Q3437475
+Kobar Dam,51.013,34.47,,Kobar River,,,Q6382379
+Marun Dam,50.356,30.714,,,,2004,Q1905971
+Shahid Rajaee Dam,53.228,36.249,138,Sefid River,,1997,Q7461708
+Taleghan Dam,50.634,36.188,109,Taleghan River,,2006,Q7678901
+Alavian Dam,46.256,37.437,,,,,Q4708888
+Bakhtiari Dam,48.781,32.961,,,,,Q223040
+Rudbar Dam,49.683,32.903,,,,2011,Q1667393
+Seimare Dam,47.198,33.292,180,Seimare River,,2013,Q2266854
+Jiroft Dam,57.466,28.86,134,Halil River,,1991,Q6203117
+Kurit Dam,57.242,33.437,56,Kurit River,,1400,Q166570
+Shesh Taraz Dam,58.23,35.416,25,Shesh Taraz River,,1100,Q5874458
+Daryan Dam,46.307,35.153,,Diyala River,,2018,Q5988871
+Kuhrang-1 Dam,50.101,32.436,,,,1954,Q6415314
+Mahabad Dam,45.703,36.767,,Mahabad River,Mahabad Reservoir,,Q3667030
+Zayanderud Dam,50.737,32.734,100,Zayandeh River,,1971,Q8067540
+Naderi Dam,59.815,36.987,70,Kalat River,,1200,Q5872642
+Dorudzan Dam,52.417,30.208,58,Kor River,,1971,Q5298203
+Dezful Old Bridge,48.391,32.382,10,Dez River,,300,Q5955627
+Alborz Dam,52.806,36.227,,Babol River,,2011,Q16073990
+Band-e Amir Dam,52.847,29.774,,Kor River,,,Q5596579
+Barzo Dam,57.958,37.609,,Qolchoq River,,,Q20110401
+Lashkar Bridge,48.841,32.032,,Raghat Canal,,,Q5703382
+Sardasht Dam,45.562,36.08,,Little Zab,,,Q7423774
+Terenah,54.499,27.075,,Mehran River,,1600,Q4165166
+Al-Ghadir Dam,50.141,34.899,128,Qarechay,Al-Ghadir Lake,1993,Q5947715
+Salman Farsi Dam,53.121,28.534,125,Mand River,,2009,Q7405406
+Rais Ali Dilavari Dam,51.088,29.624,102,Shapur River,,2007,Q7285058
+Mamlu Dam,51.789,35.583,89,Damavand River,,2010,Q5708530
+Toroq Dam,59.552,36.176,81,Toroq River,,1988,Q20110406
+Sivand Dam,53.084,30.139,45,Pulvar River,Sivand Lake,2007,Q7532393
+Fariman Dam,59.833,35.613,15,Fariman River,,1500,Q5912688
+Golestan Dam,59.428,36.327,15,Golestan River,,1500,Q26907702
+Ammand Dam,46.151,38.202,,Sinikh River,,,Q29345888
+Ilam Dam,46.403,33.484,,,,,Q28859575
+Kowsar Dam (Golestan),54.549,36.81,,Numal River,,,Q95908404
+Shah Ghasem Dam,51.56,30.578,,Shah Ghasem River,,,Q20110403
+The Great Hagi Jaffar Dam,54.489,27.04,,,,,Q18692715
+[IQ] Iraq
+Mosul Dam,42.824,36.631,,,Mosul Reservoir,1981,Q606561
+Dukan Dam,44.953,35.954,,,Lake Dukan,1954,Q941182
+Haditha Dam,42.355,34.207,,,Lake Qadisiyah,1977,Q1567496
+Darbandikhan Dam,45.706,35.113,,,,1961,Q2261799
+Bekhme Dam,44.274,36.706,,,,1979,Q815019
+Kut Barrage,45.818,32.499,,,,1939,Q1091644
+Ramadi Barrage,43.265,33.434,,,,,Q1091976
+Hemrin Dam,44.968,34.114,,Alwand River,,1976,Q661866
+Hindiya Barrage,44.267,32.713,,,,,Q1619329
+Samarra Barrage,43.851,34.196,,,,,Q1639567
+Badush Dam,42.966,36.467,,,,1990,Q4841184
+Dohuk Dam,43.004,36.876,,,,1988,Q4115454
+Fallujah Barrage,43.773,33.309,,,,,Q5432565
+Adhaim Dam,44.516,34.565,,,,,Q4682457
+Dibis Dam,44.109,35.689,,,,,Q5272267
+Gomaspan Dam,44.331,36.278,,,,,Q11960338
+Diyala Weir,44.981,34.064,,,,,Q5285019
+Alwand Dam,45.44,34.315,,,,,Q60573217
+[IL] Israel
+Degania Dam,35.573,32.712,,,,,Q6843666
+[IT] Italy
+Vajont Dam,12.329,46.267,,,,,Q22335
+Gleno Dam,10.075,46.016,,,,,Q1422147
+Entracque Power Plant,7.386,44.225,,Gesso,,1982,Q3434274
+Cingino Dam,8.038,46.03,,,,,Q5120910
+Lake Temo,8.564,40.478,,,,,Q19721612
+Murazzi,12.3,45.259,,,,,Q1953591
+Subiaco Dams,13.125,41.911,,,,,Q2334588
+Santa Giustina Dam,11.061,46.346,152,Noce,Lago di Santa Giustina,1951,Q126681064
+[CI] Ivory Coast
+Kossou Dam,-5.473,7.031,,Bandama River,Lake Kossou,,Q843524
+Buyo Dam,-7.045,6.242,,Sassandra River,Lake Buyo,1970,Q3444380
+Taabo Dam,-5.082,6.226,,Bandama River,,1975,Q7672797
+[JP] Japan
+Kurobe Dam,137.662,36.566,186,Kurobe River,,1963,Q1208749
+Sakuma Dam,137.794,35.1,156,Tenryū River,,1956,Q1141896
+Okutadami Dam,139.25,37.154,157,,,1961,Q1331360
+Miboro Dam,136.911,36.138,131,Shō River,,1961,Q6827787
+Yahagi Dam,137.42,35.236,100,Yahagi River,,1962,Q3435644
+Fujinuma Dam,140.195,37.302,,,,,Q1473236
+Tokuyama Dam,136.502,35.665,161,,,2008,Q573983
+Naramata Dam,139.079,36.883,158,Naramata River,Lake Naramata,1990,Q1965110
+Miyagase Dam,139.249,35.542,156,,Lake Miyagase,1971,Q1744937
+Nagawado Dam,137.718,36.133,155,,,1961,Q1360224
+Tedorigawa Dam,136.644,36.265,153,Tedori River,,,Q2399960
+Shintoyone Dam,137.761,35.126,116,,,1969,Q153831
+Maruyama Dam,137.172,35.469,98,,,1955,Q6778051
+Yokoyama Dam,136.455,35.593,81,,,1957,Q5360185
+Kasabori Dam,139.174,37.505,76,,,,Q6373945
+Hinachi Dam,136.155,34.614,70,,,1972,Q5765603
+Ananaigawa Dam,133.655,33.681,67,,,1961,Q4751221
+Ure Dam,137.649,35.009,65,,,,Q3435350
+Honna Dam,139.493,37.441,52,,,1954,Q5896561
+Nibutani Dam,142.149,42.629,32,Saru River,Lake Nibutani,1997,Q7024249
+Nukui Dam,132.3,34.634,156,,,1974,Q1605086
+Arimine Dam,137.449,36.489,140,Wada River,,1960,Q3435733
+Kusaki Dam,139.372,36.542,140,Watarase River,Lake Kusaki,1977,Q6447760
+Minamiaiki Dam,138.653,36.005,136,,,1995,Q2885236
+Takane No.1 Dam,137.493,36.032,133,,,1963,Q3435681
+Iwaya Dam,137.157,35.761,128,,,1966,Q11474372
+Hatanagi-I Dam,138.183,35.322,125,,,1957,Q3431162
+Sagurigawa Dam,139.001,37.054,120,,,,Q7399400
+Yanase Dam,134.112,33.593,115,Nahari River,,1962,Q8048264
+Sagae Dam,140.039,38.455,112,,,1972,Q11457411
+Kajigawachisui Dam,139.493,37.815,106,,,1967,Q6348989
+Hoheikyo Dam,141.154,42.916,102,Toyohira River,,1972,Q5965180
+Ouchi Dam,139.871,37.343,102,,,1991,Q7110247
+Masutani Dam,136.248,35.741,100,,,1981,Q11538261
+Kamiosu Dam,136.662,35.737,98,,,1976,Q11358742
+Abugawa Dam,131.488,34.359,95,,,1966,Q11657468
+Aburumagawa Dam,139.164,37.343,94,,,1973,Q4670668
+Aseishigawa Dam,140.69,40.597,91,,,1971,Q24889612
+Kassa Dam,138.741,36.858,90,,,,Q6374700
+Inamura Dam,133.373,33.739,88,,,1982,Q11596646
+Fukashiro Dam,138.948,35.708,87,Kazuno River,,2004,Q5507584
+Terauchi Dam,130.723,33.429,83,,,1978,Q11457707
+Miomote Dam,139.635,38.242,82,,,,Q17051946
+Uchinokura Dam,139.424,37.85,82,,,1959,Q7876735
+Shorenji Dam,136.12,34.604,82,,,1964,Q7501470
+Hyugami Dam,130.78,33.176,80,,,1953,Q11505161
+Komaki Dam,137.008,36.557,79,Shō River,,1925,Q11462781
+Hachisu Dam,136.209,34.377,78,,,1991,Q5637089
+Inunaki Dam,130.559,33.688,76,,,1970,Q11571295
+Imaichi Dam,139.666,36.826,76,,,1979,Q3435710
+Shiroyama Dam,139.289,35.586,75,,,1960,Q7498964
+Honzawa Dam,139.276,35.608,73,,,1960,Q5897343
+Matanoagawa Dam,133.492,35.262,69,,,1978,Q3435333
+Shin-Miyakawa Dam,139.781,37.364,69,,,,Q7497667
+Miharu Dam,140.475,37.404,65,,,1972,Q6845260
+Hatogaya Dam,136.893,36.248,63,Shō River,,1954,Q11675231
+Kijima Dam,132.724,35.087,63,,,,Q11523683
+Hiraoka Dam,137.847,35.282,62,,,1938,Q5769450
+Mizukubo Dam,140.169,37.864,62,,,,Q11549060
+Nanairo Dam,136.002,33.96,61,Kitayama River,,,Q11353682
+Katagiri Dam,137.857,35.621,59,,,1989,Q2753672
+Ikuno Dam,134.822,35.185,56,,,1970,Q11574862
+Ketto Dam,138.66,36.944,55,,,,Q6395569
+Miyashita Dam,139.629,37.463,53,,,1946,Q6884412
+Haizuka Dam,132.989,34.781,50,,,1974,Q5639807
+Takisato Dam,142.288,43.444,50,,,1999,Q7678411
+Sasagamine Dam,138.075,36.857,49,,,,Q7424967
+Shozenji Dam,138.183,37.145,47,,,,Q7503334
+Nakazato Dam,136.482,35.22,46,,,,Q6960393
+Washi Dam,136.673,35.903,45,Kuzuryū River,,1965,Q7971496
+Mazegawa Dam,137.14,35.732,44,,,1966,Q6798416
+Minari Dam,133.042,35.19,42,,,1950,Q17214321
+Kasagi Dam,137.294,35.46,41,,,1934,Q6373958
+Hatori Dam,140.076,37.272,37,,,1950,Q5681758
+Kaneyama Dam,137.104,35.465,36,,,1939,Q6362108
+Mizugatoro Dam,140.072,38.435,34,,,1980,Q11548196
+Tadami Dam,139.301,37.336,30,Tadami River,,1989,Q7674309
+Kamiji Dam,136.782,34.399,30,,,1974,Q11590897
+Kamigo Dam,140.136,38.287,24,,,1961,Q11360212
+Fujiwara Dam,139.037,36.804,,Tone River,,1959,Q5507508
+Miyanaka Dam,138.698,37.067,,,,,Q6884365
+Okawa Dam,139.91,37.347,,Agano River,,1987,Q7081849
+Shimouke Dam,130.984,33.16,,,,,Q11361270
+Tsuruda Dam,130.494,31.989,,,,,Q17056282
+Urayama Dam,139.052,35.954,156,,Lake Chichibu Sakura,1998,Q1153341
+Tagokura Dam,139.287,37.311,145,,,1960,Q11576474
+Misogawa Dam,137.77,35.977,140,Kiso River,,1996,Q6875867
+Yagisawa Dam,139.056,36.911,131,Tone River,,1967,Q8046721
+Shimokubo Dam,139.023,36.133,129,Kanna River,Lake Kanna,1968,Q7496975
+Managawa Dam,136.542,35.918,128,,,1966,Q6746628
+Nagai Dam,139.957,38.101,126,,,1979,Q11651439
+Gassan Dam,139.896,38.583,123,,,1976,Q20043666
+Takami Dam,142.638,42.458,120,,,,Q7677141
+Jōzankei Dam,141.157,42.985,118,Otarunai River,,1989,Q6322282
+Okumiomote Dam,139.704,38.263,116,,,1955,Q7082740
+Sakaigawa Dam,136.84,36.349,115,,,1973,Q7402778
+Ikehara Dam,135.971,34.047,111,Kitayama River,Ikehara Reservoir,1964,Q11551542
+Nagashima Dam,138.155,35.166,109,,,2002,Q6958643
+Surikamigawa Dam,140.416,37.926,105,,,,Q7646287
+Ikawa Dam,138.223,35.21,104,,,1957,Q5995513
+Shin-Nariwagawa Dam,133.401,34.823,103,,,,Q6446293
+Agigawa Dam,137.43,35.425,102,Agi River,,1990,Q4692523
+Kazeya Dam,135.788,34.044,101,,Kazeya Reservoir,1960,Q11665468
+Shintsuruko Dam,140.519,38.532,96,,,1972,Q11504332
+Midono Dam,137.748,36.154,96,Azusa River,,1970,Q3435338
+Oshirakawa Dam,136.822,36.141,95,,,1961,Q11438047
+Tainaigawa Dam,139.537,37.961,93,,,1967,Q7676190
+Kisenyama Dam,135.854,34.895,91,,,1966,Q11419212
+Kuromatagawa No.1 Dam,139.097,37.321,91,,,,Q6446343
+Obara Dam,132.951,35.225,90,,,1987,Q11465124
+Shichikashuku Dam,140.513,37.959,90,,,1991,Q7496102
+Shimagawa Dam,138.781,36.696,90,,,1980,Q7496817
+Yuda Dam,140.885,39.302,90,,,1953,Q8060196
+Miyagawa Dam,136.196,34.286,88,,,1951,Q11454654
+Asahi Dam,137.412,36.076,87,,,1946,Q4803357
+Oishi Dam,139.567,38.031,87,,,,Q7081544
+Tsukabaru Dam,131.3,32.505,87,,,1938,Q7850034
+Hattabara Dam,133.146,34.589,85,,,1973,Q5681935
+Toyooka Dam,138.378,36.621,81,,,1978,Q17056192
+Anegawa Dam,136.35,35.485,80,,,1977,Q11447269
+Urushizawa Dam,140.642,38.571,80,,,1970,Q20043303
+Egawa Dam,130.734,33.46,79,Koishiwara River,,1967,Q5347696
+Dashidaira Dam,137.631,36.77,77,Kurobe River,,1985,Q11395494
+Sonohara Dam,139.175,36.639,76,,,1958,Q7562163
+Sasogawa Dam,136.547,35.843,76,,,1952,Q7425716
+Hitokura Dam,135.412,34.905,75,,,1968,Q11352650
+Mimurogawa Dam,133.34,35.034,74,,,,Q11162644
+Tomata Dam,133.894,35.127,74,,,,Q11160906
+Ōdomari Dam,132.314,34.698,74,,,1935,Q8081440
+Asari Dam,141.041,43.133,74,Asari River,,1993,Q4803608
+Eigenji Dam,136.335,35.076,74,,,1952,Q11550181
+Hayachine Dam,141.339,39.532,74,,,1982,Q5685944
+Ohmorigawa Dam,133.25,33.695,73,,,1957,Q7081100
+Soyama Dam,136.984,36.472,73,Shō River,,1930,Q15278822
+Minowa Dam,138.031,35.928,72,,,,Q11166611
+Saigawa Dam,136.747,36.431,72,Saigawa River,,1965,Q7400060
+Kōbo Dam,132.793,34.994,69,,,1940,Q6455077
+Tsubawara Dam,136.898,36.312,68,Shō River,,1952,Q11540998
+Oyubari Dam,142.101,43.025,68,,,1954,Q8081818
+Narufuchi Dam,130.553,33.626,67,,,,Q6966433
+Tateiwa Dam,132.164,34.544,67,,,,Q7687997
+Osakabegawa Dam,133.531,34.981,67,,,,Q7105633
+Takasegawa Dam,133.358,35.074,67,,,1982,Q7677304
+Shirakawa Dam,139.923,37.973,66,,,1968,Q11579693
+Zao Dam,140.44,38.195,66,,,1965,Q11621930
+Okuno Dam,139.07,34.936,63,,,1989,Q7082757
+Komoto Dam,133.457,34.962,60,,,,Q6428587
+Narai Dam,137.809,35.935,60,,,1982,Q6965284
+Hokuzan Dam,130.237,33.434,59,,,1950,Q11401426
+Toyosawa Dam,140.974,39.481,59,,,1949,Q7830717
+Morozuka Dam,131.32,32.56,59,,,1958,Q6913322
+Sagami Dam,139.195,35.615,58,,Lake Sagami,1938,Q7398955
+Sufugawa Dam,132.146,34.809,58,,,,Q11416896
+Hisayoshi Dam,140.692,40.443,57,,,1980,Q21654294
+Shin'inotani Dam,137.279,36.429,56,,,1961,Q7497078
+Kakizakigawa Dam,138.477,37.243,54,,,1976,Q6349495
+Narude Dam,136.875,36.35,53,Shō River,,1943,Q11495378
+Mikawa Dam,133.104,34.616,53,,,1949,Q6845741
+Ohara Dam,136.909,36.401,52,Shō River,,1942,Q11459203
+Yomasari Dam,141.481,40.39,52,,,1976,Q8054845
+Haji Dam,132.621,34.644,50,,,1966,Q5639878
+Yasuoka Dam,137.811,35.38,50,,,1935,Q8050080
+Yukawa Dam,138.543,36.309,50,Yu River,,1977,Q8060602
+Jinya Dam,130.845,33.528,48,,,1967,Q11658178
+Koya Dam,138.594,36.124,48,,,1982,Q6435114
+Masudagawa Dam,131.901,34.673,48,,,1973,Q11581255
+Miyatoko Dam,140.822,38.387,48,,,1979,Q6884424
+Minamikawa Dam,140.822,38.434,46,,,1975,Q6863083
+Taki Dam,139.384,37.387,46,,,1961,Q7678271
+Kamafusa Dam,140.697,38.202,46,,,1964,Q6355251
+Kuroda Dam,137.476,35.187,45,,,1973,Q3435324
+Asahikawa Dam,133.856,34.914,45,,,,Q4803386
+Osa Dam,133.55,35.119,44,,,,Q7105489
+Kitayama Dam,138.051,36.483,43,,,1989,Q6417927
+Sakashita Dam,140.944,37.383,43,,,,Q34914704
+Fukui Dam,134.589,33.814,42,,,1972,Q34811632
+Sengari Dam,135.27,34.876,42,,,1914,Q7450551
+Ryumon Dam,129.878,33.212,42,,,1968,Q11598402
+Tarudoko Dam,132.169,34.651,42,,,,Q7686906
+Yoji Dam,138.566,36.16,42,,,,Q8054523
+Yokokawa Dam,137.905,35.982,41,,,,Q8054654
+Yamaguchi Dam,137.57,35.587,39,Kiso River,,,Q8047643
+Kiso Dam,137.678,35.82,35,Ōtaki River,,1968,Q6416824
+Kuchisubo Dam,136.162,34.092,35,,,,Q6441530
+Kuze Dam,136.502,35.562,34,,,,Q6449178
+Kodomari Dam,140.339,41.129,34,,,1988,Q20044365
+Itoshiro Dam,136.727,35.948,32,Itoshiro River,,1968,Q6094861
+Miwa Dam,138.079,35.814,31,,,,Q11050731
+Kurodani Dam,133.796,34.789,30,,,,Q6446287
+Katakado Dam,139.762,37.564,29,,,1953,Q6375025
+Haboro Dam,141.927,44.344,28,,,1959,Q34823388
+Hinogawa Dam,136.259,35.005,25,,,1961,Q11510584
+Kejyonuma Dam,140.964,38.627,24,,Kejo Numa,1980,Q6385327
+Shimohara Dam,137.183,35.707,23,,,1933,Q7496965
+Aigawa Dam,132.962,35.193,22,,,,Q32825010
+Otagiri Dam,138.123,36.62,21,,,1953,Q7077225
+Hamahara Dam,132.599,35.041,19,,,,Q11557560
+Otakigawa Dam,137.456,35.807,18,,,,Q7108405
+Susobana Dam,138.12,36.668,18,Susobana river,,1969,Q7649152
+Hakusui Dam,131.327,32.905,14,,,1938,Q2885145
+Higashijo Dam,138.06,36.382,,,,,Q5754023
+Himekawa No.2 Dam,137.885,36.719,,,,,Q5765266
+Nishiotaki Dam,138.485,36.977,,,,,Q11627575
+Tainai Dam,139.537,37.929,,,,,Q7676187
+Tambara Dam,139.063,36.775,,,,1981,Q4563482
+Yanba Dam,138.714,36.557,131,Agatsuma River,,2020,Q8048271
+Hitotsuse Dam,131.302,32.207,130,,,1960,Q12060301
+Yasaka Dam,132.163,34.233,120,,,1991,Q8049636
+Shimokotori Dam,137.025,36.248,119,,,1970,Q11360802
+Kawamata Dam,139.52,36.878,117,,,1957,Q11477696
+Kyuragi Dam,130.102,33.328,117,Kyūragi River,,1973,Q34863031
+Origawa Dam,137.303,35.329,114,,,1979,Q11463872
+Satsunaigawa Dam,142.923,42.588,114,,,1981,Q11521079
+Ikari Dam,139.705,36.903,112,,,1941,Q11372201
+Koshibu Dam,137.979,35.607,105,,,,Q6433111
+Misakubo Dam,137.931,35.185,105,,,1967,Q6875112
+Sakamoto Dam,136.051,34.091,103,,,1962,Q34914652
+Tōri Dam,136.806,36.47,101,Oyabe River,,1967,Q11396046
+Otaki Dam,135.935,34.353,100,Kinokawa River,,1962,Q11437563
+Kuriyama Dam,139.653,36.852,98,,,1981,Q6446100
+Yakuwa Dam,139.875,38.512,98,,,,Q11390481
+Unazuki Dam,137.59,36.809,97,Kurobe River,,2001,Q11449253
+Asuwagawa Dam,136.376,35.935,96,,,2006,Q4811959
+Odo Dam,133.116,33.545,96,,,1966,Q7077880
+Futase Dam,138.91,35.942,95,Arakawa River,Lake Chichibu,1961,Q11371709
+Miho Dam,139.042,35.41,95,,Lake Tanzawa,1969,Q11354385
+Naruko Dam,140.705,38.755,94,,,1951,Q6966444
+Ikimigawa Dam,132.045,34.201,90,,,1969,Q34845226
+Kumanogawa Dam,137.313,36.56,89,,,1970,Q11568893
+Arakawa Dam,138.57,35.76,88,,,1973,Q11618508
+Futai Dam,138.766,36.844,87,Kiyotsu River,,1978,Q5510457
+Nagase Dam,133.865,33.706,87,,,1949,Q12062279
+Doyo Dam,133.545,35.231,87,,,1978,Q5303804
+Taisetsu Dam,143.036,43.676,86,Ishikari River,,1965,Q7676402
+Chubetsu Dam,142.629,43.627,86,Chūbetsu River,,2007,Q5115283
+Nabara Dam,132.517,34.563,86,,,1971,Q3435359
+Nagayasuguchi Dam,134.36,33.809,86,,,1950,Q11651672
+Tokachi Dam,142.939,43.24,84,,,1970,Q7813454
+Miure Dam,137.394,35.824,83,,,1932,Q11356326
+Tase Dam,141.319,39.343,82,,,1941,Q7687125
+Uchikawa Dam,136.671,36.473,81,Uchikawa River,,1974,Q7876719
+Irihata Dam,140.95,39.239,80,,,1974,Q6069702
+Uokiri Dam,132.33,34.427,80,,,1971,Q17194058
+Shiokawa Dam,138.498,35.858,79,,,1975,Q11428722
+Ichifusa Dam,131.013,32.32,78,,,1953,Q34844795
+Futatsuno Dam,135.783,33.909,76,Totsukawa,,1962,Q34812050
+Nukabira Dam,143.221,43.373,76,,,1953,Q11604777
+Kutani Dam,136.378,36.206,76,,,,Q6448338
+Miyama Dam,139.905,37.089,76,,,1968,Q11559976
+Hirose Dam,138.764,35.839,75,,,1965,Q11485543
+Aratozawa Dam,140.857,38.886,74,,,1974,Q11618819
+Sarutani Dam,135.741,34.179,74,Totsukawa,,1957,Q11572158
+Tsunakigawa Dam,140.044,37.841,74,,,1984,Q11607148
+Ohashi Dam,133.337,33.77,74,,,,Q7080624
+Nakasujigawa Dam,132.811,32.928,73,,,,Q6960332
+Ano Dam,136.382,34.807,73,,,1972,Q32825977
+Nunome Dam,135.978,34.7,72,,,1975,Q34886008
+Oguchigawa Dam,137.366,36.551,72,,,1977,Q11459300
+Subari Dam,140.223,40.334,72,Kasuge River,,1966,Q19965851
+Nagasawa Dam,133.284,33.729,72,,,,Q6958635
+Onagami Dam,132.109,34.828,72,,,1974,Q11439814
+Ōsako Dam,136.013,34.274,70,Kinokawa River,,1954,Q11439299
+Higashiarakawa Dam,139.829,36.847,70,,,1974,Q11528274
+Ohshima Dam,137.665,34.983,69,,,1980,Q34972772
+Hiyoshi Dam,135.518,35.148,67,Katsura River,,1996,Q11505022
+Aimata Dam,138.893,36.712,67,Akaya River,,1959,Q4697126
+Kamiichigawa No.2 Dam,137.434,36.67,67,Kamiichi River,,1971,Q34853249
+Matsuogawa Dam,133.918,33.957,67,,,1951,Q11529624
+Minase Dam,140.63,39.057,66,,,1957,Q21654812
+Daimon Dam,138.434,35.874,66,,,1968,Q11439823
+Katsurazawa Dam,142.002,43.24,64,,,1947,Q6378192
+Muro Dam,136.007,34.555,64,,,1966,Q11453040
+Kawakami Dam,131.787,34.109,63,,,1971,Q11477488
+Habu Dam,137.398,35.035,62,,Mikawa Lake,,Q11610130
+Kominono Dam,134.245,33.806,62,,,1965,Q34860933
+Taishakugawa Dam,133.235,34.828,62,,,1920,Q7676407
+Moriyoshi Dam,140.606,40.048,62,,,1951,Q34894001
+Sannokai Dam,141.065,39.547,62,,,1973,Q7418870
+Ono Dam,135.461,35.263,61,,,1957,Q11439489
+Okuniikappu Dam,142.678,42.674,61,,,1958,Q11445814
+Hayakuchi Dam,140.354,40.405,61,,,1969,Q34829208
+Kakkaku Dam,138.966,36.058,61,,,1970,Q11412531
+Gousho Dam,130.803,33.316,61,,,1990,Q5588472
+Inekoki Dam,137.771,36.168,60,Azusa River,,1965,Q6028387
+Shiobara Dam,139.884,36.952,60,,,1969,Q11428619
+Dainichigawa Dam,136.579,36.29,60,,,1952,Q5209490
+Kirizumi Dam,138.701,36.369,59,,,1968,Q34858855
+Yoroihata Dam,140.654,39.79,58,,,1951,Q11651144
+Shikamori Dam,133.31,33.894,58,,,1958,Q11677202
+Kanayama Dam,142.443,43.13,57,,,1959,Q6360853
+Kurikoma Dam,140.919,38.907,57,,,1949,Q6446031
+Hinata Dam,141.798,39.293,56,,,1981,Q21654306
+Wagatani Dam,136.349,36.211,56,,,1958,Q11495890
+Kanoko Dam,143.388,43.607,56,,,1972,Q6364233
+Kawauchi Dam,140.894,41.275,55,,,1973,Q11477723
+Aburagi Dam,130.894,33.556,55,,,1963,Q4670652
+Koyadaira Dam,137.648,36.71,54,Kurobe River,,1936,Q11459766
+Sanbe Dam,132.559,35.172,54,,,1980,Q34917103
+Tsuburo Dam,135.891,34.399,54,,Lake Tsuburo,1962,Q11556471
+Ōi Dam,137.396,35.481,53,Kiso River,,1922,Q11432126
+Ushikubi Dam,130.479,33.486,53,,,1991,Q7901946
+Yasugawa Dam,136.351,34.977,53,,,,Q11645792
+Nagara Dam,140.203,35.477,52,,,1966,Q11653077
+Asahikawa Chisui Dam,140.217,39.802,52,,,1967,Q11511764
+Uchimura Dam,138.111,36.293,51,,,,Q7876726
+Shijushida Dam,141.148,39.753,50,,,1960,Q7496526
+Shiraiwagawa Dam,137.36,36.639,50,Shiraiwa River,,1967,Q34927390
+Okawa Dam,129.484,28.341,49,,,1983,Q17221452
+Ozegawa Dam,132.123,34.308,49,,,1958,Q7116544
+Hotokebara Dam,136.623,35.955,49,Kuzuryū River,,1968,Q11377504
+Furuume Dam,144.226,43.699,48,,,1972,Q11411298
+Hanayama Dam,140.869,38.78,48,,,1952,Q5646952
+Ishikawauchi Dam,131.39,32.241,48,,,1997,Q28153813
+Sennindani Dam,137.682,36.649,48,Kurobe River,,1936,Q11377678
+Bisei Dam,142.852,42.806,47,,,1975,Q11609290
+Oyodogawa No.1 Dam,131.134,31.919,47,,,1922,Q7116300
+Takakuma Dam,130.859,31.508,47,,,,Q11673199
+Mizusawa Dam,140.096,40.359,46,,,1975,Q11548835
+Sasamagawa Dam,138.094,34.971,46,,,1955,Q7424996
+Kakimoto Dam,138.517,35.278,46,,,,Q11534980
+Izarigawa Dam,141.448,42.846,46,,,1971,Q6101603
+Sukenobu Dam,137.399,36.489,46,,,1931,Q11588482
+Jinzukawa No.1 Dam,137.241,36.496,45,,,1951,Q11588650
+Kanna Dam,127.949,26.482,45,Kanna Fukuji River,,1982,Q6363849
+Kawashimogawa Dam,135.292,34.865,45,,,1972,Q34853930
+Norokawa Dam,132.709,34.288,45,,,1969,Q34882712
+Nozori Dam,138.641,36.719,44,,,1953,Q11645099
+Shinaki Dam,138.634,36.628,44,,,1965,Q7497250
+Inagawa Dam,137.739,35.692,43,,,1977,Q6013378
+Nagara Dam,133.977,34.196,43,,,1995,Q11653079
+Horomangawa No.3 Dam,143.07,42.125,42,,,1952,Q11481778
+Benoki Dam,128.257,26.786,42,,,1975,Q32828261
+Sugadaira Dam,138.349,36.502,42,,,,Q7634679
+Rumoi Dam,141.761,43.834,41,,,1984,Q113449877
+Tabara Dam,133.425,34.81,41,,,,Q17055411
+Hisashi Dam,131.433,33.437,40,,,1964,Q5772389
+Pirika Dam,140.196,42.472,40,,,1991,Q7197997
+Choshi Dam,133.305,36.244,40,,,1987,Q32832969
+Misedani Dam,136.401,34.389,39,,,1963,Q6875317
+Ishiuchi Dam,130.519,32.644,38,,,1979,Q11586537
+Kosaka Dam,138.549,36.265,38,,,,Q6432954
+Azuma Dam,142.037,42.795,38,,,1959,Q11409318
+Hiranabe Dam,134.117,33.507,38,Nahari River,,,Q11673977
+Mizukami Dam,138.04,36.35,38,,,,Q6884815
+Fujiigawa Dam,140.359,36.436,38,,,1991,Q17211257
+Magarifuchi Dam,130.308,33.498,37,,,1916,Q34881199
+Nakayamagawa Dam,132.053,34.057,37,,,1974,Q34878673
+Kanabara Dam,138.362,36.408,36,,,1999,Q6360168
+Onikuma Dam,138.0,36.419,36,,,,Q7093908
+Aoyama Dam,141.594,43.477,36,,,1951,Q11661179
+Bibai Dam,141.979,43.354,36,,,1982,Q4902949
+Ryusenji Dam,133.147,34.475,35,,,1956,Q11598338
+Kameyama Dam,140.086,35.23,34,Obitsu River,,1969,Q11370825
+Imawatari Dam,137.045,35.441,34,,,1936,Q11377310
+Toyomi Dam,139.566,37.697,34,,,,Q7830686
+Komori Dam,135.928,33.935,34,,,,Q6428478
+Uwada Dam,139.538,37.483,34,,,1954,Q7903773
+Yanaizu Dam,139.707,37.519,34,,,1953,Q8048240
+Kurashiki Dam,127.805,26.389,34,,,,Q11386676
+Meiji Dam,133.427,34.679,33,,,1974,Q6810031
+Nunobiki Dam,135.19,34.711,33,,,1900,Q367282
+Ochiai Dam,137.525,35.521,33,Kiso River,,1925,Q112837402
+Iida Dam,140.28,36.424,33,,,1974,Q11666465
+Konoyama Dam,138.637,36.944,33,,,,Q17050395
+Doshi Dam,139.133,35.551,33,,,1952,Q11641728
+Kanose Dam,139.47,37.705,33,,,1928,Q11144705
+Lower Murayama Dam,139.44,35.763,33,,,2003,Q107473843
+Yamadagawa Dam,133.07,34.64,32,,,1990,Q8047601
+Awa Chuo Dam,139.961,35.075,32,,,,Q11450711
+Nishidaira Dam,136.533,35.514,32,,,,Q7040532
+Uga Dam,132.388,34.54,32,,,,Q11449614
+Kaminojiri Dam,139.631,37.632,30,,,1956,Q6358192
+Kawaguchi Dam,134.467,33.799,30,,,1956,Q11477925
+Sokobaru Dam,124.224,24.423,30,,,,Q11485976
+Akao Dam,136.871,36.376,29,Shō River,,1939,Q11635518
+Aono Dam,135.208,34.934,29,,,1968,Q11662783
+Takatsudo Dam,139.279,36.439,29,Watarase River,,,Q7677435
+Migo Dam,132.998,34.485,28,,,1991,Q11356182
+Takanosu Dam,139.607,38.073,28,,,,Q11114213
+Shingo Dam,139.736,37.611,28,,,,Q7497475
+Kawabe Dam,137.069,35.479,27,,,,Q6379423
+Yashio Dam,140.236,39.26,27,,,,Q11390722
+Mita Dam,133.023,36.097,27,,,1971,Q34876002
+Senmatsu Dam,141.413,38.801,27,,,1983,Q11405611
+Setoishi Dam,130.641,32.359,26,,,1956,Q34923493
+Minochi Dam,138.046,36.573,25,,,,Q11548293
+Mishima Dam,140.026,35.221,25,Koito River,,,Q11355222
+Sasanagare Dam,140.773,41.835,25,,,,Q11602632
+Kuromata Dam,139.082,37.339,24,,,,Q6446342
+Takataki Dam,140.145,35.358,24,Yōrō River,,1990,Q11671887
+Funagira Dam,137.815,34.891,24,,,1972,Q5508715
+Onbara Dam,133.988,35.3,24,,,,Q7091745
+Sendaigawa Dam,130.499,31.959,24,,,1964,Q7450193
+Mitaki Dam,134.333,35.271,24,,,,Q11356611
+Mishogawa Dam,132.151,34.129,22,,,,Q11488998
+Nishigoya Dam,139.754,36.795,22,,,1962,Q11627398
+Ushino Dam,140.811,38.479,21,,,,Q20043244
+Ginzangawa Dam,140.524,38.575,21,,,,Q24865889
+Asaida Dam,137.352,36.297,21,Takahara River,,1942,Q11556969
+Wadagawa Dam,137.039,36.655,21,,,1962,Q11417994
+Shinsui Dam,139.049,36.152,20,,,,Q7497765
+Ikusaka Dam,137.938,36.424,20,,,1961,Q5996395
+Kutsugahara Dam,132.814,34.956,20,,,,Q6448542
+Sasadaira Dam,138.082,36.607,19,Saigawa River,,,Q7424962
+Agekawa Dam,139.387,37.693,19,,,,Q4691958
+Makinouchi Dam,145.639,43.358,18,,,1978,Q11570331
+Shogawa Goguchi Dam,136.996,36.575,18,,,1934,Q11485906
+Motosawa Dam,140.241,38.188,18,,,1991,Q29933816
+Ashibetsu Dam,142.099,43.284,16,,,,Q2885023
+Asahi Dam,139.868,37.254,16,,,,Q4803355
+Yoake Dam,130.846,33.339,15,,,1951,Q11431292
+Achibake Dam,138.643,35.96,,,,,Q4673658
+Amagase Dam,135.828,34.881,,,,1955,Q4739121
+Amekawa Dam,138.552,36.185,,,,,Q4742162
+Ishibuchi Dam,140.904,39.113,,,,1945,Q6080145
+Makio Dam,137.603,35.824,,Ōtaki River,,1961,Q11570403
+Matsukawa Dam,137.778,35.531,,,,,Q6788109
+Nagura Dam,137.175,35.624,,,,,Q6959075
+Okususobana Dam,137.967,36.725,,Susobana river,,1980,Q7082780
+Ōmachi Dam,137.781,36.515,,Takase river,,1985,Q8081599
+Ueno Dam,138.705,36.052,120,,,1997,Q11360260
+Kamishiiba Dam,131.149,32.46,110,,,1950,Q6358521
+Kaore Dam,136.692,35.736,108,,,1976,Q11478897
+Sameura Dam,133.55,33.757,106,,,1963,Q7409305
+Tomisato Dam,133.479,33.883,106,,,,Q9068126
+Niikappu Dam,142.557,42.606,103,,,1970,Q11501417
+Chiya Dam,133.457,35.057,98,,,,Q5102616
+Kasegawa Dam,130.217,33.389,97,Kase River,,1973,Q11419427
+Fukuji Dam,128.174,26.648,92,Fukuji River,Lake Fukugami,1969,Q5507662
+Yashio Dam,139.853,36.985,90,,,1986,Q11391499
+Shimajigawa Dam,131.775,34.17,89,,,1978,Q7496818
+Myojin Dam,132.505,34.586,88,,,,Q34878026
+Ishidekawa Dam,132.838,33.88,87,,,1966,Q11586535
+Sugano Dam,131.904,34.141,87,,,,Q7634711
+Nanma Dam,139.669,36.55,86,,,1969,Q11407855
+Aha Dam,128.269,26.711,86,,,1971,Q32824984
+Nanase Dam,131.608,33.791,86,,,1978,Q11157968
+Kawakami Dam,136.186,34.656,84,,,1981,Q11477486
+Otori Dam,139.214,37.215,83,,,1963,Q7109011
+Aburatani Dam,130.695,32.421,82,,,1970,Q11554387
+Kitagawa Dam,131.608,32.791,82,,,1958,Q6417702
+Muromaki Dam,137.092,36.538,80,,,1956,Q34877200
+Ryugahana Dam,136.347,36.152,80,,,1968,Q17230730
+Takou Dam,141.702,39.156,77,,,1985,Q11676390
+Ayakita Dam,131.143,32.099,75,,,1957,Q11607274
+Nanakita Dam,140.737,38.358,74,,,1972,Q6962393
+Yubara Dam,133.733,35.208,74,,,,Q8060116
+Midori Dam,144.63,43.671,73,,,1974,Q11607781
+Dodairagawa Dam,138.678,36.235,70,,,1978,Q32837675
+Higashinosawa Dam,142.775,42.475,70,,,1982,Q11523797
+Taki Dam,141.723,40.151,70,,,1969,Q34955944
+Oso Dam,131.201,32.996,70,,,1975,Q11438778
+Nyukawa Dam,137.371,36.217,70,,,1975,Q11368597
+Takane No.2 Dam,137.463,36.029,69,,,1963,Q11670650
+Tenzan Dam,130.132,33.343,69,,,1978,Q34958230
+Usunaka Dam,136.855,36.469,69,,,1975,Q34969596
+Sasanamigawa Dam,131.507,34.324,67,,,1956,Q11382006
+Haneji Dam,128.022,26.607,66,Haneji Ōkawa River,,,Q5647761
+Hiroto Dam,131.266,31.716,66,,,1969,Q34836375
+Shizunai Dam,142.567,42.414,66,,,1959,Q11662876
+Tashirohae Dam,131.122,32.136,65,,,,Q11576130
+Ayaminami Dam,131.121,32.058,64,,,1953,Q11607275
+Sanzai Dam,132.583,33.118,64,,,1972,Q34918817
+Senzu Dam,138.09,35.217,64,,,1930,Q7451441
+Zuibaiji Dam,130.248,33.504,64,,,1969,Q34966873
+Kamitsu Dam,136.028,34.672,64,,,1975,Q34853348
+Minamihata Dam,130.425,33.434,64,Naka River,,1979,Q34874593
+Arasawa Dam,139.783,38.508,63,,,1949,Q32826019
+Onbe Dam,132.032,34.722,63,,,1973,Q34898762
+Hirosawa Dam,131.187,32.007,63,,,1974,Q34836347
+Terayama Dam,139.864,36.847,62,,,1972,Q11457797
+Yabakei Dam,131.124,33.447,62,Yamautsuri River,,1985,Q8046349
+Haginari Dam,140.313,39.924,61,,,1961,Q34823741
+Kanogawa Dam,132.686,33.45,61,,,1953,Q34853580
+Kamuro Dam,140.424,38.911,61,,,1977,Q11589459
+Seiganji Dam,130.939,32.198,60,,,1969,Q34922716
+Tenri Dam,135.877,34.588,60,,,1970,Q34958219
+Atsumigawa Dam,139.67,38.593,60,,,1973,Q32826467
+Nomura Dam,132.629,33.359,60,,,1971,Q11645532
+Iwayagawauchi Dam,129.983,33.068,60,,,1967,Q34841425
+Tsunatori Dam,141.205,39.711,59,,,1972,Q21653642
+Shikawa Dam,133.339,34.601,59,,,1974,Q7496563
+Io Dam,136.778,36.561,59,,,1977,Q6103452
+Hikawa Dam,130.787,32.571,58,,,1990,Q11549592
+Ikisa Dam,130.043,33.367,58,,,1969,Q34845211
+Kadogawa Dam,137.43,36.754,58,,,1969,Q11630721
+Fukutomi Dam,132.774,34.527,58,,,1975,Q11591961
+Goi Dam,136.882,36.752,57,,,1974,Q34816536
+Takasaka Dam,140.163,38.968,57,,,1962,Q11669008
+Yokotake Dam,130.038,33.059,57,,,1973,Q34961075
+Matsudagawa Dam,139.425,36.426,56,,,1981,Q34885593
+Usogawa Dam,136.291,35.154,56,,,1971,Q34969547
+Zao Dam,136.303,34.996,56,,,1972,Q34966581
+Iwase Dam,131.14,31.942,56,,,1953,Q6100721
+Yanase Dam,133.571,33.937,56,,,,Q9068128
+Eiheiji Dam,136.363,36.049,55,,,1991,Q11550068
+Nagatani Dam,130.476,33.654,54,,,1978,Q34828262
+Omu Dam,142.885,44.481,54,,,1989,Q11659222
+Kawanabe Dam,130.446,31.445,54,,,2002,Q11479289
+Mitsugi Dam,133.076,34.5,53,,,1973,Q34876538
+Nakano Dam,140.786,41.871,53,,,1956,Q11501121
+Rogi Dam,130.087,32.282,53,,,1992,Q11637114
+Gosho Dam,141.03,39.694,52,,,1967,Q5587312
+Serikawa Dam,131.441,33.14,52,,,1952,Q7454835
+Gozenyama Dam,140.287,36.553,52,,,1987,Q11488807
+Sakane Dam,133.112,35.095,51,,,1974,Q34914665
+Maekawa Dam,140.233,38.125,50,,,1971,Q11397151
+Naiba Dam,134.074,34.169,50,,,,Q6959514
+Kajike Dam,132.378,34.44,49,,,1987,Q17223497
+Taman Dam,134.002,34.19,49,,,1978,Q11575112
+Hiju Dam,131.249,33.355,48,,,1964,Q5760328
+Namaigawa Dam,140.33,38.119,48,,,1979,Q34882105
+Kitakawachi Dam,137.042,37.377,47,,,2010,Q6417760
+Nichinan Dam,131.273,31.641,47,,,,Q34897091
+Sahoro Dam,142.838,43.17,47,,,1970,Q11383180
+Yashiro Dam,132.216,33.909,46,,,1972,Q11465651
+Kasyo Dam,133.329,35.309,46,,,1971,Q34854013
+Aiyagawa Dam,134.844,34.297,46,,,,Q11674113
+Nishitakao Dam,133.702,35.441,46,,,1979,Q17210940
+Tsuga Dam,132.966,33.262,46,,,,Q7849951
+Uryu No.1 Dam,142.183,44.301,46,,Lake Shumarinai,2018,Q113449895
+Inukamigawa Dam,136.339,35.171,45,,,,Q34847162
+Konadegawa Dam,136.853,36.726,45,,,1969,Q34861032
+Ohura Dam,130.168,32.967,45,,,1970,Q34973007
+Yamato Dam,129.387,28.343,45,,,1990,Q11433386
+Arakawa Dam,128.245,26.68,44,,,1971,Q32826013
+Tomisato Dam,143.753,43.855,44,,,1969,Q11457328
+Suita Dam,133.731,33.638,44,,,1952,Q34952262
+Senjozan Dam,133.607,35.428,44,,,1979,Q17222287
+Yuduruha Dam,134.798,34.25,44,,,1968,Q11632029
+Natsuko Dam,134.161,34.135,44,,,1979,Q11429959
+Ishidagawa Dam,135.956,35.445,44,,,1962,Q11586975
+Kanagoezawa Dam,141.394,38.843,43,,,1979,Q34853468
+Katakura Dam,140.074,35.202,43,,,1974,Q11569515
+Utena Dam,133.012,34.229,42,,,1982,Q11411876
+Ushirogawachi Dam,129.922,33.446,42,,,1972,Q34969517
+Motobe Dam,130.009,33.267,42,,,1979,Q34895242
+Nakanojo Dam,138.796,36.622,42,,,1957,Q34878585
+Shingu Dam,133.626,33.957,42,,,,Q9068123
+Nakagi Dam,138.745,36.319,41,,,1951,Q6960150
+Nishiyama Dam,138.3,35.57,41,Haya River,,1954,Q11627800
+Ubaranai Dam,144.07,43.977,40,,,1978,Q11409053
+Sukagawa Dam,132.591,33.242,40,,,1969,Q34952361
+Gando Dam,141.373,39.827,40,,,1960,Q5520799
+Hiraide Dam,139.117,36.659,40,,,1960,Q34836188
+Jinzukawa No.2 Dam,137.223,36.553,40,,,1952,Q11588673
+Natsuze Dam,140.711,39.634,40,,,1938,Q34879291
+Sugiyasu Dam,131.359,32.163,40,,,,Q7635133
+Kitsuka Dam,132.07,34.751,39,,,1959,Q34859346
+Kumokawa Dam,136.458,35.847,39,,,1952,Q15240776
+Takaoka Dam,131.206,31.938,39,,,,Q7677235
+Maeyama Dam,134.173,34.225,39,,,,Q6729411
+Ichinoki Dam,135.725,34.328,38,,,1995,Q34844856
+Akase Dam,136.484,36.296,38,,,1968,Q32825096
+Tetorigawa No.2 Dam,136.641,36.293,38,,,1972,Q11496933
+Ohno Dam,139.06,35.619,37,,,1910,Q34972687
+Asagawara Dam,138.726,37.137,37,,,,Q4803318
+Nagoro Dam,134.029,33.851,37,,,1960,Q11415825
+Togagawa Dam,136.999,36.328,37,,,,Q16901794
+Miyaoku Dam,135.909,34.456,36,,,1983,Q34891187
+Uchiage Dam,129.902,33.508,36,,,1972,Q34964790
+Iwamura Dam,137.474,35.363,36,,,1986,Q34841328
+Segi Dam,135.556,35.133,36,Katsura River,,1950,Q34922767
+Kawachi Dam,130.489,33.407,35,,,,Q34853782
+Kozogawa Dam,140.395,36.421,35,,,1980,Q11541392
+Shin Nakachiyama Dam,137.437,36.544,35,,,1956,Q11501115
+Takaono Dam,130.31,32.028,35,,,,Q7677241
+Isaka Dam,136.619,35.039,34,,,1963,Q6078686
+Watanose Dam,132.207,34.319,34,,,,Q34949421
+Okurodani Dam,136.881,36.041,34,,,1969,Q15263701
+Haboro-futamata Dam,141.943,44.303,34,,,1967,Q34823399
+Yahazu Dam,129.95,33.143,32,,,1981,Q34960061
+Marunuma Dam,139.34,36.824,32,,Marunuma,1928,Q11368383
+Hōnen'ike Dam,133.685,34.042,32,,,1926,Q2885149
+Koganekyo Dam,131.177,32.076,32,,,1953,Q11411676
+Mannoike Dam,133.866,34.165,32,,Mannō Lake,,Q6750928
+Tamayodo Dam,139.169,36.116,32,,,1962,Q11572709
+Kuriyama Dam,141.856,43.075,32,,,1983,Q6446099
+Oshio Dam,138.877,36.226,32,,Lake Ōshio,1965,Q11434130
+Akashiba Dam,139.691,38.064,32,,,,Q11635966
+Ohmidani Dam,134.318,33.845,32,,,1958,Q34972309
+Kadogawa Bosai Dam,131.641,32.508,31,,,,Q34852891
+Akasaka Dam,129.896,33.413,30,,,1972,Q32825093
+Shiromaru Dam,139.124,35.811,30,,,1957,Q11579312
+Iwafune Dam,139.64,38.077,30,,,1960,Q6100276
+Kurose Dam,132.707,34.359,30,,,1979,Q11678520
+Tane Dam,136.965,36.984,30,,,1968,Q11430802
+Takigawa Dam,136.215,34.717,30,,,1990,Q34955956
+Saikyo Dam,131.032,30.764,30,,,1979,Q34922729
+Bandotame Dam,136.576,35.148,30,,,,Q113548953
+Hirakoba Dam,129.945,33.432,30,,,1972,Q34836219
+Shintotsugawa Dam,141.727,43.585,29,,,1952,Q34926678
+Katsuura Dam,140.205,35.171,29,,,1966,Q11400383
+Yanome Dam,140.152,37.069,29,,,1976,Q11583865
+Hinomine Dam,129.927,33.183,28,,,1982,Q34836016
+Togane Dam,140.356,35.581,28,,,1970,Q11528618
+Fuchu Dam,133.921,34.284,28,,,1966,Q5506956
+Kuttari Dam,142.908,43.149,28,,,1983,Q34862861
+Takenuma Dam,139.023,36.236,27,,,,Q22118097
+Fukaya Dam,137.347,36.18,27,,,,Q34811587
+Shunbetsu Dam,142.592,42.547,27,,,1960,Q11513413
+Matsuno Dam,137.202,35.414,27,,,1943,Q6788166
+Jindai Dam,140.686,39.63,26,,,1938,Q34848320
+Kishikawa Dam,130.125,33.317,26,,,,Q34859163
+Tsuzurao Dam,135.835,34.213,26,,,1936,Q11370105
+Nakaiwa Dam,139.704,36.787,26,,,1922,Q85875479
+Otani Dam,131.262,32.856,26,,,,Q11438990
+Shioda Dam,139.875,36.826,26,,,1977,Q11428811
+Ikadatsu Dam,133.213,33.562,26,,,,Q5995307
+Ohuchibaru Dam,131.482,32.43,26,,,,Q7110245
+Wachi Dam,135.417,35.252,25,,,1961,Q109364690
+Iwakura Dam,137.709,35.284,25,,,1935,Q6100426
+Shinsumiyogawa Dam,129.386,28.289,25,Sumiyō River,,,Q7497778
+Hatcho Dam,130.149,33.313,25,,,1973,Q34828684
+Upper Murayama Dam,139.417,35.763,24,,,,Q111912703
+Tokiwa Dam,137.625,35.839,24,Ōtaki River,,1941,Q7813620
+Mikohara Dam,136.852,36.883,24,,,,Q34872532
+Sonoseki Dam,140.989,38.343,24,,,1988,Q34954329
+Ohkiribata Dam,130.931,32.841,23,,Okirihata Pond,1970,Q34972493
+Sebadani Dam,137.634,36.17,23,,,1928,Q7442327
+Hattachi Dam,137.057,34.597,22,,Hattachi Pond,,Q34828725
+Suganuma Dam,137.051,36.487,22,,,1956,Q34951607
+Majimegawa Dam,131.27,33.993,22,,,1992,Q11583483
+Kemuyama Dam,141.099,39.616,22,,,,Q11567725
+Dorobu Dam,139.584,36.875,22,,,1962,Q32837097
+Yatsuo Dam,137.098,36.562,21,,,1961,Q34960649
+Ishibane Dam,140.954,39.305,20,,,1952,Q6080119
+Yoshinodani Dam,136.687,36.274,20,,,,Q8056206
+Taira Dam,137.954,36.478,20,,,,Q7676358
+Kinjo Dam,127.718,26.212,19,,,1989,Q6413891
+Mizukoshi Dam,131.911,34.164,19,,,,Q34891287
+Miyanomoto Dam,131.278,32.566,18,,,,Q6884385
+Yunohara Dam,131.044,34.141,18,,,1972,Q34966420
+Kobuchi Dam,137.119,35.401,18,,,1946,Q6424496
+Muri Dam,143.339,43.942,16,,,,Q6938492
+Ochiai Dam,139.811,38.554,16,,,,Q11620557
+Naganuma Dam,141.149,38.71,15,,,1975,Q6958454
+Kamiasō Dam,137.185,35.564,13,,,1924,Q6357335
+Chuzenji Dam,139.499,36.739,6,Lake Chūzenji,,1953,Q33129534
+Shiogo Dam,138.088,35.002,3,,,1958,Q7497867
+Heisei Ozeki Dam,131.172,33.583,3,,,1983,Q5701016
+Akiba Dam,137.828,34.972,,,,1954,Q4700878
+Haino Dam,138.346,36.631,,,,,Q5639451
+Horikirizawa Dam,138.193,36.665,,,,,Q5903243
+Isawa Dam,140.737,39.121,,,,1983,Q6079066
+Jurokkyo Dam,140.024,37.522,,,,,Q6322355
+Kōdō Dam,131.828,34.144,,,,,Q6455097
+Matsubara Dam,130.994,33.194,,,,,Q6788012
+Minakata Dam,137.958,35.703,,,,,Q378370
+Nishiura Dam,138.413,36.324,,,,,Q7040751
+Oguchi Dam,136.741,36.256,,,,,Q7080272
+Saigo Dam,131.403,32.459,,,,1983,Q7400062
+Wachino Dam,137.789,35.299,,,,,Q7958759
+Takase Dam,137.69,36.474,176,Takase river,,1979,Q111363766
+Nanakura Dam,137.736,36.49,125,Takase river,,1978,Q11353403
+Naruse Dam,140.721,39.041,114,,,1983,Q85880433
+Gokayama Dam,130.419,33.414,102,,,1983,Q112739554
+Kodama Dam,140.827,37.124,102,,,,Q17221463
+Tamagawa Dam,140.64,39.831,100,,,,Q11572550
+Ogōchi Dam,139.051,35.79,149,Tama River,Lake Okutama,,Q34887734
+Shitara Dam,137.553,35.09,129,,,1978,Q111935824
+Yunishigawa Dam,139.663,36.936,119,,,1982,Q114422202
+Hase Dam,134.717,35.131,102,,,,Q34828274
+Koishiwaragawa Dam,130.765,33.467,139,Koishiwara River,,,Q109594615
+Seto Dam,135.825,34.128,110,,,,Q34923480
+Kawabe Dam,130.841,32.337,108,,,,Q11479297
+[JO] Jordan
+King Talal Dam,35.798,32.19,,,,1972,Q2898401
+Al-Wehda Dam,35.871,32.734,,Yarmuk,Al-Wehda Reservoir,,Q2635974
+Mujib Dam,35.818,31.444,,Arnon,Mujib Reservoir,2004,Q1951988
+Wadi Al Arab Dam,35.635,32.618,,,,,Q27126105
+[KZ] Kazakhstan
+Dyke Kokaral,60.793,46.097,,,,2005,Q1166032
+Bukhtarma Hydroelectric Power Plant,83.348,49.661,,Yenisei,Bukhtarma Reservoir,1953,Q1046946
+Shardara Dam,67.961,41.245,,Syr Darya,,1964,Q4520490
+Kapshagay Hydroelectric Power Plant,77.098,43.923,,Kapchagay Reservoir,,1965,Q1046969
+Shulbinsk Hydroelectric Power Plant,81.071,50.4,,Irtysh,,1976,Q4527522
+Medeu Dam,77.062,43.151,,,,1964,Q6805272
+[KE] Kenya
+Gitaru Hydroelectric Power Station,37.75,-0.795,,Tana River,,1975,Q5565067
+Masinga Dam,37.589,-0.881,,Tana River,,,Q17382021
+Kamburu Hydroelectric Power Station,37.687,-0.808,,Tana River,,1971,Q6356428
+Kindaruma Power Station,37.813,-0.81,,Tana River,,,Q16893451
+Turkwel Hydroelectric Power Station,35.357,1.913,,,Turkwel reservoir,1991,Q2460864
+Kiambere Hydroelectric Power Station,37.886,-0.597,,Tana River,,,Q6403729
+Sondu Miriu Hydroelectric Power Station,34.852,-0.343,,Sondu Miriu,,2005,Q24039555
+Nairobi Dam,36.806,-1.317,,,,,Q6959783
+Koromojo Dam,39.46,-4.443,,,,,Q16893626
+Mukurumudzi Dam,39.45,-4.384,,,,,Q15036524
+Rukenya Dam,37.337,-0.532,,,,,Q17110824
+Thika Dam,36.85,-0.82,,,,,Q7784141
+[KG] Kyrgyzstan
+Toktogul Dam,72.636,41.657,,Naryn River,,1956,Q278196
+Shamaldysai Hydroelectric Power Station,72.191,41.312,,,,,Q6034718
+Kurpsai Dam,72.364,41.499,,Naryn River,,,Q2064569
+Üç-Korgon Hydroelectric Power Station,72.161,41.188,,Naryn River,,,Q4479261
+Tash-Kumyr Hydroelectric Power Station,72.232,41.404,,Naryn River,,,Q4453025
+Kambarata-1 Dam,73.472,41.773,,,,,Q1431858
+Kambarata-2 Hydro Power Plant,73.331,41.774,,Naryn River,,1986,Q4210760
+[LA] Laos
+Nam Ngum Dam,102.547,18.531,,Nam Ngum,Angkep Nam Ngum,1971,Q6132621
+Xayaburi Dam,101.814,19.254,,,,2012,Q1333880
+Houay Ho Dam,106.761,15.059,,,,1999,Q5912697
+Xe-Pian Xe-Namnoy Dam,106.729,14.848,,,,,Q55739614
+Nam Theun 2 Dam,104.952,17.997,,,,2004,Q2885255
+Don Sahong Dam,105.956,13.944,,,,2016,Q5293461
+[LV] Latvia
+AB dambis,24.095,56.946,,,,,Q64687594
+[LS] Lesotho
+Katse Dam,28.506,-29.337,185,Malibamat'so River,,,Q1433794
+Mohale Dam,28.096,-29.457,144,Senqunyane River,,,Q665301
+Polihali Dam,28.85,-29.29,165,,,2028,Q125523161
+[LR] Liberia
+Mount Coffee Hydropower Project,-10.651,6.51,,,,1963,Q1950287
+[LY] Libya
+Wadi Ghan Dam,13.136,32.244,,,,,Q7959221
+Wadi Kaam Dam,14.341,32.409,,,,,Q7959227
+Wadi Lebda Dam,14.282,32.6,,,,,Q7959234
+Wadi Mejenin Dam,13.248,32.294,,,,,Q7959235
+Wadi Wishka Dam,15.623,28.832,,,,,Q7959251
+Wadi Qattara Dam,20.405,32.027,,,,,Q7959239
+[LT] Lithuania
+Kaunas Hydroelectric Power Plant,23.999,54.874,,Neman,Kaunas Reservoir,1955,Q4217603
+[LU] Luxembourg
+Esch-sur-Sûre Dam,5.923,49.912,47,Sauer,Upper Sûre Lake,1957,Q1366851
+Barrage de Vianden,6.206,49.941,,,,,Q2685627
+[MG] Madagascar
+Mandraka Dam,47.929,-18.921,,,,,Q16894585
+Andekaleka Dam,48.619,-18.794,,,,,Q16247139
+Volobe Hydroelectric Power Station,49.178,-18.122,,Ivondro River,,,Q27576387
+Tsiazompaniry Dam,47.846,-19.255,,,,,Q16902014
+Mantasoa Dam,47.85,-19.018,,,,,Q16894628
+[MY] Malaysia
+Johor–Singapore Causeway,103.769,1.453,,Straits of Johor,,1923,Q892615
+Bakun Dam,114.056,2.76,,,,,Q804548
+Murum Dam,114.366,2.647,,,,,Q6939817
+Batang Ai Dam,111.874,1.147,,Batang Ai River,,1981,Q4868579
+Baram Dam,114.568,3.383,,,,,Q4858300
+Mengkuang Dam,100.506,5.385,,,,,Q6817015
+Sultan Mahmud Power Station,102.91,5.024,,,Kenyir Lake,1978,Q17056517
+Temenggor Dam,101.301,5.407,,,,,Q7331841
+Pergau Dam,101.703,5.625,,,,1991,Q3445771
+Tenom Pangi Dam,115.912,5.115,,,,1978,Q7700550
+[ML] Mali
+Manantali Dam,-10.43,13.195,,,Lake Manantali,1982,Q583804
+Sélingué Dam,-8.229,11.638,,,Lake Sélingué,,Q2885448
+[MR] Mauritania
+Diama Dam,-16.415,16.217,,,,,Q2885103
+Foum Gleita Dam,-12.665,16.158,,,,,Q16891400
+[MX] Mexico
+Malpaso Dam,-93.598,17.179,138,,,1958,Q1355023
+Chicoasén Dam,-93.1,16.942,,,,1974,Q1435446
+Falcon Dam,-99.165,26.559,46,,Falcon International Reservoir,1954,Q2188401
+Angostura Dam,-92.775,16.404,,,,1969,Q624981
+El Cajón Dam,-104.452,21.428,,,,2007,Q1323767
+Infiernillo Dam,-101.893,18.272,,,Infiernillo Reservoir,1962,Q655813
+La Yesca Dam,-104.107,21.197,,,,2012,Q2547037
+Miguel Alemán Dam,-96.412,18.232,,,Miguel Alemán Lake,,Q6085387
+Peñitas Dam,-93.458,17.446,,,,1979,Q3435471
+Zimapán Dam,-99.501,20.663,,,,1989,Q203394
+Álvaro Obregón Dam,-109.893,27.822,,,Lake Oviáchic,,Q250772
+Amistad Dam,-101.058,29.45,87,,Amistad Reservoir,1969,Q15179838
+Adolfo Ruiz Cortines Dam,-109.107,27.225,,,,1955,Q6085360
+Aguamilpa Dam,-104.803,21.84,,,,1994,Q397881
+Huites Dam,-108.368,26.844,,,,,Q1163490
+La Boquilla Dam,-105.414,27.545,,,,,Q26834325
+Emilio Lopez Zamora dam,-116.603,31.89,34,,,1976,Q95994809
+Morelos Dam,-114.728,32.705,,,,,Q6911354
+Necaxa hydroelectric power station,-98.0,20.217,,,,,Q6085363
+Vicente Guerrero Dam,-98.666,23.96,,,,,Q6085392
+El Caracol dam,-99.992,17.953,126,,,1978,Q9062461
+Cerro de Oro Dam,-96.263,17.999,,,,,Q5065005
+El Novillo Dam,-109.642,28.977,,,Lake Novillo,1958,Q11966985
+Humaya Dam,-107.388,25.1,,,,1957,Q6085338
+La Villita Dam,-102.18,18.047,,,,1964,Q2895364
+Lago Colina Dam,-105.382,27.576,,,,,Q26834327
+[MD] Moldova
+Dubăsari Dam,29.124,47.278,,Dniester,Dubăsari Reservoir,1950,Q1987011
+Stânca–Costești Dam,27.227,47.84,,Moldova–Romania border,,,Q7629892
+[ME] Montenegro
+Mratinje Dam,18.842,43.272,,,,,Q1546929
+[MA] Morocco
+Bin el Ouidane Dam,-6.464,32.107,133,,Bin El Ouidane,1953,Q2884936
+Al Massira Dam,-7.638,32.475,,,,,Q2884929
+Mohamed V Dam,-2.938,34.663,64,,,1960,Q2884977
+Hassan I Dam,-6.823,31.814,,,Moulay Hassan I,,Q64483
+Idriss I Dam,-4.749,34.162,72,Inaouen River,Idriss I Reservoir,1973,Q5989737
+Allal al Fassi Dam,-4.677,33.931,,,,1991,Q4730393
+Al Wahda Dam,-5.198,34.596,,,Al Wahda Reservoir,,Q292131
+Hassan II Dam,-4.768,32.792,,,,,Q2884951
+El Kansera,-5.907,34.042,,,,,Q15216318
+Elgaada Dam,-4.954,34.018,,,,,Q22932976
+Nakhla Dam,-5.506,35.709,,,,,Q5395487
+Sidi Saïd Maâchou,-8.11,33.16,,Oum Er-Rbia River,Sidi Saïd Maâchou,,Q2884987
+Smir Dam,-5.391,35.686,,,,1991,Q4807436
+Yacoub el Mansour Dam,-8.088,31.19,,,Yacoub el Mansour Reservoir,,Q136850570
+Barrage Mishra Hamadi,-2.805,34.736,,,,,Q2884969
+Daourat,-8.067,32.937,,,,,Q2884934
+Sidi Mohammed Ben Abdellah dam,-6.751,33.938,,,,,Q12215598
+Youssef Ibn Tachfin Dam,-9.494,29.846,,Massa River,Youssef Ben Tachfine reservoir,,Q2884999
+Im Fout,-7.927,32.726,,,,,Q2885028
+barrage Aït Ouarda,-6.509,32.109,,,,,Q2884923
+Madaz Dam,-4.526,33.682,109,,,,Q130337597
+[MZ] Mozambique
+Cahora Bassa Dam,32.705,-15.586,171,Zambezi River,Cahora Bassa Reservoir,1976,Q11962991
+Massingir Dam,32.144,-23.885,,,,,Q1907745
+[MM] Myanmar
+Yeywa Dam,96.474,21.674,,Myitnge River,,2001,Q3473470
+Myitsone Dam,97.518,25.69,,,,,Q1628785
+TaSang Dam,98.65,20.456,,,,,Q1138295
+Shweli I Dam,97.506,23.699,,,,2002,Q12000263
+Lower Paunglaung Dam,96.336,19.786,,,,,Q11994966
+Hatgyi Dam,97.747,17.528,,,,,Q17021371
+Shwegyin Dam,96.936,17.971,,,,2002,Q16900187
+Upper Paunglaung Dam,96.594,19.756,,,,,Q16902409
+[NA] Namibia
+Hardap Dam,17.859,-24.5,,,,,Q281035
+Neckartal Dam,17.789,-26.703,,Fish River,,,Q1973744
+Goreangab Dam,17.009,-22.529,,,,,Q369840
+Swakoppoort Dam,16.527,-22.212,,,,,Q2371960
+Avis Dam,17.13,-22.575,,,,,Q264484
+Omatako Dam,17.18,-21.15,,,,,Q2023172
+Von Bach Dam,16.953,-22.014,,,,,Q2533092
+Naute Dam,17.938,-26.931,,,,,Q1972075
+Oanob Dam,17.025,-23.325,,,,,Q2008584
+Olushandja Dam,14.65,-17.43,,,,1990,Q917799
+Friedenau Dam,16.744,-22.696,,,,,Q5503658
+[NP] Nepal
+Kulekhani Dam,85.153,27.608,,,,1982,Q13179342
+Arun III,85.194,27.511,,,,,Q4802090
+Koshi Barrage,86.927,26.526,,Kosi River,,,Q6433103
+[NZ] New Zealand
+Benmore Dam,170.194,-44.563,,Lake Aviemore,Lake Benmore,1965,Q4889583
+Clyde Dam,169.307,-45.179,,,Lake Dunstan,1977,Q1103620
+Roxburgh Dam,169.323,-45.476,,Clutha River / Mata-Au,Lake Roxburgh,1948,Q1246704
+Whakamaru Dam,175.808,-38.42,,Waikato River,,,Q12010561
+Aviemore Dam,170.355,-44.656,,,Lake Aviemore,1964,Q4828803
+Karāpiro Power Station,175.539,-37.924,,Waikato River,Lake Karapiro,,Q6368582
+Ōhakuri Dam,176.089,-38.408,,,Lake Ohakuri,1961,Q7080606
+[NI] Nicaragua
+Mancotal Dam,-85.902,13.245,,,Lago de Apanás,1964,Q16800639
+[NE] Niger
+Kandadji Dam,0.987,14.613,,,,2008,Q6361166
+[NG] Nigeria
+Kainji Dam,4.613,9.863,,,Kainji Lake,1968,Q15043618
+Jebba Hydroelectric Power Station,4.788,9.136,,,,1985,Q1115086
+Bakolori Dam,6.183,12.512,48,,1978,1978,Q4849501
+Alau Dam,13.285,11.724,,,Lake Alau,1986,Q116232331
+Tiga Dam,8.402,11.437,,,,,Q2432731
+Oyan River Dam,3.256,7.258,30,,,1983,Q7116227
+Goronyo Dam,5.882,13.531,21,,,1992,Q5586827
+Kiri Dam,12.014,9.68,20,,,1982,Q6415073
+Challawa Gorge Dam,8.017,11.743,,,Challawa Gorge Reservoir,1992,Q5068873
+Dadin Kowa Dam,11.482,10.322,,,,1984,Q5208083
+Ikere Gorge Dam,3.736,8.176,,,,1983,Q5995874
+Watari Dam,8.151,12.178,,,,,Q98936360
+Jibiya Dam,7.252,13.072,24,,,1989,Q6192041
+Zobe Dam,7.475,12.388,48,,,1972,Q8073185
+Gusau Dam,6.671,12.145,,,,,Q1304723
+Kafin Zaki Dam,9.583,10.883,,,,1972,Q6346124
+[KP] North Korea
+Nampo Dam,125.199,38.694,,Taedong River,,1986,Q224717
+Imnam Dam,127.792,38.422,,,,,Q6005626
+Hwanggang Dam,127.183,38.395,,,,,Q15227259
+[MK] North Macedonia
+Kozjak Hydro Power Plant,21.193,41.878,130,Treska,Kozjak Lake,,Q15440116
+Tikveš Hydroelectric Power Station,21.937,41.404,,,Tikveš Lake,1962,Q7353189
+[NO] Norway
+Sysendammen,7.392,60.402,81,,,1980,Q2313628
+Solbergfoss power station,11.156,59.637,,Glomma basin,,1913,Q14437876
+Ringedals Dam,6.636,60.128,,,Ringedalsvatnet,,Q7334847
+Storglomvass Dam,14.158,66.767,,,,,Q11117790
+Storvassdammen,6.938,59.301,,,,,Q12718707
+[PK] Pakistan
+Tarbela Dam,72.698,34.09,,Tarbela Lake,Tarbela Lake,1976,Q1551258
+Mangla Dam,73.645,33.129,147,Jhelum River,Mangla Reservoir,1962,Q1286541
+Chashma Barrage,71.38,32.436,,Indus River,,,Q5087276
+Sukkur Barrage,68.85,27.683,,Indus River,,,Q7635874
+Diamer-Bhasha Dam,73.739,35.519,,,,,Q1140572
+Kotri Barrage,68.316,25.442,,Indus River,,1955,Q6434241
+Guddu Barrage,69.713,28.419,,Indus River,,1962,Q5614557
+Jinnah Barrage,71.522,32.919,,,,1943,Q15229594
+Kalabagh Dam,71.614,32.956,,Indus River,,,Q6349998
+Warsak Dam,71.358,34.164,,Kabul River,,1960,Q7970870
+Ghazi-Barotha Hydropower Project,72.26,33.78,,,,,Q3445691
+Tanda Dam,71.397,33.57,,,,,Q7682393
+Taunsa Barrage,70.849,30.513,,,,,Q7492805
+Chotiari Dam,69.161,26.146,,,,2002,Q5105395
+Khanpur Dam,72.93,33.802,,,Khanpur Lake,1980,Q5257957
+Mirani Dam,62.693,25.941,,Dasht River,,,Q6872871
+Rasul Barrage,73.521,32.68,,Jhelum River,,,Q7295323
+Karot Hydropower Project,73.601,33.6,96,,,2021,Q24947737
+Akra Kaur Dam,62.279,25.358,,,,1995,Q4701593
+Dasu Dam,73.193,35.317,,Indus River,,,Q16247263
+Hub Dam,67.108,25.249,,Hub River,Hub Dam Reservoir,,Q5268427
+Islam Barrage,72.549,29.826,,Sutlej,,1920,Q6081656
+Marala Headworks,74.464,32.673,,Chenab River,,,Q6754700
+Mohmand Dam,71.533,34.353,,,,,Q6935710
+Satpara Dam,75.637,35.244,,,Satpara Lake,,Q7426443
+Simly Dam,73.342,33.72,,Soan River,Simly Dam Lake,1983,Q7517934
+Allai Khwar Hydropower Plant,73.021,34.859,,,,,Q16250815
+Gomal Zam Dam,69.881,32.099,,Gomal River,,,Q11972351
+Head Balloki,73.859,31.222,,Ravi River,,1910,Q4851833
+Khanki Headworks,73.972,32.403,,,,,Q6400350
+Kundal Dam,72.587,34.196,,,,2017,Q30591996
+Moto Shah Dam,71.592,34.397,,,,,Q18206283
+Nai Gaj Dam,67.32,26.875,,Nai Gaj,,,Q17011929
+Shahpur Dam,72.683,33.617,,,,,Q7461860
+Trimmu Barrage,72.146,31.144,,,,,Q889382
+[PA] Panama
+Gatun Dam,-79.933,9.267,,,Gatun Lake,,Q11702782
+Barro Blanco Dam,-81.594,8.214,,,,,Q2885685
+Bayano Dam,-78.885,9.177,,,Bayano Lake,,Q4874313
+Changuinola Dam,-82.495,9.237,,,,2007,Q15209056
+[PG] Papua New Guinea
+Yonki Dam,145.98,-6.251,,,,1973,Q8055097
+[PY] Paraguay
+Acaray Dam,-54.629,-25.459,,,,1965,Q3433454
+[PE] Peru
+Limón Dam,-79.325,-5.917,,,,,Q5644717
+Antamina Tailings Dam,-77.031,-9.541,,,,,Q4770940
+[PH] Philippines
+Magat Dam,121.454,16.825,,,,1980,Q1637455
+Pantabangan Dam,121.113,15.813,,,,1977,Q1744884
+Angat Dam,121.16,14.908,,Angat River,Angat Reservoir,1961,Q164717
+San Roque Dam,120.684,16.146,,,,1998,Q1765023
+Wawa Dam,121.192,14.728,,,,,Q7975576
+La Mesa Dam,121.073,14.715,,,La Mesa Reservoir,,Q6463849
+Manila–Cavite Expressway,120.957,14.469,,,,1998,Q6749730
+Binga Dam,120.725,16.4,,,,1956,Q15199326
+Bustos Dam,120.955,14.957,,,,,Q16255920
+Caliraya Dam,121.501,14.288,,,Lake Caliraya,,Q5021386
+Casecnan Dam,121.192,15.841,,,,2002,Q12054351
+[PL] Poland
+Solina Dam,22.453,49.396,,,Lake Solina,1961,Q7558147
+Zapora Pilchowice,15.645,50.964,69,,,,Q9386982
+Katedralna Lock in Poznań,16.95,52.413,,,,1839,Q9395475
+Racibórz Dolny,18.256,50.038,,,,,Q11833277
+Rożnów dam,20.663,49.761,,,,1935,Q9252508
+[PT] Portugal
+Alqueva Dam,-7.496,38.197,,Guadiana,Alqueva Reservoir,1000,Q2165228
+Alto Lindoso Dam,-8.203,41.872,,Lima River,,,Q9649084
+Picote Dam,-6.352,41.378,,Douro,Picote Reservoir,2007,Q3375706
+Régua Dam,-7.74,41.146,41,Douro,,1965,Q3375842
+Aguieira Dam,-8.197,40.34,,Mondego River,Aguieira Reservoir,1972,Q9648934
+Belver Dam,-7.998,39.48,,Tagus,,1945,Q16496928
+Castelo do Bode Dam,-8.32,39.543,,Zêzere River,Castelo do Bode Reservoir,1945,Q5049759
+Fratel Dam,-7.803,39.543,,Tagus,,,Q11106661
+Valeira Dam,-7.375,41.161,,Douro,,1971,Q3359757
+Cabril Dam,-8.133,39.917,136,Zêzere River,Cabril Reservoir,,Q9649113
+Alto Rabagão Dam,-7.858,41.74,,Rabagão river,Alto Rabagão Reservoir,1957,Q9649091
+Carrapatelo Dam,-8.131,41.086,,Douro,,1964,Q3375975
+Crestuma-Lever Dam,-8.487,41.073,,Douro,,1976,Q3375955
+Pocinho Dam,-7.114,41.135,,Douro,,1982,Q3375542
+Vilar Dam,-7.536,40.987,55,Távora River,,1958,Q16496938
+Alvito Dam,-7.916,38.282,,,Alvito Reservoir,,Q4738326
+Barragem de Montargil,-8.176,39.054,,Sor River,,,Q3247716
+Caniçada Dam,-8.231,41.653,,Cávado River,,,Q17403825
+Bouçã Dam,-8.22,39.853,,Zêzere River,,,Q9648941
+Gouvães Dam,-7.726,41.492,,,,2017,Q56371722
+Pedrógão Dam,-7.63,38.111,,Guadiana,,,Q3374662
+Pracana Dam,-7.812,39.565,,Rio Ocreza,,,Q9649020
+Salamonde Dam,-8.091,41.692,,Cávado River,,,Q17403651
+Santa Luzia Dam,-7.858,40.09,,,Santa Luzia Reservoir,,Q17504665
+Vilarinho das Furnas Dam,-8.209,41.764,,Homem river,Vilarinho da Furna Reservoir,,Q9649069
+Alto Tâmega,-7.731,41.575,,,,2017,Q56371720
+Barragem Romana da Fonte Coberta,-8.69,37.11,,,,,Q16496954
+Barragem da Paradela,-7.95,41.769,,Cávado River,,,Q9648952
+Barragem de Daivões,-7.863,41.525,,,,2016,Q56371721
+Barragem de Maranhão,-7.976,39.015,,Seda,,,Q9649005
+Barragem de Santa Clara,-8.442,37.514,,Mira River,,1969,Q3246881
+Barragem de Torrão,-8.261,41.097,,Tâmega River,,1979,Q9649056
+Raiva Dam,-8.249,40.309,,Mondego River,,,Q9648959
+Touvedo Dam,-8.354,41.812,,Lima River,,,Q18499945
+Barragem da Apartadura,-7.384,39.35,,,,,Q11958479
+Barragem de Beliche,-7.509,37.275,,,,,Q9648983
+Barragem de Odeleite,-7.486,37.328,,,,,Q13581482
+Barragem de Odelouca,-8.472,37.287,,,,,Q56235690
+Barragem de Odivelas,-8.115,38.185,,,,,Q11993212
+Barragem de Pego do Altar,-8.392,38.418,,,,,Q18499951
+Barragem de Penha Garcia,-7.233,39.916,,,,,Q9649014
+Barragem do Monte da Rocha,-8.288,37.727,,,,,Q9649135
+Barragem do Muro,-7.016,39.016,,,,,Q729367
+Marechal Carmona Dam,-7.201,39.945,,River Ponsul,,,Q18499937
+Roman Dam of Belas,-9.245,38.793,,,,300,Q2885454
+Roxo Dam,-8.081,37.93,,,,1968,Q9649148
+Santa Maria de Aguiar Dam,-6.888,40.864,,,,,Q18808477
+Talsperre Caia,-7.145,39.0,,,,,Q11962988
+Venda Nova Dam,-7.982,41.679,,Rabagão river,Venda Nova Reservoir,1948,Q9648966
+Baixo Sabor Dam,-7.013,41.229,123,,,,Q61669075
+[CG] Republic of the Congo
+Imboulou Dam,16.037,-2.937,,Lefini River,,,Q2885029
+Barrage de Moukoukoulo,13.765,-3.899,,,,,Q2885233
+[RO] Romania
+Iron Gate I Hydroelectric Power Station,22.529,44.671,,Danube,,1964,Q1289417
+Iron Gate II Hydroelectric Power Station,22.565,44.304,,Danube,,1985,Q1136390
+Vidraru Dam,24.631,45.367,,,Lake Vidraru,,Q1545678
+Gura Apelor Dam,22.722,45.339,,,,1986,Q12721509
+Bicaz-Stejaru Hydroelectric Power Station,26.103,46.938,,,Lake Izvorul Muntelui,,Q2885056
+Brădișor Dam,24.105,45.355,,,Brădișor Reservoir,,Q4981958
+Oașa Dam,23.628,45.588,,,,,Q7074522
+Râușor,25.063,45.394,,,,,Q7386040
+Dragan Dam,22.716,46.789,120,,,,Q110131749
+[RU] Russia
+Sayano–Shushenskaya Dam,91.37,52.825,,Yenisei,,1963,Q474551
+Saint Petersburg Dam,29.748,60.006,,Gulf of Finland,,,Q27632
+Bratsk Hydroelectric Power Station,101.786,56.286,,Angara,Bratsk Reservoir,1954,Q1965517
+Krasnoyarsk Dam,92.294,55.935,,Yenisei,Krasnoyarsk Reservoir,1956,Q1120899
+Volga Hydroelectric Station,44.672,48.826,,Volga,Volgograd Reservoir,1958,Q1743883
+Boguchany Dam,99.158,58.7,,Angara,,1974,Q890717
+Saratov Hydroelectric Station,47.755,52.053,40,Volga,Saratov Reservoir,1956,Q1542516
+Zhiguli Hydroelectric Station,49.479,53.427,52,Volga,Kuybyshev Reservoir,1959,Q1965688
+Bureya Dam,130.313,50.271,,Bureya,Bureya Reservoir,1978,Q1010573
+Cheboksary Dam,47.466,56.138,,Volga,Cheboksary Reservoir,1986,Q2270738
+Chirkey Dam,46.871,42.977,,Sulak,,1963,Q117578
+English Embankment,30.293,59.934,,,,1763,Q588478
+Irkutsk Hydroelectric Power Station,104.329,52.243,,Angara,Irkutsk Reservoir,1956,Q1965660
+Narva Hydroelectric Station,28.211,59.368,,Narva,,1955,Q1965182
+Nizhnekamsk Hydroelectric Station,52.278,55.699,,Kama,Nizhnekamsk Reservoir,1963,Q12133686
+Vilyuy Dam,112.471,63.032,,Vilyuy,,1960,Q4111427
+Volkhov Hydroelectric Station,32.34,59.913,,Volkhov,,1918,Q800130
+Votkinsk Hydroelectric Station,54.085,56.791,,Kama,Votkinsk Reservoir,1955,Q1965109
+Ust-Ilimsk Hydroelectric Power Station,102.694,57.968,,Angara,Ust-Ilimsk Reservoir,1963,Q2719580
+Zeya Dam,127.306,53.77,,Zeya,,1965,Q730412
+Rybinsk Hydroelectric Station,38.825,58.082,27,Volga,Rybinsk Reservoir,1955,Q1964590
+Uglich Hydroelectric Station,38.298,57.527,27,Volga,Uglich Reservoir,1935,Q2268920
+Nizhny Novgorod Hydroelectric Station,43.429,56.65,,Volga,Gorky Reservoir,1955,Q1964615
+Pavlovka Hydroelectric Station,56.534,55.418,,Ufa,,1950,Q1833575
+Upper Svir Hydroelectric Station,34.192,60.919,,Svir,,1938,Q776827
+Irganai Dam,46.832,42.745,101,Avar Koisu,,1977,Q3433616
+Kama dam,56.328,58.115,35,Kama,Kama Reservoir,1949,Q2885362
+Lower Svir Hydroelectric Station,33.706,60.806,,Svir,,1927,Q1195691
+Tsimlyansk Hydroelectric Station,42.112,47.606,,Don,,1949,Q4505698
+Ust-Khantayskaya Hydroelectric Station,87.775,68.089,,Khantayka,,1963,Q2885045
+Ivankovo Hydroelectric Station,37.122,56.735,28,Volga,Ivankovo Reservoir,1937,Q2269306
+Evenk hydroelectric power plant,89.928,65.654,,,,,Q500045
+Kirovskaya Damba,49.08,55.798,,Kazanka,,1956,Q4221625
+Plotinka,60.603,56.838,,Iset,Gorodskoy Pond,1723,Q4365321
+[RW] Rwanda
+Nyabarongo Power Station,29.6,-2.26,,,,,Q7070771
+[LC] Saint Lucia
+Roseau Dam,-60.988,13.9,,,,,Q27439089
+[WS] Samoa
+Afulilo Dam,-171.55,-13.971,,,,1990,Q16888271
+[SA] Saudi Arabia
+Najran Valley Dam,44.014,17.408,,,,,Q6798412
+Hali Dam,41.575,18.768,,,,2009,Q12215611
+King Fahad Dam,42.487,19.696,,,,,Q6798319
+Murwani Dam,39.569,22.179,,,,,Q19309809
+Wadi Baish Dam,42.658,17.666,,,,2009,Q16010547
+Al-Hifah dam,42.394,18.537,,,,,Q80615509
+Alakool dam,39.728,24.523,,,,,Q80603322
+Hareeq Dam,46.715,24.632,,,,,Q85765745
+Marbaa dam,41.5,20.0,,,,1984,Q85783771
+Rabigh Dam,39.376,22.822,,,,,Q16899100
+[SL] Sierra Leone
+Bumbuna Dam,-11.723,9.071,,,,1975,Q16828547
+[SG] Singapore
+Marina Barrage,103.871,1.281,,,Marina Reservoir,2008,Q6763788
+[SK] Slovakia
+Gabčíkovo power station,17.538,47.88,,Danube,,,Q16855011
+Sečovce Reservoir,21.624,48.702,,,,,Q12776010
+[ZA] South Africa
+Gariep Dam,25.506,-30.623,88,Orange River,Gariep Reservoir,,Q1494266
+Vanderkloof Dam,24.732,-29.992,108,Orange River,Vanderkloof Dam Reservoir,1971,Q3445636
+Vaal Dam,28.116,-26.882,63,Vaal River,Vaal Dam Reservoir,,Q978936
+Bloemhof Dam,25.619,-27.665,33,Vaal River,Bloemhof Reservoir,,Q1767203
+Sterkfontein Dam,29.024,-28.386,93,,Sterkfontein Reservoir,,Q7611342
+Kouga Dam,24.588,-33.741,81,Kouga River,,1969,Q3445670
+Darlington Dam,25.149,-33.206,48,Sundays River,Lake Mentz,,Q1166375
+Albert Falls Dam,30.424,-29.434,33,Umgeni River,Albert Falls Reservoir,,Q2082039
+Pongolapoort Dam,32.071,-27.419,89,Pongola River,Pongolapoort Reservoir,,Q2103566
+De Hoop Dam,29.956,-24.957,81,Steelpoort River,,2014,Q17248663
+Bivane Dam,31.054,-27.519,72,Bivane River,,,Q4919219
+Theewaterskloof Dam,19.289,-34.078,38,Sonderend River,Theewaterskloof Reservoir,,Q5376549
+Impofu Dam,24.691,-34.095,75,Krom River,,1982,Q6007370
+Berg River Dam,19.058,-33.909,68,Berg River,,,Q3445613
+Spioenkop Dam,29.517,-28.681,53,Tugela River,Spioenkop Reservoir,,Q7577685
+Kilburn Dam,29.103,-28.592,51,,Kilburn Reservoir,1981,Q6406611
+Clanwilliam Dam,18.875,-32.185,43,Olifants River,Clanwilliam Reservoir,,Q4825079
+Kromme Dam,24.493,-34.001,43,Krom River,Kromme Dam Reservoir,,Q5118172
+Nqweba Dam,24.528,-32.236,42,Sundays River,,,Q7067524
+Allemanskraal Dam,27.146,-28.288,38,Sand River,Allemanskraal Reservoir,,Q2099404
+Steenbras Dam,18.852,-34.187,37,,Steenbras Dam Reservoir,1975,Q7605880
+Midmar Dam,30.203,-29.496,32,Umgeni River,Midmar Dam Reservoir,,Q3643764
+Rietvlei Dam,28.265,-25.877,21,Hennops River,Rietvlei Reservoir,,Q2782091
+Voëlvlei Dam,19.03,-33.339,10,,Voëlvlei Reservoir,,Q2402457
+Blyderivierpoort Dam,30.798,-24.536,71,Blyde River,Blyderivierpoort Reservoir,,Q2657155
+Wolwedans Dam,22.217,-34.014,70,Groot Brak River,,,Q8030609
+Binfield Park Dam,26.902,-32.687,60,Tyhume River,,1986,Q2005221
+Hartbeespoort Dam,27.848,-25.726,59,Crocodile River,Hartbeespoort Reservoir,,Q908661
+Wemmershoek Dam,19.082,-33.833,53,Wemmers River,Wemmershoek Dam Reservoir,,Q7982205
+Woodstock Dam,29.246,-28.76,49,Tugela River,Woodstock Dam Reservoir,,Q8033418
+Erfenis Dam,26.777,-28.511,46,,Erfenis Dam Reservoir,,Q5385757
+Albasini Dam,30.13,-23.108,34,Luvuvhu River,Albasini Reservoir,,Q4709429
+Beervlei Dam,23.491,-33.077,31,Groot River,,,Q4880096
+Olifantsnek Dam,27.259,-25.786,31,,Olifantsnek Reservoir,,Q7086782
+Sol Plaatjie Dam,28.363,-28.217,24,Liebenbergsvlei River,,,Q7555568
+Armenia Dam,27.129,-29.364,22,Leeu River,Nuwe Leeurivierdam,,Q4793121
+Fika-Patso Dam,28.857,-28.672,65,Elands River (Wilge),,,Q5448219
+Ebenezer Dam,29.985,-23.941,61,Groot Letaba River,Ebenezer Reservoir,,Q5331675
+Mokolo Dam,27.72,-23.984,57,Mokolo River,Mokolo Reservoir,,Q6895381
+Bridle Drift Dam,27.73,-32.989,55,Buffalo River,Bridle Drift Reservoir,,Q2992323
+Rockview Dam,18.95,-34.198,48,Palmiet River,,,Q7355619
+Nandoni Dam,30.598,-22.981,47,Luvuvhu River,,,Q6963372
+Nagle Dam,30.627,-29.591,46,Umgeni River,Nagle Reservoir,,Q4316385
+Craigie Burn Dam,30.284,-29.163,38,,,,Q5181688
+Flag Boshielo Dam,29.425,-24.781,36,Olifants River (Limpopo),,,Q5456616
+Nwanedi Dam,30.408,-22.643,36,Nwanedi River,,,Q7070731
+Rhenosterkop Dam,28.918,-25.099,36,Elands River (Olifants),Rhenosterkop Reservoir,,Q7320405
+Buffelspoort Dam,27.485,-25.781,34,,Buffelspoort Reservoir,,Q4985939
+Rust de Winter Dam,28.518,-25.234,31,Elands River (Olifants),Rust de Winter Reservoir,,Q2118329
+Heyshope Dam,30.524,-26.994,29,Assegaai River,Heyshope Dam Reservoir,,Q5749800
+Bospoort Dam,27.35,-25.563,28,,Bospoort Reservoir,,Q4947458
+Doorndraai Dam,28.777,-24.28,25,,,,Q5297239
+Egmont Dam,27.027,-30.053,25,,Egmont Dam Reservoir,,Q5348117
+Koppies Dam,27.671,-27.257,25,,Koppies Dam Reservoir,,Q6431184
+Bongolo Dam,26.915,-31.877,24,Komani River,Bongolo Reservoir,1908,Q3134137
+Molatedi Dam,26.453,-24.87,23,Marico River,Molatedi Reservoir,,Q6895704
+Bon Accord Dam,28.19,-25.622,18,Apies River,Bon Accord Reservoir,,Q4940932
+Greater Brandvlei Dam,19.451,-33.703,14,,,,Q5600473
+Emmarentia Dam,28.006,-26.15,11,Braamfontein Spruit,,1912,Q5373390
+Vaal Barrage,27.692,-26.765,10,Vaal River,,,Q10955981
+Goedertrouw Dam,31.47,-28.773,88,Mhlatuze River,,1982,Q5577121
+Roodeplaat Dam,28.371,-25.621,59,Pienaars River,Roodeplaat Reservoir,,Q2739130
+Katrivier Dam,26.759,-32.572,55,Kat River,Katrivier Dam Reservoir,,Q2562175
+Injaka Dam,31.085,-24.884,53,,,2002,Q6034257
+Ohrigstad Dam,30.617,-24.917,52,Ohrigstad River,,,Q7081154
+Driekoppies Dam,31.531,-25.713,50,Lomati River,,,Q5307404
+Stompdrift Dam,22.586,-33.513,49,Olifants River,Stompdrift Reservoir,,Q7618771
+Driekloof Dam,29.064,-28.517,47,Sterkfontein Reservoir,,,Q5307402
+Nzhelele Dam,30.096,-22.725,47,Nzhelele River,Nzhelele Reservoir,,Q7071346
+Eikenhof Dam,19.035,-34.129,46,Palmiet River,Eikenhof Reservoir,,Q5349255
+Zaaihoek Dam,30.06,-27.439,46,Slang River,,,Q8063396
+Ncora Dam,27.677,-31.786,44,Tsomo River,Ncora Reservoir,,Q11040622
+Waterdown Dam,26.862,-32.285,44,Klipplaat River,Waterdown Dam Reservoir,,Q2565491
+Witbank Dam,29.305,-25.891,44,Olifants River (Limpopo),,,Q1009318
+Kammanassie Dam,22.417,-33.667,41,,,,Q6358814
+Wagendrift Dam,29.835,-29.048,41,Bushman's River,,,Q7959507
+Woodhead Dam,18.402,-33.976,38,,,,Q8032723
+Kalkfontein Dam,25.222,-29.496,36,Riet River,,,Q6353387
+Rustfontein Dam,26.617,-29.271,36,Modder River,,,Q7382478
+Bronkhorstspruit Dam,28.721,-25.887,35,Bronkhorst Spruit,Bronkhorstspruit Reservoir,,Q1009315
+Wriggleswade Dam,27.553,-32.594,35,Kubusi River,,1991,Q2992350
+Floriskraal Dam,20.991,-33.292,33,Groot River,Floriskraal Reservoir,,Q5461903
+Klipvoor Dam,27.808,-25.133,30,Pienaars River,,,Q2782118
+Oxkraal Dam,26.753,-32.212,30,,,,Q2782084
+Glen Alpine Dam,28.698,-23.192,28,Mogalakwena River,Glen Alpine Reservoir,,Q5567568
+Ntshingwayo Dam,29.95,-27.954,28,,Ntshingwayo Reservoir,,Q7067657
+Misverstand Dam,18.793,-33.029,26,Berg River,,,Q13035468
+Xilinxa Dam,28.08,-32.13,25,,,,Q5217650
+Qedusizi Dam,29.745,-28.542,24,Klip River,,,Q7267363
+Leeu-Gamka Dam,22.004,-32.623,21,,Leeu Gamka Reservoir,,Q6516525
+Molteno Dam,18.412,-33.938,21,Table Mountain,,,Q6896860
+Metz Dam,30.452,-24.255,18,,,,Q6825551
+Boegoeberg Dam,22.204,-29.042,12,Orange River,,,Q4937091
+Engelhard Dam,31.638,-23.837,,Letaba River,,,Q1009306
+Kamfers Dam,24.763,-28.673,,,,,Q6357077
+Windsor Dam,29.738,-28.502,,,Windsor Reservoir,,Q8024590
+Inanda Dam,30.868,-29.709,65,Umgeni River,,,Q4200493
+Sandile Dam,27.101,-32.717,61,Keiskamma River,,,Q7416360
+Ceres Koekedouw Dam,19.275,-33.362,60,,,,Q5064197
+Kogelberg Dam,18.975,-34.216,54,Palmiet River,,,Q6425780
+Lubisi Dam,27.43,-31.796,52,,Lubisi Dam Reservoir,,Q6695344
+Hazelmere Dam,31.043,-29.598,50,Mdloti River,Hazelmere dam reservoir,,Q5688096
+Knellpoort Dam,26.886,-29.784,50,,,,Q6421943
+Tzaneen Dam,30.163,-23.794,50,Groot Letaba River,,,Q2276243
+Xonxa Dam,27.181,-31.838,49,Wit-Kei River,Xonxa Reservoir,,Q8044922
+Laing Dam,27.493,-32.969,45,Buffalo River,Laing Dam Reservoir,,Q6473976
+Gamkapoort Dam,21.634,-33.309,42,Gamka River,Gamkapoort Reservoir,,Q5520227
+Kommandodrif Dam,26.042,-32.108,39,Tarka River,Kommandodrift Reservoir,,Q6428390
+Da Gama Dam,31.021,-25.142,38,,,,Q5207236
+Lake Arthur Dam,25.818,-32.217,38,Tarka River,,,Q66715858
+Steenbras Upper Dam,18.901,-34.168,37,,,,Q7605879
+Doring River Dam,27.331,-31.513,35,Doring River,,,Q5297862
+Marico-Bosveld Dam,26.394,-25.47,34,Marico River,Marico-Bosveld Reservoir,,Q6762579
+Boskop Dam,27.111,-26.562,33,Mooi River,Boskop Dam Reservoir,,Q1009341
+Vaalkop Dam,27.476,-25.31,33,Elands River (North West),Vaalkop Dam Reservoir,,Q7907816
+Damani Dam,30.516,-22.851,28,,,1991,Q5211961
+Smartt Dam,23.304,-30.629,28,,,1912,Q15278228
+Krugersdrift Dam,25.956,-28.884,26,Modder River,Krugersdrift Dam Reservoir,,Q6439227
+Westoe Dam,30.626,-26.505,26,Maputo River,Westoe Dam Reservoir,,Q7989338
+Roodekoppies Dam,27.591,-25.404,25,Crocodile River,,,Q7366120
+Buffeljags Dam,20.533,-34.019,24,Buffeljags River,,,Q4985936
+Makuleke Dam,30.905,-22.867,22,,,,Q6740446
+Alphen Dam,18.874,-34.012,18,,,,Q4735298
+Kwaggaskloof Dam,19.473,-33.767,18,,,,Q15240958
+Mthatha Dam,28.74,-31.551,18,Mthatha River,Mthatha Reservoir,,Q11161408
+Spitskop Dam,24.502,-28.123,18,Harts River,Spitskop Dam Reservoir,,Q7578309
+Setumo Dam,25.5,-25.858,17,Molopo River,,,Q15276509
+Vanwyksvlei Dam,21.811,-30.379,15,Vanwyksvlei,Vanwyksvlei Reservoir,,Q7915277
+Potchefstroom Dam,27.097,-26.67,8,Mooi River,,,Q1009342
+Brandvlei Dam,19.416,-33.712,,,,1983,Q4957207
+Kwena Dam,30.386,-25.361,,,Kwena Reservoir,,Q7464302
+Roode Els Berg Dam,19.569,-33.436,,,,,Q7366119
+Elandskloof Dam,19.285,-33.952,69,,,,Q5353431
+Lakenvallei Dam,19.581,-33.367,56,,Lakenvallei Reservoir,,Q6478887
+Loskop Dam,29.359,-25.418,54,Olifants River (Limpopo),,,Q6683697
+Stettynskloof Dam,19.252,-33.837,48,,Stettynskloof Reservoir,,Q16900703
+Ngodwana Dam,30.668,-25.584,47,,,,Q7022480
+Vondo Dam,30.352,-22.95,47,,,1982,Q7941574
+Nahoon Dam,27.811,-32.911,44,Nahoon River,Nahoon Dam Reservoir,,Q6959317
+Taung Dam,24.865,-27.525,44,Harts River,,,Q17092243
+Grootdraai Dam,29.295,-26.919,42,Vaal River,Grootdraai Dam Reservoir,,Q5610289
+Nooitgedacht Dam,30.084,-25.95,42,Komati River,,,Q15262447
+Keerom Dam,19.708,-33.586,40,,Keerom Reservoir,,Q6383302
+Poortjieskloof Dam,20.371,-33.858,38,Groot River,Poortjieskloof Reservoir,,Q7228872
+Middelburg Dam,29.55,-25.767,36,,,,Q6841155
+Middle Letaba Dam,30.405,-23.274,34,Middle Letaba River,Middle Letaba Reservoir,,Q15253334
+Spring Grove Dam,29.97,-29.32,32,,,,Q85802740
+Welbedacht Dam,26.86,-29.909,32,Caledon River,Welbedacht Reservoir,,Q7980513
+Klipberg Dam,19.789,-33.942,29,,,,Q6421103
+Bloemhoek Dam,27.274,-27.647,28,,,,Q4927334
+Mutshedzi Dam,30.161,-22.949,25,,,,Q6944020
+Grassridge Dam,25.468,-31.768,24,,Grassridge Reservoir,,Q5597573
+Dap Naudé Dam,29.966,-23.814,23,,,,Q5221552
+Boschmanskop No 1 Dam,29.631,-26.018,22,,,,Q4947156
+Jericho Dam,30.486,-26.654,22,,,,Q6182150
+Oudebaaskraal,19.901,-32.384,21,,,,Q7110258
+Klipkoppie Dam,30.998,-25.207,20,,,,Q6421116
+Ngotwane Dam,25.8,-25.198,19,Notwane River,,1982,Q7022591
+Pietersfontein Dam,20.017,-33.67,18,,Pietersfontein Reservoir,,Q7192871
+Disaneng Dam,25.314,-25.824,17,Molopo River,,,Q5281237
+Madikwe Dam,26.598,-25.393,17,,,,Q15243481
+Klerkskraal Dam,27.149,-26.233,15,Mooi River,,,Q6420640
+Vaalharts Storage Weir,24.925,-28.115,12,Vaal River,,,Q7907812
+Elandskuil Dam,26.778,-26.348,11,,,,Q5353432
+Douglas Weir,23.836,-29.044,10,Vaal River,,,Q5302092
+Andrew F.C. Turpin Dam,26.072,-32.652,,,,,Q4756915
+Newbury Dam,27.225,-29.23,,,,,Q66715842
+Rietspruit Dam,26.811,-26.41,,,,,Q7333186
+Rooikrantz Dam,27.319,-32.751,,,,,Q5220169
+Tshakhuma Dam,30.282,-23.033,,,,,Q24233898
+[KR] South Korea
+Saemangeum,126.622,35.817,,,,,Q2211471
+Andong Dam,128.774,36.585,,Nakdong River,,1971,Q4754530
+Soyang Dam,127.814,37.946,,Soyang River,,1967,Q624034
+Hwacheon Dam,127.779,38.117,,,Lake Paro,1939,Q492452
+Saemangeum Seawall,126.483,35.82,,,,,Q484217
+Daecheong Dam,127.481,36.477,,Geum River,,1975,Q5208149
+Chungju Dam,127.993,37.006,,Han River,,1978,Q5116376
+Peace Dam,127.845,38.208,,,,2005,Q623988
+Cheongpyeong Dam,127.421,37.723,,,,,Q12619304
+Imha Dam,128.883,36.538,,,,1991,Q12060693
+Baengnokdam,126.534,33.361,,,,,Q18657526
+Chuncheon Dam Sam,127.669,37.968,,,,1961,Q16100197
+Paldang Dam,127.28,37.528,,,,1966,Q12621569
+Gongsan Dam,128.651,35.943,,,,,Q253178
+[ES] Spain
+Proserpina Dam,-6.366,38.97,22,,Proserpina reservoir,130,Q1818061
+Alcántara dam,-6.885,39.73,130,Tagus,Alcántara Reservoir,1960,Q94989675
+Almendra Dam,-6.32,41.272,,,Almendra Reservoir,1970,Q1457717
+Miranda Dam,-6.264,41.489,80,Miranda Reservoir,Miranda Reservoir,1960,Q3375894
+Bemposta Dam,-6.47,41.301,,Douro,Bemposta Reservoir,2008,Q3375350
+Saucelle Dam,-6.804,41.047,83,,Saucelle Reservoir,1950,Q9062479
+Cornalvo Dam,-6.191,38.989,28,,Cornalvo reservoir,200,Q1133155
+Aldeadávila Dam,-6.686,41.212,,,Aldeadávila Reservoir,1962,Q2885019
+El Atazar Dam,-3.473,40.912,,,El Atazar Reservoir,,Q43400029
+Ricobayo Dam,-5.985,41.528,,,Ricobayo Reservoir,1929,Q11700365
+Almonacid de la Cuba Dam,-0.788,41.275,34,Rio Aguasvivas,,,Q127607
+Mequinenza Dam,0.273,41.369,79,,Reservoir of Mequinenza,1964,Q43544806
+Alarcón Dam,-2.112,39.564,67,,Alarcón Reservoir,1955,Q43099968
+Castro Dam,-6.187,41.576,55,,Castro Reservoir,1946,Q9062471
+García de Sola Dam,-5.184,39.144,,,García Sola Reservoir,,Q54889092
+Pared de los Moros,-0.822,41.019,,Arroyo Farlán,,,Q27794422
+Presa y central eléctrica El Salto,-4.5,37.965,,,,1922,Q97652012
+Villalcampo Dam,-6.085,41.491,,,Villalcampo Reservoir,,Q9062483
+Alcantarilla Dam,-4.058,39.66,,,,,Q1657353
+Bolarque Dam,-2.819,40.362,,,Bolarque Reservoir,,Q110096846
+Cedillo Dam,-7.54,39.664,,,Cedillo Reservoir,,Q11963336
+Ermita de la Virgen del Pilar Dam,-1.009,41.077,,,,,Q2334418
+Muel Dam,-1.082,41.466,,,,,Q1951741
+Saint Stephen Dam,-7.652,42.414,,,,1945,Q5760806
+barrage de Salime,-6.846,43.237,132,,Embalse de Salime,1955,Q46481097
+Contreras Dam,-1.503,39.543,129,,Embalse de Contreras,1974,Q104635788
+Riaño Dam,-5.085,42.934,101,,Riaño Reservoir,1987,Q45751958
+Presa de Talarn,0.913,42.18,86,,Pantà de Sant Antoni,1916,Q56436043
+El Gasco Dam,-3.945,40.551,53,,,,Q1297922
+Encoro do Eume,-8.011,43.407,,,,,Q12387829
+Gabriel y Galán Dam,-6.133,40.221,,,Gabriel y Galán Reservoir,,Q43399299
+Os Peares Dam,-7.724,42.465,,,,1947,Q56371852
+Pontón de la Oliva,-3.441,40.884,,,Pontón de la Oliva Reservoir,,Q5678588
+Tous Dam,-0.65,39.133,136,,Tous Reservoir,1996,Q56709896
+Presa de Canelles,0.612,41.979,150,,Canelles Reservoir,1961,Q56371791
+Presa de Susqueda,2.526,41.98,135,,Susqueda Reservoir,1967,Q28711662
+Enciso Dam,-2.278,42.145,104,,,2019,Q36347995
+Belesar hydro power plant,-7.713,42.627,132,,Belesar reservoir,1963,Q56371851
+Presa d'Escales,0.744,42.326,125,,Escales Reservoir,2022,Q56641699
+Talsperre O Vao,-7.167,42.246,107,,,1960,Q17749883
+Camarasa Dam,0.887,41.908,103,,Pantà de Camarasa,1920,Q11963016
+Presa de la Llosa del Cavall,1.583,42.1,122,,Llosa del Cavall,1998,Q56639986
+dam of la Baells,1.878,42.122,102,,Pantà de la Baells,1976,Q56632308
+Presa de Rialb,1.194,41.94,101,,Pantà de Rialb,2000,Q56683652
+[LK] Sri Lanka
+Victoria Dam,80.785,7.241,,Mahaweli River,,1978,Q3440914
+Moragahakanda Dam,80.783,7.705,185,,,2018,Q17014270
+Abhayavapi,80.388,8.352,,,,-399,Q4667359
+Kala Wewa,80.556,8.014,,,,471,Q7354820
+Kotmale Dam,80.597,7.061,,,,1979,Q6434138
+Randenigala Dam,80.925,7.2,,,,1982,Q7291667
+Samanala Dam,80.799,6.679,,,,1986,Q2216749
+Castlereigh Dam,80.566,6.873,,,,1965,Q15830470
+Gal Oya Dam,81.536,7.21,,,,,Q16891495
+Kantale Dam,80.979,8.361,,,,,Q1723951
+Upper Kotmale Dam,80.658,6.947,,,Upper Kotmale Reservoir,2006,Q7898727
+Bowatenna Dam,80.667,7.667,,,,,Q15830465
+Broadlands Dam,80.454,6.979,,,,,Q15117260
+Deduru Oya Dam,80.274,7.718,,,,,Q19711837
+Maskeliya Dam,80.549,6.844,,,,,Q17012178
+Rantembe Dam,80.95,7.2,,,,1982,Q17053576
+Udawalawe Dam,80.854,6.434,,,,,Q19701296
+[SD] Sudan
+Roseires Dam,34.389,11.8,,,Roseires Reservoir,1966,Q1265064
+Merowe Dam,32.05,18.669,,Nile,Merowe Reservoir,2003,Q1921988
+Sennar Dam,33.635,13.547,,,,,Q1313871
+Jebel Aulia Dam,32.488,15.238,,,,,Q2885151
+Khashm el-Girba Dam,35.905,14.925,,,,,Q2885183
+Upper Atbara and Setit Dam Complex,35.919,14.243,,,,2011,Q3013139
+Kajbar Power Station,30.431,19.94,,,,,Q6348911
+[SR] Suriname
+Afobaka Dam,-54.992,4.982,,,Brokopondo Reservoir,1960,Q16001998
+[SE] Sweden
+Harsprånget hydroelectric power station,19.816,66.886,,Lule River,,1945,Q3127967
+Stornorrfors Hydroelectric Power Station,20.052,63.852,,Ume älv,,1959,Q3499873
+Krångede Hydroelectric Power Station,16.07,63.147,,Indalsälven,,1936,Q11982275
+Höljes Hydroelectric Power Station,12.547,60.951,,Klarälven,,1962,Q11976478
+Trängslet Dam,13.73,61.38,,Österdal River,,1955,Q3375596
+Vargfors Hydroelectric Power Station,19.689,65.023,,Skellefte River,,1961,Q10713022
+Storfinnforsen Hydroelectric Power Station,16.119,63.597,,Faxälven,,1954,Q10681252
+Suorvadammen,18.217,67.517,,Lule River,,,Q122764473
+[CH] Switzerland
+Grande Dixence dam,7.404,46.081,285,,Lac des Dix,1961,Q675009
+Contra Dam,8.848,46.197,,,Lago di Vogorno,1965,Q2802728
+Mauvoisin Dam,7.349,45.998,,Lac de Mauvoisin,,,Q595245
+Émosson Dam,6.932,46.068,,Barberine,Lac d'Émosson,,Q2885035
+Birsfelden power station,7.626,47.561,,Rhine,,,Q1786069
+Melide causeway,8.957,45.953,,Lake Lugano,,,Q686729
+Linth–Limmern Power Stations,9.009,46.844,,,,1957,Q689068
+Punt dal Gall Dam,10.193,46.624,,,Lago di Livigno,,Q677690
+Verbois dam,6.029,46.193,,Rhône,,1938,Q808805
+Luzzone Dam,8.963,46.563,,,Lago di Luzzone,,Q2885215
+Ritom power plant,8.676,46.517,,,,,Q15824332
+Barrage du Châtelot,6.745,47.101,74,,Lac de Moron,1956,Q2885407
+Barrage du Seujet,6.135,46.204,,Rhône,,,Q808807
+Moiry dam,7.57,46.137,,,,1954,Q3707511
+Rossens dam,7.112,46.718,,,,,Q2885270
+regulating weir Port,7.257,47.119,,,,1939,Q2138824
+[SY] Syria
+Euphrates Dam,38.567,35.872,60,Euphrates,Euphrates Lake,1968,Q372823
+Tishrin Dam,38.183,36.381,,Euphrates,Tishrin Reservoir,1991,Q594024
+Kadiran Dam,38.747,35.885,,Euphrates,,,Q2885439
+Lake Homs Dam,36.618,34.663,,,Lake Homs,,Q2264477
+Harbaqa Dam,37.627,34.246,,,,,Q1584888
+Al-Rastan Dam,36.734,34.938,67,,,,Q12215571
+Afrin Dam,36.873,36.623,,,,,Q30595644
+Zeyzoun Dam,36.367,35.717,,,,,Q197100
+Mouhardeh Dam,36.577,35.268,,,,,Q15256628
+[TW] Taiwan
+Feicui Dam,121.58,24.909,,Beishi River,Feicui Reservoir,1987,Q5441591
+Ronghua Dam,121.351,24.737,,Dahan River,Ronghua Reservoir,1984,Q6312750
+Mudan Dam,120.784,22.133,,,Mudan Shuiku,1995,Q15909789
+Qingshan Dam,121.16,24.253,,,Qingshan Reservoir,,Q15270305
+Shihgang Dam,120.769,24.281,,,Shihgang Reservoir,1977,Q14870433
+Shihmen Dam,121.244,24.811,,,Shimen Reservoir,1964,Q7496474
+Wushe Dam,121.139,23.981,,,Wushe Shuiku,1960,Q15453614
+Zengwen Dam,120.536,23.25,,,Zengwen Reservoir,1973,Q11091530
+Mingtan Dam,120.868,23.836,62,,Mingtan Reservoir,1995,Q1747453
+Hushan Dam,120.628,23.696,,,Hushan Reservoir,2016,Q15904733
+Tienlun Dam,121.015,24.211,,,Tienlun Reservoir,1956,Q15453656
+[TJ] Tajikistan
+Norak Dam,69.348,38.371,300,Vakhsh River,,1961,Q913334
+Rogun Dam,69.772,38.682,335,Vakhsh River,,1976,Q1891844
+Usoi Dam,72.613,38.281,,,Sarez Lake,1911,Q3377037
+Farkhad Dam,69.161,40.222,,Syr Darya,,1943,Q2855719
+Baipaza Dam,69.123,38.268,,Vakhsh River,,1985,Q4075660
+Golovnaya Dam,68.937,37.884,,,,1956,Q13201728
+Kayrakkum Dam,69.816,40.277,,,Kayrakkum Reservoir,1951,Q4208702
+Sangtuda 2 Hydroelectric Power Plant,69.027,37.971,,Vakhsh River,,2006,Q4407480
+[TZ] Tanzania
+Kidatu Dam,36.887,-7.636,,,,,Q3437276
+Kihansi Dam,35.851,-8.575,,,,1994,Q3430460
+Mtera Dam,35.988,-7.137,,,,,Q1131056
+Pangani Falls Dam,38.65,-5.349,,Pangani River,,1991,Q4343898
+Nyumba ya Mungu Dam,37.469,-3.826,,,Nyumba ya Mungu Reservoir,,Q34911745
+Hale Dam,38.6,-5.283,,Pangani River,,,Q4495007
+Julius Nyerere Hydropower Station,37.849,-7.804,,,,,Q55634022
+Hombolo Dam,35.969,-5.95,,,,,Q121478
+Manchira Dam,34.667,-1.833,,,,,Q6747610
+[TH] Thailand
+Bhumibol Dam,98.972,17.243,,Ping River,Khuean Bhumiphol Reservoir,1964,Q855098
+Pak Mun Dam,105.468,15.282,,,,1994,Q4130795
+Sirikit Dam,100.564,17.765,,Nan River,Sirikit Reservoir,1974,Q339848
+Ubol Ratana Dam,102.619,16.774,,,Ubol Ratana Reservoir,1966,Q2472809
+Rajjaprabha Dam,98.807,8.973,,,Chiao Lan Lake,1982,Q1071624
+Lam Takhong Dam,101.56,14.865,,Lam Takhong,Lam Takhong reservoir,1974,Q6480695
+Srinagarind Dam,99.128,14.409,,Khwae Yai River,Srinagarindra Reservoir,1980,Q638635
+Vajiralongkorn Dam,98.597,14.799,,,Khao Laem Reservoir,1986,Q1337253
+Chulabhorn Dam,101.65,16.536,,,Khuean Chulabhorn Reservoir,1972,Q3249165
+Pa Sak Jolasid Dam,101.066,14.861,,Pa Sak River,,1999,Q4923211
+Sirindhorn Dam,105.429,15.206,,,Sirindhorn Reservoir,1971,Q7530308
+Bang Lang Dam,101.274,6.156,,,Bang Lang Reservoir,1981,Q13024513
+Chao Phraya Dam,100.18,15.159,,,,1957,Q1062507
+Kaeng Krachan Dam,99.63,12.917,,Phetchaburi River,Kaeng Krachan Reservoir,1966,Q17389922
+Krasiao dam,99.664,14.837,,,Ang Kep Nam Krasiao,,Q13024506
+Mae Ngat Sombun Chon Dam,99.04,19.161,,Mae Ngat river,Mae Ngat Sombunchon Reservoir,1986,Q13024525
+Tha Thung Na Dam,99.234,14.232,,Khwae Yai River,Tha Thung Na Reservoir,1981,Q17389928
+Lam Phra Phloeng Dam,101.839,14.594,,Phra Phloeng River,Lam Phra Phloeng Reservoir,,Q6480676
+Mae Wong Dam,99.326,15.916,,,,,Q15637281
+Nam Pung Dam,103.981,16.973,,Phung River,Nam Phung Reservoir,1965,Q17389925
+Rasi Salai Dam,104.099,15.344,,Mun River,,1994,Q7295039
+Hua Na Dam,104.703,15.134,,Mun River,,1994,Q5924887
+Kaeng Suea Ten Dam,100.15,18.6,,Yom River,,,Q6345988
+Mae Klong dam,99.625,13.955,,Mae Klong,,,Q16307427
+Saritphong Dam,99.678,17.003,,,Saritphong Reservoir,,Q13022337
+[TG] Togo
+Nangbeto Dam,1.435,7.424,,,,1987,Q1964585
+[TN] Tunisia
+Sidi Salem Dam,9.397,36.591,,,Sidi Salem Reservoir,,Q2885301
+Sidi El Barrak Dam,8.936,37.026,,,Sidi El Barrak Reservoir,,Q2885297
+Kasserine Dam,8.801,35.166,,,,,Q1735247
+Beni M'Tir Dam,8.742,36.747,,,,,Q816563
+Bir Mcherga Dam,10.01,36.511,,,,,Q2885063
+El Abi Dam,10.703,36.82,,,,,Q2884939
+El Haouareb Dam,9.739,35.568,,,,,Q2885025
+Mellegue Dam,8.702,36.314,,,,,Q2884974
+Sidi Saad Dam,9.672,35.367,,,,,Q2884991
+[TR] Turkey
+Atatürk Dam,38.318,37.482,169,Euphrates,Atatürk Reservoir,1992,Q753776
+Karakaya Dam,39.136,38.227,,Euphrates,Karakaya Reservoir,1976,Q152556
+Keban Dam,38.757,38.807,,,Keban Reservoir,1966,Q1737672
+Ilısu Dam,41.849,37.531,135,,Ilısu Reservoir,2006,Q1659316
+Birecik Dam,37.89,37.054,,,Birecik Reservoir,2000,Q1374176
+Seyhan Dam,35.332,37.039,53,Seyhan River,Seyhan Reservoir,1956,Q1518263
+Dicle Dam,40.177,38.231,,,,1986,Q2611551
+Çatalan Dam,35.283,37.198,,,,1982,Q1090270
+Borçka Dam,41.687,41.35,,,,1999,Q256099
+Deriner Dam,41.87,41.17,,,,1998,Q1200190
+Hirfanlı Dam,33.519,39.273,,,Hirfanlı Reservoir,1953,Q2260764
+Karkamış Dam,38.03,36.871,,,Karkamış Reservoir,,Q1927376
+Kesikköprü Dam,33.421,39.396,,,,1959,Q1089366
+Oymapinar Dam,31.532,36.909,,,,1977,Q1934539
+Yusufeli Dam,41.645,40.816,,Çoruh,Yusufeli Reservoir,2022,Q8062008
+Altınapa Dam,32.305,37.882,,,,,Q1089383
+Altınkaya Dam,35.724,41.363,,Kızılırmak River,Altınkaya Reservoir,1980,Q447172
+Batman Dam,41.203,38.161,,,Batman Reservoir,1986,Q810848
+Bayramiç Dam,26.667,39.823,,,,,Q1090561
+Buldan Dam,28.844,38.157,,,,,Q2260172
+Demirköprü Dam,28.312,38.617,,,Demirköprü Reservoir,,Q1089508
+Derbent Dam,35.842,41.461,,,,1984,Q738309
+Gökçekaya Dam,31.016,40.033,,,,1967,Q677072
+Hasan Uğurlu Dam,36.646,40.936,,,,1972,Q1588084
+Karacaören-1 Dam,30.829,37.37,,,Karacaören-1 Reservoir,,Q1091457
+Kralkızı Dam,40.021,38.349,,,,1985,Q2506536
+Kılıçkaya Dam,38.187,40.242,,,Kılıçkaya Reservoir,1980,Q674535
+Porsuk Dam,30.279,39.635,,,,,Q1089647
+Çine Dam,28.129,37.495,,,,1995,Q2885384
+Almus Dam,36.903,40.408,78,,,1966,Q1089548
+Tahtalı Dam,27.042,38.089,58,River Tahtalı,Tahtalı Reservoir,1996,Q379180
+Adıgüzel Dam,29.206,38.159,,,,1976,Q1090380
+Aslantaş Dam,36.271,37.273,,,Aslantaş Reservoir,1975,Q1090378
+Atikhisar Dam,26.523,40.124,,,,,Q1089637
+Berke Dam,36.461,37.373,,,,1986,Q820828
+Beyler Dam,33.791,41.677,,,,,Q1090310
+Dim Dam,32.14,36.551,,Dim River,,,Q4161647
+Gelingüllü Dam,35.044,39.609,,,,,Q1090594
+Gönen Dam,27.445,39.97,,,,,Q1090408
+Iron Gate,36.183,36.209,,,,555,Q139554287
+Karacaören-2 Dam,30.809,37.307,,,,,Q1090372
+Kartalkaya Dam,37.24,37.469,,,,,Q1089626
+Kestel Dam,27.191,39.132,,,Kestel Reservoir,,Q974488
+Kirazdere Dam,29.969,40.674,,,,,Q1091833
+Kozan Dam,35.831,37.518,,,Kozan Reservoir,,Q1090281
+Kılavuzlu Dam,36.803,37.626,,,,1996,Q2885200
+Mamasın Dam,34.132,38.402,,,,,Q2260223
+Manavgat Dam,31.518,36.835,,,,,Q1569719
+Menzelet Dam,36.85,37.677,,,Menzelet Reservoir,1980,Q1548059
+Muratlı Dam,41.714,41.467,,,,1999,Q2885244
+Seferihisar Dam,26.878,38.216,,,,,Q1091806
+Suat Uğurlu Dam,36.671,41.075,,,,1975,Q2885305
+Yamula Dam and Hydroelectric Plant,35.271,38.904,,,,2000,Q6045094
+Yapraklı Dam,29.453,37.029,,,,,Q2885336
+Çamlıdere Dam,32.382,40.388,,,,,Q1090368
+Özlüce Dam,40.088,39.13,,,Özlüce Reservoir,1992,Q307943
+Akdeğirmen Dam,30.215,38.818,,,,,Q1090299
+Akgedik Dam,27.82,37.33,,,,,Q1090374
+Akköprü Dam,28.902,36.898,,,,1996,Q420151
+Akyar Dam,32.58,40.585,,,,,Q1090529
+Altınyazı Dam,26.587,41.08,,,,,Q1089550
+Bakacak Dam,27.022,40.184,,,,,Q1090294
+Balçova Dam,27.039,38.373,,,,,Q1090504
+Bayındır Dam,32.992,39.915,,,,,Q1089459
+Berdan Dam,34.895,36.966,,,,,Q1090431
+Büyükorhan Dam,28.919,39.794,,,,,Q979619
+Damsa Dam,34.922,38.554,,,,,Q1089262
+Demirtaş Dam,29.114,40.288,,,,,Q1090606
+Doğancı-1 Dam,28.963,40.114,,,,,Q1090323
+Eğrekkaya Dam,32.666,40.495,,,,,Q1090589
+Gayt Dam,40.34,39.024,,,Gayt Reservoir,,Q1090525
+Geyik Dam,27.889,37.382,,,,,Q1090426
+Gökçe Dam,29.202,40.6,,,,,Q1090393
+Gökçeada Dam,25.867,40.179,,,,,Q1091467
+Gölbaşı Dam,29.319,40.218,,,,,Q1089498
+Gölköy Dam,31.533,40.695,,,,,Q1089330
+Güzelhisar Dam,27.105,38.791,,,Güzelhisar Reservoir,1982,Q1090621
+Hasanlar Dam,31.277,40.91,,,,,Q1089396
+Kapulukaya Dam,33.484,39.73,,,,1979,Q2885173
+Karaova Dam,33.911,39.559,,,,,Q1090448
+Karaçomak Dam,33.745,41.319,,,,,Q1089374
+Kozağacı Dam,29.636,37.026,,,,,Q384511
+Kurtboğazı Dam,32.701,40.27,,,,1967,Q959535
+Kuzgun Dam,41.065,40.187,,,,,Q1091478
+Kırklareli Dam,27.279,41.739,,,,,Q612091
+Kızıldamlar Dam,30.117,40.041,,,,,Q743041
+Madra Dam,26.843,39.237,,,,,Q1091839
+Maksutlu Dam,36.495,39.378,,,,,Q980943
+Medik Dam,38.063,38.51,,,,,Q1089638
+Mehmetli Dam,36.021,37.508,,,,,Q1089555
+Nergizlik Dam,35.049,37.299,,,,,Q1090329
+Patnos Dam,42.897,39.273,,,,,Q1090318
+Sarayözü Dam,35.195,40.92,,,,,Q584704
+Sarıyar Dam,31.414,40.04,,,Sarıyar Reservoir,,Q1089596
+Selevir Dam,30.718,38.513,,,,,Q1089269
+Sevişler Dam,27.553,39.263,,,,,Q1089619
+Seyitler Dam,30.788,38.787,,,,,Q1089564
+Sille Dam,32.4,37.926,,,,,Q966723
+Silvan Dam,41.022,38.294,,,Silvan Reservoir,,Q1674132
+Sultanköy Dam,26.482,41.038,,,,,Q1090477
+Sır Dam,36.596,37.501,,,,1991,Q1090245
+Tercan Dam,40.4,39.752,,,,,Q1090567
+Topçam Dam,28.008,37.69,,,,,Q1090453
+Yenice Dam,30.857,40.063,,,,,Q1090288
+Çamlıgöze Dam,38.076,40.229,,,,,Q1090346
+Çatören Dam,30.578,39.325,,,,,Q1091496
+Çavdarhisar Dam,29.584,39.176,,,,,Q1090556
+Çaygören Dam,28.218,39.272,,,,,Q598946
+Çubuk-1 Dam,32.931,40.003,,,,,Q1089296
+Çubuk-2 Dam,33.02,40.288,,,,,Q2885387
+Ömerli Dam,29.358,41.061,,,,1973,Q1090263
+Örenler Dam,30.223,38.613,,,,,Q1090362
+Ürkmez Dam,26.955,38.094,,,,,Q1090305
+4 Eylül Dam,37.062,39.834,,,,2002,Q1090485
+Adatepe Dam,36.739,38.107,,,,2002,Q1089443
+Afşar Dam,28.603,38.246,,,,,Q736734
+Akkaya Dam,34.609,37.919,,,,,Q1089603
+Akköy Dam,35.029,38.318,,,,,Q2885009
+Alaca Dam,34.839,40.108,,,,,Q784158
+Alakır Dam,30.237,36.429,,,,,Q2885348
+Alaçatı Dam,26.406,38.283,,,,1997,Q1090460
+Alibey Dam,28.92,41.101,,,,,Q2885011
+Apa Dam,32.546,37.361,,,,,Q1089311
+Armağan Dam,27.436,41.883,,,,,Q1090334
+Arpaçay Dam,43.645,40.563,,,Akhurian Reservoir,1980,Q1091847
+Asartepe Dam,32.386,40.145,,,Asartepe Reservoir,,Q1090275
+Ayrancı Dam,33.727,37.336,,,,,Q1089288
+Ayvacık Dam,26.453,39.603,,,,,Q4831853
+Ağcaşar Dam,35.396,38.185,,,,1987,Q1090309
+Bademli Dam,29.909,37.434,,,,,Q1090627
+Belpınar Dam,35.949,40.183,,,,,Q1091809
+Bozkır Dam,34.087,38.764,,,,,Q1090354
+Boztepe Dam,35.871,40.176,,,,,Q1090672
+Büyükçekmece Dam,28.571,41.025,,,,1988,Q1090509
+Darlık Dam,29.568,41.115,,,,,Q1091506
+Darıdere Dam,29.965,39.792,,,,,Q1089390
+Demirdöven Dam,41.737,40.039,,,,,Q1090573
+Devegeçidi Dam,39.986,38.057,,,,,Q1089643
+Dumluca Dam,40.142,37.416,,,Dumluca Reservoir,,Q1091540
+Elmalı-2 Dam,29.117,41.076,,,,,Q1089455
+Enne Dam,29.866,39.473,,,,,Q1089645
+Ermenek Dam,32.968,36.568,,,,,Q1355896
+Erzincan Dam,39.294,39.804,,,,,Q267399
+Gazibey Dam,36.665,39.33,,,,,Q1090633
+Gebere Dam,34.637,38.045,,,,,Q1089450
+Gezende Dam,33.194,36.529,,,,,Q1090638
+Gödet Dam,33.278,37.116,,,,,Q1090497
+Gölova Dam,38.623,40.045,,,,,Q1090421
+Güldürcek Dam,32.95,40.569,,,,,Q1090359
+Gülüç Dam,31.484,41.244,,,,,Q1089599
+Gümüşler Dam,34.759,38.009,,,,,Q1089615
+Hasanağa Dam,28.793,40.162,,,,,Q1090317
+Kadıköy Dam,26.773,40.793,,,,,Q1089277
+Kalecik Dam,36.459,37.148,,,,,Q2885168
+Karaidemir Dam,27.007,40.954,,,,,Q935562
+Kayaboğazı Dam,29.617,39.417,,,Kayaboğazı Reservoir,,Q368593
+Kayacık Dam,37.568,36.823,,,,,Q1089575
+Kaymaz Dam,31.218,39.543,,,,,Q1090293
+Kemer Dam,28.525,37.572,,,,,Q1089503
+Korkuteli Barajı,30.166,37.081,,,,,Q2885191
+Kovalı Dam,35.147,38.17,,,,,Q1090542
+Kozlu Dam,31.802,41.42,,,,,Q1090386
+Koçköprü Dam,43.329,39.122,,,,,Q1090262
+Kunduzlar Dam,30.568,39.356,,,,,Q1090471
+Kızılsu Dam,30.563,37.338,,,,,Q1089629
+Manyas Dam,27.782,39.975,,,,,Q2885225
+May Dam,32.565,37.509,,,,,Q1089569
+Mumcular Dam,27.66,37.118,,,,,Q1090286
+Mursal Dam,37.981,39.144,,,,,Q1090491
+Murtaza Dam,34.582,38.152,,,,,Q1091516
+Musaözü Dam,30.324,39.697,,,,,Q1089406
+Onaç-1 Dam,30.569,37.481,,,,,Q1089302
+Palandöken Dam,41.022,39.658,,,,,Q1090325
+Polat Dam,37.78,38.127,,,,,Q1091549
+Sarıbeyler Dam,27.609,39.408,,,,,Q1090445
+Sarımehmet Dam,43.743,38.793,,,,,Q612307
+Sazlıdere Dam,28.718,41.106,,,,,Q1090533
+Seve Dam,37.243,36.736,,,,,Q1090355
+Sücüllü Dam,31.14,38.37,,,,,Q1090549
+Sürgü Dam,37.88,38.035,,,,,Q1089321
+Tahtaköprü Dam,36.688,36.857,,,,1975,Q648039
+Tatlarin Dam,34.49,38.62,,,,,Q1089592
+Tayfur Dam,26.488,40.384,,,,,Q585514
+Uluborlu Dam,30.415,38.059,,,,,Q1090401
+Uluköy Dam,36.394,40.779,,,,,Q1090302
+Uzunlu Dam,35.418,39.256,,,,,Q939312
+Yahyasaray Dam,35.718,39.504,,,,,Q1090579
+Yapıaltın Dam,36.416,39.298,,,,,Q478485
+Yarseli Dam,36.327,36.194,,,,,Q1090436
+Yayladağ Dam,36.06,35.945,,,,,Q1090615
+Yaylakavak Dam,27.804,37.576,,,Yaylakavak Reservoir,,Q1090339
+Yedikır Dam,35.57,40.776,,,,,Q1091559
+Çakmak Dam,36.633,41.11,,,,,Q1090415
+Çamgazi Dam,38.141,37.682,,,,,Q1089587
+Çavdır Dam,29.73,37.072,,,,,Q1090440
+Çayboğazı Dam,29.683,36.528,,,,,Q1090278
+Çorum Dam,34.989,40.581,,,,,Q1090514
+İkizcetepeler Dam,27.939,39.492,,,,,Q1091821
+İvriz Dam,34.16,37.446,,,,,Q1090536
+Akhasan Dam,32.796,40.742,,,,,Q4700698
+Alaköprü Dam,32.895,36.182,,,,2014,Q2636533
+Alpaslan-1 Dam,41.819,39.049,,,Alpaslan-1 Reservoir,1994,Q4734770
+Altınhisar Dam,34.39,37.98,,,,,Q1129642
+Artvin Dam,41.769,40.932,,,,2010,Q15191796
+Bahçelik Dam,36.292,38.677,,,,2002,Q4843099
+Beydağ Dam,28.215,38.105,,,,,Q4899840
+Beşkarış Dam,30.151,38.958,,,,2002,Q4900451
+Boyabat Dam,35.002,41.339,,,,2008,Q895864
+Boğazköy Dam,29.524,40.174,,,,,Q4952946
+Cip Dam,39.068,38.678,,,,,Q1089584
+Cizre Dam,42.155,37.363,,,,,Q2885099
+Derebucak Dam,31.543,37.364,,,,,Q2885109
+Dodurga Dam,34.974,41.525,,,,,Q2885116
+Germeçtepe Dam,33.635,41.447,,,,,Q426801
+Gökpınar Dam,29.128,37.786,,,,,Q1090269
+Hacıhıdır Dam,39.192,37.714,,,,,Q1090600
+Hancağız Dam,37.891,36.96,,,,,Q746356
+Kargı Dam,31.74,39.966,,,,2010,Q6370304
+Kavakdere Dam,26.902,38.177,,,,,Q6379011
+Kayalıköy Dam,27.135,41.789,,,,,Q2885179
+Köprübaşı Dam,31.908,40.989,,,,2002,Q6453946
+Kültepe Dam,34.169,38.815,,,,,Q2885194
+Kürtün Dam,39.128,40.682,,,,1986,Q6454185
+Kızılcapınar Dam,31.617,41.241,,,,,Q1090518
+Nilüfer Dam,29.116,40.012,,,,,Q3707521
+Obruk Dam,34.788,40.77,,,,1996,Q7075372
+Sarmısaklı Barajı,35.734,38.89,,,,,Q2885282
+Sorgun Dam,31.101,37.836,,,,,Q1091814
+Sultansuyu Dam,38.052,38.319,,,,,Q516948
+Söğüt Dam,30.191,39.424,,,,,Q1090254
+Süloğlu Dam,26.917,41.79,,,,,Q2885309
+Sıddıklı Dam,33.911,39.14,,,,,Q1091820
+Tortum Dam,41.66,40.657,,,Tortum Gölü,1972,Q2885318
+Torul Dam,39.231,40.635,,,,2008,Q1328922
+Yenihayat Dam,34.667,40.393,,,,,Q2885343
+Yortanlı Dam,27.324,39.228,,,,,Q2577512
+Zernek Dam,43.657,38.356,,,,,Q921621
+Çamköy Dam,28.167,39.463,,,,,Q1090465
+Çat Dam,38.312,38.068,,,,2002,Q683722
+Çatak Dam,33.667,41.785,,,,,Q745032
+Çokal Dam,27.007,40.683,,,,,Q2885382
+Çoğun Dam,34.119,39.324,,,,,Q1089635
+İmranlı Dam,38.168,39.88,,,,1994,Q8080114
+Alkumru Dam,42.093,37.959,,Botan River,,2008,Q4727729
+Atasu Dam,39.699,40.858,,,,,Q4812883
+Babasultan Dam,29.385,40.129,,,,2002,Q4837538
+Bayburt Dam,42.809,40.524,,,,,Q4874396
+Cindere Dam,29.035,38.115,,,,,Q5120420
+Deliçay Dam,33.168,37.137,,,,,Q2885106
+Dilimli Dam,44.365,37.621,,,,,Q2885113
+Erfelek Dam,34.777,41.868,,,,,Q5385756
+Garzan Dam,41.556,38.252,,,,2008,Q2885118
+Göksu Dam,40.445,37.684,,,Göksu Reservoir,1991,Q1091489
+Gölpınar Dam,34.708,40.224,,,,,Q17127531
+Gördes Dam,28.057,38.762,,,Gördes Reservoir,2009,Q5626664
+Günyurdu Dam,29.854,40.031,,,,,Q5627106
+Havran Dam,27.172,39.575,,,,,Q5684054
+Kiğı Dam,40.35,39.37,,,,,Q2271832
+Kulaksızlar Dam,33.928,41.635,,,,,Q6442762
+Kuzfındık Dam,30.052,39.693,,,,,Q2885197
+Küçükler Dam,29.717,38.745,,,,,Q6454244
+Lower Kaleköy Dam,40.71,38.831,,,,,Q28220562
+Pamukluk Dam,34.717,37.067,,,,,Q30621512
+Sarıoğlan Dam,36.088,39.017,,,,,Q12811715
+Seyrantepe Dam,39.892,39.021,,,,,Q19309070
+Süreyyabey Dam,35.55,40.044,,,,,Q7666764
+Terkos Dam,28.618,41.336,,,,,Q4455837
+Upper Kaleköy Dam,41.042,38.814,,,Upper Kaleköy Reservoir,2012,Q24914326
+Uzunçayır Dam,39.531,38.983,,,,1996,Q7905245
+Çınarcık Dam,28.774,40.016,,,,2006,Q8077837
+Özen Dam,37.403,40.017,,,,,Q8079122
+İkizdere Dam,27.741,37.891,,,,,Q8080080
+Zeytinova Dam,27.731,38.215,115,,,2014,Q19312065
+[TM] Turkmenistan
+Hanhowuz Reservoir,61.266,37.223,,,,,Q3510297
+[UG] Uganda
+Nalubaale Hydroelectric Power Station,33.185,0.444,,White Nile,,1947,Q488982
+Karuma Power Station,32.267,2.245,,,,2013,Q6373628
+[UA] Ukraine
+Kyiv Hydroelectric Power Plant,30.512,50.589,,Dnieper,Kyiv Reservoir,,Q3443779
+Kaniv Hydroelectric Power Plant,31.472,49.767,,Dnieper,Kaniv Reservoir,,Q2027431
+Kremenchuk Hydroelectric Power Plant,33.251,49.078,,Dnieper,Kremenchuk Reservoir,,Q3379438
+Kakhovka Dam,33.372,46.776,30,Dnieper,Kakhovka Reservoir,1950,Q119210467
+Middle Dnieper Hydroelectric Station,34.541,48.548,,Dnieper,Kamianske Reservoir,1956,Q3379468
+[AE] United Arab Emirates
+Ar Rufaysah Dam,56.3,25.35,,,,,Q4783074
+Mubazzara Dam,55.743,24.098,,,,,Q60471925
+[GB] United Kingdom
+Ynys Gored Goch,-4.181,53.219,,,,,Q3397534
+Thames Embankment,-0.125,51.496,,,,,Q1251243
+Horseshoe Falls,-3.2,52.981,,,,,Q5906032
+Cardiff Bay Barrage,-3.165,51.448,,,,,Q5038370
+Craig Goch Dam,-3.624,52.305,,,,,Q5180992
+Laggan Dam,-4.673,56.889,,,Glen Spean reservoir,,Q6472062
+Stanley Embankment,-4.582,53.29,,,,,Q2732338
+[US] United States
+Hoover Dam,-114.738,36.016,221,Colorado River,Lake Mead,1936,Q172822
+Grand Coulee Dam,-118.982,47.956,,,Franklin D. Roosevelt Lake,1941,Q930391
+Oroville Dam,-121.486,39.539,235,,Lake Oroville,1968,Q1425594
+Glen Canyon Dam,-111.484,36.938,216,,Lake Powell,1964,Q1530724
+Monticello Dam,-122.105,38.513,,Putah Creek,Lake Berryessa,,Q2415389
+Fort Peck Dam,-106.416,48.003,76,,Fort Peck Lake,1933,Q1426242
+Shasta Dam,-122.419,40.719,,,Shasta Lake,1938,Q1972924
+Soo Locks,-84.35,46.503,,,,1855,Q1819148
+Bonneville Dam,-121.941,45.644,,,Lake Bonneville,1934,Q892800
+Dworshak Dam,-116.296,46.515,,,,1966,Q1268560
+Parker Dam,-114.14,34.296,,,Lake Havasu,1934,Q2016335
+Teton Dam,-111.539,43.91,,,,,Q1595414
+Theodore Roosevelt Dam,-111.162,33.672,,Salt River,Theodore Roosevelt Lake,,Q979378
+Wilson Dam,-87.626,34.8,,,Wilson Lake,1924,Q2885002
+Garrison Dam,-101.412,47.499,,,Lake Sakakawea,1946,Q1426217
+Norris Dam,-84.091,36.224,,,Norris Lake,1933,Q1632797
+The Dalles Dam,-121.133,45.614,,,Lake Celilo,1952,Q535403
+Boundary Dam,-117.348,48.987,,,,,Q3435288
+Chief Joseph Dam,-119.633,47.995,,,Rufus Woods Lake,1949,Q1072291
+Davis Dam,-114.569,35.199,,,Lake Mohave,1942,Q5241887
+Flaming Gorge Dam,-109.421,40.914,,Green River,Flaming Gorge Reservoir,1958,Q14711519
+St. Francis Dam,-118.513,34.547,,,,,Q381648
+Yellowtail Dam,-107.958,45.307,,,Bighorn Lake,1961,Q2600045
+Ross Dam,-121.068,48.732,165,,Ross Lake,,Q624078
+Buffalo Bill Dam,-109.184,44.502,,,Buffalo Bill Reservoir,1910,Q1001929
+Cochiti Dam,-106.313,35.611,,,Cochiti Reservoir,,Q2483389
+Diablo Dam,-121.131,48.714,,,Diablo Lake,1930,Q920135
+Fontana Dam,-83.805,35.452,,,Fontana Lake,1942,Q2885120
+Hartwell Dam,-82.821,34.358,,Savannah River,Lake Hartwell,1955,Q5675411
+Imperial Dam,-114.468,32.883,,,Imperial Reservoir,,Q3796817
+John Day Dam,-120.693,45.716,,,Lake Umatilla,1959,Q689531
+Kinzua Dam,-79.003,41.838,,,Allegheny Reservoir,,Q1589498
+Libby Dam,-115.315,48.41,,Kootenay River,Lake Koocanusa,1975,Q6540423
+Oahe Dam,-100.402,44.451,,Missouri River,Lake Oahe,1948,Q1966525
+Robert Moses Niagara Power Plant,-79.04,43.143,,,,1956,Q2944554
+Rampart Dam,-151.0,65.35,155,,,,Q3418573
+Arrowrock Dam,-115.922,43.596,107,,Arrowrock Reservoir,,Q117911
+Bagnell Dam,-92.623,38.204,45,,Lake of the Ozarks,,Q14693496
+Big Bend Dam,-99.449,44.05,29,Missouri River,Lake Sharpe,1959,Q2885061
+Cheoah Dam,-83.936,35.448,,Little Tennessee River,,1916,Q723194
+Cherokee Dam,-83.498,36.167,,,Cherokee Lake,1940,Q3431413
+Chickamauga Dam,-85.229,35.104,,,Chickamauga Lake,1936,Q2884932
+Coolidge Dam,-110.528,33.175,,,,1930,Q3434157
+Douglas Dam,-83.539,35.961,,,Douglas Lake,1942,Q1756108
+Folsom Dam,-121.157,38.708,,American River,Folsom Lake,1948,Q5464857
+Fort Randall Dam,-98.562,43.06,,,Lake Francis Case,1946,Q1279914
+Fox Point Hurricane Barrier,-71.401,41.816,,,,,Q2885004
+Gavins Point Dam,-97.485,42.862,,,Lewis and Clark Lake,1952,Q1965709
+Hungry Horse Dam,-114.014,48.342,,,Hungry Horse Reservoir,1948,Q1637929
+J. Strom Thurmond Dam,-82.2,33.661,,Savannah River,Lake Strom Thurmond,1954,Q6107150
+Kentucky Dam,-88.269,37.013,,,Kentucky Lake,1938,Q4027234
+Little Goose Dam,-118.026,46.587,,Snake River,,1963,Q6650183
+Lower Baker Dam,-121.741,48.547,,,Lake Shannon,2010,Q6693307
+Lower Granite Dam,-117.428,46.66,,Snake River,,1965,Q374380
+Lower Monumental Dam,-118.537,46.562,,Snake River,Lake Herbert G. West,1961,Q6693635
+Morrow Point Dam,-107.538,38.452,,Gunnison River,Morrow Point Reservoir,1963,Q4169224
+Mossyrock Dam,-122.426,46.534,,,Riffe Lake,,Q1949488
+New Croton Dam,-73.855,41.226,,,New Croton reservoir,,Q1982319
+New Melones Dam,-120.525,37.948,,,New Melones Lake,1966,Q1869633
+Pensacola Dam,-95.032,36.472,,,Grand Lake o' the Cherokees,,Q7164692
+Pine Flat Dam,-119.326,36.832,,,Pine Flat Lake,,Q7195132
+Priest Rapids Dam,-119.909,46.643,,,Priest Rapids Lake,1956,Q2885403
+Rocky Reach Dam,-120.296,47.533,,,Lake Entiat,1956,Q7355982
+Seminoe Dam,-106.908,42.156,,North Platte River,,1939,Q7449489
+Sepulveda Dam,-118.473,34.166,,,,1941,Q7452396
+South Fork Dam,-78.775,40.348,,,,1964,Q1755057
+Trinity Dam,-122.763,40.801,,,Trinity Lake,1957,Q7842719
+Blue Mesa Dam,-107.334,38.453,119,Gunnison River,Blue Mesa Reservoir,1962,Q4929428
+Alder Dam,-122.31,46.801,101,,Alder Lake,,Q4713614
+Bartlett Dam,-111.632,33.818,94,,Bartlett Lake,,Q4865394
+American Falls Dam,-112.874,42.779,32,,,,Q464188
+Bonnet Carré Spillway,-90.441,30.002,,,,,Q4942207
+Box Canyon Dam (Washington),-117.412,48.78,,,,1952,Q11064575
+Bull Shoals Dam,-92.575,36.366,,,Bull Shoals Lake,1947,Q4996633
+Carters Dam,-84.674,34.615,,Coosawattee River,,1962,Q5047256
+Castaic Dam,-118.607,34.519,,,Castaic Lake,1965,Q14681715
+Chilhowee Dam,-84.05,35.546,,,,1955,Q5098914
+Conowingo Dam,-76.174,39.66,,,Conowingo Reservoir,1926,Q5162372
+Cowans Ford Hydroelectric Station,-80.958,35.435,,Catawba River,Lake Norman,,Q5179465
+Edenville Dam,-84.378,43.816,,,,1924,Q5337028
+Elwha Dam,-123.556,48.095,,,Lake Aldwell,,Q5368285
+Fort Loudoun Dam,-84.243,35.791,,,Fort Loudoun Lake,1940,Q4027197
+Greers Ferry Dam,-91.993,35.521,,,Greers Ferry Lake,1960,Q5605145
+Hardy Dam,-85.632,43.488,,,,,Q5656560
+Hells Canyon Dam,-116.698,45.245,,,,1967,Q5709011
+Hiwassee Dam,-84.177,35.151,,,,1936,Q5872864
+Horse Mesa Dam,-111.344,33.591,,Salt River,Apache Lake,1924,Q5905501
+Horseshoe Dam,-111.709,33.984,,,Horseshoe Lake,,Q14680407
+Ice Harbor Dam,-118.88,46.25,,Snake River,Lake Sacajawea,1956,Q5985283
+J. Percy Priest Dam,-86.618,36.157,,,Percy Priest Lake,,Q6106769
+John H. Kerr Dam,-78.299,36.598,,,Kerr Lake,1953,Q6236916
+Kerr Dam,-114.234,47.677,,,Flathead Lake,1930,Q4688016
+Kingsley Dam,-101.672,41.223,,North Platte River,Lake McConaughy,1981,Q14704936
+Kortes Dam,-106.881,42.174,,North Platte River,,,Q14714791
+LaGrande Dam,-122.304,46.823,,Nisqually River,,,Q6460734
+Long Lake Dam,-117.84,47.837,,,,1915,Q6672823
+Lookout Point Dam,-122.753,43.915,,,Lookout Point Lake,,Q6675516
+Mansfield Dam,-97.907,30.392,,Colorado River,Lake Travis,1937,Q6751639
+McNary Dam,-119.298,45.936,,,Lake Wallula,1947,Q2885227
+Medina Dam,-98.934,29.54,,,Medina Lake,,Q6806915
+Morganza Spillway,-91.62,30.777,,,,,Q1947679
+Mud Mountain Dam,-121.933,47.141,,,,,Q6931431
+Nickajack Dam,-85.619,35.004,,,Nickajack Lake,1964,Q4027209
+Old Mission Dam,-117.043,32.84,,,,1803,Q7084554
+Oxbow Dam,-116.834,44.971,,,,,Q7115136
+Palisades Dam,-111.203,43.333,,Snake River,,1951,Q7127598
+Pickwick Landing Dam,-88.247,35.064,,,Pickwick Lake,1934,Q4027235
+Richard B. Russell Dam,-82.594,34.025,,Savannah River,Richard B. Russell Lake,1974,Q11997761
+Rock Island Dam,-120.095,47.342,,,Rock Island Pool,1930,Q7354504
+Safe Harbor Dam,-76.392,39.921,,,,1930,Q7398477
+Swift Dam,-122.198,46.063,,,Swift Reservoir,1956,Q2372710
+Upper Baker Dam,-121.691,48.649,,,Baker Lake,,Q7898471
+Wanapum Dam,-119.971,46.875,,Columbia River,Wanapum Lake,1959,Q7967061
+Watts Bar Dam,-84.782,35.621,,,Watts Bar Lake,1939,Q4027232
+Wells Dam,-119.866,47.945,,,Lake Pateros,1963,Q7981641
+Wheeler Dam,-87.382,34.807,,,Wheeler Lake,1933,Q7992209
+Wolf Creek Dam,-85.147,36.868,,,Lake Cumberland,1941,Q8029823
+Alcova Dam,-106.719,42.548,81,North Platte River,Alcova Reservoir,,Q4713370
+Lower Cushman Dam,-123.201,47.398,72,North Fork Skokomish River,Lake Kokanee,1930,Q5196214
+Barkley Lock and Dam,-88.224,37.021,48,,Lake Barkley,1947,Q4861078
+Big Dalton Dam,-117.81,34.168,47,,,,Q24269833
+Apalachia Dam,-84.296,35.168,46,,,1941,Q4779005
+Ashfork-Bainbridge Steel Dam,-112.416,35.226,,,,1897,Q4805024
+Austin Dam,-78.086,41.653,,,,1909,Q780872
+Barker Dam,-116.146,34.031,,,,1900,Q4860949
+Boone Dam,-82.438,36.44,,,Boone Lake,1950,Q14709818
+Boysen Dam,-108.177,43.417,,Wind River,Boysen Reservoir,,Q4952737
+Brownlee Dam,-116.9,44.836,,,,,Q4976595
+Cabinet Gorge Dam,-116.064,48.087,,,,,Q5015463
+Charles River Dam,-71.061,42.368,,,,,Q1065916
+Cheesman Dam,-105.272,39.208,,,Cheesman Reservoir,,Q15209287
+Conconully Dam,-119.749,48.538,,,Conconully Reservoir,,Q5158741
+Crystal Dam,-107.625,38.511,,Gunnison River,Crystal Reservoir,,Q5191176
+Crystal Springs Dam,-122.362,37.529,,,Crystal Springs Reservoir,,Q1872588
+Dry Falls Dam,-119.308,47.62,,,Banks Lake,,Q5309511
+Easton Diversion Dam,-121.187,47.241,,,,,Q5330843
+Frank D. Comerford Dam,-72.001,44.325,,,Comerford Reservoir,,Q5486118
+Friant Dam,-119.705,37.001,,San Joaquin River,Millerton Lake,,Q5503341
+Glines Canyon Dam,-123.6,48.002,,,Lake Mills,,Q5569660
+Gorge Dam,-121.208,48.698,,,Gorge Lake,,Q17776624
+Granite Reef Diversion Dam,-111.691,33.516,,,,,Q5595917
+Guernsey Dam,-104.764,42.29,,North Platte River,Guernsey Reservoir,1925,Q5614897
+Guntersville Dam,-86.393,34.421,,,Guntersville Lake,1935,Q5619444
+Hansen Dam,-118.386,34.261,,,,,Q5651032
+Hiram M. Chittenden Locks,-122.396,47.666,,,,1916,Q5769218
+Holtwood Dam,-76.335,39.827,,,Lake Aldred,1905,Q5884766
+Jocassee Dam,-82.915,34.96,,Lake Jocassee,Lake Jocassee,,Q6207062
+Lake Chelan Dam,-120.012,47.834,,,Lake Chelan,,Q6475305
+Lake Tahoe Dam,-120.144,39.167,,,Lake Tahoe,,Q6477944
+Lock and Dam No. 11,-90.641,42.541,,,,,Q1631436
+Lock and Dam No. 12,-90.42,42.261,,,,,Q1867482
+Lock and Dam No. 13,-90.156,41.898,,Mississippi River,,,Q266350
+Lock and Dam No. 14,-90.4,41.574,,,,1938,Q672582
+Lock and Dam No. 15,-90.567,41.52,,,,,Q1867483
+Lock and Dam No. 16,-91.01,41.427,,,,,Q788075
+Lock and Dam No. 19,-91.374,40.396,,,,,Q6665265
+Lock and Dam No. 21,-91.432,39.906,,,,,Q1867486
+Lock and Dam No. 22,-91.247,39.638,,,,,Q1867489
+Lock and Dam No. 24,-90.908,39.377,,,,,Q1867492
+Lock and Dam No. 25,-90.686,39.005,,,,,Q155213
+Lockington Locks,-84.244,40.209,,,,,Q282889
+Lucky Peak Dam,-116.053,43.528,,,Lucky Peak Lake,,Q6697988
+Markland Locks and Dam,-84.964,38.775,,,,1959,Q6771090
+Martin Dam,-85.91,32.68,,Tallapoosa River,Lake Martin,1923,Q6775250
+McAlpine Locks and Dam,-85.792,38.278,,,,,Q3303589
+Melton Hill Dam,-84.3,35.885,,,,1960,Q6813786
+Merwin Dam,-122.555,45.957,,,Lake Merwin,,Q6820955
+Milner Dam,-114.01,42.524,,,,,Q6860211
+Moore Dam,-71.875,44.336,,,Moore Reservoir,,Q26831326
+Mormon Flat Dam,-111.442,33.554,,Salt River,,1923,Q6912632
+New Bullards Bar Dam,-121.143,39.393,,,New Bullards Bar Reservoir,,Q1982447
+New Don Pedro Dam,-120.421,37.699,,,Don Pedro Reservoir,1967,Q14683475
+Nimbus Dam,-121.22,38.636,,,Lake Natoma,,Q7037644
+O'Sullivan Dam,-119.291,46.983,,,Potholes Reservoir,,Q2884984
+Ocoee Dam No. 1,-84.648,35.095,,,Lake Ocoee,,Q7076591
+Oglala Dam,-102.74,43.177,,,,,Q7080078
+Old Hickory Lock and Dam,-86.656,36.297,,,Old Hickory Lake,1952,Q7084206
+Owyhee Dam,-117.243,43.642,,,Owyhee Reservoir,,Q2042735
+Pacoima Dam,-118.396,34.335,,,,,Q7123098
+Pinopolis Dam,-79.991,33.245,,,Lake Moultrie,1939,Q7196409
+Redridge Steel Dam,-88.764,47.149,,,,,Q7306223
+Saffold Dam,-97.97,29.551,,,,,Q7398706
+Salmon Falls Dam,-114.734,42.212,,,Salmon Falls Creek Reservoir,,Q7405505
+Saluda Dam,-81.218,34.053,,,Lake Murray,1927,Q7406279
+San Clemente Dam,-121.709,36.436,,,,,Q14695898
+Spencer Dam,-98.66,42.805,,Niobrara River,,,Q34942691
+Sweetwater Dam,-117.008,32.691,,,Sweetwater Reservoir,1888,Q7655802
+Tieton Dam,-121.129,46.656,,,Rimrock Lake,1925,Q7801147
+Tom Miller Dam,-97.786,30.293,,,Lake Austin,,Q7816897
+Walter Bouldin Dam,-86.283,32.584,,Coosa River,,,Q12010357
+Watauga Dam,-82.122,36.323,,,Watauga Lake,1942,Q7973027
+Wirtz Dam,-98.338,30.556,,,Lake Lyndon B. Johnson,1948,Q14711411
+Anderson Ranch Dam,-115.449,43.358,139,,,,Q4754153
+Cushman Dam,-123.223,47.422,84,,Lake Cushman,1926,Q5196213
+Ball Mountain Dam,-72.774,43.128,75,West River,,,Q14711900
+Arthur R. Bowman Dam,-120.787,44.112,75,,Prineville Reservoir,,Q4800051
+Big Tujunga Dam,-118.188,34.293,67,,,,Q4906615
+Angostura Dam,-103.436,43.343,59,,Angostura Reservoir,,Q4763868
+Allatoona Dam,-84.728,34.164,57,Etowah River,Lake Allatoona,1946,Q23074142
+Black Canyon Diversion Dam,-116.436,43.931,56,,,,Q4920483
+Albeni Falls Dam,-117.0,48.179,55,Pend Oreille River,,,Q4709510
+Blue Ridge Dam,-84.28,34.883,53,,Lake Blue Ridge,,Q4929707
+Wynoochee Dam,-123.606,47.385,53,,Wynoochee Lake,1973,Q2595711
+Barrett Dam,-116.67,32.678,49,,,1923,Q17194269
+Bliss Dam,-115.071,42.914,43,,,,Q4926856
+Belle Fourche Dam,-103.674,44.736,37,,,,Q4883630
+Hebgen Dam,-111.335,44.862,37,,Hebgen Lake,,Q573083
+Boca Dam,-120.094,39.391,35,,Boca Reservoir,1937,Q4936083
+Agency Valley Dam,-118.154,43.912,34,,,,Q4692000
+Baldhill Dam,-98.078,47.035,18,,,,Q4850426
+Avalon Dam,-104.252,32.491,18,,Avalon Reservoir,,Q4827568
+Boise River Diversion Dam,-116.094,43.538,17,,,,Q4938457
+Black Eagle Dam,-111.263,47.52,12,,,,Q4920713
+Coon Rapids Dam,-93.311,45.144,11,Mississippi River,,,Q33130230
+Amelia Earhart Dam,-71.075,42.395,6,,,,Q18148286
+Black Rock Dam,-75.506,40.148,3,Schuylkill River,Black Rock Pool,,Q4921709
+Ascutney Mill Dam,-72.396,43.477,,,,,Q4804083
+Beaver Dam,-93.847,36.422,,,Beaver Lake,1960,Q32827907
+Bowman-Haley Dam,-103.245,45.983,,,,,Q4951290
+Brandon Road Lock and Dam,-88.098,41.505,,,,,Q4957039
+Buchanan Dam,-98.418,30.751,,,Lake Buchanan,,Q4982576
+C. J. Strike Dam,-115.975,42.948,,,C. J. Strike Reservoir,,Q5006581
+Calderwood Dam,-83.979,35.492,,,,,Q5019074
+Canyon Ferry Dam,-111.728,46.648,,,Canyon Ferry Lake,1949,Q5034202
+Captain Anthony Meldahl Locks and Dam,-84.172,38.797,,,,1961,Q5036546
+Carson River Diversion Dam,-118.999,39.497,,,,,Q14705066
+Casitas Dam,-119.331,34.378,,,Lake Casitas,,Q5048952
+Cave Buttes Dam,-112.048,33.717,,,,,Q22058638
+Chatuge Dam,-83.791,35.017,,,Chatuge Lake,,Q14221928
+Clear Creek Dam,-121.271,46.628,,North Fork Tieton River,Clear Lake,1914,Q5130683
+Como Dam,-114.235,46.066,,,Lake Como,,Q5155123
+Condit Hydroelectric Project,-121.538,45.767,,,,,Q5159226
+Conemaugh Dam,-79.366,40.468,,,,,Q1124706
+Cooke Dam,-83.572,44.472,,Au Sable River,,1912,Q5167026
+Cowlitz Falls Dam,-122.109,46.467,,,,1991,Q5179773
+Croton Dam,-85.664,43.437,,,,,Q5188982
+Culmback Dam,-121.687,47.975,,,Spada Lake,,Q5193077
+Denison Dam,-96.572,33.818,,,Lake Texoma,,Q5257812
+Derby Dam,-119.448,39.587,,,,,Q5261452
+Detroit Dam,-122.25,44.721,,,Detroit Lake,,Q5265896
+Dock Street Dam,-76.879,40.249,,,,,Q5287200
+East Brimfield Dam,-72.126,42.108,,,,,Q5327943
+Eklutna Dam,-149.148,61.405,,,Eklutna Lake,,Q18705938
+El Capitan Dam,-116.809,32.884,,,El Capitan Reservoir,,Q5350928
+El Vado Dam,-106.733,36.595,,,El Vado Reservoir,1935,Q5352313
+Electron Diversion Dam,-122.04,46.906,,,,,Q26866280
+Elephant Butte Dam,-107.192,33.154,,,Elephant Butte Reservoir,,Q5359304
+Eufaula Dam,-95.358,35.307,,,Eufaula Lake,,Q5406817
+Federal Dam,-73.687,42.752,,,,,Q5440182
+Fontenelle Dam,-110.06,42.029,,,Fontenelle Reservoir,,Q5465175
+Fort Patrick Henry Dam,-82.508,36.498,,,,,Q5471797
+Foster Dam,-122.669,44.416,,,Foster Reservoir,,Q5473666
+Fresno Dam,-109.944,48.601,,,Fresno Reservoir,,Q5503177
+Galveston Seawall,-94.774,29.302,,,,1902,Q5519430
+Gillespie Dam,-112.769,33.229,,,,,Q5562113
+Grand Valley Diversion Dam,-108.282,39.189,,,,,Q5595216
+Grassy Lake Dam,-110.819,44.131,,,,,Q5597619
+Great Falls Dam,-85.622,35.802,,,Great Falls Lake,,Q5599156
+Great Stone Dam,-71.167,42.701,,,,1848,Q5600041
+Greenup Lock and Dam,-82.859,38.647,,,,,Q23018133
+Griggs Dam,-83.094,40.016,,,,,Q5608970
+Hauser Dam,-111.886,46.765,,,,,Q1268280
+Hills Creek Dam,-122.423,43.71,,,Hills Creek Reservoir,,Q14708903
+Holt Lock and Dam,-87.449,33.254,,Black Warrior River,,,Q5884582
+Holyoke Dam,-72.602,42.213,,,,1844,Q48989618
+Hoover Dam,-82.882,40.108,,,,,Q14716460
+Hope Mills Dam,-78.945,34.972,,,Hope Mills Lake,,Q5899382
+Howard A. Hanson Dam,-121.787,47.278,,,,,Q12060575
+Howland Dam (Maine),-68.657,45.239,,,,,Q14715211
+Iron Gate Dam,-122.435,41.934,,,,,Q14682486
+Island Park Dam,-111.396,44.419,,,,,Q6083324
+Isleta Diversion Dam,-106.685,34.906,,,,,Q6084251
+Jamestown Dam,-98.71,46.933,,,,,Q6146215
+Jemez Canyon Dam,-106.547,35.394,,,Jemez Canyon Reservoir,,Q6177111
+Jim Woodruff Dam,-84.864,30.709,,,Lake Seminole,,Q2884964
+John C. Boyle Dam,-122.048,42.123,,,John C. Boyle Reservoir,,Q6224294
+John W. Flannagan Dam,-82.344,37.233,,,John W. Flannagan Reservoir,,Q6262268
+Kelly Barnes Dam,-83.363,34.601,,,,,Q1657608
+Keswick Dam,-122.446,40.612,,,,1941,Q6395272
+Kilbourn Dam,-89.782,43.627,,,,,Q35706307
+Laguna Diversion Dam,-114.494,32.823,,,,,Q6472848
+Lahontan Dam,-119.065,39.462,,,Lahontan Reservoir,1915,Q2083393
+Lawn Lake Dam,-105.628,40.464,,,,,Q283540
+Lay Dam,-86.517,32.964,,Coosa River,Lay Lake,,Q6505339
+Little Falls Dam,-94.369,45.975,,,,,Q14692781
+Lock 24,-77.34,39.069,,,,,Q34863733
+Lock and Dam No. 1,-93.202,44.915,,,,,Q6665263
+Lock and Dam No. 10,-91.095,42.785,,,,,Q1233695
+Lock and Dam No. 17,-91.059,41.191,,,,,Q6665266
+Lock and Dam No. 18,-91.024,40.882,,,,,Q6665264
+Lock and Dam No. 2,-92.869,44.76,,,,,Q6665267
+Lock and Dam No. 20,-91.51,40.144,,Mississippi River,,,Q6665268
+Longhorn Dam,-97.713,30.25,,,Lady Bird Lake,,Q14710977
+Loveland Dam,-116.793,32.782,,,,,Q14683212
+Mammoth Pool Dam,-119.316,37.323,,,Mammoth Pool Reservoir,,Q6745868
+Marcy Dam,-73.951,44.159,,,,,Q6758571
+Mason Dam,-118.0,44.672,,,,,Q6783563
+Melvin Price Locks and Dam,-90.154,38.869,,,,,Q1665976
+Mohawk Dam,-82.09,40.352,,,,,Q14716721
+Morgan Falls Dam,-84.384,33.968,,,Bull Sluice Lake,,Q14686731
+Morony Dam,-111.057,47.582,,,Morony Reservoir,,Q14704739
+Morris Dam,-117.881,34.175,,,Morris Reservoir,,Q6913670
+Mountain Dell Dam,-111.721,40.751,,,,,Q6924922
+Mulholland Dam,-118.331,34.118,,,Hollywood Reservoir,,Q14683448
+Mystic Dam,-71.149,42.431,,,,1864,Q6948937
+Navajo Dam,-107.613,36.8,,,Navajo Lake,,Q6981627
+Nine Mile Dam,-117.544,47.775,,,,,Q14713849
+Nolichucky Dam,-82.867,36.065,,,Davy Crockett Lake,,Q7048283
+Norfork Dam,-92.239,36.25,,,,,Q7051155
+Normandy Dam,-86.243,35.465,,,Normandy Lake,,Q7053047
+North Dam,-119.017,47.941,,,Banks Lake,,Q19866764
+Nottely Dam,-84.088,34.959,,,Lake Nottely,,Q7063558
+Noxon Rapids Dam,-115.734,47.96,,,,1956,Q7067316
+O'Shaughnessy Dam,-119.788,37.947,,,Hetch Hetchy Reservoir,,Q7071958
+Occum Hydroelectric Plant and Dam,-72.05,41.597,,,,,Q7075741
+Ochoco Dam,-120.724,44.299,,,,,Q7076355
+Ocoee Dam No. 2,-84.491,35.083,,,,,Q7076590
+Ocoee Dam No. 3,-84.467,35.041,,,,,Q7076592
+Olivenhain Dam,-117.138,33.07,,,,1917,Q7087350
+Palo Verde Dam,-114.511,33.733,,,,,Q7128539
+Pattison State Park,-92.122,46.527,,,,1920,Q7148600
+Pelton Dam,-121.231,44.694,,,,,Q1801081
+Peoria Lock and Dam,-89.625,40.632,,,,,Q21197120
+Pinto Dam,-119.249,47.447,,,Billy Clapp Lake,,Q7196538
+Powersite Dam,-93.125,36.659,,,,,Q7236845
+R.L. Harris Dam,-85.615,33.258,,Tallapoosa River,,,Q7273378
+Rainbow Dam,-111.205,47.534,,,Rainbow Reservoir,,Q7284612
+Red Bluff Diversion Dam,-122.203,40.154,,,,,Q22908197
+Red Rock Dam,-92.981,41.37,,,Lake Red Rock,1960,Q7304911
+Rio Grande Dam,-107.267,37.721,,,,,Q14685080
+River Mill Hydroelectric Project,-122.35,45.3,,,,,Q7337635
+Rogers Dam,-85.479,43.614,,,,,Q18705948
+Rollins Dam,-120.953,39.136,,,,,Q7361269
+Round Butte Dam,-121.278,44.603,,,,,Q11998514
+Roza Dam,-120.466,46.749,,,,,Q7375300
+Ryan Dam,-111.125,47.569,,,Ryan Reservoir,1913,Q7384002
+Salmon Lake Dam,-119.745,48.559,,,,,Q7405515
+Sam Rayburn Dam,-94.085,31.065,,,Sam Rayburn Reservoir,1956,Q34916765
+San Gabriel Dam,-117.859,34.206,,,San Gabriel Reservoir,,Q7414201
+San Luis Dam,-121.075,37.059,,,San Luis Reservoir,,Q13407992
+Santa Fe Dam,-117.973,34.116,,,Santa Fe Flood Control Basin,,Q7419519
+Santeetlah Dam,-83.876,35.378,,,Lake Santeetlah,,Q7420114
+Santiago Dam,-117.725,33.786,,,Irvine Lake,,Q7420247
+Shadow Mountain Dam,-105.841,40.207,,,Shadow Mountain Lake,,Q14685088
+Sly Park Dam,-120.563,38.715,,,,,Q7542422
+Smith Mountain Dam,-79.536,37.041,,,Smith Mountain Lake,1959,Q7545237
+South Holston Dam,-82.088,36.524,,,South Holston Lake,,Q7567496
+Spier Falls Dam,-73.757,43.234,,,,1900,Q16900400
+Spring Creek Dam,-122.474,40.63,,,Spring Creek Reservoir,1963,Q12069824
+Squannacook River Dam,-71.628,42.603,,,,,Q7581968
+Starved Rock Lock and Dam,-88.986,41.322,,,,1933,Q7602645
+Stewart Mountain Dam,-111.536,33.567,,Salt River,Saguaro Lake,,Q7615896
+Stillwater Dam,-75.486,41.697,,,,,Q7617289
+Swan Falls Dam,-116.379,43.243,,,,,Q7653442
+T. W. Sullivan Hydroelectric Plant,-122.614,45.353,,,,1888,Q49003474
+Taylor Park Dam,-106.584,38.833,,,Taylor Park Reservoir,,Q18388191
+Texas City Dike,-94.886,29.39,,,,,Q7707572
+Tom Bevill Lock and Dam,-88.287,33.211,,Tennessee-Tombigbee Waterway,Aliceville Lake,,Q7814957
+Vallecito Dam,-107.574,37.379,,,Vallecito Reservoir,,Q7911906
+Veazie Dam,-68.701,44.833,,,,,Q7917707
+Westville Dam,-72.058,42.082,,,,1960,Q14716019
+Whittier Narrows Dam,-118.083,34.02,,,,,Q7996877
+Willow Creek Dam,-105.942,40.148,,,,,Q8022291
+Winchester Dam,-123.353,43.285,,,,,Q16903506
+Winnibigoshish Lake Dam,-94.05,47.43,,,,,Q8025642
+Winsor Dam,-72.343,42.283,,,Quabbin Reservoir,1935,Q8025996
+Wrights Complex Lower Dam,-72.233,42.212,,,,1854,Q8038297
+Yale Dam,-122.332,45.964,,,Yale Lake,,Q8047372
+Abiquiu Dam,-106.426,36.238,108,Rio Chama,Abiquiu Reservoir,,Q4667898
+[UY] Uruguay
+Rincón del Caqute,-56.421,-32.831,,,Rincón del Bonete Lake,1937,Q477428
+Palmar Dam,-57.451,-33.056,,Río Negro,,1981,Q3433446
+Represa de Baygorria,-56.806,-32.873,,,,1956,Q5800145
+[UZ] Uzbekistan
+Andijan Dam,73.061,40.769,,Kara Darya,,1969,Q4065326
+Abdulkhan Bandi Dam,66.7,40.483,,,,,Q4665873
+Khanbandi,67.274,40.509,,,,,Q6400186
+[VE] Venezuela
+Guri Dam,-63.0,7.766,,,Guri Reservoir,1985,Q143529
+Caruachi Dam,-62.798,8.16,,,Caruachi Reservoir,2006,Q668922
+Tocoma Dam,-63.024,7.906,,,Tocoma Reservoir,2002,Q1356919
+Macagua Dam,-62.674,8.304,,,Macagua Reservoir,1997,Q1328571
+[VN] Vietnam
+Hoa Binh Dam,105.325,20.811,,Black River,,1979,Q1504264
+Sơn La Dam,104.012,21.5,,Black River,,2005,Q992482
+Yali Falls Dam,107.829,14.227,,,,1993,Q8047470
+Tri An Hydroelectric Power Station,106.984,11.105,,,,1984,Q7839833
+Lai Châu Dam,102.985,22.139,,Black River,,2011,Q10800854
+Trung Son Hydropower,104.837,20.609,,,,2012,Q7847963
+Se San 4 Hydropower Plant,107.489,13.966,,,,2003,Q19388059
+[YE] Yemen
+Marib Dam,45.244,15.396,38,,,1986,Q2303666
+[ZM] Zambia
+Kariba Dam,28.761,-16.522,128,Zambezi River,Lake Kariba,1959,Q1367609
+Itezhi-Tezhi Dam,26.021,-15.76,,,,1973,Q1461688
+Kafue Gorge Dam,28.421,-15.808,,,,1967,Q1462385
+Mulungushi Dam,28.821,-14.699,,Mulungushi River,Mulungushi Reservoir,,Q6935230
+Mita Hills Dam,29.094,-14.147,,,,,Q13649673
+[ZW] Zimbabwe
+Mazowe Dam,30.989,-17.522,,,,,Q6798647
+Mazvikadei Dam,30.392,-17.221,,,,,Q6799078
+Gwenoro Dam,29.876,-19.767,,,,,Q5623530
+Manyuchi Dam,30.35,-21.05,,,,1988,Q640849
+Osborne Dam,32.486,-18.766,,,,,Q7105785
+Bangala Dam,31.233,-20.695,,,,,Q4855022
+Sebakwe Dam,30.222,-19.018,,Sebakwe River,Sebakwe Reservoir,,Q24235934
+Thuli–Makwe Dam,28.806,-20.956,,,,,Q7798773
+Thuli–Manyange Dam,28.919,-21.256,,,,,Q7798774
+Thuli–Moswa Dam,28.875,-21.183,,,,,Q7798775
+Tokwe Mukorsi Dam,30.903,-20.728,,,,,Q16901807
+Manjirenji Dam,31.609,-20.626,,,,,Q6750403
+Ngondoma Dam,29.414,-18.457,,,,,Q24235818

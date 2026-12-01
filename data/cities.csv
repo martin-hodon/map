@@ -8,27 +8,26 @@ name,lon,lat,population,place,capital,region,name_local,wikidata,osm
 [AF] Afghanistan
 Kabul,69.185,34.527,5.3M,city,country,AF-KAB,,Q5838,node/21716195
 Kandahar,65.716,31.621,610k,city,state,AF-KAN,,Q45604,node/97993575
-Mazar-i-Sharif,67.111,36.709,570k,city,,AF-BAL,,Q130469,node/2396275966
+Mazar-i-Sharif,67.111,36.709,570k,city,state,AF-BAL,,Q130469,node/2396275966
 Herat,62.216,34.349,350k,city,state,AF-HER,,Q45313,node/312432807
-Jalalabad,70.46,34.43,320k,city,,AF-NAN,,Q183303,node/58918710
-Kunduz,68.867,36.718,260k,city,,AF-KDZ,,Q108155,node/271741224
-Taloqan,69.541,36.735,200k,city,,AF-TAK,,Q477238,node/318091652
-Sar-e Pol,65.933,36.215,140k,city,,AF-SAR,,Q1649301,node/318097349
-Ghazni,68.413,33.545,140k,city,,AF-GHA,,Q173731,node/312452077
-Puli Khumri,68.717,35.94,140k,city,,AF-BGL,,Q477148,node/312781022
+Jalalabad,70.46,34.43,320k,city,state,AF-NAN,,Q183303,node/58918710
+Kunduz,68.867,36.718,260k,city,state,AF-KDZ,,Q108155,node/271741224
+Taloqan,69.541,36.735,200k,city,state,AF-TAK,,Q477238,node/318091652
+Sar-e Pol,65.933,36.215,140k,city,state,AF-SAR,,Q1649301,node/318097349
+Ghazni,68.413,33.545,140k,city,state,AF-GHA,,Q173731,node/312452077
+Puli Khumri,68.717,35.94,140k,city,state,AF-BGL,,Q477148,node/312781022
 Balkh,66.898,36.758,140k,town,,AF-BAL,,Q182159,node/312726837
 Baghlan,68.682,36.12,120k,city,,AF-BGL,,Q732879,node/312781020
 Maymana,64.784,35.921,110k,city,state,AF-FYB,,Q309345,node/312575332
-Pul-i-Alam,69.011,34.006,110k,city,,AF-LOG,,Q1006289,node/2388513950
+Pul-i-Alam,69.011,34.006,110k,city,state,AF-LOG,,Q1006289,node/2388513950
 Sheberghan,65.751,36.667,110k,city,state,AF-JOW,,Q838954,node/312595265
-Lashkar Gah,64.36,31.583,100k,city,,AF-HEL,,Q476800,node/312368833
+Lashkar Gah,64.36,31.583,100k,city,state,AF-HEL,,Q476800,node/312368833
 [AL] Albania
 Tirana,19.818,41.328,560k,city,country,AL-11,Tiranë,Q19689,node/1835254686
-Durrës,19.446,41.313,200k,city,,AL-02,Durrësi,Q83285,node/1832288053
-Vlora,19.491,40.471,130k,city,,AL-12,Vlorë,Q159610,node/33208756
-Shkoder,19.512,42.068,95k,city,,AL-10,Shkodër,Q131638,node/274122533
-Korçë,20.777,40.616,80k,city,,AL-06,,Q116341,node/10837737854
-Elbasan,20.082,41.113,80k,city,,AL-03,,Q114257,node/2142698589
+Durrës,19.446,41.313,200k,city,state,AL-02,Durrësi,Q83285,node/1832288053
+Vlora,19.491,40.471,130k,city,state,AL-12,Vlorë,Q159610,node/33208756
+Shkoder,19.512,42.068,95k,city,state,AL-10,Shkodër,Q131638,node/274122533
+Elbasan,20.082,41.113,80k,city,state,AL-03,,Q114257,node/2142698589
 [DZ] Algeria
 Algiers,3.059,36.773,3.4M,city,country,DZ-16,,Q3561,node/299617915
 Oran,-0.65,35.704,920k,city,state,DZ-31,,Q131818,node/27565103
@@ -58,7 +57,7 @@ M'Sila,4.537,35.709,160k,city,state,DZ-28,,Q402825,node/299700319
 Souk Ahras,7.954,36.283,160k,city,state,DZ-41,,Q402992,node/299698224
 El Eulma,5.691,36.153,150k,town,,DZ-19,,Q401747,node/299701636
 Laghouat,2.88,33.806,140k,city,state,DZ-03,,Q402733,node/264573224
-Touggourt,6.067,33.105,140k,city,,DZ-55,,Q852515,node/262964638
+Touggourt,6.067,33.105,140k,city,state,DZ-55,,Q852515,node/262964638
 Ghardaia,3.677,32.486,140k,city,state,DZ-47,,Q622841,node/3475248415
 Medea,2.767,36.265,140k,city,state,DZ-26,,Q1982137,node/288417925
 Tizi Ouzou,4.049,36.714,140k,city,state,DZ-15,,Q277201,node/253292160
@@ -83,14 +82,14 @@ Charef,2.806,34.627,100k,town,,DZ-17,,Q1649151,node/5465365929
 Andorra la Vella,1.521,42.507,25k,town,country,,,Q1863,node/58957648
 [AO] Angola
 Luanda,13.244,-8.827,11M,city,country,AO-LUA,,Q3897,node/27564941
-Huambo,15.735,-12.777,1.9M,city,,AO-HUA,,Q207322,node/279010032
+Huambo,15.735,-12.777,1.9M,city,state,AO-HUA,,Q207322,node/279010032
 Lobito,13.546,-12.351,800k,city,,AO-BGU,,Q223914,node/279010461
-Lubango,13.49,-14.92,780k,city,,AO-HUI,,Q122044,node/279010261
-Uíge,15.056,-7.612,620k,city,,AO-UIG,,Q911191,node/279010696
-Benguela,13.404,-12.579,510k,city,,AO-BGU,,Q214248,node/331385969
-Luena,19.912,-11.779,460k,city,,AO-MOX,,Q618643,node/349039206
-Cabinda,12.192,-5.558,380k,city,,AO-CAB,,Q459360,node/279009752
-Menongue,17.682,-14.661,360k,city,,AO-CCU,,Q818731,node/668130569
+Lubango,13.49,-14.92,780k,city,state,AO-HUI,,Q122044,node/279010261
+Uíge,15.056,-7.612,620k,city,state,AO-UIG,,Q911191,node/279010696
+Benguela,13.404,-12.579,510k,city,state,AO-BGU,,Q214248,node/331385969
+Luena,19.912,-11.779,460k,city,state,AO-MOX,,Q618643,node/349039206
+Cabinda,12.192,-5.558,380k,city,state,AO-CAB,,Q459360,node/279009752
+Menongue,17.682,-14.661,360k,city,state,AO-CCU,,Q818731,node/668130569
 Cubal,14.248,-13.04,360k,town,,AO-BGU,,Q1142891,node/2126489157
 Matala,15.029,-14.738,340k,town,,AO-HUI,,Q1016739,node/7212015471
 Bailundo,15.861,-12.192,290k,town,,AO-HUA,,Q1619845,node/2130509845
@@ -100,30 +99,30 @@ Chibia,13.69,-15.185,240k,town,,AO-HUI,,Q2346746,node/331390998
 Ganda,14.636,-13.017,240k,town,,AO-BGU,,Q1024050,node/2126891325
 Caluquembe,14.689,-13.787,230k,town,,AO-HUI,,Q931694,node/2127341181
 Quipungo,14.549,-14.826,220k,town,,AO-HUI,,Q774789,node/1947726366
-Malanje,16.348,-9.548,220k,city,,AO-MAL,,Q621001,node/279010432
+Malanje,16.348,-9.548,220k,city,state,AO-MAL,,Q621001,node/279010432
 Soyo,12.369,-6.139,200k,town,,AO-ZAI,,Q1015108,node/2051103707
-Saurimo,20.398,-9.659,200k,city,,AO-LSU,,Q635017,node/293386732
+Saurimo,20.398,-9.659,200k,city,state,AO-LSU,,Q635017,node/293386732
 Tômbwa,11.854,-15.802,190k,town,,AO-NAM,Tômbua,Q2944558,node/352755148
 Seles,14.301,-11.407,190k,town,,AO-CUS,,Q2572141,node/5366315471
 Caconda,15.062,-13.739,190k,town,,AO-HUI,,Q2343957,node/2116937544
 Cuango,18.043,-9.147,180k,town,,AO-LNO,,Q1620710,node/701539851
-Dundo,20.834,-7.381,180k,town,,AO-LNO,,Q2425651,node/668066114
+Dundo,20.834,-7.381,180k,town,state,AO-LNO,,Q2425651,node/668066114
 Cacula,14.117,-14.495,170k,town,,AO-HUI,,Q9672114,node/881439559
 Catumbela,13.543,-12.433,170k,town,,AO-BGU,,,node/10977443177
 Bocoio,14.137,-12.469,160k,town,,AO-BGU,,Q287756,node/2148656785
 Quibala,14.981,-10.733,160k,town,,AO-CUS,,Q602772,node/2130851714
-Moçâmedes,12.146,-15.195,160k,city,,AO-NAM,,Q221914,node/331386368
-N'dalatando,14.914,-9.298,160k,city,,AO-CNO,,Q985803,node/669059480
+Moçâmedes,12.146,-15.195,160k,city,state,AO-NAM,,Q221914,node/331386368
+N'dalatando,14.914,-9.298,160k,city,state,AO-CNO,,Q985803,node/669059480
 Negage,15.269,-7.766,140k,town,,AO-UIG,,Q748830,node/668900981
 Porto Amboim,13.758,-10.728,140k,town,,AO-CUS,,Q1018592,node/352680227
 Jamba,16.031,-14.69,130k,town,,AO-HUI,,Q3806439,node/2100103465
 Chinguar,16.338,-12.559,130k,town,,AO-BIE,,Q2342456,node/1251159048
 Lucapa,20.741,-8.42,120k,city,,AO-LNO,,Q620866,node/668065028
-Ondjiva,15.728,-17.071,120k,city,,AO-CNN,,Q635045,node/331392785
+Ondjiva,15.728,-17.071,120k,city,state,AO-CNN,,Q635045,node/331392785
 Cachiungo,16.227,-12.567,120k,town,,AO-HUA,,Q1619881,node/2189606248
 Cassongue,15.05,-11.853,120k,town,,AO-CUS,,Q591126,node/2146289915
 Gabela,14.38,-10.851,120k,town,,AO-CUS,,Q1009549,node/2188583532
-Cuito,16.939,-12.385,110k,city,,AO-BIE,Cuíto,Q843980,node/279010365
+Cuito,16.939,-12.385,110k,city,state,AO-BIE,Cuíto,Q843980,node/279010365
 Humpata,13.377,-15.01,110k,town,,AO-HUI,,Q1010646,node/1088741202
 Mungo,16.221,-11.837,110k,town,,AO-HUA,,Q1619956,node/9661476881
 Balombo,14.772,-12.354,110k,town,,AO-BGU,,Q805495,node/2142739938
@@ -331,18 +330,18 @@ Roeselare,3.124,50.945,65k,town,,BE-VLG,,Q211037,node/1669149648
 Belize City,-88.199,17.5,65k,city,,,,Q108223,node/282297046
 Belmopan,-88.77,17.25,20k,city,country,,,Q3043,node/282294082
 [BJ] Benin
-Cotonou,2.425,6.368,780k,city,,BJ-LI,,Q43595,node/1776467369
+Cotonou,2.425,6.368,780k,city,state,BJ-LI,,Q43595,node/1776467369
 Abomey-Calavi,2.354,6.454,650k,city,,BJ-AQ,,Q2473939,node/1660451359
 Porto-Novo,2.625,6.499,270k,city,country,BJ-OU,,Q3799,node/1669842684
-Djougou,1.665,9.711,260k,city,,BJ-DO,,Q868198,node/313015848
-Parakou,2.628,9.34,250k,city,,BJ-BO,,Q688324,node/308813067
+Djougou,1.665,9.711,260k,city,state,BJ-DO,,Q868198,node/313015848
+Parakou,2.628,9.34,250k,city,state,BJ-BO,,Q688324,node/308813067
 Banikoara,2.437,11.3,250k,city,,BJ-AL,,Q21787794,node/459525150
 Tchaourou,2.596,8.888,220k,town,,BJ-BO,,Q1364580,node/2466409594
-Kandi,2.932,11.131,180k,city,,BJ-AL,,Q845666,node/2304828846
-Aplahoué,1.675,6.94,170k,city,,BJ-KO,,Q2336677,node/496264781
+Kandi,2.932,11.131,180k,city,state,BJ-AL,,Q845666,node/2304828846
+Aplahoué,1.675,6.94,170k,city,state,BJ-KO,,Q2336677,node/496264781
 Bohicon,2.07,7.182,170k,city,,BJ-ZO,,Q2356092,node/496262977
 Malanville,3.386,11.862,170k,city,,BJ-AL,,Q2337446,node/496140932
-Ouidah,2.085,6.367,160k,city,,BJ-AQ,,Q850031,node/313015821
+Ouidah,2.085,6.367,160k,city,state,BJ-AQ,,Q850031,node/313015821
 Kétou,2.602,7.36,160k,city,,BJ-PL,,Q2474638,node/2313302870
 Godomey,2.343,6.385,150k,town,,BJ-AQ,,Q2757920,node/2348404091
 Nikki,3.209,9.936,150k,city,,BJ-BO,,Q2378608,node/313015871
@@ -351,15 +350,15 @@ Savalou,1.978,7.93,140k,city,,BJ-CO,,Q544623,node/2282827069
 Bembèrèkè,2.668,10.224,130k,town,,BJ-BO,,,node/313015849
 Allada,2.151,6.666,130k,city,,BJ-AQ,,Q960239,node/2313207442
 Bassila,1.664,9.008,130k,town,,BJ-DO,,Q2887425,node/442134145
-Pobè,2.667,6.982,120k,city,,BJ-PL,,Q269353,node/2313302871
-Lokossa,1.717,6.646,110k,city,,BJ-MO,,Q219058,node/2304867251
+Pobè,2.667,6.982,120k,city,state,BJ-PL,,Q269353,node/2313302871
+Lokossa,1.717,6.646,110k,city,state,BJ-MO,,Q219058,node/2304867251
 Sakété,2.655,6.738,110k,city,,BJ-PL,,Q959156,node/2304872572
-Dassa-Zoumé,2.184,7.782,110k,city,,BJ-CO,,Q2609335,node/2248036954
-Natitingou,1.381,10.305,110k,city,,BJ-AK,,Q994125,node/2071888096
+Dassa-Zoumé,2.184,7.782,110k,city,state,BJ-CO,,Q2609335,node/2248036954
+Natitingou,1.381,10.305,110k,city,state,BJ-AK,,Q994125,node/2071888096
 Kouandé,1.692,10.332,110k,city,,BJ-AK,,Q2527479,node/496133867
 N’Dali,2.719,9.862,110k,city,,BJ-BO,N'Dali,Q1115202,node/2071065504
-Dogbo-Tota,1.781,6.801,100k,city,,BJ-KO,,Q2566827,node/496265045
-Abomey,1.994,7.182,100k,city,,BJ-ZO,,Q189685,node/313015845
+Dogbo-Tota,1.781,6.801,100k,city,state,BJ-KO,,Q2566827,node/496265045
+Abomey,1.994,7.182,100k,city,state,BJ-ZO,,Q189685,node/313015845
 [BM] Bermuda
 Hamilton,-64.785,32.294,3.7k,city,country,,,Q30985,node/1811574522
 [BT] Bhutan
@@ -381,9 +380,10 @@ Montero,-63.256,-17.342,130k,city,,BO-S,,Q990706,node/415165546
 Warnes,-63.165,-17.51,120k,city,,BO-S,,Q973385,node/494856597
 [BA] Bosnia and Herzegovina
 Sarajevo,18.413,43.857,390k,city,country,BA-BIH,,Q11194,node/2021709163
-Banja Luka,17.192,44.772,140k,city,,BA-SRP,,Q131127,node/248407024
+Banja Luka,17.192,44.772,140k,city,state,BA-SRP,,Q131127,node/248407024
 Tuzla,18.675,44.539,80k,city,,BA-BIH,,Q174684,node/275005833
 Zenica,17.909,44.2,70k,city,,BA-BIH,,Q184046,node/1966975750
+Mostar,17.808,43.344,60k,city,,BA-BIH,,Q93347,node/5715309398
 [BW] Botswana
 Gaborone,25.909,-24.658,530k,city,country,BW-GA,,Q3919,node/30670040
 Francistown,27.503,-21.166,150k,city,,BW-FR,,Q165422,node/240504014
@@ -651,12 +651,12 @@ Commune of Nyanza-Lac,29.605,-4.338,110k,town,,,Nyanza Lac,Q4453916,node/4986589
 Bugendana,29.914,-3.233,110k,town,,,,,node/1347134535
 [KH] Cambodia
 Phnom Penh,104.922,11.568,3.5M,city,country,KH-12,រាជធានីភ្នំពេញ,Q1850,node/560229438
-Battambang,103.2,13.102,200k,city,,KH-2,បាត់ដំបង,Q748336,node/9133728837
-Siem Reap,103.859,13.362,170k,city,,KH-17,ក្រុងសៀមរាប,Q11711,node/257838557
-Serei Saophoan,102.97,13.588,130k,city,,KH-1,ក្រុងសិរីសោភ័ណ,Q855717,node/256990829
-Kampong Cham,105.463,11.992,120k,city,,KH-3,ក្រុងកំពង់ចាម,Q855724,node/257710244
+Battambang,103.2,13.102,200k,city,state,KH-2,បាត់ដំបង,Q748336,node/9133728837
+Siem Reap,103.859,13.362,170k,city,state,KH-17,ក្រុងសៀមរាប,Q11711,node/257838557
+Serei Saophoan,102.97,13.588,130k,city,state,KH-1,ក្រុងសិរីសោភ័ណ,Q855717,node/256990829
+Kampong Cham,105.463,11.992,120k,city,state,KH-3,ក្រុងកំពង់ចាម,Q855724,node/257710244
 [CM] Cameroon
-Douala,9.706,4.043,4M,city,,CM-LT,,Q132830,node/732125487
+Douala,9.706,4.043,4M,city,state,CM-LT,,Q132830,node/732125487
 Maroua,14.328,10.603,3.1M,city,state,CM-EN,,Q818824,node/925365962
 Yaoundé,11.521,3.869,2.4M,city,country,CM-CE,,Q3808,node/331136682
 Bamenda,10.152,5.961,1.7M,city,state,CM-NW,,Q528432,node/247717281
@@ -1467,34 +1467,34 @@ Jiande,119.275,29.476,150k,city,,,建德市,Q1027331,node/1338631346
 [CO] Colombia
 Bogota,-74.084,4.653,9M,city,country,CO-DC,Bogotá,Q2841,node/671806634
 Medellín,-75.574,6.244,3.5M,city,state,CO-ANT,,Q48278,node/344799743
-Cali,-76.533,3.452,2.9M,city,,CO-VAC,,Q51103,node/274021463
-Barranquilla,-74.793,10.994,1.9M,city,,CO-ATL,,Q62823,node/5399542329
+Cali,-76.533,3.452,2.9M,city,state,CO-VAC,,Q51103,node/274021463
+Barranquilla,-74.793,10.994,1.9M,city,state,CO-ATL,,Q62823,node/5399542329
 Cartagena,-75.544,10.427,1M,city,state,CO-BOL,Cartagena de Indias,Q657461,node/266642215
 Bucaramanga,-73.119,7.127,890k,city,state,CO-SAN,,Q243766,node/1282585464
-Cúcuta,-72.508,7.897,780k,city,,CO-NSA,,Q216847,node/703166743
-Pereira,-75.695,4.814,740k,city,,CO-RIS,,Q51111,node/8448168093
-Valledupar,-73.253,10.465,550k,city,,CO-CES,,Q376903,node/312257491
-Villavicencio,-73.62,4.135,550k,city,,CO-MET,,Q749224,node/703166714
-Ibagué,-75.211,4.439,530k,city,,CO-TOL,,Q222755,node/9863038666
-Santa Marta,-74.195,11.232,500k,city,,CO-MAG,,Q209016,node/298024011
-Manizales,-75.507,5.067,460k,city,,CO-CAL,,Q235190,node/284074373
-Montería,-75.879,8.751,450k,city,,CO-COR,,Q852725,node/676777722
-Pasto,-77.279,1.214,390k,city,,CO-NAR,,Q320015,node/309303769
+Cúcuta,-72.508,7.897,780k,city,state,CO-NSA,,Q216847,node/703166743
+Pereira,-75.695,4.814,740k,city,state,CO-RIS,,Q51111,node/8448168093
+Valledupar,-73.253,10.465,550k,city,state,CO-CES,,Q376903,node/312257491
+Villavicencio,-73.62,4.135,550k,city,state,CO-MET,,Q749224,node/703166714
+Ibagué,-75.211,4.439,530k,city,state,CO-TOL,,Q222755,node/9863038666
+Santa Marta,-74.195,11.232,500k,city,state,CO-MAG,,Q209016,node/298024011
+Manizales,-75.507,5.067,460k,city,state,CO-CAL,,Q235190,node/284074373
+Montería,-75.879,8.751,450k,city,state,CO-COR,,Q852725,node/676777722
+Pasto,-77.279,1.214,390k,city,state,CO-NAR,,Q320015,node/309303769
 Buenaventura,-77.074,3.888,370k,city,,CO-VAC,,Q996581,node/703168221
-Neiva,-75.289,2.926,370k,city,,CO-HUI,,Q638260,node/3377581135
+Neiva,-75.289,2.926,370k,city,state,CO-HUI,,Q638260,node/3377581135
 Palmira,-76.299,3.531,350k,city,,CO-VAC,,Q989858,node/4323485991
-Popayán,-76.607,2.442,320k,city,,CO-CAU,,Q335135,node/299736407
-Armenia,-75.672,4.536,320k,city,,CO-QUI,,Q328518,node/293168610
-Arauca,-70.758,7.085,290k,city,,CO-ARA,,Q626543,node/9632105989
+Popayán,-76.607,2.442,320k,city,state,CO-CAU,,Q335135,node/299736407
+Armenia,-75.672,4.536,320k,city,state,CO-QUI,,Q328518,node/293168610
+Arauca,-70.758,7.085,290k,city,state,CO-ARA,,Q626543,node/9632105989
 Riohacha,-72.915,11.545,290k,city,state,CO-LAG,,Q826566,node/1834139017
-Sincelejo,-75.393,9.297,280k,city,,CO-SUC,,Q1043513,node/285481028
-Tunja,-73.362,5.532,210k,city,,CO-BOY,,Q236744,node/5548746213
+Sincelejo,-75.393,9.297,280k,city,state,CO-SUC,,Q1043513,node/285481028
+Tunja,-73.362,5.532,210k,city,state,CO-BOY,,Q236744,node/5548746213
 Barrancabermeja,-73.853,7.067,200k,city,,CO-SAN,,Q808830,node/306361598
 San Luis de Palenque,-71.731,5.422,200k,town,,CO-CAS,,Q648843,node/474938031
 Tuluá,-76.197,4.086,200k,city,,CO-VAC,,Q1002577,node/703168249
 Santander de Quilichao,-76.486,3.008,180k,town,,CO-CAU,,Q1093175,node/703168214
 Ipiales,-77.635,0.824,170k,town,,CO-NAR,,Q1010094,node/3797489181
-Florencia,-75.614,1.616,170k,city,,CO-CAQ,,Q849859,node/703166719
+Florencia,-75.614,1.616,170k,city,state,CO-CAQ,,Q849859,node/703166719
 Uribia,-72.266,11.715,160k,town,,CO-LAG,,Q2215403,node/1729701611
 Jamundí,-76.541,3.262,160k,town,,CO-VAC,,Q1681497,node/311483479
 Facatativá,-74.354,4.81,150k,town,,CO-CUN,,Q1947594,node/277838403
@@ -1505,7 +1505,7 @@ Pitalito,-76.046,1.845,140k,city,,CO-HUI,,Q1014922,node/703168127
 Buga,-76.302,3.9,140k,town,,CO-VAC,,Q934753,node/299739428
 Cartago Municipality,-75.912,4.747,140k,city,,CO-VAC,Cartago,Q2004074,node/703168436
 Madrid,-74.265,4.737,140k,town,,CO-CUN,,Q2316396,node/703168608
-Yopal,-72.394,5.336,130k,city,,CO-CAS,,Q13591,node/309872332
+Yopal,-72.394,5.336,130k,city,state,CO-CAS,,Q13591,node/309872332
 Fusagasugá,-74.367,4.345,130k,town,,CO-CUN,,Q2077525,node/703168565
 Malambo,-74.775,10.865,130k,town,,CO-ATL,,Q568597,node/2674622291
 Rio negro,-75.374,6.154,130k,city,,CO-ANT,Rionegro,Q1774644,node/703177370
@@ -1515,7 +1515,7 @@ Chía,-74.06,4.861,120k,city,,CO-CUN,,Q1093102,node/11177573513
 Maicao,-72.239,11.377,120k,town,,CO-LAG,,Q1937427,node/703170222
 Ciénaga,-74.252,11.011,120k,city,,CO-MAG,,Q1092797,node/352662331
 Ocaña,-73.354,8.235,120k,city,,CO-NSA,,Q2283773,node/703169290
-Quibdó,-76.653,5.691,120k,city,,CO-CHO,,Q816420,node/443814800
+Quibdó,-76.653,5.691,120k,city,state,CO-CHO,,Q816420,node/443814800
 "Vereda El Campano, municipio de Pueblo Nuevo Cordoba",-75.814,9.239,110k,town,,CO-COR,Lorica,Q775761,node/310195666
 Girardot,-74.803,4.305,110k,city,,CO-CUN,,Q186193,node/2978290242
 Aguachica,-73.604,8.309,110k,city,,CO-CES,,Q2309010,node/2820423900
@@ -1529,9 +1529,9 @@ Moroni,43.252,-11.704,110k,city,country,KM-G,,Q3901,node/339324562
 [CK] Cook Islands
 Avarua,-159.771,-21.207,5k,town,country,,,Q170482,node/266727954
 [CR] Costa Rica
-Heredia,-84.117,9.998,350k,city,,CR-H,,Q30616,node/13232203868
+Heredia,-84.117,9.998,350k,city,state,CR-H,,Q30616,node/13232203868
 San José,-84.08,9.933,340k,city,country,CR-SJ,,,node/13231967532
-Cartago,-83.921,9.864,110k,city,,CR-C,,Q30617,node/13232135222
+Cartago,-83.921,9.864,110k,city,state,CR-C,,Q30617,node/13232135222
 [HR] Croatia
 Zagreb,15.977,45.813,770k,city,country,HR-21,,Q1435,node/1551865419
 Rijeka,14.442,45.327,220k,city,state,HR-08,,Q1647,node/29098860
@@ -1541,7 +1541,7 @@ Zadar,15.235,44.117,65k,city,state,HR-13,,Q3370,node/1832917478
 Pula,13.846,44.87,50k,city,,HR-18,,Q4656,node/1830216906
 Slavonski Brod,18.013,45.158,45k,city,state,HR-12,,Q4686,node/1588925812
 Karlovac,15.549,45.489,40k,city,state,HR-04,,Q3617,node/341465590
-Dubrovnik,18.094,42.649,40k,city,,HR-19,,Q1722,node/1583747666
+Dubrovnik,18.094,42.649,40k,city,state,HR-19,,Q1722,node/1583747666
 Varaždin,16.338,46.308,35k,city,state,HR-05,,Q5420,node/343645893
 [CU] Cuba
 Havana,-82.359,23.135,2.5M,city,country,CU-03,La Habana,Q1563,node/26396457
@@ -1568,19 +1568,19 @@ Larnaca,33.624,34.924,130k,city,,,Λάρνακα,Q171882,node/1939509422
 Paphos,32.423,34.774,55k,city,,,Πάφος,Q180918,node/5614350943
 [CZ] Czechia
 Prague,14.421,50.087,2.3M,city,country,CZ-10,Praha,Q1085,node/1601837931
-Ostrava,18.293,49.835,980k,city,,CZ-80,,Q8385,node/1601523251
+Ostrava,18.293,49.835,980k,city,state,CZ-80,,Q8385,node/1601523251
 Brno,16.611,49.192,730k,city,state,CZ-64,,Q14960,node/1601566699
-Pilsen,13.378,49.748,190k,city,,CZ-32,Plzeň,Q43453,node/32666229
-Liberec,15.058,50.77,100k,city,,CZ-51,,Q146351,node/1587363366
-Olomouc,17.251,49.594,100k,city,,CZ-71,,Q81137,node/1599305717
+Pilsen,13.378,49.748,190k,city,state,CZ-32,Plzeň,Q43453,node/32666229
+Liberec,15.058,50.77,100k,city,state,CZ-51,,Q146351,node/1587363366
+Olomouc,17.251,49.594,100k,city,state,CZ-71,,Q81137,node/1599305717
 České Budějovice,14.474,48.975,95k,city,state,CZ-31,,Q16506,node/1599120629
-Hradec Králové,15.833,50.209,90k,city,,CZ-52,,Q180139,node/1586377542
+Hradec Králové,15.833,50.209,90k,city,state,CZ-52,,Q180139,node/1586377542
 Ústí nad Labem,14.038,50.66,90k,city,state,CZ-42,,Q156974,node/1598391587
-Pardubice,15.779,50.039,90k,city,,CZ-53,,Q36989,node/1585113445
-Zlín,17.667,49.227,75k,city,,CZ-72,,Q171018,node/1598988152
+Pardubice,15.779,50.039,90k,city,state,CZ-53,,Q36989,node/1585113445
+Zlín,17.667,49.227,75k,city,state,CZ-72,,Q171018,node/1598988152
 Kladno,14.103,50.147,65k,town,,CZ-20,,Q155993,node/1600669349
 Jihlava,15.59,49.396,50k,city,state,CZ-63,,Q183111,node/21562694
-Karlovy Vary,12.87,50.231,50k,city,,CZ-41,,Q384544,node/1599050315
+Karlovy Vary,12.87,50.231,50k,city,state,CZ-41,,Q384544,node/1599050315
 [CD] Democratic Republic of the Congo
 Kinshasa,15.312,-4.322,17M,city,country,CD-KN,,Q3838,node/27043346
 Mbuji-Mayi,23.6,-6.126,2.9M,city,state,CD-KE,,Q319660,node/27565034
@@ -1666,44 +1666,44 @@ Ibarra,-78.12,0.352,110k,city,state,EC-I,,Q946384,node/662694079
 [EG] Egypt
 Cairo,31.236,30.044,20M,city,country,EG-C,,Q85,node/271613766
 Alexandria,29.895,31.199,5.4M,city,state,EG-ALX,,Q87,node/27565020
-Giza,31.212,29.987,2.7M,city,,EG-GZ,,Q81788,node/27565120
+Giza,31.212,29.987,2.7M,city,state,EG-GZ,,Q81788,node/27565120
 Sinnuris,30.868,29.414,690k,town,,EG-FYM,,Q5998871,node/332568455
 Dairut,30.808,27.559,680k,town,,EG-AST,,Q951804,node/768732191
 Manfalut,30.972,27.311,580k,town,,EG-AST,,Q556095,node/332014748
 Asyut,31.185,27.183,560k,city,state,EG-AST,,Q29962,node/6379231716
-Port Said,32.306,31.263,540k,city,,EG-PTS,,Q134509,node/27564975
-Suez,32.537,29.974,490k,city,,EG-SUZ,,Q134514,node/27564966
+Port Said,32.306,31.263,540k,city,state,EG-PTS,,Q134509,node/27564975
+Suez,32.537,29.974,490k,city,state,EG-SUZ,,Q134514,node/27564966
 Esna,32.553,25.294,480k,town,,EG-LX,,Q626031,node/332074994
-Luxor,32.647,25.702,450k,city,,EG-LX,,Q130514,node/1667671370
+Luxor,32.647,25.702,450k,city,state,EG-LX,,Q130514,node/1667671370
 El Mahalla El Kubra,31.168,30.972,430k,town,,EG-GH,,Q312723,node/31582451
-Tanta,30.998,30.783,430k,city,,EG-GH,,Q271771,node/2742102194
-El Mansura,31.386,31.038,420k,city,,EG-DK,,Q223587,node/31582434
+Tanta,30.998,30.783,430k,city,state,EG-GH,,Q271771,node/2742102194
+El Mansura,31.386,31.038,420k,city,state,EG-DK,,Q223587,node/31582434
 Talkha,31.373,31.052,410k,town,,EG-DK,,Q952118,node/699327818
 Kawm Ombo,32.95,24.476,410k,town,,EG-ASN,,Q138833,node/332075185
 Al Ismailiya,32.277,30.604,350k,city,state,EG-IS,,Q217156,node/768595872
-Faiyum,30.84,29.307,310k,city,,EG-FYM,,Q203299,node/768555545
-Zagazig,31.504,30.585,290k,city,,EG-SHR,,Q140304,node/299498464
-Damietta,31.821,31.417,270k,city,,EG-DT,,Q189383,node/295029548
+Faiyum,30.84,29.307,310k,city,state,EG-FYM,,Q203299,node/768555545
+Zagazig,31.504,30.585,290k,city,state,EG-SHR,,Q140304,node/299498464
+Damietta,31.821,31.417,270k,city,state,EG-DT,,Q189383,node/295029548
 Nag Hammadi,32.242,26.049,250k,town,,EG-KN,,Q270754,node/332074267
 10th of Ramadan City,31.749,30.29,250k,city,,EG-SHR,,Q337539,node/768766246
 Al Minya,30.757,28.089,250k,city,state,EG-MN,,Q310117,node/768032316
-Aswan,32.897,24.091,240k,city,,EG-ASN,,Q29888,node/1667671341
+Aswan,32.897,24.091,240k,city,state,EG-ASN,,Q29888,node/1667671341
 Qena,32.716,26.159,240k,city,state,EG-KN,,Q336661,node/299501065
-Damanhur,30.471,31.037,230k,city,,EG-BH,,Q328153,node/299499376
-Beni Suef,31.098,29.073,220k,city,,EG-BNS,,Q394080,node/768586066
+Damanhur,30.471,31.037,230k,city,state,EG-BH,,Q328153,node/299499376
+Beni Suef,31.098,29.073,220k,city,state,EG-BNS,,Q394080,node/768586066
 Idku,30.299,31.306,210k,city,,EG-BH,,Q2988951,node/1039327711
-Suhaj,31.699,26.548,190k,city,,EG-SHG,,Q388108,node/1636218447
-Shibin El Kawm,31.01,30.555,180k,city,,EG-MNF,,Q31350,node/299527803
+Suhaj,31.699,26.548,190k,city,state,EG-SHG,,Q388108,node/1636218447
+Shibin El Kawm,31.01,30.555,180k,city,state,EG-MNF,,Q31350,node/299527803
 New Borj El Arab,29.6,30.87,170k,city,,EG-ALX,,Q12197874,node/10562128546
-Banha,31.184,30.462,170k,city,,EG-KB,,Q336966,node/31353319
+Banha,31.184,30.462,170k,city,state,EG-KB,,Q336966,node/31353319
 Idfu,32.875,24.98,170k,town,,EG-ASN,,Q239107,node/768078792
-El Arish,33.798,31.124,160k,city,,EG-SIN,,Q238452,node/11300927566
+El Arish,33.798,31.124,160k,city,state,EG-SIN,,Q238452,node/11300927566
 Akhmim,31.743,26.563,160k,town,,EG-SHG,,Q340572,node/1184124741
-Hurghada,33.831,27.223,150k,city,,EG-BA,,Q187284,node/27084072
-Kafr Al Sheikh,30.943,31.109,150k,city,,EG-KFS,,Q328176,node/6580603648
+Hurghada,33.831,27.223,150k,city,state,EG-BA,,Q187284,node/27084072
+Kafr Al Sheikh,30.943,31.109,150k,city,state,EG-KFS,,Q328176,node/6580603648
 Mallawi,30.841,27.732,140k,town,,EG-MN,,Q393498,node/768554401
 Bilbeis,31.565,30.419,140k,town,,EG-SHR,,Q393495,node/703527885
-Marsa Matruh,27.24,31.353,140k,city,,EG-MT,,Q393829,node/299546351
+Marsa Matruh,27.24,31.353,140k,city,state,EG-MT,,Q393829,node/299546351
 Dikirnis,31.595,31.088,140k,town,,EG-DK,,,node/332108921
 Mit Ghamr,31.258,30.717,120k,town,,EG-DK,,Q337123,node/270227401
 Girga,31.891,26.337,110k,city,,EG-SHG,,Q749187,node/299573543
@@ -1724,17 +1724,17 @@ Bata,9.772,1.869,230k,city,state,GQ-LI,,Q320792,node/251608438
 Ciudad de la Paz,10.827,1.599,2k,city,country,GQ-DJ,,Q1140136,node/3346995825
 [ER] Eritrea
 Asmara,38.933,15.339,1.3M,city,country,ER-MA,,Q3642,node/5621920820
-Keren,38.454,15.78,150k,city,,ER-AN,ከረን,Q534409,node/317162067
+Keren,38.454,15.78,150k,city,state,ER-AN,ከረን,Q534409,node/317162067
 [EE] Estonia
 Tallinn,24.757,59.437,650k,city,country,EE-37,,Q1770,node/29787492
-Tartu,26.729,58.378,160k,city,,EE-79,,Q13972,node/293620554
+Tartu,26.729,58.378,160k,city,state,EE-79,,Q13972,node/293620554
 Narva,28.192,59.377,55k,town,,EE-45,,Q102158,node/21670333
 [SZ] Eswatini
 Manzini,31.375,-26.498,110k,city,,,,Q495730,node/243838438
 Mbabane,31.145,-26.326,95k,city,country,,,Q3904,node/243837793
 [ET] Ethiopia
 Addis Ababa,38.752,9.036,5.7M,city,country,ET-AA,አዲስ አበባ,Q3624,node/27565076
-Adama,39.271,8.541,580k,city,,ET-OR,አዳማ,Q351427,node/237498687
+Adama,39.271,8.541,580k,city,state,ET-OR,አዳማ,Q351427,node/237498687
 Wolaita Sodo,37.758,6.858,510k,city,state,,ወላይታ ሶዶ,Q673275,node/298296164
 Dire Dawa,41.857,9.591,400k,city,state,ET-DD,ድሬዳዋ,Q193486,node/298296168
 Bahir Dar,37.388,11.595,240k,city,state,ET-AM,ባሕር-ዳር,Q464699,node/71612929
@@ -1763,18 +1763,21 @@ Suva,178.442,-18.142,190k,city,country,,,Q38807,node/2289652909
 [FI] Finland
 Helsinki,24.944,60.167,1.4M,city,country,FI-18,,Q1757,node/1372477580
 Tampere,23.762,61.498,370k,city,state,FI-11,,Q40840,node/30969480
-Espoo,24.656,60.205,330k,city,,FI-18,,Q47034,node/25963545
-Vantaa,25.044,60.293,250k,city,,FI-18,,Q127623,node/30871749
 Oulu,25.47,65.012,220k,city,state,FI-14,,Q47048,node/29064107
 Turku,22.267,60.452,210k,city,state,FI-19,,Q38511,node/21847490
-Jyväskylä,25.75,62.242,150k,city,,FI-08,,Q134620,node/82989938
-Kuopio,27.678,62.892,130k,city,,FI-15,,Q162279,node/30969492
-Lahti,25.661,60.983,120k,city,,FI-16,,Q28911,node/30969494
+Jyväskylä,25.75,62.242,150k,city,state,FI-08,,Q134620,node/82989938
+Kuopio,27.678,62.892,130k,city,state,FI-15,,Q162279,node/30969492
+Lahti,25.661,60.983,120k,city,state,FI-16,,Q28911,node/30969494
 Pori,21.797,61.487,85k,city,state,FI-17,,Q180233,node/21640149
-Joensuu,29.762,62.601,80k,city,,FI-13,,Q186237,node/30969521
+Joensuu,29.762,62.601,80k,city,state,FI-13,,Q186237,node/30969521
 Kouvola,26.704,60.868,80k,city,,FI-09,,Q204382,node/30969530
-Lappeenranta,28.186,61.058,75k,city,,FI-02,,Q181854,node/30969531
+Lappeenranta,28.186,61.058,75k,city,state,FI-02,,Q181854,node/30969531
 Vaasa,21.616,63.096,70k,city,state,FI-12,,Q125080,node/1637607582
+Hämeenlinna,24.465,60.997,70k,city,state,FI-06,,Q202158,node/30969538
+Seinäjoki,22.84,62.791,65k,city,state,FI-03,,Q6157,node/30969536
+Rovaniemi,25.73,66.503,65k,city,state,FI-10,,Q103717,node/30969539
+Mikkeli,27.273,61.688,50k,city,state,FI-04,,Q190583,node/30969854
+Kokkola,23.134,63.839,50k,city,state,FI-07,,Q207891,node/30969528
 [FR] France
 Paris,2.348,48.853,11M,city,country,FR-IDF,,Q90,node/17807753
 Lyon,4.832,45.758,1.7M,city,state,FR-ARA,,Q456,node/20626319
@@ -1815,7 +1818,6 @@ Nancy,6.183,48.694,100k,city,,FR-GES,,Q40898,node/26692561
 Avignon,4.806,43.949,90k,city,,FR-PAC,,Q6397,node/1836027948
 Poitiers,0.34,46.58,90k,city,,FR-NAQ,,Q6616,node/26691769
 Dunkirk,2.377,51.035,85k,city,,FR-HDF,Dunkerque,Q45797,node/26692183
-Boulogne-sur-Mer,1.612,50.726,85k,city,,FR-HDF,,Q81997,node/26692357
 Béziers,3.213,43.343,80k,town,,FR-OCC,,Q174019,node/26692573
 La Rochelle,-1.152,46.16,80k,city,,FR-NAQ,,Q82185,node/26691694
 Belfort,6.863,47.638,80k,city,,FR-BFC,,Q171545,node/26692111
@@ -1825,7 +1827,15 @@ Pau,-0.369,43.296,75k,city,,FR-NAQ,,Q132671,node/26692268
 Antibes,7.124,43.581,75k,town,,FR-PAC,,Q126898,node/26692299
 Ajaccio,8.738,41.926,75k,city,state,FR-20R,,Q40104,node/51341115
 Cannes,7.013,43.552,75k,town,,FR-PAC,,Q39984,node/26692505
+Colmar,7.358,48.078,70k,town,,FR-GES,,Q130994,node/1649543080
 Calais,1.854,50.952,65k,city,,FR-HDF,,Q6454,node/26691842
+Valence,4.892,44.933,65k,city,,FR-ARA,,Q8848,node/26692215
+Bourges,2.399,47.081,65k,town,,FR-CVL,,Q132404,node/26692403
+Troyes,4.075,48.297,65k,city,,FR-GES,,Q5489,node/26692577
+Montauban,1.355,44.018,60k,town,,FR-OCC,,Q172593,node/2725062491
+Chambéry,5.92,45.566,60k,town,,FR-ARA,,Q165090,node/1522668290
+Niort,-0.465,46.324,60k,city,,FR-NAQ,,Q184159,node/26692301
+Lorient,-3.366,47.748,60k,town,,FR-BRE,,Q71724,node/26691704
 [GF] French Guiana
 Cayenne,-52.326,4.937,130k,city,,,,Q44401,node/381988528
 [GA] Gabon
@@ -2021,6 +2031,7 @@ Serres,23.55,41.091,55k,city,,GR-B,Σέρρες,Q206957,node/136904436
 Chania,24.019,35.512,55k,city,,GR-M,Χανιά,Q182299,node/31376615
 Alexandroupolis,25.878,40.846,55k,city,,GR-A,Αλεξανδρούπολη,Q190847,node/139260064
 Xanthi,24.886,41.138,50k,city,,GR-A,Ξάνθη,Q210296,node/137705481
+Komotini,25.404,41.118,50k,city,state,GR-A,Κομοτηνή,Q208403,node/10089762437
 Rhodes,28.227,36.444,45k,city,,GR-L,Ρόδος,Q188731,node/126244310
 [GL] Greenland
 Nuuk,-51.736,64.177,20k,city,country,,,Q226,node/992046822
@@ -2037,14 +2048,14 @@ Saint Peter Port,-2.539,49.457,20k,town,country,,,Q174262,node/116359720
 Conakry,-13.7,9.517,1.7M,city,country,GN-C,,Q3733,node/27565062
 Forécariah,-13.081,9.432,290k,town,,GN-D,,Q3077142,node/1848315485
 Kissidougou,-10.098,9.192,280k,city,,GN-F,,Q1358885,node/2742050596
-Nzérékoré,-8.816,7.759,280k,city,,GN-N,N'Zérékoré,Q1002799,node/321543441
+Nzérékoré,-8.816,7.759,280k,city,state,GN-N,N'Zérékoré,Q1002799,node/321543441
 Pita,-12.395,11.056,270k,city,,GN-M,,Q1152701,node/321619934
 Guéckédou,-10.133,8.562,220k,city,,GN-N,,Q740687,node/1864868794
 Siguiri,-9.175,11.42,200k,city,,GN-K,,Q1100303,node/1717506744
 Kankan,-9.307,10.384,190k,city,state,GN-K,,Q874317,node/5724319639
-Kindia,-12.826,10.037,180k,city,,GN-D,,Q997057,node/1979210557
+Kindia,-12.826,10.037,180k,city,state,GN-D,,Q997057,node/1979210557
 Kamsar,-14.583,10.664,130k,town,,GN-B,,Q1723411,node/321593853
-Boké,-14.276,10.952,130k,city,,GN-B,,Q891240,node/1847720468
+Boké,-14.276,10.952,130k,city,state,GN-B,,Q891240,node/1847720468
 Sangarédi,-13.811,11.104,120k,town,,GN-B,,Q1152642,node/3060297654
 [GW] Guinea-Bissau
 Bissau,-15.583,11.861,490k,city,country,GW-BS,,Q3739,node/254525765
@@ -2055,7 +2066,7 @@ Port-au-Prince,-72.34,18.547,2.9M,city,country,HT-OU,,Q34261,node/289141966
 Gonaïves,-72.688,19.446,320k,city,state,HT-AR,Les Gonaïves,Q852550,node/293921154
 Cap-Haitien,-72.201,19.76,300k,city,state,HT-ND,Cap-Haïtien,Q216835,node/295325876
 Gros-Morne Arrondissement,-72.678,19.672,210k,town,,HT-AR,Gwo Mòn,Q2281490,node/992837680
-Port-de-Paix,-72.831,19.939,180k,city,,HT-NO,,Q951602,node/295326271
+Port-de-Paix,-72.831,19.939,180k,city,state,HT-NO,,Q951602,node/295326271
 Saint-Michel-de-l'Atalaye,-72.333,19.374,180k,city,,HT-AR,Sen Michèl Latalay,Q2536918,node/4798256224
 Jean-Rabel,-73.192,19.856,140k,town,,HT-NO,Jan Rabèl,Q1317264,node/620485972
 Saint-Marc,-72.7,19.102,120k,city,,HT-AR,,Q132189,node/613007120
@@ -2078,23 +2089,28 @@ Catacamas,-85.894,14.848,110k,town,,HN-OL,,Q772672,node/307972722
 Hong Kong,114.158,22.282,7.5M,city,,,香港,Q8646,node/24330691
 [HU] Hungary
 Budapest,19.04,47.498,3.1M,city,country,HU-BU,,Q1781,node/85788293
-Debrecen,21.626,47.531,330k,city,,HU-HB,,Q79880,node/26757724
-Miskolc,20.79,48.103,290k,city,,HU-BZ,,Q102397,node/64622559
-Székesfehérvár,18.411,47.191,270k,city,,HU-FE,,Q130212,node/76464246
-Pécs,18.228,46.077,250k,city,,HU-BA,,Q45779,node/17550787
-Gyor,17.634,47.684,250k,city,,HU-GS,Győr,Q134494,node/64624269
-Szeged,20.149,46.255,240k,city,,HU-CS,,Q81581,node/30453579
-Nyíregyháza,21.717,47.956,240k,city,,HU-SZ,,Q171223,node/64627511
-Kecskemét,19.692,46.908,190k,city,,HU-BK,,Q171357,node/32443002
-Szombathely,16.619,47.229,150k,city,,HU-VA,,Q42007,node/1704499260
-Veszprém,17.908,47.093,130k,city,,HU-VE,,Q146317,node/334943106
-Kaposvár,17.789,46.356,110k,city,,HU-SO,,Q184998,node/25926749
+Debrecen,21.626,47.531,330k,city,state,HU-HB,,Q79880,node/26757724
+Miskolc,20.79,48.103,290k,city,state,HU-BZ,,Q102397,node/64622559
+Székesfehérvár,18.411,47.191,270k,city,state,HU-FE,,Q130212,node/76464246
+Pécs,18.228,46.077,250k,city,state,HU-BA,,Q45779,node/17550787
+Gyor,17.634,47.684,250k,city,state,HU-GS,Győr,Q134494,node/64624269
+Szeged,20.149,46.255,240k,city,state,HU-CS,,Q81581,node/30453579
+Nyíregyháza,21.717,47.956,240k,city,state,HU-SZ,,Q171223,node/64627511
+Kecskemét,19.692,46.908,190k,city,state,HU-BK,,Q171357,node/32443002
+Szombathely,16.619,47.229,150k,city,state,HU-VA,,Q42007,node/1704499260
+Veszprém,17.908,47.093,130k,city,state,HU-VE,,Q146317,node/334943106
+Kaposvár,17.789,46.356,110k,city,state,HU-SO,,Q184998,node/25926749
 Sopron,16.598,47.68,100k,town,,HU-GS,,Q168648,node/25913119
+Szolnok,20.195,47.175,65k,city,state,HU-JN,,Q181276,node/1801839190
+Tatabánya,18.398,47.584,65k,city,state,HU-KE,,Q187821,node/282420922
+Zalaegerszeg,16.846,46.842,55k,city,state,HU-ZA,,Q60037,node/183813583
+Békéscsaba,21.099,46.68,55k,city,state,HU-BE,,Q178878,node/32444521
+Eger,20.374,47.899,50k,city,state,HU-HE,,Q167109,node/26757722
 [IS] Iceland
 Reykjavik,-21.942,64.146,250k,city,country,IS-1,Reykjavík,Q1764,node/2107832620
 [IN] India
 [IN-AN] Andaman and Nicobar Islands
-Port Blair,92.739,11.665,110k,city,,,,Q203476,node/293673885
+Port Blair,92.739,11.665,110k,city,state,,,Q203476,node/293673885
 [IN-AP] Andhra Pradesh
 Visakhapatnam,83.292,17.694,2.5M,city,,,,Q200016,node/245641840
 Vijayawada,80.616,16.512,1.2M,city,,,,Q200017,node/1880441437
@@ -2164,7 +2180,7 @@ Aurangabad,84.375,24.754,100k,city,,,,Q590550,node/1310391715
 Muzaffarpur,85.386,26.118,100k,city,,,,Q1453196,node/566622644
 Darbhanga,85.9,26.157,100k,city,,,,Q1136189,node/760197793
 [IN-CH] Chandigarh
-Chandigarh,76.78,30.733,1M,city,,,,Q43433,node/342117043
+Chandigarh,76.78,30.733,1M,city,state,,,Q43433,node/342117043
 [IN-CG] Chhattisgarh
 Raipur,81.634,21.238,1.7M,city,state,,,Q372773,node/5308437250
 Mungeli,81.687,22.066,700k,town,,,,Q13476249,node/2682349593
@@ -2787,7 +2803,7 @@ Ramadi,43.3,33.426,870k,city,state,IQ-AN,,Q192961,node/6234411890
 Kirkuk,44.395,35.472,850k,city,state,IQ-KI,,Q173310,node/248436981
 Sulaymaniyah,45.443,35.557,820k,city,state,IQ-SU,,Q191204,node/663060430
 Nasiriyah,46.24,31.044,740k,city,state,IQ-DQ,,Q38811,node/248690226
-Karbala,44.016,32.598,690k,city,,IQ-KA,,Q199909,node/12754635751
+Karbala,44.016,32.598,690k,city,state,IQ-KA,,Q199909,node/12754635751
 Ad Diwaniyah,44.924,31.985,650k,city,state,IQ-QA,,Q694939,node/248421092
 Amarah,47.15,31.85,510k,city,state,IQ-MA,,Q366010,node/248700950
 Al-Kut,45.83,32.501,420k,city,state,IQ-WA,,Q328030,node/599473544
@@ -2826,10 +2842,10 @@ Al-Qa'im,40.994,34.396,100k,city,,IQ-AN,,Q2353905,node/2488327033
 Balad Ruz,45.062,33.689,100k,town,,IQ-DI,,Q804598,node/599562683
 [IE] Ireland
 Dublin,-6.261,53.349,1.5M,city,country,IE-D,,Q1761,node/3473474851
-Cork,-8.473,51.899,330k,city,,IE-CO,,Q36647,node/1422314245
-Galway,-9.049,53.274,85k,city,,IE-G,,Q129610,node/582043319
-Waterford,-7.112,52.261,60k,city,,IE-WD,,Q183551,node/52263292
-Limerick,-8.63,52.661,60k,city,,IE-LK,,Q133315,node/428339453
+Cork,-8.473,51.899,330k,city,state,IE-CO,,Q36647,node/1422314245
+Galway,-9.049,53.274,85k,city,state,IE-G,,Q129610,node/582043319
+Waterford,-7.112,52.261,60k,city,state,IE-WD,,Q183551,node/52263292
+Limerick,-8.63,52.661,60k,city,state,IE-LK,,Q133315,node/428339453
 [IM] Isle of Man
 Douglas,-4.478,54.15,30k,city,country,,,Q18569,node/2199688788
 [IL] Israel
@@ -2842,6 +2858,7 @@ Beersheba,34.793,31.246,210k,city,,,,Q41843,node/738723480
 Ashkelon,34.565,31.665,140k,town,,,,Q60956,node/278476881
 Rehovot,34.811,31.895,140k,town,,,,Q207350,node/278477509
 [IT] Italy
+{Via Emilia} Piacenza; Parma; Reggio nell'Emilia; Modena; Bologna; Forlì; Cesena; Rimini
 Milan,9.19,45.464,6.6M,city,state,IT-25,Milano,Q490,node/62505581
 Rome,12.483,41.893,2.7M,city,country,IT-62,Roma,Q220,node/72959652
 Naples,14.249,40.836,970k,city,state,IT-72,Napoli,Q2634,node/428339558
@@ -2853,6 +2870,7 @@ Florence,11.256,43.77,380k,city,state,IT-52,Firenze,Q2044,node/61753360
 Bari,16.862,41.126,330k,city,state,IT-75,,Q3519,node/68528585
 Catania,15.087,37.502,300k,city,,IT-82,,Q1903,node/67253693
 Verona,10.992,45.438,260k,city,,IT-34,,Q2028,node/64778101
+Venice,12.335,45.437,250k,city,state,IT-34,Venezia,Q641,node/64778090
 Cagliari,9.113,39.217,220k,city,state,IT-88,,Q1897,node/72990657
 Messina,15.554,38.194,220k,city,,IT-82,,Q13666,node/67253701
 Padua,11.873,45.408,210k,city,,IT-34,Padova,Q33705528,node/406747508
@@ -2863,6 +2881,7 @@ Brescia,10.22,45.54,190k,city,,IT-25,,Q6221,node/62505590
 Modena,10.926,44.646,180k,city,,IT-45,,Q279,node/69300003
 Trieste,13.777,45.65,180k,city,state,IT-36,,Q546,node/66502648
 Reggio Calabria,15.64,38.104,180k,city,,IT-78,,Q8471,node/67273280
+Perugia,12.389,43.112,160k,city,state,IT-55,,Q3437,node/68507505
 Livorno,10.309,43.551,160k,city,,IT-52,,Q6761,node/1697770807
 Ravenna,12.202,44.416,160k,city,,IT-45,,Q13364,node/69300015
 Salerno,14.759,40.68,150k,city,,IT-72,,Q1083,node/68566163
@@ -2872,7 +2891,6 @@ Reggio nell'Emilia,10.63,44.698,130k,city,,IT-45,Reggio Emilia,Q13360,node/69300
 Ferrara,11.619,44.837,130k,city,,IT-45,,Q13362,node/259855860
 Latina,12.904,41.467,130k,city,,IT-62,,Q13410,node/72959682
 Sassari,8.561,40.723,130k,city,,IT-88,,Q13629,node/2615891334
-Giugliano in Campania,14.201,40.928,120k,city,,IT-72,,Q72125,node/68581163
 Bergamo,9.67,45.694,120k,city,,IT-25,,Q628,node/2289017953
 Trento,11.126,46.066,120k,city,state,IT-32,,Q3376,node/64776484
 Forlì,12.041,44.223,120k,city,,IT-45,,Q13367,node/69299999
@@ -2898,16 +2916,12 @@ Catanzaro,16.596,38.908,90k,city,state,IT-78,,Q3883,node/67273291
 Pistoia,10.917,43.934,90k,city,,IT-52,,Q13376,node/61753370
 Lucca,10.503,43.843,90k,city,,IT-52,,Q13373,node/1822616932
 Brindisi,17.945,40.638,90k,city,,IT-75,,Q13496,node/68528589
-Torre del Greco,14.368,40.788,85k,town,,IT-72,,Q72719,node/68581423
 Treviso,12.246,45.666,85k,city,,IT-34,,Q5475,node/64778098
 Como,9.083,45.812,85k,city,,IT-25,,Q1308,node/5469673334
-Busto Arsizio,8.852,45.612,85k,city,,IT-25,,Q1155,node/62517071
 Grosseto,11.114,42.76,80k,city,,IT-52,,Q6716,node/61753364
-Pozzuoli,14.122,40.823,80k,town,,IT-72,,Q72425,node/68580893
 Marsala,12.434,37.798,80k,town,,IT-82,,,node/861110459
 Varese,8.826,45.818,80k,city,,IT-25,,Q6285,node/62505628
 Fiumicino,12.228,41.771,80k,town,,IT-62,,Q19326,node/72962224
-Casoria,14.29,40.905,80k,town,,IT-72,,Q72009,node/68580454
 Aprilia,12.649,41.594,75k,town,,IT-62,,Q128052,node/72960983
 Ragusa,14.731,36.926,75k,city,,IT-82,,,node/67253706
 Caserta,14.331,41.072,75k,city,,IT-72,,Q1906,node/68566158
@@ -2916,7 +2930,34 @@ Pavia,9.155,45.186,70k,city,,IT-25,,Q6259,node/62505612
 Gela,14.25,37.066,70k,town,,IT-82,,,node/2175182737
 Carpi,10.885,44.784,70k,town,,IT-45,,Q100041,node/69300527
 Altamura,16.553,40.829,70k,town,,IT-75,,Q19306,node/68528719
+Imola,11.714,44.354,70k,town,,IT-45,,Q50195,node/69300194
+L'Aquila,13.398,42.349,70k,city,state,IT-65,,Q3476,node/70990193
+Viterbo,12.105,42.417,65k,city,,IT-62,,Q13395,node/72959715
+Potenza,15.802,40.638,65k,city,state,IT-77,,Q3543,node/67280322
+Lamezia Terme,16.302,38.965,65k,town,,IT-78,,Q53643,node/3617512148
+Massa,10.14,44.036,65k,city,,IT-52,,Q13370,node/61753368
+Vittoria,14.53,36.951,65k,town,,IT-82,,,node/67256910
+Cosenza,16.25,39.31,65k,city,,IT-78,,Q13619,node/67273302
+Pomezia,12.505,41.668,65k,town,,IT-62,,Q243172,node/72962885
+Crotone,17.127,39.081,60k,city,,IT-78,,Q6681,node/67273310
+Savona,8.481,44.308,60k,city,,IT-42,,Q13320,node/66586339
+Fano,13.015,43.842,60k,town,,IT-57,,Q13142,node/1618242759
+Benevento,14.782,41.13,60k,city,,IT-72,,Q13437,node/68566151
+Molfetta,16.597,41.199,60k,town,,IT-75,,Q19300,node/68528668
+Matera,16.606,40.667,60k,city,,IT-77,,Q13616,node/9887520834
+Cremona,10.025,45.133,60k,city,,IT-25,,Q6231,node/62505595
+Faenza,11.883,44.286,60k,town,,IT-45,,Q52981,node/69301429
+Caltanissetta,14.063,37.49,60k,city,,IT-82,,Q13680,node/67253682
+Vigevano,8.859,45.317,60k,town,,IT-25,,Q40832,node/62516825
+Cerignola,15.9,41.265,55k,town,,IT-75,,Q19277,node/68529034
+Tivoli,12.799,41.961,55k,town,,IT-62,,Q159605,node/72963337
+Olbia,9.503,40.923,55k,town,,IT-88,,Q13630,node/2615891332
+Agrigento,13.575,37.312,55k,city,,IT-82,,Q13678,node/67253674
+Trapani,12.516,38.017,55k,city,,IT-82,,Q3040241,node/67253724
+Sanremo,7.775,43.817,55k,town,,IT-42,,Q33962,node/66586759
+Anzio,12.629,41.447,55k,town,,IT-62,,Q241717,node/72963081
 Siena,11.332,43.319,55k,city,,IT-52,,Q2751,node/61753373
+Campobasso,14.66,41.56,45k,city,state,IT-67,,Q3497,node/67283748
 [CI] Ivory Coast
 Abidjan,-4.016,5.32,8.2M,city,state,CI-AB,,Q1515,node/1046100133
 Bouaké,-5.028,7.689,830k,city,state,CI-VB,,Q271000,node/27565008
@@ -2969,13 +3010,13 @@ Montego Bay,-77.922,18.472,110k,city,,,,Q637555,node/3766105257
 {Greater Tokyo/Shutoken} Tokyo; Yokohama; Kawasaki; Saitama; Chiba; Sagamihara; Chigasaki; Isehara; Kazo; Narita; Tsukuba; Hiratsuka; Koga; Hadano; Tsuchiura
 {Greater Osaka/Keihanshin} Osaka; Sakai; Kobe; Kyoto; Nara; Sanda; Kashihara; Uji; Izumisano; Akashi; Otsu
 Tokyo,139.764,35.677,31M,city,country,JP-13,東京都,Q1490,node/265018692
-Osaka,135.501,34.694,10M,city,,JP-27,大阪市,Q35765,node/57563779
+Osaka,135.501,34.694,10M,city,state,JP-27,大阪市,Q35765,node/57563779
 Nagoya,136.9,35.185,9.4M,city,state,JP-23,名古屋市,Q11751,node/569005393
 Yokohama,139.634,35.45,3.8M,city,state,JP-14,横浜市,Q38283,node/1973500311
 Sapporo,141.354,43.062,2.6M,city,state,JP-01,札幌市,Q37951,node/57683926
 Fukuoka,130.402,33.59,2.6M,city,state,JP-40,福岡市,Q26600,node/1932338735
 Kawasaki,139.704,35.531,1.5M,city,,JP-14,川崎市,Q164234,node/1933981790
-Kobe,135.194,34.693,1.5M,city,,JP-28,神戸市,Q48320,node/721818614
+Kobe,135.194,34.693,1.5M,city,state,JP-28,神戸市,Q48320,node/721818614
 Kyoto,135.768,35.012,1.5M,city,state,JP-26,京都市,Q34600,node/533681139
 Hiroshima,132.452,34.392,1.4M,city,state,JP-34,広島市,Q34664,node/1590291928
 Saitama,139.646,35.862,1.2M,city,state,JP-11,さいたま市,Q134635,node/243993095
@@ -3017,7 +3058,7 @@ Asahikawa,142.365,43.771,330k,city,,JP-01,旭川市,Q200740,node/184366763
 Koriyama,140.333,37.405,330k,city,,JP-07,郡山市,Q264206,node/734866104
 Kochi,133.531,33.559,330k,city,state,JP-39,高知市,Q200251,node/574820566
 Maebashi,139.063,36.389,320k,city,state,JP-10,前橋市,Q201613,node/574841107
-Naha,127.679,26.212,320k,city,,JP-47,那覇市,Q181966,node/567940176
+Naha,127.679,26.212,320k,city,state,JP-47,那覇市,Q181966,node/567940176
 Aomori,140.747,40.822,310k,city,state,JP-02,青森市,Q146790,node/734876517
 Akita,140.103,39.72,310k,city,state,JP-05,秋田市,Q17139,node/752195639
 Yokkaichi,136.625,34.965,310k,city,,JP-24,四日市市,Q26410,node/623153598
@@ -3140,13 +3181,13 @@ Sakata,139.836,38.915,100k,city,,JP-06,酒田市,Q504690,node/752206814
 St Helier,-2.11,49.186,35k,town,country,,,Q147738,node/2615659256
 [JO] Jordan
 Amman,35.924,31.952,4M,city,country,JO-AM,,Q3805,node/1643504896
-Zarqa,36.089,32.067,400k,city,,JO-AZ,,Q148062,node/1506264134
+Zarqa,36.089,32.067,400k,city,state,JO-AZ,,Q148062,node/1506264134
 Ar Ramtha,36.007,32.559,300k,city,,JO-IR,,Q31594,node/802822908
-Irbid,35.849,32.556,290k,city,,JO-IR,,Q194165,node/270873161
-Aqaba,35.008,29.527,150k,city,,JO-AQ,,Q180522,node/798842911
-As-Salt,35.727,32.039,90k,city,,JO-BA,,Q867586,node/802856870
-Madaba,35.794,31.717,65k,city,,JO-MD,,Q1683958,node/799097498
-Mafraq,36.208,32.342,60k,city,,JO-MA,,Q276747,node/270873411
+Irbid,35.849,32.556,290k,city,state,JO-IR,,Q194165,node/270873161
+Aqaba,35.008,29.527,150k,city,state,JO-AQ,,Q180522,node/798842911
+As-Salt,35.727,32.039,90k,city,state,JO-BA,,Q867586,node/802856870
+Madaba,35.794,31.717,65k,city,state,JO-MD,,Q1683958,node/799097498
+Mafraq,36.208,32.342,60k,city,state,JO-MA,,Q276747,node/270873411
 [KZ] Kazakhstan
 Almaty,76.946,43.236,2.3M,city,,KZ-75,Алматы,Q35493,node/26544289
 Astana,71.43,51.128,2M,city,country,KZ-71,Астана,Q1520,node/27548009
@@ -3173,23 +3214,23 @@ Jezkazgan,67.715,47.804,90k,city,state,KZ-62,Жезқазған,Q740832,node/271
 Qonaev,77.061,43.855,55k,city,state,KZ-19,Қонаев,Q1816833,node/242465214
 [KE] Kenya
 Nairobi,36.817,-1.289,6M,city,country,KE-30,,Q3870,node/27565105
-Meru,37.65,0.05,1.8M,town,,KE-26,,Q934149,node/44929227
-Mombasa,39.667,-4.051,1.4M,city,,KE-28,,Q225641,node/44927060
-Nakuru,36.071,-0.28,570k,city,,KE-31,,Q239421,node/44925073
-Eldoret,35.272,0.52,480k,city,,KE-44,,Q322149,node/2689551456
+Meru,37.65,0.05,1.8M,town,state,KE-26,,Q934149,node/44929227
+Mombasa,39.667,-4.051,1.4M,city,state,KE-28,,Q225641,node/44927060
+Nakuru,36.071,-0.28,570k,city,state,KE-31,,Q239421,node/44925073
+Eldoret,35.272,0.52,480k,city,state,KE-44,,Q322149,node/2689551456
 Kisumu,34.754,-0.103,410k,city,,KE-17,,Q214485,node/1868373176
 Tala,37.324,-1.268,220k,town,,KE-22,,,node/12886221857
-Kisii,34.768,-0.669,200k,town,,KE-16,,Q1007719,node/44989844
+Kisii,34.768,-0.669,200k,town,state,KE-16,,Q1007719,node/44989844
 Juja,37.016,-1.101,160k,town,,KE-13,,Q13123165,node/6346928877
-Kitui,38.017,-1.367,160k,city,,KE-18,,Q3056770,node/44933078
-Kericho,35.283,-0.367,150k,town,,KE-12,,Q996730,node/44992704
-Kilifi,39.85,-3.633,120k,town,,KE-14,,Q1009199,node/44992697
-Garissa,39.64,-0.457,120k,city,,KE-07,,Q845717,node/45004027
+Kitui,38.017,-1.367,160k,city,state,KE-18,,Q3056770,node/44933078
+Kericho,35.283,-0.367,150k,town,state,KE-12,,Q996730,node/44992704
+Kilifi,39.85,-3.633,120k,town,state,KE-14,,Q1009199,node/44992697
+Garissa,39.64,-0.457,120k,city,state,KE-07,,Q845717,node/45004027
 Malindi,40.117,-3.217,120k,town,,KE-14,,Q271411,node/44929687
 Mumias,34.49,0.336,120k,town,,KE-11,,Q1020110,node/44926384
-Machakos,37.266,-1.521,110k,town,,KE-22,,Q693093,node/44930353
-Bomet,35.343,-0.781,110k,town,,KE-02,,Q891951,node/45006172
-Kitale,35.0,1.018,110k,town,,KE-42,,Q523000,node/44933158
+Machakos,37.266,-1.521,110k,town,state,KE-22,,Q693093,node/44930353
+Bomet,35.343,-0.781,110k,town,state,KE-02,,Q891951,node/45006172
+Kitale,35.0,1.018,110k,town,state,KE-42,,Q523000,node/44933158
 Ngong,36.65,-1.367,110k,town,,KE-10,,Q1279716,node/44924787
 Ukunda,39.566,-4.281,100k,town,,KE-19,,Q1251356,node/44914382
 [KI] Kiribati
@@ -3207,7 +3248,7 @@ Manas/Jalal-Abad,73.001,40.93,120k,city,,KG-J,Манас,Q487689,node/254466792
 Karakol,78.397,42.492,85k,city,,KG-Y,Каракол,Q194452,node/254467298
 [LA] Laos
 Vientiane,102.613,17.964,1M,city,country,LA-VT,ວຽງຈັນ,Q9326,node/122739684
-Pakse,105.804,15.12,120k,city,,LA-CH,ປາກເຊ,Q383622,node/133069982
+Pakse,105.804,15.12,120k,city,state,LA-CH,ປາກເຊ,Q383622,node/133069982
 Savannakhet,104.766,16.57,120k,city,state,LA-SV,ສະຫວັນນະເຂດ,Q750443,node/6066399433
 [LV] Latvia
 Riga,24.105,56.949,620k,city,country,,Rīga,Q1773,node/26707967
@@ -3229,27 +3270,27 @@ Monrovia,-10.806,6.32,2.2M,city,country,LR-MO,,Q3748,node/27564980
 [LY] Libya
 Tripoli,13.178,32.897,2.1M,city,country,LY-TB,,Q3579,node/1699640925
 Benghazi,20.081,32.12,1.5M,city,state,LY-BA,,Q40816,node/1312442225
-Misrata,15.091,32.375,600k,city,,LY-MI,,Q131323,node/5431087789
+Misrata,15.091,32.375,600k,city,state,LY-MI,,Q131323,node/5431087789
 Al Zawiyah,12.736,32.76,320k,city,state,LY-ZA,,Q221503,node/277399530
-Bayda,21.758,32.761,310k,city,,LY-JA,,Q35784,node/288491858
+Bayda,21.758,32.761,310k,city,state,LY-JA,,Q35784,node/288491858
 Zliten,14.566,32.468,240k,city,,LY-MI,,,node/1170583242
-Gharyan,13.021,32.172,190k,city,,LY-JG,,Q867102,node/1565510610
-Ajdabiya,20.223,30.755,150k,city,,LY-WA,,Q202991,node/277399765
+Gharyan,13.021,32.172,190k,city,state,LY-JG,,Q867102,node/1565510610
+Ajdabiya,20.223,30.755,150k,city,state,LY-WA,,Q202991,node/277399765
 Sabha,14.429,27.036,140k,city,state,LY-SB,,Q208389,node/260716549
-Tobruk,23.96,32.077,130k,city,,LY-BU,,Q182092,node/277520853
+Tobruk,23.96,32.077,130k,city,state,LY-BU,,Q182092,node/277520853
 Tarhuna,13.635,32.435,120k,city,,LY-MB,,Q1642670,node/277399044
 Jadu,12.027,31.953,120k,city,state,LY-JG,,Q117712,node/1214773929
-Khoms,14.268,32.652,100k,city,,LY-MB,,Q310381,node/277399357
+Khoms,14.268,32.652,100k,city,state,LY-MB,,Q310381,node/277399357
 Surman,12.574,32.755,100k,city,,LY-SU,,Q2075535,node/375717610
 Bani Walid,14.017,31.76,100k,city,,LY-MI,,Q244230,node/1160881649
 [LI] Liechtenstein
 Vaduz,9.523,47.139,5k,town,country,CH-SG,,Q1844,node/1932181216
 [LT] Lithuania
 Vilnius,25.283,54.687,770k,city,country,LT-VL,,Q216,node/27193093
-Kaunas,23.904,54.898,410k,city,,LT-KU,,Q4115712,node/27193090
-Klaipėda,21.135,55.713,230k,city,,LT-KL,,Q776965,node/27193094
-Šiauliai,23.316,55.934,140k,city,,LT-SA,,Q134712,node/27193269
-Panevėžys,24.358,55.734,120k,city,,LT-PN,,Q1719466,node/33187331
+Kaunas,23.904,54.898,410k,city,state,LT-KU,,Q4115712,node/27193090
+Klaipėda,21.135,55.713,230k,city,state,LT-KL,,Q776965,node/27193094
+Šiauliai,23.316,55.934,140k,city,state,LT-SA,,Q134712,node/27193269
+Panevėžys,24.358,55.734,120k,city,state,LT-PN,,Q1719466,node/33187331
 [LU] Luxembourg
 Luxembourg,6.13,49.611,140k,city,country,,,Q1842,node/52943358
 [MO] Macau
@@ -3263,9 +3304,9 @@ Fianarantsoa,47.085,-21.456,190k,city,,,,Q527441,node/316843071
 Toliara,43.67,-23.354,170k,city,,,,Q824043,node/254609408
 Antsiranana,49.291,-12.278,130k,city,,,,Q218928,node/254616067
 [MW] Malawi
-Blantyre,35.004,-15.786,990k,city,,MW-S,,Q188693,node/27565113
+Blantyre,35.004,-15.786,990k,city,state,MW-S,,Q188693,node/27565113
 Lilongwe,33.768,-13.988,990k,city,country,MW-C,,Q3876,node/6765699485
-Mzuzu,34.023,-11.461,150k,city,,MW-N,,Q502216,node/262183934
+Mzuzu,34.023,-11.461,150k,city,state,MW-N,,Q502216,node/262183934
 Zomba,35.327,-15.386,100k,city,,MW-S,,Q219117,node/265772769
 [MY] Malaysia
 Kuala Lumpur,101.694,3.152,8.1M,city,country,MY-14,,Q1865,node/1889910974
@@ -3473,6 +3514,7 @@ Erdenet,104.044,49.028,85k,city,state,MN-035,Эрдэнэт,Q230628,node/2939295
 Darkhan,105.936,49.492,75k,city,state,MN-037,Дархан,Q235571,node/293932417
 [ME] Montenegro
 Podgorica,19.262,42.442,170k,city,country,,Подгорица,Q23564,node/123860883
+Nikšić,18.949,42.774,55k,city,,,Никшић,Q200733,node/255351703
 [MA] Morocco
 Casablanca,-7.62,33.595,4M,city,state,MA-06,,Q7903,node/25730724
 Rabat,-6.841,34.022,2.1M,city,country,MA-04,,Q3551,node/299120862
@@ -3531,28 +3573,28 @@ Maxixe,35.349,-23.862,110k,city,,MZ-I,,Q525118,node/335106276
 Yangon,96.161,16.797,5.2M,city,state,MM-07,,Q37995,node/26576175
 Mandalay,96.095,21.96,1.3M,city,state,MM-04,,Q185518,node/26576218
 Nay Pyi Taw,96.103,19.775,1.2M,city,country,MM-18,,Q37400,node/315390382
-Hpa-An,97.636,16.89,420k,city,,MM-13,,Q1209404,node/3744936806
-Mawlamyine,97.628,16.491,330k,city,,MM-15,,Q685941,node/3202260566
+Hpa-An,97.636,16.89,420k,city,state,MM-13,,Q1209404,node/3744936806
+Mawlamyine,97.628,16.491,330k,city,state,MM-15,,Q685941,node/3202260566
 Pathein,94.733,16.783,320k,city,state,MM-07,,Q870103,node/26576187
-Sagaing,95.984,21.877,310k,city,,MM-01,,Q1018173,node/26576195
+Sagaing,95.984,21.877,310k,city,state,MM-01,,Q1018173,node/26576195
 Magway,94.921,20.149,290k,city,state,MM-03,,Q957326,node/26576172
-Bago,96.48,17.337,280k,city,,MM-02,,Q800122,node/26576210
+Bago,96.48,17.337,280k,city,state,MM-02,,Q800122,node/26576210
 Taunggyi,97.039,20.787,260k,city,state,MM-17,,Q1075566,node/5262829690
 Pantanaw,95.467,16.983,260k,town,,MM-07,,Q7131647,node/268034248
 Pyin Oo Lwin,96.467,22.033,260k,city,,MM-04,,Q1360318,node/26576173
 Monywa,95.132,22.118,240k,city,state,MM-01,,Q1360304,node/26576220
 Kalay,94.015,23.196,220k,city,,MM-01,,Q3129405,node/2473890571
-Myitkyina,97.4,25.383,210k,city,,MM-11,,Q1062370,node/26576153
+Myitkyina,97.4,25.383,210k,city,state,MM-11,,Q1062370,node/26576153
 Myeik,98.596,12.432,210k,city,,MM-05,,Q1018163,node/26576233
 Anjanapura,93.273,20.365,200k,town,,MM-16,,Q6863308,node/4827094588
 Myawaddy,98.507,16.687,200k,town,,MM-13,,Q615821,node/790702923
 Thanlyin,96.251,16.765,180k,town,,MM-07,,Q2734515,node/26576202
-Sittwe,92.897,20.139,180k,city,,MM-16,,Q738748,node/26576213
+Sittwe,92.897,20.139,180k,city,state,MM-16,,Q738748,node/26576213
 Meiktila,95.862,20.881,180k,city,,MM-04,,Q1360351,node/26576223
 Kyaung Kone,95.184,17.091,160k,town,,MM-07,,Q6450803,node/5205521076
 Thongwa,96.524,16.761,160k,town,,MM-07,,Q65344077,node/26576215
 Mogok,96.505,22.923,150k,city,,MM-04,,Q2712129,node/8184023514
-Dawei,98.199,14.08,150k,city,,MM-05,,Q1018167,node/26576200
+Dawei,98.199,14.08,150k,city,state,MM-05,,Q1018167,node/26576200
 Myingyan,95.392,21.459,140k,town,,MM-04,,Q974965,node/26576212
 Pyay,95.217,18.817,140k,city,,MM-02,,Q691747,node/26576183
 Hinthada,95.461,17.646,130k,city,,MM-07,,Q1185131,node/26576230
@@ -3566,7 +3608,7 @@ Yenangyaung,94.873,20.461,110k,town,,MM-03,,Q1185041,node/26576217
 Taungoo,96.433,18.94,110k,town,,MM-02,,Q1193412,node/26576214
 [NA] Namibia
 Windhoek,17.077,-22.578,490k,city,country,NA-KH,,Q3935,node/33364833
-Rundu,19.767,-17.914,120k,city,,NA-KE,,Q662291,node/259609505
+Rundu,19.767,-17.914,120k,city,state,NA-KE,,Q662291,node/259609505
 [NR] Nauru
 Yaren,166.921,-0.548,750,town,country,,,Q31026,
 [NP] Nepal
@@ -3575,7 +3617,7 @@ Pokhara,83.991,28.21,500k,city,state,NP-P4,,Q6640,node/29922899
 Bharatpur,84.43,27.681,370k,city,,NP-P3,,Q250220,node/567090203
 Lalitpur,85.317,27.677,250k,city,,NP-P3,,Q6647,node/723880699
 Butwal,83.466,27.7,200k,city,state,NP-P5,,Q11283,node/3172617940
-Biratnagar,87.282,26.462,170k,city,,NP-P1,,Q8247,node/329222054
+Biratnagar,87.282,26.462,170k,city,state,NP-P1,,Q8247,node/329222054
 Nepalgunj,81.626,28.059,170k,city,,NP-P5,,Q1025462,node/282864466
 Ghorahi,82.487,28.039,160k,city,,NP-P5,,Q1447290,node/5809166582
 Birtamod,87.991,26.643,140k,city,,NP-P1,,,node/575580459
@@ -3632,11 +3674,11 @@ Middelburg,3.614,51.5,50k,city,state,NL-ZE,,Q52101,node/3122879753
 Nouméa,166.442,-22.275,170k,city,,,,Q9733,node/291987644
 [NZ] New Zealand
 Auckland,174.763,-36.852,1.5M,city,,NZ-AUK,,Q37100,node/292806332
-Christchurch,172.636,-43.531,380k,city,,NZ-CAN,,Q79990,node/599776877
+Christchurch,172.636,-43.531,380k,city,state,NZ-CAN,,Q79990,node/599776877
 Wellington,174.777,-41.289,330k,city,country,NZ-WGN,,Q23661,node/204648
-Hamilton,175.282,-37.788,180k,city,,NZ-WKO,,Q200028,node/60729033
+Hamilton,175.282,-37.788,180k,city,state,NZ-WKO,,Q200028,node/60729033
 Tauranga,176.168,-37.686,160k,city,,NZ-BOP,,Q207756,node/60130164
-Dunedin,170.504,-45.874,100k,city,,NZ-OTA,,Q133073,node/1037917163
+Dunedin,170.504,-45.874,100k,city,state,NZ-OTA,,Q133073,node/1037917163
 [NI] Nicaragua
 Managua,-86.274,12.155,1.1M,city,country,NI-MN,,Q3274,node/13230029220
 León,-86.879,12.435,180k,city,state,NI-LE,,Q208151,node/293298496
@@ -3658,8 +3700,8 @@ Birni-N'Konni,5.248,13.792,140k,city,,NE-5,Birni N'Konni,Q865804,node/473690565
 Aguié,7.777,13.504,140k,city,,NE-4,,Q398480,node/464569214
 Tanout,8.878,14.971,130k,city,,NE-7,,Q448966,node/464556985
 Illela,5.246,14.459,130k,city,,NE-5,,,node/8167417281
-Agadez,7.991,16.973,120k,city,,NE-1,,Q320049,node/277867792
-Tahoua,5.262,14.89,120k,city,,NE-5,,Q877122,node/277879751
+Agadez,7.991,16.973,120k,city,state,NE-1,,Q320049,node/277867792
+Tahoua,5.262,14.89,120k,city,state,NE-5,,Q877122,node/277879751
 Doguérawa,5.592,13.968,120k,town,,NE-5,Doguéraoua,Q1234795,node/473690796
 Madaoua,5.955,14.071,110k,city,,NE-5,,Q1883198,node/277887604
 Malbaza,5.507,13.96,110k,town,,NE-5,,Q763774,node/6114046114
@@ -3772,23 +3814,23 @@ Alofi,-169.919,-19.053,580,town,country,,,Q30966,node/448768937
 [KP] North Korea
 Pyongyang,125.753,39.02,3.9M,city,country,KP-01,,Q18808,node/32013127
 Nampo,125.412,38.737,980k,city,,KP-14,,Q109386,node/32539072
-Hamhung,127.538,39.917,770k,city,,KP-08,,Q109356,node/256629919
-Chŏngjin,129.821,41.783,670k,city,,KP-09,,Q109336,node/5716818224
+Hamhung,127.538,39.917,770k,city,state,KP-08,,Q109356,node/256629919
+Chŏngjin,129.821,41.783,670k,city,state,KP-09,,Q109336,node/5716818224
 Tanchon,128.904,40.459,350k,city,,KP-08,,Q513537,node/991650348
-Wonsan,127.428,39.173,330k,city,,KP-07,,Q109374,node/33259203
+Wonsan,127.428,39.173,330k,city,state,KP-07,,Q109374,node/33259203
 Kaechon,125.889,39.703,320k,city,,KP-02,,Q716127,node/5760486054
 Kaesong,126.553,37.972,310k,city,,KP-15,,Q109079,node/5669592976
-Sariwon,125.756,38.509,310k,city,,KP-06,,Q505807,node/256594216
-Sinuiju,124.398,40.094,290k,city,,KP-03,,Q156243,node/256633232
-Pyongsong,125.872,39.248,280k,city,,KP-02,,Q514136,node/7778226608
-Haeju,125.708,38.042,270k,city,,KP-05,,Q714865,node/256594759
-Kanggye,126.594,40.971,250k,city,,KP-04,,Q489825,node/264064059
+Sariwon,125.756,38.509,310k,city,state,KP-06,,Q505807,node/256594216
+Sinuiju,124.398,40.094,290k,city,state,KP-03,,Q156243,node/256633232
+Pyongsong,125.872,39.248,280k,city,state,KP-02,,Q514136,node/7778226608
+Haeju,125.708,38.042,270k,city,state,KP-05,,Q714865,node/256594759
+Kanggye,126.594,40.971,250k,city,state,KP-04,,Q489825,node/264064059
 Anju,125.661,39.617,240k,city,,KP-02,,Q196236,node/343234697
 Tokchon,126.313,39.766,240k,city,,KP-02,,Q715931,node/1946549941
 Rason,130.311,42.25,200k,city,,KP-13,,Q221734,node/530848646
 Kusong,125.252,39.979,200k,city,,KP-03,,Q431845,node/264065858
 Kimchaek,129.199,40.674,200k,city,,KP-09,,Q714873,node/5716814884
-Hyesan,128.178,41.403,190k,city,,KP-10,,Q489829,node/264048594
+Hyesan,128.178,41.403,190k,city,state,KP-10,,Q489829,node/264048594
 Jongju,125.21,39.693,190k,city,,KP-03,,Q213169,node/264065251
 Sukchon-up,125.621,39.414,180k,town,,KP-02,,Q86836,node/343731139
 Huichon,126.276,40.171,170k,city,,KP-04,,Q698719,node/1967131653
@@ -3813,11 +3855,9 @@ Prilep,21.553,41.344,65k,city,,,Прилеп,Q157032,node/388170933
 Oslo,10.739,59.913,1.1M,city,country,NO-03,,Q585,node/20981158
 Bergen,5.326,60.394,470k,city,state,NO-46,,Q26793,node/21261083
 Stavanger,5.732,58.97,240k,city,,NO-11,,Q25416,node/30421326
-Trondheim,10.395,63.43,200k,city,,NO-50,,Q25804,node/31264142
-Sandvika,10.525,59.892,130k,town,,NO-32,,Q651744,node/31264129
-Drammen,10.204,59.744,130k,city,,NO-33,,Q15138612,node/31264080
-Kristiansand,7.996,58.146,120k,city,,NO-42,,Q26772254,node/31264100
-Asker,10.434,59.835,75k,town,,NO-32,,Q3742792,node/33767375
+Trondheim,10.395,63.43,200k,city,state,NO-50,,Q25804,node/31264142
+Drammen,10.204,59.744,130k,city,state,NO-33,,Q15138612,node/31264080
+Kristiansand,7.996,58.146,120k,city,state,NO-42,,Q26772254,node/31264100
 Fredrikstad,10.936,59.213,70k,city,,NO-31,,Q10498783,node/31264088
 [OM] Oman
 Muscat,58.594,23.612,1.7M,city,country,OM-MA,,Q3826,node/226881400
@@ -3988,44 +4028,44 @@ Sullana,-80.687,-4.89,180k,city,,PE-PIU,,Q510413,node/304296640
 Chincha Alta,-76.133,-13.418,180k,city,,PE-ICA,,Q990685,node/384942308
 Tarapoto,-76.36,-6.488,180k,city,,PE-SAM,,Q927933,node/272400894
 Nuevo Chimbote,-78.531,-9.122,160k,city,,PE-ANC,,,node/7370403825
-Huacho,-77.61,-11.109,130k,city,,PE-LIM,,Q1002052,node/1041817224
+Huacho,-77.61,-11.109,130k,city,state,PE-LIM,,Q1002052,node/1041817224
 Puno,-70.028,-15.841,130k,city,state,PE-PUN,,Q232842,node/59043304
 Huaraz,-77.529,-9.53,120k,city,state,PE-ANC,,Q793809,node/272367389
 [PH] Philippines
 Manila,120.98,14.59,27M,city,country,PH-00,,Q1461,node/198493613
 Cebu City,123.902,10.293,2.2M,city,,PH-07,,,node/259009337
 Zamboanga City,122.076,6.905,2.1M,city,,PH-09,,Q1629,node/965797341
-Davao City,125.608,7.065,1.8M,city,,PH-11,,Q1473,node/325091453
-Cagayan de Oro,124.642,8.476,1.7M,city,,PH-10,,Q1645,node/282310507
+Davao City,125.608,7.065,1.8M,city,state,PH-11,,Q1473,node/325091453
+Cagayan de Oro,124.642,8.476,1.7M,city,state,PH-10,,Q1645,node/282310507
 Angeles,120.591,15.135,1.5M,city,,PH-03,,Q55741,node/27170104
 Bacolod,122.951,10.676,1.4M,city,,,,Q5217,node/657059412
 General Santos,125.172,6.112,700k,city,,PH-12,,Q594275,node/3191185968
-Baguio,120.593,16.412,640k,city,,PH-15,,Q1822,node/1435307555
-Calamba,121.156,14.206,580k,city,,PH-40,,Q75978,node/198520654
-Iloilo City,122.573,10.693,570k,city,,PH-06,,Q459787,node/1700642536
+Baguio,120.593,16.412,640k,city,state,PH-15,,Q1822,node/1435307555
+Calamba,121.156,14.206,580k,city,state,PH-40,,Q75978,node/198520654
+Iloilo City,122.573,10.693,570k,city,state,PH-06,,Q459787,node/1700642536
 Lipa,121.164,13.941,390k,city,,PH-40,,Q1725,node/273991971
-Butuan,125.543,8.948,390k,city,,PH-13,,Q1686,node/968811882
+Butuan,125.543,8.948,390k,city,state,PH-13,,Q1686,node/968811882
 Tarlac City,120.589,15.486,390k,city,state,PH-03,,Q5285,node/30917648
 Iligan,124.241,8.228,370k,city,,PH-10,,Q285488,node/4070932283
 Batangas City,121.059,13.755,360k,city,state,PH-40,,Q1723,node/944867369
-San Fernando,120.694,15.028,350k,city,,PH-03,,Q55740,node/958923586
+San Fernando,120.694,15.028,350k,city,state,PH-03,,Q55740,node/958923586
 Naga,123.185,13.624,340k,city,,PH-05,,Q2207,node/196960203
 Cotabato City,124.247,7.224,330k,city,,PH-14,,Q726993,node/244475001
 Puerto Princesa,118.744,9.74,320k,city,state,PH-41,,Q111739,node/278516701
 Cabanatuan,120.968,15.491,300k,city,,PH-03,,Q55595,node/198496620
 San Pablo,121.326,14.07,300k,city,,PH-40,,Q76001,node/269470262
 Tagum,125.809,7.447,300k,city,state,PH-11,,Q725168,node/371274506
-Tacloban,125.008,11.243,290k,city,,PH-08,,Q40626,node/278507994
+Tacloban,125.008,11.243,290k,city,state,PH-08,,Q40626,node/278507994
 Lucena,121.613,13.936,280k,city,state,PH-40,,Q104125,node/272327246
 Olongapo,120.284,14.839,260k,city,,PH-03,,Q56759,node/27175814
 Ormoc,124.609,11.005,230k,city,,PH-08,,Q1014782,node/279167983
 Santo Tomas,121.145,14.108,220k,city,,PH-40,,Q59799,node/198512298
 Valencia,125.09,7.903,220k,city,,PH-10,,Q2158,node/319528329
 Kabankalan,122.813,9.989,210k,city,,,,Q1026445,node/198506059
-Legazpi,123.735,13.139,210k,city,,PH-05,,Q1696,node/25653778
+Legazpi,123.735,13.139,210k,city,state,PH-05,,Q1696,node/25653778
 Marawi,124.285,8.005,210k,city,state,PH-14,,Q592338,node/968039424
-Koronadal,124.844,6.5,200k,city,,PH-12,,Q542154,node/198505269
-Pagadian,123.437,7.825,200k,city,,PH-09,,Q874270,node/965797331
+Koronadal,124.844,6.5,200k,city,state,PH-12,,Q542154,node/198505269
+Pagadian,123.437,7.825,200k,city,state,PH-09,,Q874270,node/965797331
 Tanauan,121.153,14.085,190k,city,,PH-40,,Q1730,node/198523357
 Malaybalay,125.131,8.155,190k,city,state,PH-10,,Q1856,node/198503889
 San Carlos,120.348,15.927,190k,city,,PH-01,,Q43165,node/961071984
@@ -4039,7 +4079,7 @@ San Miguel,120.977,15.141,170k,town,,PH-03,,Q54763,node/198526269
 Surigao City,125.494,9.791,170k,city,state,PH-13,,Q1019949,node/319858811
 Toledo,123.634,10.375,170k,city,,PH-07,,Q316527,node/281422794
 Sorsogon City,124.005,12.971,170k,city,state,PH-05,,Q174096,node/198532506
-Tuguegarao,121.73,17.612,170k,city,,PH-02,,Q2200,node/198491046
+Tuguegarao,121.73,17.612,170k,city,state,PH-02,,Q2200,node/198491046
 Ilagan,121.889,17.149,160k,city,state,PH-02,,Q50179,node/198493551
 Sariaya,121.524,13.963,160k,town,,PH-40,,Q104078,node/198524516
 Cadiz,123.306,10.957,160k,city,,,,Q1020688,node/1457584568
@@ -4052,7 +4092,7 @@ Isabela,121.971,6.705,150k,city,,PH-09,,Q1710,node/198525942
 Minglanilla,123.796,10.246,150k,town,,PH-07,,Q316146,node/198523964
 Santiago,121.548,16.692,150k,city,,PH-02,,Q50180,node/198523800
 Mariveles,120.49,14.436,150k,town,,PH-03,,Q54460,node/198515474
-Calapan,121.18,13.415,150k,city,,PH-41,,Q107624,node/198509485
+Calapan,121.18,13.415,150k,city,state,PH-41,,Q107624,node/198509485
 Mati,126.217,6.952,150k,city,state,PH-11,,Q314686,node/198507159
 Cauayan,121.774,16.935,140k,city,,PH-02,,Q50178,node/13091102334
 San Jose,121.068,12.353,140k,town,,PH-41,,Q107511,node/198492760
@@ -4081,7 +4121,7 @@ Candaba,120.827,15.092,120k,town,,PH-03,,Q55699,node/198492717
 Tabuk,121.441,17.411,120k,city,state,PH-15,,Q35925,node/198531818
 Bayawan,122.805,9.366,120k,city,,,,Q812113,node/198532262
 Calumpit,120.766,14.915,120k,town,,PH-03,,Q54564,node/198500798
-San Fernando,120.317,16.616,120k,city,,PH-01,,Q40584,node/198529227
+San Fernando,120.317,16.616,120k,city,state,PH-01,,Q40584,node/198529227
 Guimba,120.767,15.66,120k,town,,PH-03,,Q55552,node/198494353
 Malita,125.611,6.414,120k,town,state,PH-11,,Q314907,node/198497548
 Ligao,123.537,13.24,120k,city,,PH-05,,Q1701,node/198493666
@@ -4128,6 +4168,7 @@ T'Boli,124.823,6.214,100k,town,,PH-12,,Q174003,node/198490631
 Lamitan,122.145,6.658,100k,city,state,PH-14,,Q1714,node/198529319
 Bulan,123.877,12.669,100k,town,,PH-05,,Q174132,node/198519139
 [PL] Poland
+{Upper Silesia/Górny Śląsk} Gliwice; Zabrze; Bytom; Ruda Śląska; Chorzów; Katowice; Tychy; Mysłowice; Sosnowiec; Dąbrowa Górnicza; Jaworzno
 Warsaw,21.007,52.232,2M,city,country,PL-14,Warszawa,Q270,node/428339515
 Krakow,19.937,50.062,1.5M,city,state,PL-12,Kraków,Q31487,node/1838666975
 Łódź,19.457,51.769,1.1M,city,state,PL-10,,Q580,node/30094969
@@ -4145,14 +4186,14 @@ Zielona Góra,15.505,51.938,220k,city,,PL-08,,Q104720,node/26553051
 Częstochowa,19.113,50.812,200k,city,,PL-24,,Q103217,node/31902385
 Radom,21.154,51.402,200k,city,,PL-14,,Q104740,node/31867745
 Toruń,18.605,53.01,200k,city,,PL-04,,Q47554,node/1697487051
-Rzeszów,22.005,50.037,200k,city,,PL-18,,Q598,node/34662230
+Rzeszów,22.005,50.037,200k,city,state,PL-18,,Q598,node/34662230
 Sosnowiec,19.134,50.278,190k,city,,PL-24,,Q105060,node/190817334
-Kielce,20.631,50.872,180k,city,,PL-26,,Q102317,node/2110720553
-Olsztyn,20.477,53.777,170k,city,,PL-28,,Q82765,node/32566103
+Kielce,20.631,50.872,180k,city,state,PL-26,,Q102317,node/2110720553
+Olsztyn,20.477,53.777,170k,city,state,PL-28,,Q82765,node/32566103
 Bielsko-Biala,19.045,49.822,170k,city,,PL-24,Bielsko-Biała,Q106583,node/253523175
 Gliwice,18.666,50.294,170k,city,,PL-24,,Q105084,node/28900665
 Zabrze,18.786,50.309,150k,city,,PL-24,,Q103892,node/31916531
-Opole,17.924,50.667,150k,city,,PL-16,,Q92212,node/128054630
+Opole,17.924,50.667,150k,city,state,PL-16,,Q92212,node/128054630
 Bytom,18.923,50.347,140k,city,,PL-24,,Q102350,node/171379806
 Rybnik,18.542,50.096,130k,city,,PL-24,,Q107094,node/253525668
 Ruda Śląska,18.875,50.286,130k,city,,PL-24,,Q108679,node/31917353
@@ -4160,7 +4201,7 @@ Tychy,18.997,50.114,120k,city,,PL-24,,Q11977,node/1751621551
 Dąbrowa Górnicza,19.208,50.331,120k,city,,PL-24,,Q108672,node/1507719599
 Elbląg,19.404,54.156,120k,city,,PL-28,,Q104712,node/31532258
 Płock,19.701,52.546,110k,city,,PL-14,,Q104725,node/1751621527
-Gorzow,15.24,52.731,110k,city,,PL-08,Gorzów Wielkopolski,Q104731,node/357913636
+Gorzow,15.24,52.731,110k,city,state,PL-08,Gorzów Wielkopolski,Q104731,node/357913636
 Koszalin,16.177,54.191,110k,city,,PL-32,,Q62868,node/31346920
 Włocławek,19.072,52.66,100k,city,,PL-04,,Q106681,node/1751621506
 Wałbrzych,16.283,50.766,100k,city,,PL-02,,Q110732,node/31916711
@@ -4177,8 +4218,26 @@ Jelenia Góra,15.734,50.903,75k,city,,PL-02,,Q147934,node/246693057
 Siedlce,22.277,52.166,75k,city,,PL-14,,Q319813,node/1854937117
 Pila,16.738,53.151,75k,town,,PL-30,Piła,Q556200,node/253534746
 Ostrów Wielkopolski,17.817,51.65,70k,town,,PL-30,,Q52895,node/31792887
-"Myslowice, Silesian Voivodeship",19.141,50.241,70k,city,,PL-24,Mysłowice,Q161595,node/1282380456
+Mysłowice,19.141,50.241,70k,city,,PL-24,,Q161595,node/1282380456
 Lubin,16.205,51.397,70k,town,,PL-02,,Q237512,node/253531511
+Konin,18.252,52.23,70k,city,,PL-30,,Q52845,node/253530808
+Inowrocław,18.26,52.795,70k,town,,PL-04,,Q378821,node/229987043
+Suwałki,22.928,54.099,70k,city,,PL-20,,Q236083,node/31518965
+Piotrków Trybunalski,19.696,51.408,70k,city,,PL-10,,Q158004,node/769235431
+Stargard,15.035,53.338,65k,town,,PL-32,,Q106268,node/1758660003
+Gniezno,17.596,52.536,65k,town,,PL-30,,Q51432,node/158801054
+Głogów,16.086,51.663,65k,town,,PL-02,,Q66013,node/1758659813
+Żory,18.694,50.045,60k,city,,PL-24,,Q393171,node/1243678001
+Leszno,16.574,51.844,60k,city,,PL-30,,Q52892,node/155462541
+Ostrowiec Świętokrzyski,21.387,50.94,60k,town,,PL-26,,Q730929,node/31889267
+Łomża,22.073,53.175,60k,city,,PL-20,,Q215633,node/31574828
+Ełk,22.362,53.825,60k,town,,PL-28,,Q61480,node/253553350
+Zamość,23.253,50.717,60k,city,,PL-06,,Q145972,node/253548556
+Chełm,23.471,51.134,60k,city,,PL-06,,Q234184,node/253543591
+Tomaszów Mazowiecki,20.008,51.532,60k,town,,PL-10,,Q157994,node/31865024
+Przemyśl,22.775,49.782,60k,city,,PL-18,,Q208473,node/253546793
+Mielec,21.423,50.29,60k,town,,PL-18,,Q658861,node/31890133
+Stalowa Wola,22.064,50.565,60k,town,,PL-18,,Q751140,node/1854937161
 [PT] Portugal
 Lisbon,-9.137,38.708,3.4M,city,country,PT-11,Lisboa,Q597,node/265958490
 Porto,-8.61,41.15,1.4M,city,,PT-13,,Q36433,node/2986300166
@@ -4187,6 +4246,9 @@ Funchal,-16.909,32.65,110k,city,state,PT-30,,Q25444,node/25255071
 Coimbra,-8.429,40.211,110k,city,,PT-06,,Q45412,node/25623904
 Setúbal,-8.893,38.524,90k,city,,PT-15,,Q173699,node/25254931
 Mafra,-9.328,38.937,75k,town,,PT-11,,Q986419,node/25611738
+Aveiro,-8.654,40.64,60k,city,,PT-01,,Q485581,node/2912652994
+Viseu,-7.914,40.657,60k,city,,PT-18,,Q117676,node/24960091
+Faro,-7.935,37.016,40k,city,,PT-08,,Q159457,node/25254936
 [PR] Puerto Rico
 Río Piedras,-66.05,18.397,330k,city,,,,Q683206,node/3207985884
 San Juan,-66.117,18.465,320k,city,,,,Q125766533,node/53200527
@@ -4198,7 +4260,7 @@ Doha,51.526,25.286,2M,city,country,,,Q3861,node/1676664890
 [CG] Republic of the Congo
 Brazzaville,15.271,-4.269,2.8M,city,country,CG-BZV,,Q3844,node/435903633
 Pointe-Noire,11.85,-4.798,1M,city,,CG-16,,Q223920,node/2448258134
-Dolisie,12.679,-4.201,120k,city,,CG-9,,Q246554,node/619897914
+Dolisie,12.679,-4.201,120k,city,state,CG-9,,Q246554,node/619897914
 Nkayi,13.288,-4.184,100k,city,,CG-11,,Q2088506,node/921657745
 [RO] Romania
 Bucharest,26.103,44.436,2.3M,city,country,RO-B,București,Q19660,node/96209423
@@ -4238,16 +4300,16 @@ Slatina,24.363,44.43,70k,city,state,RO-OT,,Q207074,node/138033311
 [RU] Russia
 Moscow,37.617,55.751,19M,city,country,RU-MOW,Москва,Q649,node/1686293227
 Saint Petersburg,30.316,59.939,6.4M,city,,RU-SPE,Санкт-Петербург,Q656,node/27490597
-Novosibirsk,82.923,55.029,1.6M,city,,RU-NVS,Новосибирск,Q883,node/54
-Yekaterinburg,60.601,56.838,1.5M,city,,RU-SVE,Екатеринбург,Q887,node/27503892
+Novosibirsk,82.923,55.029,1.6M,city,state,RU-NVS,Новосибирск,Q883,node/54
+Yekaterinburg,60.601,56.838,1.5M,city,state,RU-SVE,Екатеринбург,Q887,node/27503892
 Kazan,49.112,55.795,1.3M,city,state,RU-TA,Казань,Q900,node/27504067
 Krasnoyarsk,92.873,56.009,1.2M,city,state,RU-KYA,Красноярск,Q919,node/178951928
-Nizhny Novgorod,44.005,56.326,1.2M,city,,RU-NIZ,Нижний Новгород,Q891,node/27505889
+Nizhny Novgorod,44.005,56.326,1.2M,city,state,RU-NIZ,Нижний Новгород,Q891,node/27505889
 Chelyabinsk,61.403,55.16,1.2M,city,state,RU-CHE,Челябинск,Q906,node/27504156
 Ufa,55.947,54.726,1.2M,city,state,RU-BA,Уфа,Q911,node/27504327
 Krasnodar,38.977,45.035,1.2M,city,state,RU-KDA,Краснодар,Q3646,node/27505129
 Samara,50.101,53.196,1.2M,city,state,RU-SAM,Самара,Q894,node/27503945
-Rostov-on-Don,39.72,47.222,1.1M,city,,RU-ROS,Ростов-на-Дону,Q908,node/160569651
+Rostov-on-Don,39.72,47.222,1.1M,city,state,RU-ROS,Ростов-на-Дону,Q908,node/160569651
 Omsk,73.372,54.991,1.1M,city,state,RU-OMS,Омск,Q898,node/27503946
 Voronezh,39.201,51.661,1M,city,state,RU-VOR,Воронеж,Q3426,node/27505044
 Perm,56.232,58.011,1M,city,state,RU-PER,Пермь,Q915,node/27504531
@@ -4261,7 +4323,7 @@ Khabarovsk,135.076,48.481,620k,city,state,RU-KHA,Хабаровск,Q4454,node/2
 Izhevsk,53.21,56.853,620k,city,state,RU-UD,Ижевск,Q5426,node/1679639726
 Ulyanovsk,48.403,54.315,610k,city,state,RU-ULY,Ульяновск,Q5627,node/711715624
 Irkutsk,104.28,52.289,610k,city,state,RU-IRK,Иркутск,Q6576,node/27505335
-Vladivostok,131.886,43.115,590k,city,,RU-PRI,Владивосток,Q959,node/27503886
+Vladivostok,131.886,43.115,590k,city,state,RU-PRI,Владивосток,Q959,node/27503886
 Yaroslavl,39.893,57.626,570k,city,state,RU-YAR,Ярославль,Q2423,node/27505266
 Stavropol,41.969,45.043,560k,city,state,RU-STA,Ставрополь,Q5206,node/36714827
 Naberezhnye Chelny,52.399,55.742,550k,city,,RU-TA,Набережные Челны,Q95041,node/191749240
@@ -4483,7 +4545,7 @@ Saint-Louis,-16.505,16.028,180k,city,state,SN-SL,,Q273779,node/249167293
 Kaolack,-16.076,14.139,170k,city,state,SN-KL,,Q847677,node/3329033430
 Darou Khoudoss,-16.869,15.105,100k,town,,SN-TH,,Q16541663,node/3660141300
 Tivaouane,-16.813,14.952,100k,town,,SN-TH,,Q1153620,node/281184756
-Diourbel,-16.228,14.655,100k,city,,SN-DB,,Q910973,node/249742121
+Diourbel,-16.228,14.655,100k,city,state,SN-DB,,Q910973,node/249742121
 [RS] Serbia
 Belgrade,20.457,44.818,1.3M,city,country,,Београд,Q3711,node/60571493
 Novi Sad,19.845,45.255,330k,city,state,RS-VO,Нови Сад,Q55630,node/59735022
@@ -4492,6 +4554,14 @@ Kragujevac,20.92,44.013,150k,city,,,Крагујевац,Q167394,node/313853846
 Subotica,19.665,46.1,90k,city,,RS-VO,Суботица,Q170287,node/1547830258
 Pančevo,20.64,44.871,75k,city,,RS-VO,Панчево,Q205432,node/253736569
 Novi Pazar,20.518,43.141,70k,city,,,Нови Пазар,Q202453,node/338659082
+Čačak,20.349,43.891,70k,city,,,Чачак,Q208038,node/254037025
+Zrenjanin,20.391,45.38,65k,city,,RS-VO,Зрењанин,Q201125,node/61721547
+Smederevo,20.927,44.665,60k,city,,,Смедерево,Q190774,node/359219458
+Kraljevo,20.687,43.723,55k,city,,,Краљево,Q206317,node/353439335
+Valjevo,19.886,44.271,55k,city,,,Ваљево,Q208015,node/307649772
+Leskovac,21.946,42.995,55k,city,,,Лесковац,Q192606,node/185538499
+Kruševac,21.326,43.583,55k,city,,,Крушевац,Q201442,node/3720265371
+Vranje,21.898,42.554,50k,city,,,Врање,Q211645,node/185549608
 [SC] Seychelles
 Victoria,55.452,-4.623,25k,city,country,,,Q3940,node/4547527878
 [SL] Sierra Leone
@@ -4506,14 +4576,14 @@ Singapore,103.852,1.29,5.9M,city,country,,,Q334,node/531668011
 Philipsburg,-63.043,18.024,1.3k,town,country,,,Q30958,
 [SK] Slovakia
 Bratislava,17.108,48.144,480k,city,country,SK-BL,,Q1780,node/530544342
-Košice,21.25,48.717,370k,city,,SK-KI,,Q25409,node/530544488
-Prešov,21.239,49.0,110k,city,,SK-PV,,Q26119,node/26037569
-Žilina,18.739,49.223,110k,city,,SK-ZI,,Q25797,node/26037035
-Nitra,18.089,48.313,85k,city,,SK-NI,,Q26397,node/530544371
+Košice,21.25,48.717,370k,city,state,SK-KI,,Q25409,node/530544488
+Prešov,21.239,49.0,110k,city,state,SK-PV,,Q26119,node/26037569
+Žilina,18.739,49.223,110k,city,state,SK-ZI,,Q25797,node/26037035
+Nitra,18.089,48.313,85k,city,state,SK-NI,,Q26397,node/530544371
 Banská Bystrica,19.146,48.735,80k,city,state,SK-BC,,Q144983,node/26037873
-Trnava,17.586,48.377,70k,city,,SK-TA,,Q26175,node/26037632
+Trnava,17.586,48.377,70k,city,state,SK-TA,,Q26175,node/26037632
 Martin,18.929,49.072,60k,town,,SK-ZI,,Q27001,node/26036064
-Trenčín,18.039,48.892,55k,city,,SK-TC,,Q145002,node/26037142
+Trenčín,18.039,48.892,55k,city,state,SK-TC,,Q145002,node/26037142
 Poprad,20.298,49.054,55k,town,,SK-PV,,Q26393,node/203077481
 [SI] Slovenia
 Ljubljana,14.507,46.05,290k,city,country,,,Q437,node/6968827
@@ -4523,27 +4593,27 @@ Honiara,159.955,-9.431,170k,city,country,SB-CT,,Q40921,node/790807049
 Guadalcanal,160.482,-9.53,110k,town,,SB-GU,Aola,Q192767,node/1737963691
 [SO] Somalia
 Mogadishu,45.342,2.035,2.6M,city,country,SO-BN,Muqdisho,Q2449,node/34684808
-Hargeisa,44.062,9.562,2M,city,,SO-WO,Hargeysa,Q168652,node/4298140251
-Bosaso,49.18,11.278,1.1M,city,,SO-BR,,Q331556,node/43528250
-Merca,44.77,1.715,720k,city,,SO-SH,Marka,Q657428,node/36155827
+Hargeisa,44.062,9.562,2M,city,state,SO-WO,Hargeysa,Q168652,node/4298140251
+Bosaso,49.18,11.278,1.1M,city,state,SO-BR,,Q331556,node/43528250
+Merca,44.77,1.715,720k,city,state,SO-SH,Marka,Q657428,node/36155827
 Berbera,45.013,10.439,480k,city,,,,Q191718,node/291580881
-Kismayo,42.541,-0.36,460k,city,,SO-JH,,Q270787,node/36161074
-Burao,45.538,9.528,420k,city,,SO-TO,Burco,Q948448,node/12031126312
-Erigavo,47.37,10.618,190k,city,,SO-SA,Ceerigaabo,Q1017183,node/43528353
+Kismayo,42.541,-0.36,460k,city,state,SO-JH,,Q270787,node/36161074
+Burao,45.538,9.528,420k,city,state,SO-TO,Burco,Q948448,node/12031126312
+Erigavo,47.37,10.618,190k,city,state,SO-SA,Ceerigaabo,Q1017183,node/43528353
 Abudwak,46.225,6.246,160k,city,,SO-GA,,Q335731,node/10142960942
 [ZA] South Africa
-Johannesburg,28.05,-26.205,9.2M,city,,ZA-GP,,Q34647,node/261833893
+Johannesburg,28.05,-26.205,9.2M,city,state,ZA-GP,,Q34647,node/261833893
 Cape Town,18.417,-33.929,3.8M,city,country,ZA-WC,,Q5465,node/32675806
 Durban,31.01,-29.862,3.4M,city,,ZA-KZN,,Q5468,node/27564996
 Pretoria,28.188,-25.746,1.8M,city,country,ZA-GP,,Q3926,node/25503669
 Gqeberha,25.619,-33.962,1.2M,city,,ZA-EC,,Q125434,node/25470100
-Pietermaritzburg,30.379,-29.6,920k,city,,ZA-KZN,,Q185591,node/30211844
+Pietermaritzburg,30.379,-29.6,920k,city,state,ZA-KZN,,Q185591,node/30211844
 KuGompo City,27.9,-33.019,760k,city,,ZA-EC,,Q209537,node/30211383
 Bloemfontein,26.215,-29.116,750k,city,country,ZA-FS,,Q37701,node/26938845
-Polokwane,29.461,-23.906,630k,city,,ZA-LP,,Q131662,node/304577692
+Polokwane,29.461,-23.906,630k,city,state,ZA-LP,,Q131662,node/304577692
 Rustenburg,27.241,-25.666,550k,city,,ZA-NW,,Q182049,node/30391973
 Newcastle,29.933,-27.754,360k,city,,ZA-KZN,,Q1027294,node/30670039
-Kimberley,24.764,-28.738,230k,city,,ZA-NC,,Q125905,node/3691546096
+Kimberley,24.764,-28.738,230k,city,state,ZA-NC,,Q125905,node/3691546096
 Mthatha,28.788,-31.59,210k,city,,ZA-EC,,Q1020914,node/262722333
 Klerksdorp,26.666,-26.863,190k,city,,ZA-NW,,Q1015647,node/59965613
 George,22.459,-33.96,160k,city,,ZA-WC,,Q370456,node/25928788
@@ -4551,7 +4621,7 @@ George,22.459,-33.96,160k,city,,ZA-WC,,Q370456,node/25928788
 Bethelsdorp,25.511,-33.872,130k,town,,ZA-EC,,Q3642944,node/980261525
 Ga Masemola,29.652,-24.569,120k,town,,ZA-LP,Ga-Masemola,Q5515196,node/919664668
 Paarl,18.964,-33.731,110k,city,,ZA-WC,IPaarl,Q1018144,node/30670037
-Mbombela (Nelspruit),30.977,-25.473,110k,city,,ZA-MP,,Q170313,node/30211883
+Mbombela (Nelspruit),30.977,-25.473,110k,city,state,ZA-MP,,Q170313,node/30211883
 Witbank,29.21,-25.876,110k,city,,ZA-MP,eMalahleni,Q311700,node/30324159
 KwaNobuhle,25.395,-33.808,110k,town,,ZA-EC,,,node/9413925209
 Kariega,25.398,-33.768,100k,town,,ZA-EC,,Q1020192,node/946025154
@@ -4594,7 +4664,7 @@ Chungju,127.926,36.991,210k,city,,KR-43,,Q31094,node/415155721
 Anseong,127.28,37.008,180k,city,,KR-41,,Q42119,node/358015396
 Seosan,126.45,36.784,180k,city,,KR-44,,Q42105,node/358015429
 Dangjin,126.646,36.89,170k,city,,KR-44,,Q42089,node/3428290497
-Andong,128.726,36.563,170k,city,,KR-47,,Q42116,node/257370655
+Andong,128.726,36.563,170k,city,state,KR-47,,Q42116,node/257370655
 Seogwipo,126.561,33.253,160k,city,,KR-49,,Q42103,node/5424418659
 Gwangyang,127.696,34.941,150k,city,,,,Q42067,node/358015462
 Gimcheon,128.114,36.14,140k,city,,KR-47,,Q42078,node/415162581
@@ -4613,14 +4683,15 @@ Sangju,128.159,36.41,100k,city,,KR-47,,Q42163,node/358015507
 Yeongcheon,128.942,35.988,100k,city,,KR-47,,Q42128,node/415148619
 [SS] South Sudan
 Juba,31.596,4.846,520k,city,country,SS-EC,,Q1947,node/97922073
-Bor,31.561,6.211,320k,city,,SS-JG,,Q893274,node/237257414
+Bor,31.561,6.211,320k,city,state,SS-JG,,Q893274,node/237257414
 Yei,30.676,4.094,260k,city,,SS-EC,,Q1561403,node/228735754
 Renk,32.809,11.752,180k,city,,SS-NU,,Q775361,node/2616003624
 Malakal,31.658,9.539,150k,city,state,SS-NU,,Q220049,node/210414793
-Wau,27.991,7.7,140k,city,,SS-BW,,Q276534,node/237193709
+Wau,27.991,7.7,140k,city,state,SS-BW,,Q276534,node/237193709
 [ES] Spain
+{Costa del Sol} Estepona; Marbella; Fuengirola; Benalmádena; Torremolinos; Málaga City; Vélez-Málaga
 Madrid,-3.704,40.417,6.2M,city,country,ES-MD,,Q2807,node/21068295
-Barcelona,2.177,41.383,4.8M,city,state,ES-CT,,Q1492,node/152364165
+Barcelona,2.177,41.383,4.2M,city,state,ES-CT,,Q1492,node/152364165
 Valencia,-0.376,39.47,1.6M,city,state,ES-VC,,Q8818,node/34105607
 Seville,-5.995,37.389,1.1M,city,state,ES-AN,Sevilla,Q8717,node/248820656
 Bilbao,-2.935,43.263,780k,city,,ES-PV,,Q8692,node/27000762
@@ -4635,10 +4706,12 @@ San Sebastián,-1.984,43.322,440k,city,,ES-PV,,Q10313,node/3230345391
 Gijón,-5.663,43.545,430k,city,,ES-AS,,Q12273,node/529391484
 Alicante,-0.488,38.344,370k,city,,ES-VC,,Q11959,node/21323935
 Córdoba,-4.776,37.885,320k,city,,ES-AN,,Q5818,node/21750062
-Valladolid city,-4.729,41.652,300k,city,,ES-CL,Valladolid,Q31925679,node/29272534
+Valladolid,-4.729,41.652,300k,city,state,ES-CL,,Q31925679,node/29272534
 Santander,-3.81,43.462,260k,city,state,ES-CB,,Q12233,node/26562214
-Vitoria-Gasteiz,-2.672,42.847,250k,city,,ES-PV,Vitoria,Q24008392,node/27000791
+Vitoria-Gasteiz,-2.672,42.847,250k,city,state,ES-PV,Vitoria,Q24008392,node/27000791
 Elche,-0.699,38.265,250k,city,,ES-VC,,Q10509,node/203701688
+Terrassa,2.01,41.563,230k,city,,ES-CT,,Q13939,node/288139569
+Sabadell,2.108,41.546,230k,city,,ES-CT,,Q12258,node/252566396
 Cartagena,-0.988,37.616,220k,city,,ES-MC,,Q162615,node/260379284
 A Coruña,-8.396,43.371,210k,city,,ES-GA,La Coruña,Q6063659,node/1235110932
 Jerez,-6.138,36.682,210k,city,,ES-AN,Jerez de la Frontera,Q12303,node/3763482580
@@ -4657,6 +4730,7 @@ Lleida,0.627,41.615,150k,city,,ES-CT,Lérida,Q15090,node/124083658
 Salamanca,-5.664,40.965,150k,city,,ES-CL,,Q15695,node/240423010
 Tarragona,1.255,41.117,140k,city,,ES-CT,,Q15088,node/152377920
 Huelva,-6.948,37.258,140k,city,,ES-AN,,Q12246,node/240423022
+Mataró,2.445,41.54,130k,city,,ES-CT,,Q11492,node/65523130
 Algeciras,-5.447,36.131,130k,city,,ES-AN,,Q484552,node/267816660
 León,-5.568,42.599,120k,city,,ES-CL,,Q23995893,node/31432063
 Jaén,-3.788,37.773,110k,city,,ES-AN,,Q15681,node/64835706
@@ -4675,7 +4749,7 @@ Lugo city,-7.557,43.012,90k,city,,ES-GA,Lugo,Q31917885,node/181290810
 El Ejido,-2.812,36.774,90k,town,,ES-AN,,Q493933,node/405787870
 Chiclana de la Frontera,-6.146,36.419,90k,town,,ES-AN,,Q277302,node/1470838212
 El Puerto de Santa María,-6.225,36.6,90k,town,,ES-AN,,Q203040,node/1470838267
-Toledo,-4.024,39.856,85k,city,,ES-CM,,Q5836,node/1679058496
+Toledo,-4.024,39.856,85k,city,state,ES-CM,,Q5836,node/1679058496
 Melilla,-2.941,35.292,85k,city,state,ES-ML,,Q5831,node/289031151
 Vélez-Málaga,-4.099,36.782,85k,town,,ES-AN,,Q492741,node/1470839574
 Fuengirola,-4.623,36.539,85k,city,,ES-AN,,Q492735,node/1470838287
@@ -4685,17 +4759,28 @@ Gandia,-0.18,38.968,85k,town,,ES-VC,,Q33532,node/1470838297
 Manresa,1.829,41.729,80k,city,,ES-CT,,Q16697,node/1470838508
 Talavera de la Reina,-4.831,39.96,80k,city,,ES-CM,,Q23979439,node/496524427
 Estepona,-5.147,36.427,80k,town,,ES-AN,,Q492748,node/1470838281
+Benalmádena,-4.529,36.595,80k,town,,ES-AN,,Q488869,node/11092959754
 Benidorm,-0.129,38.541,75k,town,,ES-VC,,Q487981,node/1470838099
 Palencia,-4.533,42.011,75k,city,,ES-CL,,Q56250654,node/240423012
 Ciudad Real,-3.929,38.985,75k,city,,ES-CM,,Q15093,node/154892855
 Avilés,-5.922,43.556,75k,city,,ES-AS,,Q14649,node/26517895
+Sagunto,-0.279,39.679,75k,town,,ES-VC,,Q47483,node/1470838818
 Vilanova i la Geltrú,1.726,41.224,70k,town,,ES-CT,,Q15553,node/1470839561
 Torremolinos,-4.5,36.624,70k,town,,ES-AN,,Q492737,node/1470839504
 Arrecife,-13.55,28.964,70k,town,,ES-CN,,Q647543,node/2486179336
 Sanlúcar de Barrameda,-6.353,36.776,70k,town,,ES-AN,,Q210887,node/1470839111
+La Línea de la Concepción,-5.348,36.168,65k,town,,ES-AN,,Q13148,node/1470838440
+Lorca,-1.699,37.671,65k,town,,ES-MC,,Q24012545,node/304873309
+Pontevedra,-8.643,42.432,65k,city,,ES-GA,,Q24014203,node/764716504
+Ponferrada,-6.594,42.545,65k,town,,ES-CL,,Q12164,node/163298513
+Alcoy,-0.475,38.698,60k,town,,ES-VC,,Q494777,node/1470837704
 Mérida,-6.344,38.917,60k,city,state,ES-EX,,Q14323,node/252217933
+Motril,-3.521,36.745,60k,town,,ES-AN,,Q210093,node/1470838567
 Zamora,-5.745,41.506,60k,city,,ES-CL,,Q107658630,node/688986898
 Ávila,-4.7,40.656,60k,city,,ES-CL,,Q55695431,node/626639326
+Ferrol,-8.233,43.485,60k,town,,ES-GA,,Q31916306,node/91254710
+Huesca,-0.408,42.138,55k,city,,ES-AR,,Q11967,node/2469923579
+Cuenca,-2.131,40.066,55k,city,,ES-CM,,Q15098,node/240422991
 Segovia,-4.117,40.948,50k,city,,ES-CL,,Q15684,node/29215168
 [LK] Sri Lanka
 Colombo,79.854,6.939,2.2M,city,country,LK-1,,Q35381,node/50794342
@@ -4716,21 +4801,21 @@ Mullaitivu,80.815,9.27,100k,city,,LK-4,,Q507144,node/633759246
 Khartoum,32.535,15.564,7.2M,city,country,SD-KH,,Q1963,node/27565117
 Omdurman,32.478,15.645,2.4M,city,,SD-KH,,Q180921,node/1980789690
 Bahri,32.535,15.648,1.2M,city,,SD-KH,,Q310114,node/8815796190
-Nyala,24.88,12.051,1.1M,city,,SD-DS,,Q851576,node/291449779
-Port Sudan,37.212,19.619,550k,city,,SD-RS,,Q208718,node/288510602
+Nyala,24.88,12.051,1.1M,city,state,SD-DS,,Q851576,node/291449779
+Port Sudan,37.212,19.619,550k,city,state,SD-RS,,Q208718,node/288510602
 Kassala,36.377,15.452,440k,city,,SD-KA,,Q954963,node/300066939
-El-Obeid,30.223,13.183,430k,city,,SD-KN,,Q309475,node/248948689
+El-Obeid,30.223,13.183,430k,city,state,SD-KN,,Q309475,node/248948689
 Kosti,32.673,13.152,380k,city,,SD-NW,,Q587715,node/248948488
 Al-Qadarif,35.399,14.041,380k,city,state,SD-GD,,Q311199,node/294865520
-Wad Madanī,33.531,14.397,370k,city,,SD-GZ,,Q852528,node/300069794
-Al-Fashir,25.356,13.624,280k,city,,SD-DN,,Q311204,node/300074306
-El Geneina,22.446,13.442,250k,city,,SD-DW,,Q311309,node/2826053972
+Wad Madanī,33.531,14.397,370k,city,state,SD-GZ,,Q852528,node/300069794
+Al-Fashir,25.356,13.624,280k,city,state,SD-DN,,Q311204,node/300074306
+El Geneina,22.446,13.442,250k,city,state,SD-DW,,Q311309,node/2826053972
 Al Kurumuk,34.285,10.557,250k,town,,SD-NB,,Q2329622,node/1795209723
-Ad Da'ein,26.131,11.461,240k,city,,SD-DE,,Q288196,node/300076998
+Ad Da'ein,26.131,11.461,240k,city,state,SD-DE,,Q288196,node/300076998
 Jebrat El Sheikh,30.752,14.56,230k,town,,SD-KN,,Q16121944,node/6201908251
-Ad-Damazin,34.366,11.807,210k,city,,SD-NB,,Q311307,node/300077759
+Ad-Damazin,34.366,11.807,210k,city,state,SD-NB,,Q311307,node/300077759
 Ad-Damir,33.969,17.583,200k,city,state,SD-NR,,Q311312,node/90135018
-Rabak,32.74,13.184,150k,city,,SD-NW,,Q1004008,node/321439793
+Rabak,32.74,13.184,150k,city,state,SD-NW,,Q1004008,node/321439793
 Sennar,33.61,13.542,140k,city,,SD-SI,,Q611867,node/321438810
 Al Managil,32.986,14.247,130k,city,state,SD-GZ,,Q9593554,node/2116631186
 Gereida,25.141,11.281,120k,town,,SD-DS,,Q15615482,node/2585787717
@@ -4755,11 +4840,18 @@ Helsingborg,12.704,56.044,95k,city,,SE-M,,Q25411,node/15412058
 Umeå,20.263,63.826,90k,city,state,SE-AC,,Q25579,node/27432369
 Lund,13.193,55.703,85k,city,,SE-M,,Q2167,node/27323968
 Luleå,22.146,65.583,80k,city,state,SE-BD,,Q26268,node/27559814
+Eskilstuna,16.505,59.372,70k,city,,SE-D,,Q26498,node/28898845
+Borås,12.941,57.721,65k,city,,SE-O,,Q26040,node/1643360977
+Södertälje,17.627,59.196,65k,city,,SE-AB,,Q26518,node/30097996
+Halmstad,12.857,56.674,55k,city,state,SE-N,,Q26521,node/1594669682
+Växjö,14.809,56.879,55k,city,state,SE-G,,Q26152,node/25508576
+Östersund,14.636,63.179,45k,city,state,SE-Z,,Q26515,node/27558697
+Kalmar,16.366,56.663,35k,city,state,SE-H,,Q26345,node/1607319731
 [CH] Switzerland
-Zurich,8.541,47.374,440k,city,,CH-ZH,Zürich,Q72,node/240025182
+Zurich,8.541,47.374,440k,city,state,CH-ZH,Zürich,Q72,node/240025182
 Geneva,6.147,46.202,190k,city,state,CH-GE,Genève,Q71,node/33622904
-Basel,7.588,47.558,170k,city,,CH-BS,,Q78,node/27284711
-Lausanne,6.633,46.522,130k,city,,CH-VD,,Q807,node/35295150
+Basel,7.588,47.558,170k,city,state,CH-BS,,Q78,node/27284711
+Lausanne,6.633,46.522,130k,city,state,CH-VD,,Q807,node/35295150
 Bern,7.452,46.948,130k,city,country,CH-BE,,Q70,node/18477455
 Winterthur,8.729,47.499,120k,city,,CH-ZH,,Q9125,node/1378949424
 Lucerne,8.306,47.052,85k,city,state,CH-LU,Luzern,Q4191,node/560719199
@@ -4767,15 +4859,15 @@ St. Gallen,9.376,47.426,80k,city,state,CH-SG,Sankt Gallen,Q25607,node/240062840
 Lugano,8.951,46.004,65k,city,,CH-TI,,Q7024,node/1376769426
 [SY] Syria
 Damascus,36.31,33.513,2.8M,city,country,SY-DI,,Q3766,node/1091272140
-Aleppo,37.164,36.199,2.1M,city,,SY-HL,,Q41183,node/32520143
-Latakia,35.778,35.52,710k,city,,SY-LA,,Q200030,node/192288043
-Homs,36.717,34.733,650k,city,,SY-HI,,Q131301,node/572549095
+Aleppo,37.164,36.199,2.1M,city,state,SY-HL,,Q41183,node/32520143
+Latakia,35.778,35.52,710k,city,state,SY-LA,,Q200030,node/192288043
+Homs,36.717,34.733,650k,city,state,SY-HI,,Q131301,node/572549095
 Ar-Raqqa,39.009,35.95,640k,city,state,SY-RA,,Q283368,node/571225333
 Hama,36.75,35.134,310k,city,,SY-HM,,,node/572557865
-Deir ez-Zor,40.15,35.333,210k,city,,SY-DY,,Q239097,node/573457897
-Al-Hasaka,40.747,36.501,190k,city,,SY-HA,,Q311321,node/572568688
+Deir ez-Zor,40.15,35.333,210k,city,state,SY-DY,,Q239097,node/573457897
+Al-Hasaka,40.747,36.501,190k,city,state,SY-HA,,Q311321,node/572568688
 Al-Qamishli,41.231,37.05,180k,city,,SY-HA,,Q212757,node/130187624
-Tartus,35.885,34.894,120k,city,,SY-TA,,Q174916,node/192296363
+Tartus,35.885,34.894,120k,city,state,SY-TA,,Q174916,node/192296363
 Jaramana,36.348,33.486,110k,city,,SY-RD,,Q195531,node/573517691
 Duma,36.401,33.57,110k,city,,SY-RD,,Q403446,node/567044303
 [ST] São Tomé and Príncipe
@@ -4801,39 +4893,39 @@ Toufen,120.913,24.687,100k,town,,,頭份市,Q713758,node/60655624
 Nantou City,120.684,23.91,100k,town,,,南投市,Q715171,node/60655970
 [TJ] Tajikistan
 Dushanbe,68.785,38.577,3.1M,city,country,TJ-DU,Душанбе,Q9365,node/27547977
-Khujand,69.619,40.284,200k,city,,TJ-SU,Хуҷанд,Q373808,node/246078046
-Bokhtar,68.782,37.836,190k,city,,TJ-KT,Бохтар,Q648567,node/1813877089
+Khujand,69.619,40.284,200k,city,state,TJ-SU,Хуҷанд,Q373808,node/246078046
+Bokhtar,68.782,37.836,190k,city,state,TJ-KT,Бохтар,Q648567,node/1813877089
 Kulob,69.774,37.908,110k,city,,TJ-KT,Кӯлоб,Q132043,node/11342465163
 Istaravshan,68.996,39.908,65k,city,,TJ-SU,Истаравшан,Q936510,node/249278903
 [TZ] Tanzania
-Dar es Salaam,39.28,-6.816,5.4M,city,,TZ-02,,Q1960,node/27565027
-Mwanza,32.901,-2.52,1.1M,city,,TZ-18,,Q110218,node/255590322
+Dar es Salaam,39.28,-6.816,5.4M,city,state,TZ-02,,Q1960,node/27565027
+Mwanza,32.901,-2.52,1.1M,city,state,TZ-18,,Q110218,node/255590322
 Dodoma,35.747,-6.179,770k,city,country,TZ-03,,Q3866,node/87841198
-Zanzibar City,39.207,-6.166,710k,city,,TZ-15,,Q2222874,node/3320526612
-Arusha,36.688,-3.37,620k,city,,TZ-01,,Q4301,node/255603098
-Mbeya,33.469,-8.907,540k,city,,TZ-14,,Q335548,node/255594923
-Morogoro,37.669,-6.816,470k,city,,TZ-16,,Q243319,node/252592807
+Zanzibar City,39.207,-6.166,710k,city,state,TZ-15,,Q2222874,node/3320526612
+Arusha,36.688,-3.37,620k,city,state,TZ-01,,Q4301,node/255603098
+Mbeya,33.469,-8.907,540k,city,state,TZ-14,,Q335548,node/255594923
+Morogoro,37.669,-6.816,470k,city,state,TZ-16,,Q243319,node/252592807
 Kahama,32.601,-3.829,450k,city,,TZ-22,,Q6346798,node/261964012
-Tanga,39.099,-5.072,390k,city,,TZ-25,,Q152902,node/255615843
-Geita,32.234,-2.871,320k,city,,TZ-27,,Q4622385,node/258307668
+Tanga,39.099,-5.072,390k,city,state,TZ-25,,Q152902,node/255615843
+Geita,32.234,-2.871,320k,city,state,TZ-27,,Q4622385,node/258307668
 Kongwa,36.407,-6.193,310k,town,,TZ-03,,Q5318130,node/943235403
-Sumbawanga,31.623,-7.952,300k,city,,TZ-20,,Q115323,node/262095995
-Songea,35.648,-10.679,290k,city,,TZ-21,,Q794813,node/258160432
-Kibaha,38.992,-6.786,270k,city,,TZ-19,,Q195492,node/258168998
-Bariadi,33.987,-2.804,260k,city,,TZ-30,,Q4624506,node/258511419
-Moshi,37.344,-3.349,220k,city,,TZ-09,,Q271733,node/255602805
-Tabora,32.81,-5.02,220k,city,,TZ-24,,Q643112,node/255590043
+Sumbawanga,31.623,-7.952,300k,city,state,TZ-20,,Q115323,node/262095995
+Songea,35.648,-10.679,290k,city,state,TZ-21,,Q794813,node/258160432
+Kibaha,38.992,-6.786,270k,city,state,TZ-19,,Q195492,node/258168998
+Bariadi,33.987,-2.804,260k,city,state,TZ-30,,Q4624506,node/258511419
+Moshi,37.344,-3.349,220k,city,state,TZ-09,,Q271733,node/255602805
+Tabora,32.81,-5.02,220k,city,state,TZ-24,,Q643112,node/255590043
 Tunduma,32.768,-9.31,220k,city,,TZ-31,,Q7852915,node/262107914
 Ifakara,36.685,-8.132,210k,city,,TZ-16,,Q995454,node/258135360
-Mpanda,31.073,-6.343,200k,city,,TZ-28,,Q391599,node/255589318
-Iringa,35.697,-7.779,200k,city,,TZ-04,,Q735609,node/11070723589
+Mpanda,31.073,-6.343,200k,city,state,TZ-28,,Q391599,node/255589318
+Iringa,35.697,-7.779,200k,city,state,TZ-04,,Q735609,node/11070723589
 Ruangwa District,38.927,-10.067,190k,town,,TZ-12,Ruangwa,Q7375725,node/965844811
 Bunda,33.872,-2.023,180k,city,,TZ-13,,,node/258170602
-Singida,34.75,-4.82,170k,city,,TZ-23,,Q153331,node/255591716
-Musoma,33.808,-1.5,160k,city,,TZ-13,,Q847315,node/259711489
+Singida,34.75,-4.82,170k,city,state,TZ-23,,Q153331,node/255591716
+Musoma,33.808,-1.5,160k,city,state,TZ-13,,Q847315,node/259711489
 Bukoba,31.813,-1.331,140k,city,,TZ-18,,Q654259,node/258165920
-Mtwara,40.179,-10.284,140k,city,,TZ-17,,Q646684,node/258162316
-Shinyanga,33.427,-3.656,140k,city,,TZ-22,,Q818765,node/255591375
+Mtwara,40.179,-10.284,140k,city,state,TZ-17,,Q646684,node/258162316
+Shinyanga,33.427,-3.656,140k,city,state,TZ-22,,Q818765,node/255591375
 Tarime,34.38,-1.342,130k,city,,TZ-13,,Q12741940,node/258513630
 Makambako,34.823,-8.844,120k,city,,TZ-29,,Q49106147,node/258117759
 Sengerema,32.643,-2.65,110k,city,,TZ-18,,,node/9623805792
@@ -4865,8 +4957,8 @@ Serekunda,-16.675,13.439,380k,city,,,Serrekunda,Q217568,node/495132694
 Banjul,-16.576,13.455,30k,town,country,,,Q3726,node/249167555
 [TG] Togo
 Lomé,1.216,6.13,2.2M,city,country,TG-M,,Q3792,node/2195276463
-Sokodé,1.144,8.983,120k,city,,TG-C,,Q845097,node/1952227085
-Kara,1.198,9.549,110k,city,,TG-K,,Q860729,node/2516231661
+Sokodé,1.144,8.983,120k,city,state,TG-C,,Q845097,node/1952227085
+Kara,1.198,9.549,110k,city,state,TG-K,,Q860729,node/2516231661
 [TO] Tonga
 Nuku'alofa,-175.202,-21.134,25k,city,country,,,Q38834,node/1082208696
 [TT] Trinidad and Tobago
@@ -4875,94 +4967,94 @@ San Fernando,-61.465,10.281,85k,city,,,,Q1023712,node/1110779940
 Port of Spain,-61.518,10.657,50k,city,country,,,Q39178,node/2718091147
 [TN] Tunisia
 Tunis,10.186,36.8,1.1M,city,country,TN-11,,Q3572,node/27564968
-Sfax,10.76,34.739,960k,city,,TN-61,,Q46325,node/287001619
+Sfax,10.76,34.739,960k,city,state,TN-61,,Q46325,node/287001619
 Sousse,10.641,35.829,750k,city,state,TN-51,,Q180717,node/287543373
-Kebili,8.97,33.706,160k,town,,TN-73,,Q27157,node/298019989
+Kebili,8.97,33.706,160k,town,state,TN-73,,Q27157,node/298019989
 Kairouan,10.101,35.671,140k,city,state,TN-41,,Q179570,node/287543904
-Bizerte,9.871,37.272,140k,city,,TN-23,,Q189546,node/287544816
+Bizerte,9.871,37.272,140k,city,state,TN-23,,Q189546,node/287544816
 Gabes,10.1,33.888,130k,city,state,TN-81,,Q215661,node/287544603
-Sidi Bouzid,9.487,35.038,120k,city,,TN-43,,Q692716,node/561134924
-Gafsa,8.784,34.422,110k,city,,TN-71,,Q466006,node/287545859
-Monastir,10.828,35.771,100k,city,,TN-52,,Q208715,node/287553320
+Sidi Bouzid,9.487,35.038,120k,city,state,TN-43,,Q692716,node/561134924
+Gafsa,8.784,34.422,110k,city,state,TN-71,,Q466006,node/287545859
+Monastir,10.828,35.771,100k,city,state,TN-52,,Q208715,node/287553320
 [TR] Turkey
 Istanbul,28.976,41.006,15M,city,state,TR-34,İstanbul,Q406,node/1882099475
 Ankara,32.854,39.921,5.4M,city,country,TR-06,,Q3640,node/25869410
-İzmir,27.128,38.419,3.4M,city,,TR-35,,Q35997,node/428039507
-Bursa,29.068,40.183,2.2M,city,,TR-16,,Q40738,node/289534897
-Gaziantep,37.379,37.063,1.9M,city,,TR-27,,Q93338,node/26487670
-Adana,35.325,36.986,1.8M,city,,TR-01,,Q38545,node/26480399
+İzmir,27.128,38.419,3.4M,city,state,TR-35,,Q35997,node/428039507
+Bursa,29.068,40.183,2.2M,city,state,TR-16,,Q40738,node/289534897
+Gaziantep,37.379,37.063,1.9M,city,state,TR-27,,Q93338,node/26487670
+Adana,35.325,36.986,1.8M,city,state,TR-01,,Q38545,node/26480399
 Antalya,30.703,36.887,1.5M,city,state,TR-07,,Q6487,node/428039517
-Konya,32.492,37.873,1.4M,city,,TR-42,,Q79857,node/25869814
-Kayseri,35.487,38.722,1.2M,city,,TR-38,,Q48338,node/26482287
-Diyarbakır,40.236,37.916,1.2M,city,,TR-21,,Q83387,node/26487666
-Mersin,34.63,36.798,1.1M,city,,TR-33,,Q134291,node/26481523
+Konya,32.492,37.873,1.4M,city,state,TR-42,,Q79857,node/25869814
+Kayseri,35.487,38.722,1.2M,city,state,TR-38,,Q48338,node/26482287
+Diyarbakır,40.236,37.916,1.2M,city,state,TR-21,,Q83387,node/26487666
+Mersin,34.63,36.798,1.1M,city,state,TR-33,,Q134291,node/26481523
 Kocaeli,29.941,40.765,1.1M,city,,TR-41,,Q83965,node/11212606075
-Şanlıurfa,38.792,37.16,1M,city,,TR-63,,Q133118,node/26487743
-Eskisehir,30.519,39.774,820k,city,,TR-26,Eskişehir,Q168866,node/25869769
-Malatya,38.319,38.349,740k,city,,TR-44,,Q165995,node/26486997
-Samsun,36.332,41.295,730k,city,,TR-55,,Q160450,node/26486105
-Denizli,29.097,37.783,690k,city,,TR-20,,Q170967,node/6196594141
-Kahramanmaraş,36.928,37.581,670k,city,,TR-46,,Q134703,node/26480875
+Şanlıurfa,38.792,37.16,1M,city,state,TR-63,,Q133118,node/26487743
+Eskisehir,30.519,39.774,820k,city,state,TR-26,Eskişehir,Q168866,node/25869769
+Malatya,38.319,38.349,740k,city,state,TR-44,,Q165995,node/26486997
+Samsun,36.332,41.295,730k,city,state,TR-55,,Q160450,node/26486105
+Denizli,29.097,37.783,690k,city,state,TR-20,,Q170967,node/6196594141
+Kahramanmaraş,36.928,37.581,670k,city,state,TR-46,,Q134703,node/26480875
 Sakarya,30.404,40.773,630k,city,,TR-54,,Q83069,node/11212641962
 Hatay,36.16,36.203,580k,city,,TR-31,,Q83274,node/12110587584
-Van,43.395,38.501,580k,city,,TR-65,,Q83061,node/26480571
-Trabzon,39.73,41.005,510k,city,,TR-61,,Q45301,node/512552945
-Manisa,27.433,38.613,490k,city,,TR-45,,Q147089,node/25869819
-Batman,41.128,37.884,450k,city,,TR-72,,Q159835,node/26487469
-Erzurum,41.273,39.906,420k,city,,TR-25,,Q122803,node/26486754
-Elazığ,39.223,38.675,390k,city,,TR-23,,Q174060,node/26486523
-Balıkesir,27.888,39.647,370k,city,,TR-10,,Q199723,node/25869582
-Sivas,37.015,39.75,370k,city,,TR-58,,Q107401,node/26482940
-Aydin,27.844,37.848,360k,city,,TR-09,Aydın,Q170457,node/8603453649
+Van,43.395,38.501,580k,city,state,TR-65,,Q83061,node/26480571
+Trabzon,39.73,41.005,510k,city,state,TR-61,,Q45301,node/512552945
+Manisa,27.433,38.613,490k,city,state,TR-45,,Q147089,node/25869819
+Batman,41.128,37.884,450k,city,state,TR-72,,Q159835,node/26487469
+Erzurum,41.273,39.906,420k,city,state,TR-25,,Q122803,node/26486754
+Elazığ,39.223,38.675,390k,city,state,TR-23,,Q174060,node/26486523
+Balıkesir,27.888,39.647,370k,city,state,TR-10,,Q199723,node/25869582
+Sivas,37.015,39.75,370k,city,state,TR-58,,Q107401,node/26482940
+Aydin,27.844,37.848,360k,city,state,TR-09,Aydın,Q170457,node/8603453649
 Alanya,32.002,36.544,350k,town,,TR-07,,Q171810,node/60075195
 Tarsus,34.895,36.916,350k,town,,TR-33,,Q134287,node/173106356
-Aksaray,34.027,38.371,330k,city,,TR-68,,Q182025,node/26482228
-Adıyaman,38.277,37.76,290k,city,,TR-02,,Q168197,node/26487468
+Aksaray,34.027,38.371,330k,city,state,TR-68,,Q182025,node/26482228
+Adıyaman,38.277,37.76,290k,city,state,TR-02,,Q168197,node/26487468
 İnegöl,29.51,40.08,280k,town,,TR-16,,Q343973,node/29524056
 Çorlu,27.804,41.159,270k,town,,TR-59,,Q214655,node/26505113
-Çorum,34.954,40.55,270k,city,,TR-19,,Q206900,node/26483306
+Çorum,34.954,40.55,270k,city,state,TR-19,,Q206900,node/26483306
 Kızıltepe,40.585,37.192,260k,town,,TR-47,,Q693929,node/130182651
-Kütahya,29.986,39.42,260k,city,,TR-43,,Q188894,node/25869815
-Afyonkarahisar,30.539,38.757,260k,city,,TR-03,,Q166824,node/25869720
+Kütahya,29.986,39.42,260k,city,state,TR-43,,Q188894,node/25869815
+Afyonkarahisar,30.539,38.757,260k,city,state,TR-03,,Q166824,node/25869720
 Siverek,39.318,37.754,250k,town,,TR-63,,Q216897,node/134491851
-Isparta,30.555,37.764,250k,city,,TR-32,,Q171031,node/212488422
-Osmaniye,36.251,37.073,250k,city,,TR-80,,Q181379,node/26481742
+Isparta,30.555,37.764,250k,city,state,TR-32,,Q171031,node/212488422
+Osmaniye,36.251,37.073,250k,city,state,TR-80,,Q181379,node/26481742
 İskenderun,36.171,36.59,250k,town,,TR-31,,Q174341,node/14644309
 Manavgat,31.441,36.787,250k,town,,TR-07,,Q81643,node/36540470
-Uşak,29.406,38.674,240k,city,,TR-64,,Q189134,node/25869820
-Ordu,37.88,40.985,240k,city,,TR-52,,Q184539,node/26486071
+Uşak,29.406,38.674,240k,city,state,TR-64,,Q189134,node/25869820
+Ordu,37.88,40.985,240k,city,state,TR-52,,Q184539,node/26486071
 Tekirdağ,27.511,40.978,220k,city,state,TR-59,,Q182009,node/1846826471
 Çerkezköy,27.999,41.286,210k,town,,TR-59,,Q272800,node/26505109
 Silivri,28.248,41.074,210k,town,,TR-34,,Q732028,node/8647442778
 Viranşehir,39.762,37.233,210k,town,,TR-63,,Q497731,node/130180711
 Torbalı district,27.362,38.15,200k,town,,TR-35,Torbalı,Q1011344,node/212899700
-Düzce,31.16,40.839,190k,city,,TR-81,,Q206885,node/25869768
+Düzce,31.16,40.839,190k,city,state,TR-81,,Q206885,node/25869768
 Bodrum,27.431,37.034,190k,town,,TR-48,,Q172267,node/32998731
 Marmaris,28.274,36.852,190k,town,,TR-48,,Q209908,node/28967289
-Kırıkkale,33.506,39.841,190k,city,,TR-71,,Q206891,node/26482294
+Kırıkkale,33.506,39.841,190k,city,state,TR-71,,Q206891,node/26482294
 Mardin,40.725,37.321,190k,town,,TR-47,Artuklu,Q16251875,node/2479710430
-Bolu,31.611,40.733,180k,city,,TR-14,,Q200951,node/3479054194
-Edirne,26.559,41.676,180k,city,,TR-22,,Q43387,node/25869574
+Bolu,31.611,40.733,180k,city,state,TR-14,,Q200951,node/3479054194
+Edirne,26.559,41.676,180k,city,state,TR-22,,Q43387,node/25869574
 Akhisar,27.84,38.924,180k,town,,TR-45,,Q209905,node/168032569
-Karaman,33.219,37.181,180k,city,,TR-70,,Q262579,node/26482281
+Karaman,33.219,37.181,180k,city,state,TR-70,,Q262579,node/26482281
 Erciş,43.359,39.029,170k,town,,TR-65,,Q695365,node/127587026
 Turgutlu,27.708,38.5,170k,town,,TR-45,,Q17396881,node/142303358
-Niğde,34.676,37.97,170k,city,,TR-51,,Q194146,node/26482716
+Niğde,34.676,37.97,170k,city,state,TR-51,,Q194146,node/26482716
 Fethiye,29.115,36.622,170k,town,,TR-48,,Q207998,node/256909637
 Bandırma,27.97,40.355,170k,town,,TR-10,,Q214651,node/168425015
 Salihli,28.139,38.486,160k,town,,TR-45,,Q1012935,node/411759722
-Tokat,36.552,40.323,160k,city,,TR-60,,Q183651,node/26486186
+Tokat,36.552,40.323,160k,city,state,TR-60,,Q183651,node/26486186
 Nazilli,28.324,37.91,160k,town,,TR-09,,Q637120,node/26780103
-Siirt,41.942,37.927,160k,city,,TR-56,,Q185084,node/26487823
+Siirt,41.942,37.927,160k,city,state,TR-56,,Q185084,node/26487823
 Ceyhan,35.817,37.026,160k,city,,TR-01,,Q185346,node/125351451
 Cizre,42.185,37.332,160k,town,,TR-73,,Q821363,node/130188991
 Lüleburgaz,27.355,41.404,150k,town,,TR-39,,Q214670,node/8372193233
-Erzincan,39.491,39.747,150k,city,,TR-24,,Q136217,node/26486753
-Kırşehir,34.161,39.146,150k,city,,TR-40,,Q208005,node/26482519
+Erzincan,39.491,39.747,150k,city,state,TR-24,,Q136217,node/26486753
+Kırşehir,34.161,39.146,150k,city,state,TR-40,,Q208005,node/26482519
 Edremit,27.016,39.594,150k,town,,TR-10,,Q1021818,node/893918781
 Erdemli district,34.31,36.606,150k,town,,TR-33,Erdemli,Q988315,node/258376969
 Milas,27.78,37.316,150k,town,,TR-48,,Q924252,node/32998738
-Çanakkale,26.403,40.146,140k,city,,TR-17,,Q199712,node/25869575
+Çanakkale,26.403,40.146,140k,city,state,TR-17,,Q199712,node/25869575
 Eregli,34.047,37.514,140k,town,,TR-42,Ereğli,Q996056,node/105404824
 Kapaklı,27.976,41.327,140k,town,,TR-59,,Q5247279,node/4784580877
 Bafra,35.902,41.567,140k,town,,TR-55,,Q799805,node/27010661
@@ -4970,18 +5062,18 @@ Silopi,42.471,37.249,140k,town,,TR-73,,Q1012881,node/130190040
 Çarşamba,36.727,41.198,140k,town,,TR-55,,Q272649,node/208466506
 Nizip,37.797,37.01,140k,town,,TR-27,,Q1012831,node/125557912
 Serik,31.105,36.917,130k,town,,TR-07,,Q1012849,node/203340671
-Bingöl,40.497,38.886,130k,city,,TR-12,,Q208472,node/26486414
+Bingöl,40.497,38.886,130k,city,state,TR-12,,Q208472,node/26486414
 Ödemiş district,27.977,38.228,130k,town,,TR-35,Ödemiş,Q293927,node/8630644448
 Polatlı,32.144,39.585,130k,town,,TR-06,,Q945388,node/3091128788
 Kozan,35.817,37.448,130k,town,,TR-01,,Q926426,node/125362353
-Nevşehir,34.715,38.625,130k,city,,TR-50,,Q206879,node/26482523
+Nevşehir,34.715,38.625,130k,city,state,TR-50,,Q206879,node/26482523
 Ünye,37.285,41.126,130k,town,,TR-52,,Q334985,node/27013443
 Silifke,33.926,36.378,130k,town,,TR-33,,Q650630,node/158685518
 Elbistan,37.19,38.202,130k,town,,TR-46,,Q117181,node/258386910
-Giresun,38.384,40.918,130k,city,,TR-28,,Q201095,node/26483307
-Kastamonu,33.777,41.377,130k,city,,TR-37,,Q155915,node/26485876
+Giresun,38.384,40.918,130k,city,state,TR-28,,Q201095,node/26483307
+Kastamonu,33.777,41.377,130k,city,state,TR-37,,Q155915,node/26485876
 Kadirli,36.097,37.374,120k,town,,TR-80,,Q1012824,node/158679532
-Karabük,32.623,41.196,120k,city,,TR-78,,Q189697,node/26485694
+Karabük,32.623,41.196,120k,city,state,TR-78,,Q189697,node/26485694
 Kâhta,38.622,37.786,120k,town,,TR-02,,Q375432,node/125617049
 Söke,27.406,37.752,120k,town,,TR-09,,Q1012854,node/4537599783
 Patnos,42.861,39.233,120k,town,,TR-04,,Q509324,node/127600285
@@ -4990,28 +5082,28 @@ Kuşadası,27.267,37.863,120k,town,,TR-09,,Q211952,node/28903589
 Dörtyol,36.227,36.835,120k,town,,TR-31,,Q988324,node/259829034
 Samandağ,35.98,36.085,120k,town,,TR-31,,Q840957,node/158753769
 Doğubayazıt,44.079,39.548,120k,town,,TR-04,,Q849535,node/127523041
-Ağrı,43.05,39.719,120k,city,,TR-04,,Q199575,node/26486334
-Rize,40.52,41.025,120k,city,,TR-53,,Q201101,node/26486097
+Ağrı,43.05,39.719,120k,city,state,TR-04,,Q199575,node/26486334
+Rize,40.52,41.025,120k,city,state,TR-53,,Q201101,node/26486097
 Midyat,41.373,37.415,120k,town,,TR-47,,Q743601,node/130193871
 Menteşe district,28.365,37.218,120k,town,,TR-48,Menteşe,Q6817536,node/8603453651
-Muş,41.49,38.732,120k,city,,TR-49,,Q118995,node/26486736
+Muş,41.49,38.732,120k,city,state,TR-49,,Q118995,node/26486736
 Fatsa,37.5,41.031,120k,town,,TR-52,,Q375020,node/27013442
 Kırıkhan,36.362,36.499,120k,town,,TR-31,,Q1012940,node/160231986
 Amasya,35.833,40.65,110k,city,,TR-05,,Q80036,node/26482974
 Nusaybin,41.217,37.067,110k,town,,TR-47,,Q1553052,node/130187400
 Yüksekova district,44.282,37.572,110k,town,,TR-30,Yüksekova,Q2176882,node/137977575
-Kilis,37.115,36.717,110k,city,,TR-79,,Q206881,node/26487717
+Kilis,37.115,36.717,110k,city,state,TR-79,,Q206881,node/26487717
 Soma,27.609,39.185,110k,town,,TR-45,,Q13124930,node/2833270692
 Bergama,27.177,39.119,110k,town,,TR-35,,Q737822,node/3818481861
 Alaşehir,28.517,38.351,110k,town,,TR-45,,Q138280,node/212661866
 Akçakale,38.949,36.708,110k,town,,TR-63,,Q424700,node/3583978567
-Zonguldak,31.788,41.453,100k,city,,TR-67,,Q187895,node/26486267
+Zonguldak,31.788,41.453,100k,city,state,TR-67,,Q187895,node/26486267
 Suruç,38.424,36.975,100k,town,,TR-63,,Q917836,node/130177715
 Tavşanlı,29.496,39.545,100k,town,,TR-43,,Q1948357,node/169452876
 Mustafakemalpaşa district,28.413,40.035,100k,town,,TR-16,Mustafakemalpaşa,Q719537,node/8175975751
-Iğdır,44.047,39.922,100k,city,,TR-76,,Q483331,node/26480597
+Iğdır,44.047,39.922,100k,city,state,TR-76,,Q483331,node/26480597
 Çubuk,33.029,40.239,100k,town,,TR-06,,Q2868524,node/778990623
-Kırklareli,27.224,41.737,85k,city,,TR-39,,Q206903,node/25869577
+Kırklareli,27.224,41.737,85k,city,state,TR-39,,Q206903,node/25869577
 [TM] Turkmenistan
 Ashgabat,58.382,37.94,1M,city,country,TM-S,Aşgabat,Q23438,node/1811650017
 Türkmenabat,63.583,39.073,230k,city,state,TM-L,,Q487684,node/4086624259
@@ -5088,7 +5180,7 @@ Yenakiieve,38.185,48.231,85k,town,,UA-14,Єнакієве,Q1686835,node/17560642
 Mukachevo,22.719,48.442,85k,town,,UA-21,Мукачево,Q146456,node/337598436
 Khrustalnyi,38.92,48.135,85k,town,,UA-09,Хрустальний,Q612773,node/337658682
 Rovenky,39.368,48.09,80k,town,,UA-09,Ровеньки,Q1012631,node/2135849341
-Kramatorsk,37.584,48.739,80k,city,,UA-14,Краматорськ,Q33613,node/274929523
+Kramatorsk,37.584,48.739,80k,city,state,UA-14,Краматорськ,Q33613,node/274929523
 Shostka,33.473,51.864,80k,town,,UA-59,Шостка,Q1000454,node/337504305
 Oleksandriia,33.117,48.671,80k,town,,UA-35,Олександрія,Q156734,node/337589760
 Kadiivka,38.65,48.56,80k,town,,UA-09,Кадіївка,Q837093,node/337593799
@@ -5101,13 +5193,13 @@ Nizhyn,31.881,51.046,75k,town,,UA-74,Ніжин,Q952457,node/337512379
 Lozova,36.316,48.884,70k,town,,UA-63,Лозова,Q889630,node/337581295
 Sloviansk,37.606,48.852,40k,city,,UA-14,Слов’янськ,Q33581,node/256613986
 [AE] United Arab Emirates
-Dubai,55.292,25.265,4.9M,city,,AE-DU,,Q612,node/31248510
+Dubai,55.292,25.265,4.9M,city,state,AE-DU,,Q612,node/31248510
 Abu Dhabi,54.377,24.454,1.6M,city,country,AE-AZ,,Q1519,node/261611194
-Sharjah,55.421,25.346,1.4M,city,,AE-SH,,Q289693,node/847933749
+Sharjah,55.421,25.346,1.4M,city,state,AE-SH,,Q289693,node/847933749
 Al Ain,55.745,24.225,630k,city,,AE-AZ,,Q234600,node/82799640
-Ras Al Khaimah,55.938,25.774,240k,city,,AE-RK,,Q2126436,node/262479317
-Ajman,55.445,25.394,240k,city,,AE-AJ,,Q530171,node/262479959
-Fujairah,56.336,25.124,95k,city,,AE-FU,,Q4045,node/4388736118
+Ras Al Khaimah,55.938,25.774,240k,city,state,AE-RK,,Q2126436,node/262479317
+Ajman,55.445,25.394,240k,city,state,AE-AJ,,Q530171,node/262479959
+Fujairah,56.336,25.124,95k,city,state,AE-FU,,Q4045,node/4388736118
 [GB] United Kingdom
 [GB-ENG-EM] East Midlands
 Leicester,-1.133,52.636,310k,city,,,,Q83065,node/10021976
@@ -5387,7 +5479,6 @@ Portland,-70.259,43.657,210k,city,,,,Q49201,node/158867610
 [US-MD] Maryland
 Baltimore,-76.611,39.291,2.2M,city,,,,Q5092,node/671113
 Frederick,-77.413,39.416,140k,city,,,,Q472675,node/294326197
-Columbia,-76.858,39.216,100k,city,,,,Q397905,node/158223559
 [US-MA] Massachusetts
 Boston,-71.058,42.359,680k,city,state,,,Q100,node/158809705
 Worcester,-71.802,42.263,480k,city,,,,Q49179,node/158851900
@@ -5563,8 +5654,8 @@ Racine,-87.783,42.731,130k,city,,,,Q40340,node/153527355
 Kenosha,-87.821,42.585,130k,city,,,,Q462161,node/153667213
 [UY] Uruguay
 Montevideo,-56.191,-34.906,1.8M,city,country,UY-MO,,Q1335,node/296140043
-Maldonado,-54.958,-34.909,140k,city,,UY-MA,,Q16258,node/302611004
-Salto,-57.961,-31.389,110k,city,,UY-SA,,Q335506,node/332268980
+Maldonado,-54.958,-34.909,140k,city,state,UY-MA,,Q16258,node/302611004
+Salto,-57.961,-31.389,110k,city,state,UY-SA,,Q335506,node/332268980
 [UZ] Uzbekistan
 Tashkent,69.279,41.312,3M,city,country,UZ-TK,Toshkent,Q269,node/27524773
 Samarkand,66.976,39.655,1.3M,city,state,UZ-SA,Samarqand,Q5753,node/245542318
@@ -5671,10 +5762,10 @@ Huế,107.586,16.464,590k,city,state,VN-26,,Q36167,node/369487099
 Nha Trang,109.189,12.247,500k,city,state,VN-34,,,node/13955251794
 Buon Ma Thuot,108.045,12.68,470k,city,state,VN-33,Buôn Ma Thuột,,node/2502425156
 Nam Định,106.174,20.432,460k,city,state,VN-18,,Q33682,node/369487110
-Kinh Bac,106.071,21.178,370k,city,,VN-56,Kinh Bắc,Q33381,node/369487046
-Thái Nguyên,105.839,21.595,360k,city,,VN-69,,Q26581,node/14109428753
+Kinh Bac,106.071,21.178,370k,city,state,VN-56,Kinh Bắc,Q33381,node/369487046
+Thái Nguyên,105.839,21.595,360k,city,state,VN-69,,Q26581,node/14109428753
 Quy Nhon,109.226,13.777,320k,city,state,VN-30,Quy Nhơn,,node/369487010
-Long Xuyên,105.434,10.39,310k,city,,VN-44,,Q33421,node/369486944
+Long Xuyên,105.434,10.39,310k,city,state,VN-44,,Q33421,node/369486944
 Mỹ Tho,106.364,10.359,300k,city,state,VN-45,,,node/12945891060
 Thái Bình,106.348,20.451,290k,city,,VN-66,,Q36497,node/369487012
 Rạch Giá,105.083,10.011,280k,city,state,VN-44,,Q36093,node/369487039
@@ -5710,7 +5801,7 @@ Tam Kỳ,108.494,15.565,140k,city,,VN-DN,,Q35661,node/8943361645
 Đông Hòa,109.331,12.993,140k,town,,VN-33,,Q5295732,node/4737862640
 Hòa Thành,106.13,11.285,140k,city,,VN-37,,,node/6232953663
 Châu Đốc,105.117,10.71,140k,city,,VN-44,,Q373214,node/74099711
-Tây Ninh,106.097,11.314,140k,city,,VN-37,Thành phố Tây Ninh,Q130391,node/369487072
+Tây Ninh,106.097,11.314,140k,city,state,VN-37,Thành phố Tây Ninh,Q130391,node/369487072
 Chư Sê,108.077,13.697,130k,town,,VN-30,,Q10748668,node/369493883
 Lao Cai,103.966,22.5,130k,city,state,VN-02,Thành phố Lào Cai,Q33373,node/14109301789
 Sa Đéc,105.767,10.299,130k,city,,VN-45,,Q2987563,node/12945891068
@@ -5751,11 +5842,11 @@ Kafue,28.176,-15.745,220k,town,,ZM-09,,Q1022290,node/255723997
 Chingola,27.86,-12.547,210k,town,,ZM-08,,Q431533,node/435533865
 Mazabuka,27.761,-15.858,200k,town,,ZM-07,,,node/5262135797
 Serenje,30.237,-13.232,190k,town,,ZM-02,,Q2272373,node/918147526
-Mongu,23.137,-15.267,180k,town,,ZM-01,,Q644799,node/560852878
+Mongu,23.137,-15.267,180k,town,state,ZM-01,,Q644799,node/560852878
 Mufulira,28.241,-12.551,160k,town,,ZM-08,,Q636209,node/1239696328
 Luanshya,28.418,-13.132,150k,city,,ZM-08,,Q854109,node/435774678
 Chongwe,28.681,-15.327,140k,town,,ZM-09,,,node/1237218553
-Livingstone,25.861,-17.853,140k,city,,ZM-07,,Q1866604,node/89085357
+Livingstone,25.861,-17.853,140k,city,state,ZM-07,,Q1866604,node/89085357
 Mansa,28.889,-11.201,130k,town,state,ZM-04,,Q997069,node/1239624868
 Mkushi,29.391,-13.619,120k,town,,ZM-02,,,node/918200517
 Choma,26.978,-16.814,120k,town,state,ZM-07,,Q1076003,node/241619182
