@@ -636,6 +636,9 @@ Haskovo,25.556,41.935,85k,city,state,BG-26,Хасково,Q186254,node/31058175
 Veliko Tarnovo,25.632,43.082,75k,city,state,BG-04,Велико Търново,Q173474,node/31058195
 Yambol,26.511,42.484,75k,city,state,BG-28,Ямбол,Q186569,node/31058176
 Blagoevgrad,23.091,42.011,75k,city,state,BG-01,Благоевград,Q173277,node/31058171
+Asenovgrad,24.876,42.007,65k,town,,BG-16,Асеновград,Q191871,node/273488997
+Vratsa,23.548,43.203,60k,city,state,BG-06,Враца,Q189502,node/31058197
+Gabrovo,25.316,42.871,60k,city,state,BG-07,Габрово,Q180131,node/31058174
 [BF] Burkina Faso
 Ouagadougou,-1.527,12.368,3.1M,city,country,BF-03,,Q3777,node/27565002
 Bobo-Dioulasso,-4.296,11.177,720k,city,state,BF-09,,Q223761,node/257506849
@@ -2030,9 +2033,12 @@ Katerini,22.509,40.271,55k,city,,GR-B,Κατερίνη,Q210470,node/57553013
 Serres,23.55,41.091,55k,city,,GR-B,Σέρρες,Q206957,node/136904436
 Chania,24.019,35.512,55k,city,,GR-M,Χανιά,Q182299,node/31376615
 Alexandroupolis,25.878,40.846,55k,city,,GR-A,Αλεξανδρούπολη,Q190847,node/139260064
+Lamia,22.434,38.899,50k,city,state,GR-H,Λαμία,Q192980,node/286542728
 Xanthi,24.886,41.138,50k,city,,GR-A,Ξάνθη,Q210296,node/137705481
 Komotini,25.404,41.118,50k,city,state,GR-A,Κομοτηνή,Q208403,node/10089762437
 Rhodes,28.227,36.444,45k,city,,GR-L,Ρόδος,Q188731,node/126244310
+Kozani,21.788,40.301,35k,city,state,GR-C,Κοζάνη,Q180176,node/130167065
+Tripoli,22.372,37.51,30k,city,state,GR-J,Τρίπολη,Q193409,node/154562740
 [GL] Greenland
 Nuuk,-51.736,64.177,20k,city,country,,,Q226,node/992046822
 [GD] Grenada
@@ -4977,7 +4983,7 @@ Sidi Bouzid,9.487,35.038,120k,city,state,TN-43,,Q692716,node/561134924
 Gafsa,8.784,34.422,110k,city,state,TN-71,,Q466006,node/287545859
 Monastir,10.828,35.771,100k,city,state,TN-52,,Q208715,node/287553320
 [TR] Turkey
-Istanbul,28.976,41.006,15M,city,state,TR-34,İstanbul,Q406,node/1882099475
+Istanbul,28.976,41.006,14M,city,state,TR-34,İstanbul,Q406,node/1882099475
 Ankara,32.854,39.921,5.4M,city,country,TR-06,,Q3640,node/25869410
 İzmir,27.128,38.419,3.4M,city,state,TR-35,,Q35997,node/428039507
 Bursa,29.068,40.183,2.2M,city,state,TR-16,,Q40738,node/289534897
@@ -4988,22 +4994,23 @@ Konya,32.492,37.873,1.4M,city,state,TR-42,,Q79857,node/25869814
 Kayseri,35.487,38.722,1.2M,city,state,TR-38,,Q48338,node/26482287
 Diyarbakır,40.236,37.916,1.2M,city,state,TR-21,,Q83387,node/26487666
 Mersin,34.63,36.798,1.1M,city,state,TR-33,,Q134291,node/26481523
-Kocaeli,29.941,40.765,1.1M,city,,TR-41,,Q83965,node/11212606075
 Şanlıurfa,38.792,37.16,1M,city,state,TR-63,,Q133118,node/26487743
 Eskisehir,30.519,39.774,820k,city,state,TR-26,Eskişehir,Q168866,node/25869769
 Malatya,38.319,38.349,740k,city,state,TR-44,,Q165995,node/26486997
 Samsun,36.332,41.295,730k,city,state,TR-55,,Q160450,node/26486105
 Denizli,29.097,37.783,690k,city,state,TR-20,,Q170967,node/6196594141
 Kahramanmaraş,36.928,37.581,670k,city,state,TR-46,,Q134703,node/26480875
-Sakarya,30.404,40.773,630k,city,,TR-54,,Q83069,node/11212641962
-Hatay,36.16,36.203,580k,city,,TR-31,,Q83274,node/12110587584
 Van,43.395,38.501,580k,city,state,TR-65,,Q83061,node/26480571
 Trabzon,39.73,41.005,510k,city,state,TR-61,,Q45301,node/512552945
 Manisa,27.433,38.613,490k,city,state,TR-45,,Q147089,node/25869819
 Batman,41.128,37.884,450k,city,state,TR-72,,Q159835,node/26487469
+Adapazarı,30.402,40.776,450k,town,state,TR-54,,Q175323,node/25869708
 Erzurum,41.273,39.906,420k,city,state,TR-25,,Q122803,node/26486754
+Gebze,29.432,40.801,410k,town,,TR-41,,Q206116,node/26505108
 Elazığ,39.223,38.675,390k,city,state,TR-23,,Q174060,node/26486523
+İzmit,29.951,40.772,380k,town,state,TR-41,,Q129649,node/8250973366
 Balıkesir,27.888,39.647,370k,city,state,TR-10,,Q199723,node/25869582
+Antakya,36.164,36.204,370k,town,state,TR-31,,Q80561,node/8097170582
 Sivas,37.015,39.75,370k,city,state,TR-58,,Q107401,node/26482940
 Aydin,27.844,37.848,360k,city,state,TR-09,Aydın,Q170457,node/8603453649
 Alanya,32.002,36.544,350k,town,,TR-07,,Q171810,node/60075195
@@ -5025,14 +5032,11 @@ Uşak,29.406,38.674,240k,city,state,TR-64,,Q189134,node/25869820
 Ordu,37.88,40.985,240k,city,state,TR-52,,Q184539,node/26486071
 Tekirdağ,27.511,40.978,220k,city,state,TR-59,,Q182009,node/1846826471
 Çerkezköy,27.999,41.286,210k,town,,TR-59,,Q272800,node/26505109
-Silivri,28.248,41.074,210k,town,,TR-34,,Q732028,node/8647442778
 Viranşehir,39.762,37.233,210k,town,,TR-63,,Q497731,node/130180711
-Torbalı district,27.362,38.15,200k,town,,TR-35,Torbalı,Q1011344,node/212899700
 Düzce,31.16,40.839,190k,city,state,TR-81,,Q206885,node/25869768
 Bodrum,27.431,37.034,190k,town,,TR-48,,Q172267,node/32998731
-Marmaris,28.274,36.852,190k,town,,TR-48,,Q209908,node/28967289
 Kırıkkale,33.506,39.841,190k,city,state,TR-71,,Q206891,node/26482294
-Mardin,40.725,37.321,190k,town,,TR-47,Artuklu,Q16251875,node/2479710430
+Mardin,40.725,37.321,190k,town,state,TR-47,Artuklu,Q16251875,node/2479710430
 Bolu,31.611,40.733,180k,city,state,TR-14,,Q200951,node/3479054194
 Edirne,26.559,41.676,180k,city,state,TR-22,,Q43387,node/25869574
 Akhisar,27.84,38.924,180k,town,,TR-45,,Q209905,node/168032569
@@ -5046,29 +5050,24 @@ Salihli,28.139,38.486,160k,town,,TR-45,,Q1012935,node/411759722
 Tokat,36.552,40.323,160k,city,state,TR-60,,Q183651,node/26486186
 Nazilli,28.324,37.91,160k,town,,TR-09,,Q637120,node/26780103
 Siirt,41.942,37.927,160k,city,state,TR-56,,Q185084,node/26487823
+Yalova,29.27,40.658,160k,city,state,TR-77,,Q205942,node/25869857
 Ceyhan,35.817,37.026,160k,city,,TR-01,,Q185346,node/125351451
 Cizre,42.185,37.332,160k,town,,TR-73,,Q821363,node/130188991
 Lüleburgaz,27.355,41.404,150k,town,,TR-39,,Q214670,node/8372193233
 Erzincan,39.491,39.747,150k,city,state,TR-24,,Q136217,node/26486753
 Kırşehir,34.161,39.146,150k,city,state,TR-40,,Q208005,node/26482519
-Edremit,27.016,39.594,150k,town,,TR-10,,Q1021818,node/893918781
-Erdemli district,34.31,36.606,150k,town,,TR-33,Erdemli,Q988315,node/258376969
-Milas,27.78,37.316,150k,town,,TR-48,,Q924252,node/32998738
 Çanakkale,26.403,40.146,140k,city,state,TR-17,,Q199712,node/25869575
 Eregli,34.047,37.514,140k,town,,TR-42,Ereğli,Q996056,node/105404824
-Kapaklı,27.976,41.327,140k,town,,TR-59,,Q5247279,node/4784580877
 Bafra,35.902,41.567,140k,town,,TR-55,,Q799805,node/27010661
 Silopi,42.471,37.249,140k,town,,TR-73,,Q1012881,node/130190040
 Çarşamba,36.727,41.198,140k,town,,TR-55,,Q272649,node/208466506
 Nizip,37.797,37.01,140k,town,,TR-27,,Q1012831,node/125557912
-Serik,31.105,36.917,130k,town,,TR-07,,Q1012849,node/203340671
 Bingöl,40.497,38.886,130k,city,state,TR-12,,Q208472,node/26486414
-Ödemiş district,27.977,38.228,130k,town,,TR-35,Ödemiş,Q293927,node/8630644448
+Ödemiş,27.977,38.228,130k,town,,TR-35,,Q293927,node/8630644448
 Polatlı,32.144,39.585,130k,town,,TR-06,,Q945388,node/3091128788
 Kozan,35.817,37.448,130k,town,,TR-01,,Q926426,node/125362353
 Nevşehir,34.715,38.625,130k,city,state,TR-50,,Q206879,node/26482523
 Ünye,37.285,41.126,130k,town,,TR-52,,Q334985,node/27013443
-Silifke,33.926,36.378,130k,town,,TR-33,,Q650630,node/158685518
 Elbistan,37.19,38.202,130k,town,,TR-46,,Q117181,node/258386910
 Giresun,38.384,40.918,130k,city,state,TR-28,,Q201095,node/26483307
 Kastamonu,33.777,41.377,130k,city,state,TR-37,,Q155915,node/26485876
@@ -5080,30 +5079,31 @@ Patnos,42.861,39.233,120k,town,,TR-04,,Q509324,node/127600285
 Karadeniz Ereğli,31.423,41.28,120k,town,,TR-67,,Q1012887,node/168766439
 Kuşadası,27.267,37.863,120k,town,,TR-09,,Q211952,node/28903589
 Dörtyol,36.227,36.835,120k,town,,TR-31,,Q988324,node/259829034
-Samandağ,35.98,36.085,120k,town,,TR-31,,Q840957,node/158753769
 Doğubayazıt,44.079,39.548,120k,town,,TR-04,,Q849535,node/127523041
 Ağrı,43.05,39.719,120k,city,state,TR-04,,Q199575,node/26486334
 Rize,40.52,41.025,120k,city,state,TR-53,,Q201101,node/26486097
-Midyat,41.373,37.415,120k,town,,TR-47,,Q743601,node/130193871
-Menteşe district,28.365,37.218,120k,town,,TR-48,Menteşe,Q6817536,node/8603453651
+Muğla,28.365,37.218,120k,town,state,TR-48,Menteşe,Q6817536,node/8603453651
 Muş,41.49,38.732,120k,city,state,TR-49,,Q118995,node/26486736
-Fatsa,37.5,41.031,120k,town,,TR-52,,Q375020,node/27013442
 Kırıkhan,36.362,36.499,120k,town,,TR-31,,Q1012940,node/160231986
-Amasya,35.833,40.65,110k,city,,TR-05,,Q80036,node/26482974
+Amasya,35.833,40.65,110k,city,state,TR-05,,Q80036,node/26482974
 Nusaybin,41.217,37.067,110k,town,,TR-47,,Q1553052,node/130187400
-Yüksekova district,44.282,37.572,110k,town,,TR-30,Yüksekova,Q2176882,node/137977575
+Yüksekova,44.282,37.572,110k,town,,TR-30,,Q2176882,node/137977575
 Kilis,37.115,36.717,110k,city,state,TR-79,,Q206881,node/26487717
 Soma,27.609,39.185,110k,town,,TR-45,,Q13124930,node/2833270692
 Bergama,27.177,39.119,110k,town,,TR-35,,Q737822,node/3818481861
-Alaşehir,28.517,38.351,110k,town,,TR-45,,Q138280,node/212661866
-Akçakale,38.949,36.708,110k,town,,TR-63,,Q424700,node/3583978567
 Zonguldak,31.788,41.453,100k,city,state,TR-67,,Q187895,node/26486267
-Suruç,38.424,36.975,100k,town,,TR-63,,Q917836,node/130177715
 Tavşanlı,29.496,39.545,100k,town,,TR-43,,Q1948357,node/169452876
-Mustafakemalpaşa district,28.413,40.035,100k,town,,TR-16,Mustafakemalpaşa,Q719537,node/8175975751
+Mustafakemalpaşa,28.413,40.035,100k,town,,TR-16,,Q719537,node/8175975751
 Iğdır,44.047,39.922,100k,city,state,TR-76,,Q483331,node/26480597
-Çubuk,33.029,40.239,100k,town,,TR-06,,Q2868524,node/778990623
+Tatvan,42.288,38.493,95k,town,,TR-13,,Q1012862,node/6748920076
+Burdur,30.289,37.725,95k,city,state,TR-15,,Q211811,node/25869752
+Akşehir,31.42,38.359,95k,town,,TR-42,,Q169974,node/142157546
+Kars,43.095,40.607,90k,city,state,TR-36,,Q127063,node/26486777
+Çankırı,33.621,40.597,90k,city,state,TR-18,,Q209925,node/5798692759
 Kırklareli,27.224,41.737,85k,city,state,TR-39,,Q206903,node/25869577
+Yozgat,34.808,39.822,80k,city,state,TR-66,,Q75445,node/26482958
+Şırnak,42.457,37.522,70k,city,state,TR-73,,Q131495,node/26487882
+Hakkâri,43.738,37.577,60k,city,state,TR-30,,Q206895,node/26480484
 [TM] Turkmenistan
 Ashgabat,58.382,37.94,1M,city,country,TM-S,Aşgabat,Q23438,node/1811650017
 Türkmenabat,63.583,39.073,230k,city,state,TM-L,,Q487684,node/4086624259
