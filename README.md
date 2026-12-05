@@ -11,10 +11,10 @@ applied, so any projection can draw it. `index.html` shows it in nine projection
 | 3 | subnational | `full/world.topo.json` · `regions`, `region_borders` | states / provinces (ISO 3166-2; England has no such division in Overture: its nine regions, `STATE_PARTS` in `build/config.py`, put together from its counties, under codes of our own, `GB-ENG-LD`, and found as one, England, in the search) of the federations, of the countries whose divisions are big enough to see (8,500 km² on average -- Denmark's and Greece's are about the smallest -- two or more), of every country the size of North Macedonia (25,700 km²) or bigger whose divisions are 2,000 km² or more on average (Romania's 42 counties, Ireland's 26, Albania's 12; not Azerbaijan's 80 districts, Latvia's 42, Taiwan's 22, North Macedonia's 71 municipalities, Uganda's 135 districts), and of those of 40 million people or more (`build/config.py`; `build/topology.py` picks them), with `population` (by ISO 3166-2 code), `area_km2`, `density`, `language`, `label`, `continent` (its own: Russia's European oblasts are in Europe) |
 | 4 | rivers | `full/rivers.topo.json` · `rivers` | each river that is 50 m wide somewhere, from its source down to its end, as one line (or more at forks), 50 km or longer, big or known to Wikipedia: name (English), Wikidata id, width (median and max), `river` (its id), `river_km`, `wikipedias` |
 | 5 | monuments | `data/monuments.csv` | castles, palaces, cathedrals, temples, ruins, monuments, bridges, dams, national parks, waterfalls… with 100,000+ visitors a year, or well known (written about in enough Wikipedias -- 15+ for a castle, 12+ a bridge, 10+ a dam or a World Heritage Site, 15+ a national park (2026-11-23: was 25, which left out Slovak Karst, the Fatras, Black Forest), 40+ a church: `build/fetch_points.py` FAMOUS; not a name that is only a number, the Valley of the Kings' KV1 to KV63, nor a city's own item -- Wikidata's Athens is an archaeological site too -- nor a place twice: "Pompeii" and "archaeological excavations of Pompeii" are one, the village "Devín" goes for "Devín Castle"), one a line under a header: `name`, `lon`, `lat`, `kind`, `level` (1: 2 million visitors a year or more, 2: 500,000, 3: fewer -- one without a count by its Wikipedias: 80+, 40+, fewer), `visitors`, `visitors_year`, `country`, `region`, `name_local`, `wikidata`, `osm` |
-| 6 | cities | `data/cities.csv` | cities of 100,000+ people (70,000+ in Europe: by the state's continent, so European Russia and Istanbul too), every capital and a few wanted all the same (`ALSO_CITIES` in `build/points.py`: Greek towns of 45-62,000; Zamora, Ávila, Segovia, Mérida; Passau; Fujairah; Sloviansk; Siena; Kladno; Villach, Wels, Sankt Pölten; Canterbury; Durham; Hereford; Warwick; Randers, Horsens, Kolding, Vejle; Narva; Karakol (Kyrgyzstan); Erdenet, Darkhan (Mongolia); Almelo, Roosendaal, Heerlen, Venlo, Middelburg, Roeselare, Tournai, Genk (their municipalities' counts, OSM's being the towns'); Belize City (64,000, the country's biggest); Shirvan, Nakhchivan, Shaki, Yevlakh, Lankaran (Azerbaijan); San Fernando (Trinidad); Dubrovnik; Rustaq, Ibri, Sur (Oman); Seiyun (Yemen); Al-Baha, Rabigh, Tabarjal (Saudi Arabia); Mafraq, Madaba, As-Salt (Jordan); Lancaster (with Morecambe, set in CITY_POPULATION); Paphos, Varaždin, Karlovac, Slavonski Brod; Torquay, Paignton; Calais; Prilep; Lugano; Limerick, Waterford; Weimar, Dessau-Roßlau (OSM's node Dessau's alone: its name and the town's 74,000 set), Frankfurt (Oder), Greifswald, Stralsund, Neubrandenburg, Celle, Hamelin, Aalen, Offenburg, Friedrichshafen, Sindelfingen, Wesel, Euskirchen, Turkmenistan's Türkmenbaşy, Baýramaly, Tejen and Arkadag (the new city, 567 people in 2022 -- a city listed here is kept however small), Uzbekistan's Zarafshon, Guliston, Khiva and Kattakurgan, Tajikistan's Istaravshan, Nurafshon (Tashkent Region's capital, 60,000 by Wikipedia: OSM's 29,000 is old), Wilmington in Delaware, Kazakhstan's Jezkazgan (Ulytau's capital) and Qonaev (Almaty Region's), Georgia's Sukhumi; Leverkusen and Neuss, kept beside Cologne and Düsseldorf (`GREATER_ROUND`, whose area figures lose their counts); other names after a slash, `CITY_ALIAS`: Brunswick/Braunschweig, Hamelin/Hameln, Al Ahsa/Hofuf, Manas/Jalal-Abad; CONURBATIONS, written by hand in the file itself -- `{Ruhr/Ruhrgebiet} Moers; Duisburg; …; Hamm`, a line in its group (DE-NW) naming its member cities -- or right under a country's line, before its states, the whole country's, a city of another country or state with its code after it (`Hong Kong [HK]`, `citiescsv.member`): a super-city drawn as one ringed dot inside its area -- the hull of its cities 5 km beyond the outer ones, rounded at them, a dashed outline and light wash that stays once its cities show --, its members' people summed at their weighted middle, from afar until its first member shows on its own (the Ruhr: 13 cities, 3.55M, zoom 2.5 to 8; the Pearl River Delta, under [CN]: 13 Guangdong cities and Hong Kong and Macau from Zhaoqing and Sihui to Huizhou and Taishan, Qingyuan left out, 77M; the Yangtze River Delta, under [CN]: Shanghai, Nanjing, Yangzhou, Taizhou [CN-JS], Wuxi, Suzhou [CN-JS], Hangzhou, Ningbo, Xuancheng, Nantong, Wuhu, Ma'anshan, Shaoxing, Zhoushan, Changzhou, Jiaxing, Huzhou, 90M; the Boston–Washington Corridor (BosWash), under [US]: Boston, New York, Philadelphia, Baltimore, Washington, 28M, a strip; the Rhineland (Rheinland), in DE-NW: Bonn, Cologne, Leverkusen, Solingen, Wuppertal, Krefeld, Mönchengladbach, Dusseldorf, 6.4M; Rhine-Main (Rhein-Main), under [DE] -- across Hesse, Rhineland-Palatinate and Bavaria: Frankfurt, Hanau, Wiesbaden, Mainz, Darmstadt, Aschaffenburg, 3.2M; the Randstad, under [NL]: Amsterdam, Rotterdam, Utrecht, The Hague, Haarlem, Almere, Leiden, Delft, Dordrecht, Amersfoort, Lelystad, Hoorn, Alkmaar, 4.3M; Greater Tokyo (Shutoken) and Greater Osaka (Keihanshin), under [JP]: the cities within about 60 and 50 km, 15 and 11, 41M and 15M -- the cities kept beside a core by `GREATER_ROUND` (Sagamihara, Sakai) must be members, their people taken off the core's figure -- a name that is two cities' must have its state, the build says so -- its dot never shows, Guangzhou and Shenzhen showing from the first zoom: its area only), its name written in its area once its cities show where there is room left,, found by search with its members listed; `points.py` keeps the lines when it writes the file anew (`citiescsv.write`, a member gone said and left out); and dropped, `NOT_CITIES`: stray OSM nodes, Wexford (its county's count), Bad Bramstedt (OSM's 154,390 for a town of 15,000), Norderstedt (Hamburg's suburb), the Ruhr's Witten, Lünen, Gladbeck, Castrop-Rauxel, Marl and Dorsten, Viersen and Velbert, Uzbekistan's Pskent, Quva and Asaka, and one place found twice -- a second Tenth of Ramadan or Guéckédou, Takoradi and Sekondi beside Sekondi-Takoradi, a district on its own town), grouped by country -- `[CZ] Czechia`, the biggest first under it; in GB, US, DE, IN and CN by state too, `[US-CA] California` (those rows' `region` empty) --, the counts short (`1.4M`, `65k`, `4.2k`; `build/citiescsv.py` writes and reads it, `js/data.js` `citiesRows` reads it the same way, back to one row per city with `country` and `region`, the biggest first), one a line under a header: `name`, `lon`, `lat`, `population` (the urban one where Wikipedia gives it -- at most 3 times the city's own, 6 for a city of 200,000+ outside China and Taiwan; where it gives none, its METRO one (population_metro), at most 3 times, 8 for a city of 200,000+: Lisbon's 3.35 million -- `METRO_FACTOR`, 2026-11-26; in China the city proper, the larger of that urban figure and its municipal districts' together, never more than its prefecture -- OSM's and Wikidata's count for a prefecture-level city is the whole prefecture, Zhoukou's 9 million for a city of 1.6: `CITY_PROPER_BY_DISTRICTS`; in Turkey a city counted as its whole province (Bursa 3.2 million, Sivas 620,000) its city proper, the largest of its urban figure, its central districts together and its article's total, the districts dropped -- `CITY_PROPER_BY_PARTS`, 2026-11-26; a metro figure reaching over a border not used -- Ciudad Juárez's with El Paso, Matamoros's, Nuevo Laredo's: `METRO_NOT`; nine GREATER areas -- São Paulo, Rio de Janeiro, Buenos Aires, Mexico City, Los Angeles, Metro Manila, Belo Horizonte, Johannesburg with Ekurhuleni and the West Rand, Tehran -- the core with the whole area's figure and the member municipalities its Wikipedia article lists (or the places lying in them) dropped, a capital among them kept (Karaj), places further out kept (São José dos Campos, Santos, Pretoria, Toluca): `GREATER`; Tokyo the same by distance, every place within 50 km dropped but Yokohama, Kawasaki, Saitama, Chiba and Sagamihara, whose counts come off its 39 million, and Madrid, every place within 35 km dropped (Móstoles, Alcalá de Henares; Guadalajara stays), and Barcelona, within 30 km (L'Hospitalet, Sabadell, Terrassa, Mataró; Manresa stays); Seoul within 50 km but Incheon and Suwon, Jakarta within 65 km (Bekasi, Tangerang, Depok, Bogor), Bangkok's Nonthaburi, Phoenix within 55 km (Mesa, Chandler, Scottsdale), Dallas within 55 km but Fort Worth (Arlington, Plano, Frisco), and so Monterrey, Salvador, Recife, Asunción, Paris (Versailles too), Brussels (its Region's communes), Stockholm and Moscow, Porto Alegre, Toronto, Mumbai, San Francisco, Kolkata (with its urban agglomeration's 14.1 million) and Manila again (Greater Manila, 26.7 million), Las Vegas, Denver, Seattle (Tacoma and Everett kept) and Vancouver; then worldwide (2026-11-26) every city of 400,000+ whose figure is its urban area or metro, its suburbs dropped (Osaka keeping Kobe, Sakai, Nara; Nagoya, Cairo keeping Giza, New York keeping Newark, Lyon's Villeurbanne, Copenhagen's Frederiksberg), twin cities of their own kept (Valparaíso and Viña del Mar, La Paz and El Alto, Ottawa and Gatineau, Helsinki's Espoo and Vantaa); and where a city's figure is its own, `"sum"` adds the suburbs dropped (Metro Cebu, Gran Mendoza, Gran Santo Domingo, Medellín, Bogotá with Soacha, Belfast with Lisburn, Glasgow with Paisley and East Kilbride, Stoke-on-Trent with Newcastle-under-Lyme, Manchester with Salford, Stockport and Sale, Liverpool with Birkenhead, Newcastle with Gateshead; Brisbane with Logan City and Ipswich, its 2.3 million counting them already; Wellington with Lower Hutt; Cagliari with Quartu Sant'Elena; Longgang with Pingyang and Cangnan; Hefei with Shangpai and Dianbu; Hyderabad with Secunderabad; Pune with Pimpri-Chinchwad (summed); Amsterdam without Purmerend; Muscat reaching 20 km, over Bawshar and Al Amerat (its metro figure has them); Gaza with Jabalia; Tel Aviv reaching 14 km, over Rishon LeZion (its metro figure has it); Al Hawiyah dropped (Taif's, `NOT_CITIES`); Taiz, Taif, Jubail, Arar, Majmaah by `CITY_NAMES`; `CITY_ALIAS` other names, written after a slash in the file (`Al Ahsa/Hofuf`, as OSM's `Derry/Londonderry`): the first is the name and the label, the rest (`aka`, split by `citiescsv.read` and `js/data.js citiesRows`) in the tooltip and matched by search and the games; Milan reaching 16 km, over Monza (its metro figure has it already); Bahrain: Manama alone, by its urban figure; Birmingham with West Bromwich, Solihull and Dudley, by a set figure) or `"own"` drops what is part of it already (Ciudad Guayana's San Félix and Puerto Ordaz, Sutton Coldfield): `GREATER_ROUND`; in Spain the municipality's count from Wikidata where it is larger -- OSM's is the main settlement's, Toledo's 60,505 for 87,000: `MUNICIPAL_BY_WIKIDATA`; Brussels the Region's, Nkayi (Congo) and Rundu (Namibia) their 2023 counts over OSM's older ones, `CITY_POPULATION`; a city by a border on its own country's side, `CITY_PLACE` (Mexicali) -- two significant digits). `build/popcheck.py` checks the populations against one another: a country's states together against it, a state's or a country's cities together against it, `place` (city, town), `capital` (country, state), `region` (state; `country` is the group's), `name_local`, `wikidata`, `osm` -- without the districts of a bigger city (Istanbul's, Tokyo's wards, New York's boroughs, China's urban districts) and without China's towns that lie in a mapped city or its districts (Humen, Chang'an, Shishan in the Pearl River Delta: `city_towns`, 2026-11-26), and without China's county seats (县, carrying their whole county's count) of up to 500,000 (`COUNTY_MAX`, 2026-11-28: 606 of them; those over it are listed by the build to be checked) |
+| 6 | cities | `data/cities.csv` | cities of 100,000+ people (70,000+ in Europe: by the state's continent, so European Russia and Istanbul too), every capital and a few wanted all the same (`ALSO_CITIES` in `build/points.py`: Greek towns of 45-62,000; Zamora, Ávila, Segovia, Mérida; Passau; Fujairah; Sloviansk; Siena; Kladno; Villach, Wels, Sankt Pölten; Canterbury; Durham; Hereford; Warwick; Randers, Horsens, Kolding, Vejle; Narva; Karakol (Kyrgyzstan); Erdenet, Darkhan (Mongolia); Almelo, Roosendaal, Heerlen, Venlo, Middelburg, Roeselare, Tournai, Genk (their municipalities' counts, OSM's being the towns'); Belize City (64,000, the country's biggest); Shirvan, Nakhchivan, Shaki, Yevlakh, Lankaran (Azerbaijan); San Fernando (Trinidad); Dubrovnik; Rustaq, Ibri, Sur (Oman); Seiyun (Yemen); Al-Baha, Rabigh, Tabarjal (Saudi Arabia); Mafraq, Madaba, As-Salt (Jordan); Lancaster (with Morecambe, set in CITY_POPULATION); Paphos, Varaždin, Karlovac, Slavonski Brod; Torquay, Paignton; Calais; Prilep; Lugano; Limerick, Waterford; Weimar, Dessau-Roßlau (OSM's node Dessau's alone: its name and the town's 74,000 set), Frankfurt (Oder), Greifswald, Stralsund, Neubrandenburg, Celle, Hamelin, Aalen, Offenburg, Friedrichshafen, Sindelfingen, Wesel, Euskirchen, Turkmenistan's Türkmenbaşy, Baýramaly, Tejen and Arkadag (the new city, 567 people in 2022 -- a city listed here is kept however small), Uzbekistan's Zarafshon, Guliston, Khiva and Kattakurgan, Tajikistan's Istaravshan, Nurafshon (Tashkent Region's capital, 60,000 by Wikipedia: OSM's 29,000 is old), Wilmington in Delaware, Kazakhstan's Jezkazgan (Ulytau's capital) and Qonaev (Almaty Region's), Georgia's Sukhumi; Sri Lanka's Batticaloa, Trincomalee, Anuradhapura, Puttalam, Ratnapura and Kalmunai (its count, 91,457, set: OSM's is 25,000); Leverkusen and Neuss, kept beside Cologne and Düsseldorf (`GREATER_ROUND`, whose area figures lose their counts); other names after a slash, `CITY_ALIAS`: Brunswick/Braunschweig, Hamelin/Hameln, Al Ahsa/Hofuf, Manas/Jalal-Abad; CONURBATIONS, written by hand in the file itself -- `{Ruhr/Ruhrgebiet} Moers; Duisburg; …; Hamm`, a line in its group (DE-NW) naming its member cities -- or right under a country's line, before its states, the whole country's, a city of another country or state with its code after it (`Hong Kong [HK]`, `citiescsv.member`): a super-city drawn as one ringed dot inside its area -- the hull of its cities 5 km beyond the outer ones, rounded at them, a dashed outline and light wash that stays once its cities show --, its members' people summed at their weighted middle, from afar until its first member shows on its own (the Ruhr: 13 cities, 3.55M, zoom 2.5 to 8; the Pearl River Delta, under [CN]: 13 Guangdong cities and Hong Kong and Macau from Zhaoqing and Sihui to Huizhou and Taishan, Qingyuan left out, 77M; the Yangtze River Delta, under [CN]: Shanghai, Nanjing, Yangzhou, Taizhou [CN-JS], Wuxi, Suzhou [CN-JS], Hangzhou, Ningbo, Xuancheng, Nantong, Wuhu, Ma'anshan, Shaoxing, Zhoushan, Changzhou, Jiaxing, Huzhou, 90M; the Boston–Washington Corridor (BosWash), under [US]: Boston, New York, Philadelphia, Baltimore, Washington, 28M, a strip; the Rhineland (Rheinland), in DE-NW: Bonn, Cologne, Leverkusen, Solingen, Wuppertal, Krefeld, Mönchengladbach, Dusseldorf, 6.4M; Rhine-Main (Rhein-Main), under [DE] -- across Hesse, Rhineland-Palatinate and Bavaria: Frankfurt, Hanau, Wiesbaden, Mainz, Darmstadt, Aschaffenburg, 3.2M; the Randstad, under [NL]: Amsterdam, Rotterdam, Utrecht, The Hague, Haarlem, Almere, Leiden, Delft, Dordrecht, Amersfoort, Lelystad, Hoorn, Alkmaar, 4.3M; Greater Tokyo (Shutoken) and Greater Osaka (Keihanshin), under [JP]: the cities within about 60 and 50 km, 15 and 11, 41M and 15M -- the cities kept beside a core by `GREATER_ROUND` (Sagamihara, Sakai) must be members, their people taken off the core's figure -- a name that is two cities' must have its state, the build says so -- its dot never shows, Guangzhou and Shenzhen showing from the first zoom: its area only), its name written in its area once its cities show where there is room left,, found by search with its members listed; `points.py` keeps the lines when it writes the file anew (`citiescsv.write`, a member gone said and left out); and dropped, `NOT_CITIES`: stray OSM nodes, Wexford (its county's count), Bad Bramstedt (OSM's 154,390 for a town of 15,000), Norderstedt (Hamburg's suburb), the Ruhr's Witten, Lünen, Gladbeck, Castrop-Rauxel, Marl and Dorsten, Viersen and Velbert, Uzbekistan's Pskent, Quva and Asaka, Sri Jayewardenepura Kotte (part of Colombo), Hikkaduwa, Kilinochchi, Mullaitivu, Moneragala, Ampara and Hambantota (their divisions' and districts' counts), and one place found twice -- a second Tenth of Ramadan or Guéckédou, Takoradi and Sekondi beside Sekondi-Takoradi, a district on its own town), grouped by country -- `[CZ] Czechia`, the biggest first under it; in GB, US, DE, IN and CN by state too, `[US-CA] California` (those rows' `region` empty) --, the counts short (`1.4M`, `65k`, `4.2k`; `build/citiescsv.py` writes and reads it, `js/data.js` `citiesRows` reads it the same way, back to one row per city with `country` and `region`, the biggest first), one a line under a header: `name`, `lon`, `lat`, `population` (the urban one where Wikipedia gives it -- at most 3 times the city's own, 6 for a city of 200,000+ outside China and Taiwan; where it gives none, its METRO one (population_metro), at most 3 times, 8 for a city of 200,000+: Lisbon's 3.35 million -- `METRO_FACTOR`, 2026-11-26; in China the city proper, the larger of that urban figure and its municipal districts' together, never more than its prefecture -- OSM's and Wikidata's count for a prefecture-level city is the whole prefecture, Zhoukou's 9 million for a city of 1.6: `CITY_PROPER_BY_DISTRICTS`; in Turkey a city counted as its whole province (Bursa 3.2 million, Sivas 620,000) its city proper, the largest of its urban figure, its central districts together and its article's total, the districts dropped -- `CITY_PROPER_BY_PARTS`, 2026-11-26; a metro figure reaching over a border not used -- Ciudad Juárez's with El Paso, Matamoros's, Nuevo Laredo's: `METRO_NOT`; nine GREATER areas -- São Paulo, Rio de Janeiro, Buenos Aires, Mexico City, Los Angeles, Metro Manila, Belo Horizonte, Johannesburg with Ekurhuleni and the West Rand, Tehran -- the core with the whole area's figure and the member municipalities its Wikipedia article lists (or the places lying in them) dropped, a capital among them kept (Karaj), places further out kept (São José dos Campos, Santos, Pretoria, Toluca): `GREATER`; Tokyo the same by distance, every place within 50 km dropped but Yokohama, Kawasaki, Saitama, Chiba and Sagamihara, whose counts come off its 39 million, and Madrid, every place within 35 km dropped (Móstoles, Alcalá de Henares; Guadalajara stays), and Barcelona, within 30 km (L'Hospitalet, Sabadell, Terrassa, Mataró; Manresa stays); Seoul within 50 km but Incheon and Suwon, Jakarta within 65 km (Bekasi, Tangerang, Depok, Bogor), Bangkok's Nonthaburi, Phoenix within 55 km (Mesa, Chandler, Scottsdale), Dallas within 55 km but Fort Worth (Arlington, Plano, Frisco), and so Monterrey, Salvador, Recife, Asunción, Paris (Versailles too), Brussels (its Region's communes), Stockholm and Moscow, Porto Alegre, Toronto, Mumbai, San Francisco, Kolkata (with its urban agglomeration's 14.1 million) and Manila again (Greater Manila, 26.7 million), Las Vegas, Denver, Seattle (Tacoma and Everett kept) and Vancouver; then worldwide (2026-11-26) every city of 400,000+ whose figure is its urban area or metro, its suburbs dropped (Osaka keeping Kobe, Sakai, Nara; Nagoya, Cairo keeping Giza, New York keeping Newark, Lyon's Villeurbanne, Copenhagen's Frederiksberg), twin cities of their own kept (Valparaíso and Viña del Mar, La Paz and El Alto, Ottawa and Gatineau, Helsinki's Espoo and Vantaa); and where a city's figure is its own, `"sum"` adds the suburbs dropped (Metro Cebu, Gran Mendoza, Gran Santo Domingo, Medellín, Bogotá with Soacha, Belfast with Lisburn, Glasgow with Paisley and East Kilbride, Stoke-on-Trent with Newcastle-under-Lyme, Manchester with Salford, Stockport and Sale, Liverpool with Birkenhead, Newcastle with Gateshead; Brisbane with Logan City and Ipswich, its 2.3 million counting them already; Wellington with Lower Hutt; Cagliari with Quartu Sant'Elena; Longgang with Pingyang and Cangnan; Hefei with Shangpai and Dianbu; Hyderabad with Secunderabad; Pune with Pimpri-Chinchwad (summed); Amsterdam without Purmerend; Muscat reaching 20 km, over Bawshar and Al Amerat (its metro figure has them); Gaza with Jabalia; Tel Aviv reaching 14 km, over Rishon LeZion (its metro figure has it); Al Hawiyah dropped (Taif's, `NOT_CITIES`); Taiz, Taif, Jubail, Arar, Majmaah by `CITY_NAMES`; `CITY_ALIAS` other names, written after a slash in the file (`Al Ahsa/Hofuf`, as OSM's `Derry/Londonderry`): the first is the name and the label, the rest (`aka`, split by `citiescsv.read` and `js/data.js citiesRows`) in the tooltip and matched by search and the games; Milan reaching 16 km, over Monza (its metro figure has it already); Bahrain: Manama alone, by its urban figure; Birmingham with West Bromwich, Solihull and Dudley, by a set figure) or `"own"` drops what is part of it already (Ciudad Guayana's San Félix and Puerto Ordaz, Sutton Coldfield): `GREATER_ROUND`; in Spain the municipality's count from Wikidata where it is larger -- OSM's is the main settlement's, Toledo's 60,505 for 87,000: `MUNICIPAL_BY_WIKIDATA`; Brussels the Region's, Nkayi (Congo) and Rundu (Namibia) their 2023 counts over OSM's older ones, `CITY_POPULATION`; a city by a border on its own country's side, `CITY_PLACE` (Mexicali) -- two significant digits). `build/popcheck.py` checks the populations against one another: a country's states together against it, a state's or a country's cities together against it, `place` (city, town), `capital` (country, state), `region` (state; `country` is the group's), `name_local`, `wikidata`, `osm` -- without the districts of a bigger city (Istanbul's, Tokyo's wards, New York's boroughs, China's urban districts) and without China's towns that lie in a mapped city or its districts (Humen, Chang'an, Shishan in the Pearl River Delta: `city_towns`, 2026-11-26), and without China's county seats (县, carrying their whole county's count) of up to 500,000 (`COUNTY_MAX`, 2026-11-28: 606 of them; those over it are listed by the build to be checked) |
 | 7 | areas | `full/world.topo.json` · `areas` | the named parts of the world without borders of their own: oceans, seas, gulfs, bays, straits, sounds, fjords; mountain ranges, plateaus, deserts, plains, basins, peninsulas, island groups, continents — made of the map's own coast and lines across (below); a single island is a named row of `islands` (layer 1) |
-| 8 | natural points | `data/natural_points.csv` | peaks (with elevation), capes, waterfalls, passes, depressions, the poles, one a line under a header: `name`, `lon`, `lat`, `kind`, `elevation_m`, `rank` (Natural Earth's: shown from what zoom), `name_en`, `wikidata` |
-| 9 | airports | `data/airports.csv` | airports with scheduled flights to 3+ airports abroad (large ones: 2+), one a line under a header: `name`, `lon`, `lat`, `iata`, `icao`, `city`, `level` (1: 20 million passengers a year or more, 2: 5 million, 3: fewer or no count), `passengers`, `passengers_year`, `country`, `region` |
+| 8 | natural points | `data/natural_points.csv` | peaks (with elevation), capes, waterfalls, passes, depressions, the poles, one a line under a header: `name`, `lon`, `lat`, `kind`, `elevation_m`, `rank` (Natural Earth's: shown from what zoom), `name_en`, `wikidata`. Beside Natural Earth's ~630 peaks, ~1,650 more from Wikidata (2026-12-03: its mountains, volcanoes, summits and hills that 15 or more Wikipedias write about, not within 4 km of one there -- Monte Amiata, the Großer Arber, Plechý; `rank` 6-9 by how many, `raw/wd_peaks.json`) |
+| 9 | airports | `data/airports.csv` | airports with scheduled flights to 3+ airports abroad (large ones: 2+), one a line under a header: `name`, `lon`, `lat`, `iata`, `icao`, `city`, `level` (1: 20 million passengers a year or more, 2: 5 million, 3: fewer or no count), `passengers` (2 digits: `7.3M`, `850k`), `region` -- grouped by country (`[XX] Name` lines, as the mines), the busiest first |
 | 13 | biogeographic | `full/bio.topo.json` · `realms`, `biomes`, `ecoregions` | the land cut into the 847 terrestrial ecoregions (RESOLVE 2017), and those grouped into 15 biomes (with Rock and Ice) and 8 biogeographic realms: `id` (`PA`… a realm, `B0`–`B14` a biome, `E` + RESOLVE's number an ecoregion), `name`, `realm`, `biome`, `color` (RESOLVE's), `nnh`, `area_km2`, `label` -- made of the map's own coast (below) |
 | 14 | historical borders | `full/history.topo.json` · `regions`, `periods` | the states, empires, dependencies (and, before them, peoples and cultures) from 3000 BC to 2019 -- from 1886 every day (CShapes 2.0), before as mapped for 3000 BC, 2000 BC … 1815, 1878, 1880 (historical-basemaps), as REGIONS of the land and their owners through time: `regions` one polygon each -- `id`, `name`, `admin`, `country`, `held` (`from:state` …), `area_km2`, `label`; `periods` one row per country-period (no geometry) -- `id` (`state:from`), `state`, `name`, `from`, `to` (days, both inclusive; years astronomical, `-0699` is 700 BC), `source`, `precision` (1 approximate, 2 partly undefined, 3 fixed by law), `status`, `owner`, `capital`, `cap`, `gwcode`, `area_km2`, `label` -- made of the map's own coast (below) |
 | 15 | historical events | `data/events.csv` | battles, sieges, peace treaties and treaties, assassinations, massacres, coups, revolutions, rebellions, terror attacks, earthquakes, eruptions that enough Wikipedias write about (10+ for a battle, 8+ a peace treaty, 15+ a massacre: `build/events.py` KINDS), one a line under a header: `name`, `lon`, `lat`, `date` (cut to its precision, years astronomical), `precision` (day … century), `calendar` (julian, as historians cite a date before 1582), `kind`, `part_of` (its war or campaign), `wikipedias`, `place` (own coordinates, or its location's), `wikidata` |
@@ -24,7 +24,7 @@ applied, so any projection can draw it. `index.html` shows it in nine projection
 | 17 | city detail maps | `data/city/<wikidata>.txt`, `data/city/index.csv` | a few cities at street level, read only when the map is zoomed in on one: main streets and their bridges, districts, parks and woods, water, monuments' areas, S-Bahn, U-Bahn and main railways in their lines' colours, stations, the airport -- within the city's boundary (City detail maps, below) |
 | 18 | time zones | `data/timezones.csv` | a map of its own (**zones**): each country's IANA zone (its capital's) and each state's that keeps another time -- `code,name,tzid,utc,dst,abbr,dst_abbr` -- the sea in the hours' slices of 15°, the land a darker shade of its hour, half-hour zones striped (see Time zones below) |
 | 19 | voyages of discovery | `data/voyages.csv` | twelve voyages from Leif Erikson to Cook, each its route place by place, the known days dated, drawn on the historical map as far as they have come on the day shown (see below) |
-| 20 | mines | `data/mines.csv` | 2,399 mines of raw materials in 121 countries (Wikidata): `name,lon,lat,type,status,opened,wikidata`, grouped by country |
+| 20 | mines | `data/mines.csv` | 7,148 mines of raw materials in 151 countries (Wikidata, USGS, Geoscience Australia, MinCan, the open mine production database): `name,lon,lat,type,status,opened,closed,output,wikidata`, in `<gold>` sections by what they yield (a blank line before each), then by country, 61 mining districts first |
 | 21 | ocean currents | `data/currents.csv` | 32 main surface currents, warm or cold, each its course the way it flows |
 | 22 | dams | `data/dams.csv` | about 2,900 dams in 144 countries (Wikidata: in 4+ Wikipedias or 100 m+ tall): `name,lon,lat,height,river,reservoir,opened,wikidata`, grouped by country |
 | 5a | parks' areas | `full/parks.topo.json` · `parks` | the outlines of layer 5's national parks and protected areas, from OSM: `name`, `wikidata` (the monument's), `kind`, `level`, `area_km2`, `osm` -- drawn with the monuments where more than a few pixels across (below) |
@@ -142,7 +142,7 @@ what -- in place of World / Continent / Country:
 On a real site (http/https) the map keeps itself in the browser: `sw.js` (a service worker) keeps every file
 `offline.json` lists -- `index.html`, its libraries in `lib/` (d3, d3-geo-projection, topojson-client,
 rbush, kept here rather than on a CDN so the map opens offline), `data/*.txt`, the CSVs and the flags (`flags.js`,
-`flags.html`, `data/flags.txt`), 57 MB -- and the map
+`flags.html`, `data/flags/*.txt`), 57 MB -- and the map
 opens from that copy, with no network and nothing downloaded again. It does not update on its own: once a visit the page
 compares its version with `offline.json` online, and a newer one shows a line at the foot with **update now** (the
 version kept and **check for update** are also at the panel's foot). An update fetches the new files whole, into a new
@@ -229,6 +229,16 @@ full-detail `*.topo.json` (tens of MB each), and `full/old/` the files they supe
   polygons `|`, `-1 - i` for an arc followed backwards). A river or a road network is one row with what all its pieces
   share, and its pieces (`@rivers.pieces`) only their arcs and what differs. Sizes: world 19.5 -> 9.6 MB, rivers
   5.2 -> 1.9 MB, transport 10.6 -> 3.5 MB + pipelines 0.7 MB, bio 8.0 -> 3.9 MB, history 14.6 -> 8.1 MB.
+- **The named areas in files of their own** (2026-12-03, `lite.py` named_files): `data/islands.csv` (9,890: the
+  landmasses Wikidata or Natural Earth names, and Natural Earth's island areas), `ranges.csv` (the mountain ranges and
+  foothills -- Natural Earth's, GMBA's and some drawn by hand --, a part with `part_of`), `deserts.csv` (58), `peninsulas.csv` (2026-12-04) and `areas.csv` (the seas, gulfs, straits, plateaus,
+  plains, valleys...) -- a row an item, readable: its name and kind, its area as the map draws it (km2, WGS84, all its parts),
+  the countries it lies in (most of it first, from ~2000 points on a grid in it; an island, its label point's), where its
+  name goes, its Wikidata item, and `shapes`, its rows in `world.txt` ("areas 12", "islands 3404"; an item in parts, or
+  an island both a landmass and an area, all of them). `world.txt`'s `@areas` and `@islands` keep only the shapes;
+  `js/data.js` (namesOn) puts the names back on them as it reads the world.
+  What every row of a file shares is said once above its header -- `# every row: kind desert, mask land` -- and a
+  column empty in all is left out.
 - **The world's lines not stored twice.** The ecoregions and the historical regions are cut from the map's own land:
   much of their lines runs point for point along the world's coast, lake shores and borders. Those stretches
   `bio.txt` and `history.txt` take from `world.txt`'s light points (`uses world`; in a line `dw:k:dk` -- points k to
@@ -243,7 +253,9 @@ a ring stepping back along the line it came by -- A B C on one line, C back towa
 meridian -- loses B: where the globe's edge crossed such a stretch it crossed twice at one point and d3's clip took the
 polygon inside out, flooding the sea at those rotations only, 2026-11-28 -- at a junction too (`joints`: the neighbour
 nearer the node goes from its arc, or, both arcs two nodes only, the node moves onto it; run again after the loops are
-cut, and a speck so changed that comes out wound the other way goes); an edge NEARLY along a parallel (within 1°: the
+cut, and a speck so changed that comes out wound the other way goes; but not at a node on the seam that the ring goes
+on across -- 166° E, 180°, -175° is no spike: taken for one, the Southern Ocean's ring lost its 180° and both copies the
+ocean, the globe a dark band round Antarctica and a wedge up to Fiji, till 2026-12-03); an edge NEARLY along a parallel (within 1°: the
 IHO's line off Marie Byrd Land, -71.94° to -71.98° over 78°) is cut into 5° steps like one exactly along it;
 `build/lite.py` the same for the full files, `js/geom.js` `unspike` for what is merged at run time. Checked by drawing
 every polygon of every copy at 120-700 random rotations: none drawn larger than it is on the sphere; and a ring of
@@ -412,11 +424,16 @@ on the way's last stretch. The likely shape of a march, not a record of it: no s
 
 ## Rankings
 
-`index.html`'s **Rankings** (`js/ranks.js`; beside the map on a wide screen, in its place on a phone, where choosing a
-row brings the map back): what the map has, ordered by a number -- countries by people, area or density (in the world
+`index.html`'s **Lists** (2026-12-03: the Rankings and the Lists one button and one menu -- a ranking is a list
+ordered by a number, under "ranked by a number"; the others under "in their own order") (`js/ranks.js`; beside the map on a wide screen, in its place on a phone, where choosing a
+row brings the map back): what the map has, ordered by a number (2026-12-03: the islands, the mountain ranges and the deserts each a ranking of
+its own, every one of `islands.csv`, `ranges.csv`, `deserts.csv` -- their area Wikidata's, else as drawn -- in the world, a
+continent or a country; airports each on its own; and lists of the mines by country, the dams tallest first -- 1,060 of
+2,898 with a height, the rest after, best known first -- and the bridges, best known first) -- countries by people, area or density (in the world
 or a continent), a country's states so, cities by people (in the world, a continent, a country or one of its states),
-rivers by length, peaks by height, oceans and seas, gulfs and bays, straits, mountain ranges, deserts, plateaus,
-peninsulas and islands by area. Each row shows its share of the first as a bar; a click selects it on the map. The
+rivers by length, peaks by height, oceans and seas, gulfs and bays, straits, mountain ranges, deserts, peninsulas
+(a list of their own since 2026-12-04), islands, lakes and reservoirs (two lists since 2026-12-04: a lake's countries
+those its middle and a 5x5 grid of points in it fall in; Wikidata's area unless 3x off the drawn), and plateaus, plains and valleys by area. Each row shows its share of the first as a bar; a click selects it on the map. The
 numbers are the map's own but for a river's length and an area's: the map traces only where a river is wide (the
 Nile's 2,863 km) and a sea without its islands, so those are Wikidata's (`data/measures.json`, `build/measures.py`:
 P2043 for 3,392 of the 4,806 rivers, P2046 for 4,778 areas and islands).
@@ -449,13 +466,15 @@ China's coal, gold and copper, Russia's gold, Indonesia's coal. A state's figure
 count; `how` in the file says which for each country and material ("mines 89%", "mines wikidata 58%", "wikidata",
 "country (mines 13%)"). The rankings' games play them too ("Which grows more wheat?").
 
-**Lists** (2026-11-30): the "Lists" button opens the same panel for what no number orders -- the voyages of
+**Lists** (2026-11-30): the menu's second group, "in their own order", is what no number orders -- the voyages of
 discovery and the wars (the historical map's, its top-level ones) by their start, the unions of countries, the
-capitals, the ocean currents and the tectonic plates by name, the conurbations by their people, the time offsets from
+capitals and the ocean currents by name, the tectonic plates by area (the largest first), the conurbations by their people, the time offsets from
 UTC-11 on. Each row is chosen as a ranking's row is (`ranks.js` LISTED: what each lists, its order, its row's notes);
 they are the search's entries, so a new kind there is one line in LISTED.
 
-**Airports and container ports** (2026-11-30): two more lists rank the map's cities -- in the world, a continent, a
+**Airports and container ports** (2026-11-30; since 2026-12-03 the airports ranked each on its own -- every airport of
+`data/airports.csv` with passengers, its value to 2 digits, the year each one's own; what follows is the ports'
+list and how `hubs.csv` gives a city its airports): two more lists rank the map's cities -- in the world, a continent, a
 country or a state -- by their airports' passengers a year and by their container port's TEU a year, from
 `data/hubs.csv` (`build/hubs.py`). Only the map's cities: an airport is a city's when its `city` names one of the
 country's cities within 80 km (Narita's: Narita, not Tokyo), else the most populous city within 60 km (Spata's:
@@ -471,20 +490,29 @@ Port Klang Kuala Lumpur's, Jawaharlal Nehru Mumbai's, Laem Chabang Pattaya's, Mu
 
 (A review of the whole map, with what is still to do for the flags, is in REPORT.md -- 2026-11-29.)
 
-`data/flags.txt` writes the flags and coats of arms as text, one a line, and `flags.js` (no dependencies) draws them
+`data/flags/` writes the flags and coats of arms as text, one a line, in seven files read in order and joined (`Flags.FILES`):
+`components.txt` the parts and motifs the others name (`@castile`), `crowns.txt` the crowns of the crown engine (`@royal-crown`;
+flags.html shows every word of the crown language, a crown without it and with it -- `Flags.CROWN_WORDS`), `countries.txt` (and the historical flags),
+`dependencies.txt`, `states.txt`, `unions.txt` (data/unions.csv's groups; `CODE-union` where a country has the code) and
+`arms.txt` (`CODE-arms`), and `flags.js` (no dependencies) draws them
 as SVG or on a canvas. France is `FR France: blue | white | red` -- three vertical bands of equal width. Each is the
 simplest version of the flag: its fields and shapes in the right colours; the emblems many share -- the lion, the
 eagles (Germany's, Albania's two-headed, Austria's, Russia's, Poland's), Berlin's bear, Lower Saxony's horse, Ireland's
 harp, Wales's dragon -- traced from the arms' own drawings with their inner lines; the busier emblems (Mexico's eagle, Bhutan's dragon,
 Dominica's parrot, Turkmenistan's carpet guls, Normandy's leopard, Hesse's barry lion, the Dauphiné's dolphin…) traced from the flag's own drawing, simplified, and kept as motifs
 (`@druk`). Each definition stays under 5,000 characters (longer ones are reported): built of parts where it can be (a
-ring of stars is `stars 12 r 0.33`, olive branches are `branch`), traced only roughly where it can't. A coat of arms is built of its parts, as heraldry blazons it -- the shield, its
+ring of stars is `stars 12 r 0.33`, olive branches are `branch`), traced only roughly where it can't. The US states' seals and the Canadian provinces' arms (2026-12-04) are traced from the
+official drawings (Wikimedia Commons SVGs rendered at 1,600 px): each pixel to the nearest of a palette (the SVG's own
+colours), the colours as layers each covering those after it (no gaps), potrace, simplified to a budget and split into
+motifs under 4,700 characters; field-coloured lines inside the art drawn last rather than lost as holes; lettering
+painted out and set with `text` (bent with `r`) -- Ohio's stars and discs and Tennessee's from the official geometry.
+flags.txt grew from 426 kB to ~1 MB (286 kB gzipped). A coat of arms is built of its parts, as heraldry blazons it -- the shield, its
 charges, the supporters -- each a motif others can share: Moldova's eagle (`md-eagle`, an outline drawn filled and again
 as lines, `+ black @md-eagle outline`) is Romania's too; Portugal's sphere is rings (`ring size w,h rot`), its shield
 castles and `quina`s; Fiji's shield a cross, the leopard, a palm, `dove` and `bananas`; Belarus's ornament the official
 drawing's own outlines in its own units (`steps x,y dy dx …`, `grid 200,900`: 1.8k characters, pixel for pixel
 the 4.2k of polygons it was), mirrored and flipped; a motto is lettered (`text "…"`, `ribbon "DIOS PATRIA LIBERTAD"`: a
-stroke font of its own in flags.js, bent along an arc), not scribbled. A figure that is no such parts (Andalusia's Hercules) is traced from the
+stroke font of its own in flags.js, bent along an arc), not scribbled. (2026-12-04: the 376 state flags checked against the real ones, sheet by sheet -- the ACT's swans now stand as the arms' supporters, black with a red beak on the left, white on the right, the sword and mace crossed under the crown above the castle, the rose below, the motto "FOR THE KING..."; Western Australia's swimming black swan and South Australia's piping shrike for one stock bird; Wallonia's cockerel, Sardinia's four Moors' heads, Veneto's winged lion, Wyoming's bison, South Carolina's palmetto, St. Gallen's fasces; Vaud's, Minas Gerais's and Paraíba's words. The stroke font has no Æ.) A figure that is no such parts (Andalusia's Hercules) is traced from the
 flag's drawing colour by colour (`build/flagraster.py`: rendered, each pixel its nearest colour, each colour traced and
 simplified) into a motif a layer or two each (`es-an-*`). Building of parts made the file a fifth smaller (2026-11-29:
 509 to 399 kB) and drew the arms the old traces had only roughed in.
@@ -515,7 +543,7 @@ in the info panel, and plays **Name flag** with them.
   (`x` = 0.5) is joined to its image: a crown is half a crown, Saudi Arabia's and Iraq's writing is strokes.
 - `[2:3]` the ratio, height to width, first (2:3 if none); a shape for a coat of arms: `[shield]` (rounded to a
   point), `[iberian]` (round at the foot: Spain's, Portugal's), `[french]` (square, a point at the foot), each with a
-  ratio of its own if given (`[iberian 1.28:1]`); `[pennant]`, `[round]` (`[round 5:4]` an oval).
+  ratio of its own if given (`[iberian 1.28:1]`); `[pennant]`, `[round]` (`[round 5:4]` an oval), `[burgee]` (Ohio's swallow-tail, 8:13).
 - colours by name, about 60, each the usual shade on flags rather than an exact one: `red`, `scarlet`, `crimson`,
   `cherry`, `maroon`, `saffron`, `amber`, `gold`, `ochre`, `emerald`, `kelly`, `mediumgreen`, `olive`, `navy`, `cobalt`,
   `royalblue`, `sky`, `cerulean`… (all of them in `flags.html`), or `#rrggbb`.
@@ -523,7 +551,7 @@ in the info panel, and plays **Name flag** with them.
   `pales(n, a, b)`, `checky(rows, cols, a, b)`, `lozengy(rows, cols, a, b)` (a fifth number turns the lozenges:
   Bavaria `lozengy(2.75, 2.2, white, cerulean, 39)`) -- each part any field, `@CODE` too.
 - `+ charge` draws on the field: lines (`cross`, `nordic`, `saltire`, `band`, `pale`, `bend`, `rise`, `pall`, `border`,
-  `wave`), shapes (`disc`, `ring`, `star`, `stars 50 grid 9,11`, `crescent`, `sun`, `triangle`, `trigram 101`,
+  `wave`), shapes (`disc`, `pie` (a disc less a `span`-degree slice: Colorado's C), `ring`, `star`, `stars 50 grid 9,11`, `crescent`, `sun`, `triangle`, `trigram 101`,
   `poly x,y … / x,y …` -- outlines after `/` cut holes where they overlap…; `branch from x,y to x,y span 30 n 6`, a
   bowed stalk with pairs of leaves, all alike: Cyprus's olive branches, Eritrea's wreath), outlines
   (`eagle`, `lion`, `castle`, `fleur`, `crown`, `maple`…) and fields (`canton(…)`, `box(…)`, `shield(…)`, `circle(…)`,
@@ -587,6 +615,110 @@ Areas overlap (the Alps are in Europe); they are listed biggest first. Each has 
 `label` point (the spot deepest inside Natural Earth's shape), `kind`, `rank` (Natural Earth's scalerank: 0 the
 biggest), and its Wikidata id.
 
+Some are the map's own (2026-12-03, `areas.py` PARTS, PLAINS): a great RANGE IN ITS PARTS -- the Alps (Western,
+Eastern), the Carpathians (Western, Eastern, Southern -- Natural Earth's Transylvanian Alps --, the Apuseni), the
+Apennines (Northern, Central, Southern; Natural Earth's English name for them was the Ligurian's), the Urals (Polar,
+Subpolar, Northern, Middle, Southern), the Rockies (Canadian, Northern, Middle, Southern), the Andes (Northern,
+Central, Southern) -- each its range's outline cut by a rough hand-drawn polygon, with `part_of` the range: the map
+names the parts from the zoom they show, and the range's own name is then gone. And PLAINS Natural Earth lacks: the
+Po Valley, the Pannonian Basin, and in it the Little Hungarian Plain (and Natural Earth's Alföld, the Great Hungarian
+Plain, now `part_of` the basin) -- rough outlines less the ranges round them. LOWLANDS (2026-12-04) are drawn by their
+low ground instead: the cells of the heights (`raw/dem/`) at most a height inside rough corners, opened by 0.08° (a
+river's valley into the uplands off) and closed, bits under 400 km² out, hills under 3,000 km² filled. Natural Earth's
+"North European Plain" was the whole EUROPEAN PLAIN roughly drawn (to 43°E): dropped for the European Plain (Q877091,
+its parts' union) and its parts the NORTH EUROPEAN PLAIN (Q560549; Flanders, the Low Countries, northern Germany,
+Denmark, Poland to its eastern border; to 200 m, so it ends at the uplands' foot -- the Ardennes, the Rhenish Massif,
+the Harz, the Ore Mountains, the Sudetes) and the EAST EUROPEAN PLAIN (Q191862; the Baltic states to the Urals, not the
+Baltic Shield; to 400 m); the UPPER RHINE PLAIN (Q22964; Basel to Mainz and Frankfurt, to 260 m) and the EBRO VALLEY
+(Q337410; Haro and Logroño to Mequinenza, to 550 m) and the GUADALQUIVIR VALLEY (Q523854, the Baetic Depression; the
+Gulf of Cádiz past Seville and Córdoba to Úbeda, between the Sierra Morena and the Baetic ranges, to 500 m), the WALLACHIAN PLAIN (Q1854529; the Iron Gates to Brăila, to
+the Subcarpathians' foot, to 250 m) and across one line of Danube points from it the DANUBIAN PLAIN (Q1241026; Bulgaria,
+to the Balkan Mountains' foot, to 500 m).
+The great deserts Natural Earth lacks are drawn too: the Arabian Desert (the peninsula's inland), ad-Dahna in it,
+the Great Australian Desert (Wikidata's "Deserts of Australia": the Great Sandy, Gibson, Great Victoria, Tanami,
+Simpson and Strzelecki its parts),
+the Patagonian, the Great Basin and the Mojave; and a desert lying mostly (60 %) within a larger one is `part_of` the
+least of them, as a city of its conurbation (`desert_in`): the ergs, the Ténéré, the Libyan Desert the Sahara's, the
+Western Desert the Libyan's, the Rub' al Khali, An Nafud and ad-Dahna the Arabian's. Kyzyl Kum is written Kyzylkum.
+ECOREGIONS (`ECO`, RESOLVE 2017 via full/bio.topo.json): where an ecoregion is the area itself, or a few together are,
+it is drawn so -- the Sahara (its desert ecoregions; its northern ergs and hamadas grow it, GROW), the Sahel, the
+Caatinga, Kalahari, Namib, Atacama, Thar, Gobi, the American and Australian deserts, the Arabian Desert, the Alps (its
+parts cut from that). Not the Taklamakan (its ecoregion is the whole Tarim Basin) nor the Pyrenees (theirs is the
+forest belt). `build/areas.py ecocheck` lists each desert's and range's ecoregion of most overlap and how far they
+agree. Natural Earth's "Punjab" desert is dropped (a farmed plain; the Thar is the desert there).
+ONE GROUND, ONE AREA (`tile`, `in_parent`): what covers the land -- mountains, deserts, plateaus, plains, valleys,
+deltas -- is cut so two of a different kind never lie one over the other but meet along one line, the smaller cutting
+the larger (the Sahara ends where the Sahel begins, the Ahaggar and the Tibesti holes in it, the Caatinga out of the
+Brazilian Highlands); a part of an area lies within it -- Natural Earth's cut to it (the Libyan Desert to the Sahara,
+which no longer reaches 9 N nor, CUTS, Libya's and Egypt's Mediterranean belt), one drawn by hand growing it (the
+Eastern Desert takes the Sahara on to Ethiopia). Peninsulas, islands and regions are shapes of the land, not its
+cover, and lie under it all. The Caatinga is redrawn after IBGE's biome map, on south to ~16 S (SHAPES).
+MERGE makes one area of what Natural Earth cuts at a border: the Nubian Desert is the Eastern Desert in Sudan -- one
+Eastern Desert, on south to the Ethiopian border.
+Also the Meseta Central (a plateau) and the Apennine Peninsula; a peninsula is its land whole, its ranges drawn over
+it (`view.js` geoFill paints mountains and foothills last). KIND corrects Natural Earth's kinds (the Iberian Peninsula
+a peninsula, not a plain; Skagerrak a strait, not a fjord), and SHAPES redraws a sea it outlines as a sliver: the
+Scotia Sea (0.1 deg off Elephant Island) and Drake Passage (two specks), each now round its water, land cut away. And two
+ranges Natural Earth lacks, drawn by hand in PLAINS (2026-12-04): the BLACK FOREST (Q4204; Ettlingen and Pforzheim to the
+Hochrhein, the Upper Rhine plain's edge to the Gäu and the Baar -- 7,039 km² as drawn, ~6,000 in fact) and the EIFEL
+(Q152356; the Voreifel's edge to the Moselle, the Rhine to the Our and the Belgian Eifel -- 6,627 km², ~5,300 in fact:
+a little generous at the Voreifel and in Belgium), then across the Moselle the HUNSRÜCK (Q311234; the Moselle to the Nahe,
+the Rhine gorge to the Saar -- 3,904 km²) and across the Rhine the TAUNUS (Q158884; the Lahn to the Main plain, the Rhine
+gorge to the Wetterau -- 2,561 km²), the ODENWALD (Q8359; the Bergstraße to the Main and the Neckar -- 2,166 km²), the
+VOGELSBERG (Q317074; 1,809 km²), the WESTERWALD (Q640966; the Lahn to the Sieg, the Rhine to the Dill -- 2,656 km²) and
+the PALATINATE FOREST (Q707004; Kaiserslautern to the border, the Haardt to Pirmasens -- 1,599 km²): drawn when GMBA's
+outlines were the rugged ground only. Since GMBA's ranges are drawn by the ground (below) they are GMBA's, and these
+only a stand-in for one GMBA lacks (`add()` skips a hand range or part GMBA has, by its item, its name, or -- a part
+-- half its ground one of GMBA's parts of that range: the Urals' parts, the Western Carpathians). Adding an area shifts the `areas N` rows after it and the shared arcs' numbers in every
+line file: a large diff of numbers only.
+
+**The ranges from GMBA** (2026-12-04, `build/gmba.py` -> `work/gmba.pkl`, read by `areas.py` gmba_areas). Natural
+Earth's ~300 ranges are few below a continent's scale and drawn at it (the Harz, the Pyrenees roughly): a check of
+Wikidata's ranges known in 20+ Wikipedias against the map found 241 with no area (the Rhodope, Rila, Pirin, the Julian
+Alps, the Pennines, the Bavarian Forest, the Rhön, the Japanese Alps...). The GMBA Mountain Inventory v2 (Snethlage et
+al. 2022, Global Mountain Biodiversity Assessment, CC-BY 4.0; earthenv.org/mountains) draws 8,327 ranges in a
+hierarchy (Eurasia > Europe > Central European Highlands > Alps > Western Alps > Bernese Alps), each with its Wikidata
+item. Taken: a named range or sub-range (not GMBA's highlands and plateaus) known in 10+ Wikipedias (fewer for a big
+one), named by its Wikidata English label -- ~1,550. It is THE MAP'S OUTLINE of a range: one Natural Earth has (its
+item, its name, or the same ground) keeps Natural Earth's name and rank and takes GMBA's outline (an ecoregion-drawn
+one too: the Alps); the others are added; each `part_of` its nearest ancestor on the map (as many levels as the map
+has: the Bernese Alps the Western Alps', those the Alps') and ranked below it -- labels.js names a range's parts
+instead of it once they show.
+
+Its outline BY THE GROUND: GMBA comes in two -- "standard" (`raw/gmba/`) the rugged ground only (by slope and relief:
+the Eifel 190 km², the Westerwald 3), "broad" (`raw/gmba_broad/`) the hand-drawn outline round all of it (the Thuringian
+Forest 8,400 km² of ~1,000), nested as the hierarchy: a part within its whole, two parts side by side. So the outline
+is the HIGH ground within the broad one, from the map's own heights (`raw/dem/`, below): above the lowland round it (the
+land just outside, its 30th percentile) by 45 % of the way up to the range's middle height (the standard's median), and
+by 50 m at least; holes filled, specks dropped, the cells' steps rounded off -- and still within the broad outline, so
+it keeps the hierarchy's order. `areas.py` no_overlap then makes sure: one range over another only as a part over its
+whole -- a GMBA range mostly within another made its part, other overlaps given to the hand-drawn, else GMBA's, else
+the smaller (a Natural Earth range left with under a fifth of itself, another's under another name, dropped).
+
+**The peninsulas Natural Earth lacks** (2026-12-04, `areas.py` PENINSULAS): a check of Wikidata's peninsulas known in
+20+ Wikipedias against the map found ~220 with no area -- most of them capes (a point, not an area) or spits too thin to
+draw, but ~70 of them land: Anatolia, the Sinai, Jutland, the Peloponnese, the Labrador Peninsula, the South West
+Peninsula, the Salento, Gallipoli, Chalkidiki and its three, Istria, Cotentin, Delmarva, Michigan's two, Kii, Izu...
+Each a rough polygon across its neck (the Suez Canal; the Elbe and Hamburg to Lübeck; the Isthmus of Corinth; Taranto
+to Ostuni) and round it through the sea; of the land in it, what the water parts from its main body (an island, the
+shore across a strait) is taken out by the heights (pen_land) -- and the rest is the map's own coast. One the map had
+as a region (Anatolia, Jutland, Peary Land), an island (the Peloponnese, past its canal) or a GMBA range under its item
+(Gallipoli) is drawn anew as one. A part `part_of` its whole (the Salento the Apennine Peninsula's, the Ungava the
+Labrador's). Eiderstedt left out: marsh at the sea's level, the grid's sea. They have their own list and file
+(`data/peninsulas.csv`).
+
+**The heights** (2026-12-04, `build/dem.py` -> `raw/dem/dem_1m.i16`, read through `build/ground.py`): one global grid,
+an arc-minute a cell (int16 m, 470 MB, memory-mapped), from the Terrain Tiles on AWS Open Data (Mapzen/Tilezen
+"terrarium", zoom 7: SRTM, GMTED, ETOPO1 and others merged), a cell the tile pixel its centre falls in (~10 min).
+
+**The valleys between the ranges** (2026-12-04, `areas.py` valley_areas): the low ground the ranges leave -- within a
+range between its parts (the Engadine, Valtellina, Val Camonica) and between ranges where they close round it (their
+outline closed by ~15 km; beyond that, open land, no valley) -- named by Wikidata's valleys there (8+ Wikipedias;
+valleys, river valleys, glens, wadis; not canyons, gorges, cirques, nor Mars's; `raw/wd_valleys.json`). Its floor: from
+the valley's lowest point near its own, the ground flooded lowest first up to 300 m above that and 40 km out -- so two
+valleys of one gap part at the pass between them, and one opening on to a plain stops (the Swiss Plateau is no
+valley). `part_of` the least range whose closed outline holds most of it; ranked by its Wikipedias. ~180.
+
 ## The rivers (layer 4)
 
 Measured, not tagged: a river is in when the river area OSM maps around its centerline is 50 m wide or more
@@ -599,7 +731,16 @@ Kráľová reservoir) and through lakes -- and then back upstream from every way
 to its source. So each river is one line from source to mouth (more where it forks), and a tributary stops where it
 flows into another river. Rivers drawn shorter than 50 km are left out, and so are the obscure: a river stays if it
 has a name and is among the 1,000 longest or the 1,000 widest, or some Wikipedia has an article on it
-(`wikipedias`). A river's English name is Wikidata's (from its ways' items), or Natural Earth's where its river line
+(`wikipedias`). WANTED RIVERS (2026-12-03, `water.py` ALSO_RIVERS, EN_NAME): rivers never 50 m wide are traced too by
+their OSM names -- the Ipeľ, the Hornád, the Slaná/Sajó, the Latorica (Латориця in Ukraine) --, a way named in two
+languages joins its river's (the Duero's 122 km of border gorge, "Río Duero - Rio Douro", narrow, had cut the Duero from
+the Douro), a river changing its name at a border is one (ALIAS: Slaná/Sajó, Ohře/Eger, Duero/Douro), and they are
+kept whatever their length or fame (the Maine, the Sarthe's last 12 km to the Loire, so the Loir reaches the Loire).
+A river with no name in Latin letters -- not its own, nor a local one; most have no Wikidata item to give an English
+one -- is written so where its script is Cyrillic (`lite.py` in_latin, 2026-12-03: Конда Konda, Туул гол Tuul gol, its
+own name kept as a local one: 167 rivers), else left off the light files (潭江, Burmese, Thai, Bengali...: 59).
+The map names a river without its word for river (`lite.py` short_river, 2026-12-03): "Mekong", "Tajo", "Thames" --
+not where the rest is no name ("Rio Grande", "Río de la Plata") or a plain word ("Red River", "Snake River"). A river's English name is Wikidata's (from its ways' items), or Natural Earth's where its river line
 runs along it.
 
 Then one network of single lines (`build/rivernet.py`): as tracked, a river is every channel OSM maps of it -- a
@@ -617,7 +758,12 @@ free end short of the map's water (on land, no lake or line near) goes on along 
 the shortest way up to 50 km to where they reach the sea, the coast or a lake (or another river, by a way of its own
 name): a river renamed for its last stretch (the Liri as the Garigliano), an estuary's channels (the Xi's), a mouth
 beyond a lagoon (`ONWARD_KM`). A trunk's free mouth that still ends short -- within 30 km of the river it flows into
-(Wikidata's P403, `raw/wd_river_mouth.json`), and not on that river's line -- is carried onto it (`MOUTH_JOIN_KM`, 2026-11-28).
+(Wikidata's P403, `raw/wd_river_mouth.json`), and not on that river's line -- is carried onto it (`MOUTH_JOIN_KM`, 2026-11-28). Last, a river THROUGH A LAKE stops at its shore and goes on from the shore where it leaves
+(2026-12-03, `through_lakes`): its line across one of the map's lakes, 1 km or more of it, is cut out -- the lake is drawn. Not a reservoir's: a dammed river runs on unbroken through its reservoirs (the Yangtze, the Yellow River, the Volga), and a stretch under 12 km between two lakes goes on across both rather than stand as a dash (`LAKE_DASH_KM`). A river's trunk
+broken by a gap of under 1 km in its ways goes on as trunk (the Sarthe's last 39 km), a short river's trunk needs only
+0.4 of its length apart from the lines kept (the Maine's 11 km), and a trunk's last stretch that reaches a line kept --
+its mouth -- is kept whatever its length: so Loir -> Sarthe -> Maine -> Loire joins. A lake whose ring crosses itself
+is made valid first.
 
 Two rivers of ONE NAME whose lines meet, not two Wikidata items, are made one first (`merge_same` in
 `build/riverlevels.py`: OSM's Ganges and its Hooghly arm to Kolkata, the Konda, the Luhit -- 6 pairs; found, chosen and
@@ -709,10 +855,34 @@ the taller the larger; a country's first from about 4x, as the mines. (The 245 d
 THE MINES (layer 20, `data/mines.csv`, `build/mines.py`): Wikidata's mines (Q820477 or a kind of it) with a place, a
 country and what they yield (P1056) and an article in at least one Wikipedia -- of the raw materials, not the quarries
 of stone, sand and clay (TYPES: gold ore, palladium, chalcopyrite... -> gold, platinum, copper; a mine twice within 3 km
-of a type in common one) -- 2,399 mines in 121 countries, grouped by country like the cities, the best known
-(most Wikipedias) first: `name,lon,lat,type,status,opened,wikidata`, `type` the main thing first ("gold/silver"),
-`status` in use / closed. Drawn as small diamonds in the colour of what they yield (closed: hollow), a country's first
-two from the whole globe on; the panel's **mines** button.
+of a type in common and a word of their names one -- since 2026-12-03, so Bulqizë is no longer taken for Batra, 1.6 km
+off; SAME pairs by hand, Buenavista the Cananea mine; PLACED a mine Wikidata gives no place, Guleman) -- 2,600 mines in
+121 countries from Wikidata. Since 2026-12-04 also THE OTHER SOURCES (`build/minesrc.py` -> work/mines_more.json):
+the USGS's mineral facilities (Africa 2021, China 2023, Indo-Pacific 2024, Southwest Asia 2022 geodatabases; Europe,
+Northern and Central Eurasia, Asia and the Pacific 2010 shapefiles; Latin America 2016 -- raw/mines_usgs/, read with
+pyogrio), Geoscience Australia's operating mines 2024 (raw/mines_au/), MinCan, Canada's productive mines 1950-2022
+(raw/mines_ca/), and the open mine production database (Jasansky et al. 2023, raw/mineprod/). Taken in the order of
+their places' care (Australia's, Canada's, the production database's, the USGS's checked on imagery, then its estimated
+ones): a mine of theirs already kept -- within 20 km (25 km for an estimated place) yielding a thing in common and a
+word of the names in common (GENERIC words not: mine, colliery, creek, mount, Zeche, Fosse...), or within 1.5 km --
+gives what it lacks (status: the latest survey's; output; opened, closed); the rest added, in the country its point
+lies in (stats.py Places); companies' rows (COMPANY) and stone, cement, clay left out; names cleaned ("Mine at
+Bulqizë" -> "Bulqizë mine", no "(byproduct ...)"; the trailing "mine" and what it says of it -- "gold mine", "open
+pit", "colliery" -- dropped, "Super Pit" kept). ONE MINE ONE ROW (2026-12-04, `dedupe`): two within 3 km whose names
+are one once spelt plain (accents, case, "mine", "project", "mining center"..., "Mt" = "Mount") or 85 % alike, or within
+1 km 80 % alike or one in the other, are one -- a source's row a thing each (Jiama gold, Jiama silver, Jiama zinc),
+Carajás and Carajas, Turów and Turow, Bachelor and Bachelor Lake; the better known kept, the things both's; numbered
+sites (Parvadeh 2, 3) and two Wikidata items stay apart (731 rows). 7,148 mines in 151 countries, the best known first (Wikipedias,
+then output): `name,lon,lat,type,status,opened,closed,output,wikidata` -- `status` in use / idle / planned / closed,
+`output` a year's of its main thing in 2 digits (t, kt, Mt; ct carats for diamonds), 4,014 of them. MINING DISTRICTS
+(DISTRICTS, 61 written): a field, basin or belt -- the Witwatersrand, Kuzbass, the Copperbelt, the Pilbara, the Ruhr --
+its mines those of its country within its radius and of its things, written as the cities' conurbations
+(`{Witwatersrand} Mine; Mine; ...`); drawn as a dashed hull with its name (below zoom 7.5), found by name, listed
+(Lists: mining districts). Mines drawn as small diamonds in the colour of what they yield (closed: hollow), a country's
+first two from the whole globe on; the panel's **mines** button. The file is in sections by what each yields first
+(`<gold>`, the most mines first, a blank line before each), in them by country (`[XX] Name`), the best known first;
+`<districts>` first. A district's member named twice (Sullivan, Quebec and British Columbia) is the one nearest the
+middle of its other members.
 
 THE OCEAN CURRENTS (layer 21, `data/currents.csv`, `js/currents.js`): 32 of the main surface currents, written by hand
 -- `[id] Name; warm or cold; what it does`, then the course `lon,lat` the way it flows (checked off the land by
@@ -1179,6 +1349,9 @@ one it is. Europe first, by international arrivals, then the world (the order: t
 | first-class roads | OSM's `highway=trunk` via Overture Maps' transportation theme | ODbL |
 | main lines | OSM via Overpass: `highway=motorway`, `highway=trunk` + `maxspeed`, `railway=rail` + `usage=main` / `highspeed=yes`, `man_made=pipeline` + `substance` | ODbL |
 | ecoregions, biomes, realms | [RESOLVE Ecoregions 2017](https://ecoregions.appspot.com/) (Dinerstein et al. 2017, *BioScience* 67:534), `build/fetch_bio.sh` | CC BY 4.0 |
+| mountain ranges beyond Natural Earth's | [GMBA Mountain Inventory v2](https://www.earthenv.org/mountains) (Snethlage, Geschke, Ranipeta, Jetz, Yoccoz, Körner, Spehn, Fischer, Urbach 2022, *Scientific Data* 9:149), "standard" and "broad", `build/gmba.py` | CC-BY 4.0 |
+| heights (ranges' and valleys' outlines) | [Terrain Tiles on AWS Open Data](https://registry.opendata.aws/terrain-tiles/) (Mapzen/Tilezen; SRTM, GMTED2010, ETOPO1 and others, see its attribution), `build/dem.py` | per source: public domain / open (attribution) |
+| valleys | Wikidata (via QLever), `raw/wd_valleys.json` | CC0 |
 | historical borders | [CShapes 2.0](https://icr.ethz.ch/data/cshapes/) (Schvitz, Girardin, Rüegger, Weidmann, Cederman, Gleditsch 2022, *Journal of Conflict Resolution* 66:144), the shapes from its shapefile, `status` and `owner` from the copy in its R package, `build/fetch_history.sh` | **CC BY-NC-SA 4.0** (non-commercial) |
 | historical borders before 1886 | [historical-basemaps](https://github.com/aourednik/historical-basemaps) (A. Ourednik and contributors): the world as mapped for 3000 BC … 1880, `NAME`, `SUBJECTO`, `BORDERPRECISION` | **GPL-3.0** |
 | historical events | Wikidata: what an event is (P31/P279), its date (P585, else P580, else P571, with precision and calendar), place (P625, else its location's, P276), what it is part of (P361), Wikipedia articles (via QLever), `build/events.py` | CC0 |
@@ -1218,6 +1391,9 @@ build/fetch_raw.sh                           # raw/: OSM land polygons, Overture
 .venv/bin/python build/fetch_transport.py    # raw/transport/: main roads, railways, pipelines (Overpass, 10° tiles, resumes; ~6 h, 450 MB)
 build/fetch_ne.sh                            # raw/ne/: Natural Earth's geography layers and rivers (~15 MB)
 build/fetch_bio.sh                           # raw/ecoregions/: RESOLVE's ecoregions (150 MB zip, 240 MB shapefile)
+python3 build/dem.py                         # raw/dem/dem_1m.i16: the heights, an arc-minute a cell (Terrain Tiles; system python: numpy + PIL; ~10 min, 470 MB)
+                                             # raw/gmba/, raw/gmba_broad/: GMBA v2 "standard" and "broad" (data.earthenv.org/mountains/{standard,broad}/*.zip, unzipped)
+.venv/bin/python build/gmba.py               # work/gmba.pkl: the ranges, outlined by the ground (~6 min; Wikidata cached in raw/gmba/wd.json)
 build/fetch_plates.sh && .venv/bin/python build/plates.py   # raw/plates/ -> data/plates.json: the tectonic plates (layer 16, 1 MB in, a second)
 build/capped.sh .venv/bin/python build/coast.py      # stage 1: the coast, simplified, border ends found on it (~10 min, 1.9 GB)
 build/capped.sh .venv/bin/python build/topology.py   # stage 2: borders joined, simplified, faces labelled (~8 min, 1.5 GB)
@@ -1245,7 +1421,8 @@ build/capped.sh .venv/bin/python build/history.py    # stage 10: full/history.to
 .venv/bin/python build/citymaps.py          # data/city/: the city detail maps (Overpass, raw/city/ caches; [Q64 ...] only those)
 .venv/bin/python build/small.py              # data/*.txt mended, data/small/, data/xsmall/: every layer for small maps (~3 min)
 .venv/bin/python build/timezones.py         # data/timezones.csv (raw/timezones/ zip + full/world.topo.json + data/cities.csv; ~60 s, 0.6 GB)
-.venv/bin/python build/mines.py             # data/mines.csv (Wikidata, raw/mines.json cache; --fetch asks again)
+.venv/bin/python build/minesrc.py          # work/mines_more.json (USGS, GA, MinCan, mine production -- raw/mines_*/, raw/mineprod/)
+.venv/bin/python build/mines.py             # data/mines.csv (Wikidata, raw/mines.json cache; --fetch asks again; + work/mines_more.json)
 .venv/bin/python build/dams.py              # data/dams.csv (Wikidata, raw/dams.json + raw/dams_labels.json caches; --fetch asks again)
 .venv/bin/python build/voyages.py           # checks data/voyages.csv (--route: legs over land sent round by sea; --currents: data/currents.csv)
 .venv/bin/python build/parks.py             # full/parks.topo.json (QLever's OSM planet; raw/parks/ caches)

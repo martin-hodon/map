@@ -84,15 +84,13 @@ def main():
         cities.append(r)
     hub = {}
     def put(c):
-        return hub.setdefault(c["wikidata"], {"c": c, "pax": 0, "pax_year": "", "airports": [], "teu": 0, "ports": []})
+        return hub.setdefault(c["wikidata"] or f'{c["name"]}|{c["country"]}', {"c": c, "pax": 0, "airports": [], "teu": 0, "ports": []})
     lost = []
-    with open(os.path.join(ROOT, "data", "airports.csv"), encoding="utf-8") as f:
-        for a in csv.DictReader(f):
-            if not a["passengers"]: continue
-            c = city_of(cities, a)
-            if not c: lost.append(f'{a["iata"]} {a["city"]} ({a["country"]}, {int(a["passengers"]) // 1000}k)'); continue
-            h = put(c); h["pax"] += int(a["passengers"]); h["airports"].append(a["iata"] or a["name"])
-            h["pax_year"] = max(h["pax_year"], a["passengers_year"])
+    for a in citiescsv.read_airports():
+        if not a["passengers"]: continue
+        c = city_of(cities, a)
+        if not c: lost.append(f'{a["iata"]} {a["city"]} ({a["country"]}, {a["passengers"] // 1000}k)'); continue
+        h = put(c); h["pax"] += a["passengers"]; h["airports"].append(a["iata"] or a["name"])
     missing = []
     for port, name, teu in PORTS:
         m = re.match(r"(.*?)(?: \[([A-Z]{2})(?:-(\w+))?\])?$", name)
@@ -104,11 +102,11 @@ def main():
     out = sorted(hub.values(), key=lambda h: -(h["pax"] + h["teu"]))
     with open(OUT, "w", encoding="utf-8", newline="") as f:
         f.write("# data/hubs.csv -- the map's cities by their airports and container ports (build/hubs.py writes it): passengers a year\n"
-                "# (data/airports.csv summed, the latest of their years), TEU a year (busiest container ports, %d)\n" % PORT_YEAR)
+                "# (data/airports.csv summed), TEU a year (busiest container ports, %d)\n" % PORT_YEAR)
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["wikidata", "city", "country", "passengers", "passengers_year", "airports", "teu", "ports"])
+        w.writerow(["wikidata", "city", "country", "passengers", "airports", "teu", "ports"])
         for h in out:
-            w.writerow([h["c"]["wikidata"], h["c"]["name"], h["c"]["country"], h["pax"] or "", h["pax_year"] if h["pax"] else "",
+            w.writerow([h["c"]["wikidata"] or f'{h["c"]["name"]}|{h["c"]["country"]}', h["c"]["name"], h["c"]["country"], h["pax"] or "",
                         " ".join(h["airports"]), h["teu"] or "", "; ".join(h["ports"])])
     print(f"{len(out)} cities: {sum(1 for h in out if h['pax'])} with airports, {sum(1 for h in out if h['teu'])} with ports -> {OUT}")
     print(f"airports with no city of the map ({len(lost)}):", "; ".join(lost[:60]))

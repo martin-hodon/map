@@ -51,13 +51,25 @@ export function select(e, { fly: flyTo = true } = {}) {
   if (e.union) unionInfo(e, info);
   else if (e.cat === "country") memberOf(e.feats[0].properties.iso, info);
   const fc = flagCode(e);
-  if (fc && S.flagLib?.has(fc)) info.append(make("a", { className: "flags", href: "flags.html#" + fc, target: "_blank",
-    title: `${e.name}: its flag${S.flagLib.has(fc + "-arms") ? " and coat of arms" : ""}${e.span ? ` on ${showDay(inSpan(e) ? histDay() : e.span[0])}` : ""} (simplified; all of them: flags.html)`, innerHTML: flagSvg(fc, 40) + flagSvg(fc + "-arms", 48) }));
+  if (fc && S.flagLib?.has(fc)) { const a = make("a", { className: "flags", href: "flags.html#" + fc, target: "_blank",
+    title: `${e.name}: its flag${S.flagLib.has(fc + "-arms") ? " and coat of arms" : ""}${e.span ? ` on ${showDay(inSpan(e) ? histDay() : e.span[0])}` : ""} (simplified; all of them: flags.html)`, innerHTML: flagSvg(fc, 40) + flagSvg(fc + "-arms", 48) });
+    flagZoom(a, fc); info.append(a); }
   const me = S.sel;                                                    // (a later choice made while back.json comes: not this one's box)
   const p = e.feats?.[0]?.properties ?? {};                             // (its ids first: the name is not one -- many a Battle of Smolensk)
   welleLines("place", [p.wikidata, (e.cat === "country" || e.cat === "region") && p.iso, `${e.name}|${e.cat}`].filter(Boolean)).then((w) => { if (w.total && S.sel === me) info.append(welleBox(w)); });
   history.replaceState(null, "", "#find=" + encodeURIComponent(e.name) + ($("proj").selectedIndex ? "&proj=" + encodeURIComponent($("proj").value) : "") + (e.span ? "&date=" + encodeURIComponent(histDay()) : ""));
   if (flyTo) fly(S.sel); else draw();
+}
+// hovering the panel's flag shows it large, with its arms, beside the panel (a box fixed to the window, kept inside it)
+function flagZoom(a, fc) {
+  let pop = null;
+  a.addEventListener("mouseenter", () => {
+    pop = make("div", { className: "flagpop", innerHTML: flagSvg(fc, 220) + flagSvg(fc + "-arms", 260) }); document.body.append(pop);
+    const r = a.getBoundingClientRect(), box = (a.closest("#info")?.parentElement ?? a).getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, gap = 12;
+    const x = box.right + gap + w <= innerWidth - 8 ? box.right + gap : box.left - w - gap >= 8 ? box.left - w - gap : innerWidth - w - 8;   // (beside the panel, not over it)
+    pop.style.left = Math.max(8, x) + "px"; pop.style.top = Math.max(8, Math.min(r.top + r.height / 2 - h / 2, innerHeight - h - 8)) + "px";
+  });
+  a.addEventListener("mouseleave", () => { pop?.remove(); pop = null; });
 }
 // a union's panel: its members, each to be chosen, and "make a group" -- the members as one of my groups (groups.js);
 // a country's: the unions it is in, each to be chosen (data/unions.csv: search.js indexUnions)

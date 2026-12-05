@@ -284,12 +284,15 @@ def inside(pt, ring):
     return bool(np.count_nonzero(x < a[hit, 0] + (y - a[hit, 1]) * (b[hit, 0] - a[hit, 0]) / (b[hit, 1] - a[hit, 1])) % 2)
 
 
-def joints(shapes, kinds, arcs):
+def joints(shapes, kinds, arcs, X=None):
     """a spike at a junction (clean() sees one inside an arc): where a ring's arc ends at a node B and the next leaves it
     back along the same line (A B C, C between A and B or A between C and B: Mindanao's 6.8 6.3 6.4 on 126.2 E, the node
     a state's border), the neighbour nearer B goes from its arc -- an inner point, so the arc only loses a point, in
     every ring that has it; if neither arc has one, B itself moves onto that neighbour, in every arc that ends at it
-    (its other rings a grid step off) -- until none is left (in place)"""
+    (its other rings a grid step off) -- until none is left (in place). X: the grid's 360 degrees -- a node on the seam
+    that the ring goes on across (166 E, 180, then -175: no spike, the same parallel on round) is left be: taken for a
+    spike, the Southern Ocean's 180 moved onto 166 E, its ring no longer closed and mend() dropped it from both copies
+    (the globe drew a dark band round Antarctica and a wedge up to Fiji, 2026-12-03)"""
     def ends(sa):
         """an arc as the ring goes: (its point before the end, the index of it in arcs[a]), (the point after the start, its index)"""
         a = ~sa if sa < 0 else sa; q = arcs[a]
@@ -309,6 +312,7 @@ def joints(shapes, kinds, arcs):
                         a_, ia = ep[0]; c_, ic = ec[1]
                         qp = arcs[~p if p < 0 else p]; B = qp[-1] if p >= 0 else qp[0]
                         if not back(a_, B, c_): continue
+                        if X and B[0] in (0, X) and (a_[0] < X / 2) != (c_[0] < X / 2): continue
                         da, dc = abs(int(a_[0] - B[0])) + abs(int(a_[1] - B[1])), abs(int(c_[0] - B[0])) + abs(int(c_[1] - B[1]))
                         opts = sorted([(dc, c, ic, c_), (da, p, ia, a_)], key=lambda o: o[0])
                         for _, sa, i, pt in opts:
@@ -332,7 +336,7 @@ def mend(shapes, kinds, arcs, scale, t0, min_km2=0.0):
     X = int(round(360 / scale)); Y = int(round(180 / scale))
     arcs = list(arcs)
     deg = lambda q: q[:, :2] * scale + t0
-    joints(shapes, kinds, arcs)
+    joints(shapes, kinds, arcs, X)
     extra = next((q.shape[1] - 2 for q in arcs if q is not None), 0)
     used = {ix(a) for k, s in shapes.items() if kinds[k] == "polygon" for poly in s for ring in poly for a in ring}
     # an edge along a parallel: its points, as far apart as a view can tell
@@ -476,7 +480,7 @@ def mend(shapes, kinds, arcs, scale, t0, min_km2=0.0):
             res[key] = [[of_edges(r) if isinstance(r[0], tuple) else [x for a in r for x in whole(a)] for r in poly] for poly in new[key]]
         else:
             res[key] = [[x for a in line for x in whole(a)] for line in s]
-    joints(res, kinds, out)                                 # (again: a ring cut at its loops can step back at the cut)
+    joints(res, kinds, out, X)                                 # (again: a ring cut at its loops can step back at the cut)
     # a speck so changed may come out wound the other way -- and a ring of next to no area (under a grid cell: a bow tie
     # whose two lobes cancel, 2026-11-29 off Sakha at 128.17 E 73.41 N, its plane area exactly 0) has no winding to trust:
     # its sphere area a hair either side of 0, by the float the reader keeps its points in (here > 0; the page's Float32

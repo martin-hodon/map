@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""flagtrace.py -- an SVG path as a `poly` of data/flags.txt: its corners as shares of a box, curves flattened, the
+"""flagtrace.py -- an SVG path as a `poly` of data/flags/*.txt: its corners as shares of a box, curves flattened, the
 corners thinned (Douglas-Peucker) to what still shows -- for tracing an emblem from a flag's own drawing.
 
   build/flagtrace.py FILE.svg                     every <path> of the file: its index, fill, size, first numbers

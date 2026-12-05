@@ -1,10 +1,10 @@
-// flags.js -- flags and coats of arms (flags.js, data/flags.txt) by code, and a historical state's flag on a day
+// flags.js -- flags and coats of arms (flags.js, data/flags/*.txt) by code, and a historical state's flag on a day
 // (split out of index.html's one script, 2026-11-09: split.js in the session's scratchpad; the names are the script's own)
 import { S } from "./state.js";
 import { dayNum, histDay } from "./history.js";
 import { inSpan } from "./data.js";
 
-// ---- FLAGS (flags.js, data/flags.txt): a country's or a state's flag and coat of arms, by its ISO code -- under its name
+// ---- FLAGS (flags.js, data/flags/*.txt): a country's or a state's flag and coat of arms, by its ISO code -- under its name
 // when it is selected, small beside it in the search, and the flag game's question
 S.flagLib = null;
 export const flagCode = (e) => !e ? null : e.flag ? e.flag : e.layer === "countries" || e.layer === "regions" ? e.feats[0].properties.part_iso || e.feats[0].properties.iso || null

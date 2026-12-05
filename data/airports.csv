@@ -1,949 +1,1173 @@
-name,lon,lat,iata,icao,city,level,passengers,passengers_year,country,region
-Hartsfield Jackson Atlanta International Airport,-84.428,33.637,ATL,KATL,Atlanta,1,108067766,2024,US,US-GA
-Dubai International Airport,55.371,25.25,DXB,OMDB,Dubai,1,95200000,2025,AE,AE-DU
-Dallas Fort Worth International Airport,-97.038,32.897,DFW,KDFW,Dallas-Fort Worth,1,87817864,2024,US,US-TX
-Tokyo Haneda International Airport,139.787,35.55,HND,RJTT,Tokyo,1,85900617,2024,JP,JP-13
-Shanghai Pudong International Airport,121.805,31.143,PVG,ZSPD,Shanghai (Pudong),1,84994548,2025,CN,CN-SH
-Chicago O'Hare International Airport,-87.905,41.979,ORD,KORD,Chicago,1,84851825,2025,US,US-IL
-İstanbul Airport,28.732,41.275,IST,LTFM,Istanbul,1,84457421,2025,TR,TR-34
-London Heathrow Airport,-0.46,51.471,LHR,EGLL,London,1,83884572,2024,GB,GB-ENG-LD
-Denver International Airport,-104.674,39.86,DEN,KDEN,Denver,1,82427962,2025,US,US-CO
-Indira Gandhi International Airport,77.095,28.556,DEL,VIDP,New Delhi,1,77820834,2024,IN,IN-DL
-Los Angeles International Airport,-118.408,33.943,LAX,KLAX,Los Angeles,1,76587980,2024,US,US-CA
-Guangzhou Baiyun International Airport,113.299,23.392,CAN,ZGGG,Guangzhou (Huadu),1,76370000,2024,CN,CN-GD
-Incheon International Airport,126.451,37.469,ICN,RKSI,Seoul,1,74071475,2025,KR,KR-28
-Charles de Gaulle International Airport,2.554,49.009,CDG,LFPG,"Paris (Roissy-en-France, Val-d'Oise)",1,72029407,2025,FR,FR-IDF
-Singapore Changi Airport,103.994,1.35,SIN,WSSS,Singapore,1,68300000,2019,SG,
-Amsterdam Airport Schiphol,4.764,52.309,AMS,EHAM,Amsterdam,1,66828453,2024,NL,NL-NH
-Shenzhen Bao'an International Airport,113.803,22.639,SZX,ZGSZ,Shenzhen,1,66485213,2025,CN,CN-GD
-Adolfo Suárez Madrid–Barajas Airport,-3.572,40.493,MAD,LEMD,Madrid,1,66197066,2024,ES,ES-MD
-Suvarnabhumi Airport,100.747,13.681,BKK,VTBS,Bangkok,1,62902183,2025,TH,TH-11
-John F. Kennedy International Airport,-73.779,40.639,JFK,KJFK,New York,1,62551072,2019,US,US-NY
-Kuala Lumpur International Airport,101.71,2.746,KUL,WMKK,Sepang,1,62257101,2019,MY,MY-10
-Frankfurt Main Airport,8.558,50.027,FRA,EDDF,Frankfurt am Main,1,61564957,2024,DE,DE-HE
-Charlotte Douglas International Airport,-80.943,35.214,CLT,KCLT,Charlotte,1,58811725,2024,US,US-NC
-Harry Reid International Airport,-115.152,36.083,LAS,KLAS,Las Vegas,1,58447782,2024,US,US-NV
-Orlando International Airport,-81.309,28.429,MCO,KMCO,Orlando,1,57735720,2023,US,US-FL
-Josep Tarradellas Barcelona-El Prat Airport,2.078,41.297,BCN,LEBL,Barcelona,1,57483036,2025,ES,ES-CT
-Miami International Airport,-80.29,25.796,MIA,KMIA,Miami,1,55926566,2024,US,US-FL
-Chengdu Tianfu International Airport,104.441,30.313,TFU,ZUTF,Chengdu (Jianyang),1,54905784,2024,CN,CN-SC
-Soekarno-Hatta International Airport,106.656,-6.126,CGK,WIII,Jakarta,1,54809500,2024,ID,ID-BT
-San Francisco International Airport,-122.375,37.62,SFO,KSFO,San Francisco,1,54532613,2025,US,US-CA
-Beijing Daxing International Airport,116.414,39.501,PKX,ZBAD,Beijing,1,53618400,2025,CN,CN-HE
-Hong Kong International Airport,113.915,22.312,HKG,VHHH,Hong Kong,1,53055000,2024,HK,
-Beijing Capital International Airport,116.597,40.077,PEK,ZBAA,Beijing,1,52879156,2024,CN,CN-BJ
-Seattle–Tacoma International Airport,-122.31,47.448,SEA,KSEA,Seattle,1,52715181,2025,US,US-WA
-Phoenix Sky Harbor International Airport,-112.006,33.435,PHX,KPHX,Phoenix,1,52325266,2024,US,US-AZ
-Rome–Fiumicino Leonardo da Vinci International Airport,12.252,41.805,FCO,LIRF,Rome,1,51306744,2025,IT,IT-62
-Hangzhou Xiaoshan International Airport,120.429,30.236,HGH,ZSHC,Hangzhou,1,50459018,2025,CN,CN-ZJ
-Ninoy Aquino International Airport,121.02,14.509,MNL,RPLL,Manila (Pasay),1,50356465,2024,PH,PH-00
-Shanghai Hongqiao International Airport,121.334,31.198,SHA,ZSSS,Shanghai (Minhang),1,50151025,2025,CN,CN-SH
-Kunming Changshui International Airport,102.937,25.11,KMG,ZPPP,Kunming,1,49705725,2025,CN,CN-YN
-Newark Liberty International Airport,-74.171,40.689,EWR,KEWR,Newark,1,49160546,2023,US,US-NJ
-George Bush Intercontinental Airport,-95.341,29.984,IAH,KIAH,Houston,1,48448545,2024,US,US-TX
-Istanbul Sabiha Gökçen International Airport,29.309,40.899,SAW,LTFJ,"Pendik, Istanbul",1,48420757,2025,TR,TR-34
-Mexico City Benito Juárez International Airport,-99.07,19.436,MEX,MMMX,Mexico City,1,48415693,2023,MX,MX-CMX
-Taiwan Taoyuan International Airport,121.233,25.078,TPE,RCTP,Taoyuan,1,47795969,2025,TW,
-Xi'an Xianyang International Airport,108.762,34.442,XIY,ZLXY,Xi'an,1,47220745,2019,CN,CN-SN
-London Gatwick Airport,-0.186,51.149,LGW,EGKK,London,1,46574786,2019,GB,GB-ENG-SE
-Toronto Pearson International Airport,-79.629,43.676,YYZ,CYYZ,Toronto,1,45714326,2024,CA,CA-ON
-Chongqing Jiangbei International Airport,106.652,29.712,CKG,ZUCK,Chongqing,1,44786722,2019,CN,CN-CQ
-Sydney Kingsford Smith International Airport,151.177,-33.946,SYD,YSSY,Sydney (Mascot),1,44429758,2018,AU,AU-NSW
-Sheremetyevo International Airport,37.411,55.977,SVO,UUEE,Moscow,1,43700000,2024,RU,RU-MOS
-Boston Logan International Airport,-71.008,42.362,BOS,KBOS,Boston,1,43500033,2024,US,US-MA
-São Paulo/Guarulhos–Governor André Franco Montoro International Airport,-46.47,-23.431,GRU,SBGR,São Paulo,1,42946931,2019,BR,BR-SP
-Kempegowda International Airport Bengaluru,77.706,13.198,BLR,VOBL,Bengaluru,1,41875620,2024,IN,IN-KA
-Munich Airport,11.786,48.354,MUC,EDDM,Munich,1,41568000,2024,DE,DE-BY
-King Abdulaziz International Airport,39.157,21.68,JED,OEJN,Jeddah,1,41200000,2018,SA,SA-02
-Tan Son Nhat International Airport,106.652,10.819,SGN,VVTS,Ho Chi Minh City,1,40738295,2023,VN,VN-SG
-Chengdu Shuangliu International Airport,103.946,30.558,CTU,ZUUU,Chengdu (Shuangliu),1,40117496,2021,CN,CN-SC
-Narita International Airport,140.389,35.769,NRT,RJAA,Narita,1,39807651,2024,JP,JP-12
-Antalya International Airport,30.801,36.899,AYT,LTAI,Antalya,1,39000177,2025,TR,TR-07
-Hamad International Airport,51.608,25.273,DOH,OTHH,Doha,1,38786422,2019,QA,
-Minneapolis–Saint Paul International Airport / Wold–Chamberlain Field,-93.222,44.88,MSP,KMSP,Minneapolis,1,37168257,2024,US,US-MN
-Melbourne Airport,144.838,-37.671,MEL,YMML,Melbourne,1,37134291,2019,AU,AU-VIC
-El Dorado International Airport,-74.147,4.702,BOG,SKBO,Bogota,1,36478591,2022,CO,CO-DC
-Fort Lauderdale Hollywood International Airport,-80.153,26.073,FLL,KFLL,Fort Lauderdale,1,35208611,2024,US,US-FL
-Palma de Mallorca Airport,2.739,39.552,PMI,LEPA,Palma de Mallorca,1,33806427,2025,ES,ES-IB
-LaGuardia Airport,-73.873,40.777,LGA,KLGA,New York,1,33543943,2024,US,US-NY
-Detroit Metropolitan Wayne County Airport,-83.354,42.214,DTW,KDTW,Detroit,1,33372682,2025,US,US-MI
-Cancún International Airport,-86.873,21.041,CUN,MMUN,Cancún,1,32750413,2023,MX,MX-ROO
-Zürich Airport,8.548,47.458,ZRH,LSZH,Zurich,1,32593966,2025,CH,CH-ZH
-Vienna International Airport,16.57,48.11,VIE,LOWW,Vienna,1,32559115,2025,AT,AT-3
-Paris-Orly Airport,2.359,48.729,ORY,LFPO,"Paris (Orly, Val-de-Marne)",1,32294167,2023,FR,FR-IDF
-Don Mueang International Airport,100.607,13.913,DMK,VTBD,Bangkok,1,31650000,2025,TH,TH-10
-Milan Malpensa International Airport,8.728,45.631,MXP,LIMC,Ferno (VA),1,31385585,2025,IT,IT-25
-Nanjing Lukou International Airport,118.866,31.735,NKG,ZSNJ,Nanjing,1,31378166,2025,CN,CN-JS
-Jeju International Airport,126.493,33.512,CJU,RKPC,Jeju City,1,31316394,2019,KR,KR-49
-Lisbon Humberto Delgado Airport,-9.136,38.781,LIS,LPPT,Lisbon,1,31173000,2019,PT,PT-11
-Cairo International Airport,31.397,30.112,CAI,HECA,Cairo,1,31137557,2025,EG,EG-C
-Philadelphia International Airport,-75.241,39.872,PHL,KPHL,Philadelphia,1,30896572,2024,US,US-PA
-Kansai International Airport,135.244,34.427,KIX,RJBB,Osaka,1,30598651,2024,JP,JP-27
-Copenhagen Kastrup Airport,12.656,55.618,CPH,EKCH,Copenhagen,1,30298428,2018,DK,DK-84
-Manchester Airport,-2.28,53.349,MAN,EGCC,"Manchester, Greater Manchester",1,29367477,2019,GB,GB-ENG-NW
-Noi Bai International Airport,105.807,21.221,HAN,VVNB,Hanoi (Soc Son),1,29200000,2019,VN,VN-HN
-Zhengzhou Xinzheng International Airport,113.849,34.526,CGO,ZHCC,Zhengzhou,1,29129328,2019,CN,CN-HA
-King Khalid International Airport,46.699,24.958,RUH,OERK,Riyadh,1,29084238,2019,SA,SA-01
-Oslo-Gardermoen International Airport,11.1,60.194,OSL,ENGM,Oslo (Gardermoen),1,28592619,2019,NO,NO-32
-Salt Lake City International Airport,-111.98,40.789,SLC,KSLC,Salt Lake City,1,28364610,2024,US,US-UT
-London Stansted Airport,0.235,51.885,STN,EGSS,"London, Essex",1,28124292,2019,GB,GB-ENG-EE
-Xiamen Gaoqi International Airport,118.127,24.544,XMN,ZSAM,Xiamen,1,27413363,2019,CN,CN-FJ
-Washington Dulles International Airport,-77.456,38.944,IAD,KIAD,Dulles,1,27254087,2024,US,US-VA
-Wuhan Tianhe International Airport,114.214,30.775,WUH,ZHHH,Wuhan (Huangpi),1,27150246,2019,CN,CN-HB
-Baltimore/Washington International Thurgood Marshall Airport,-76.668,39.175,BWI,KBWI,Baltimore,1,27059733,2024,US,US-MD
-Vancouver International Airport,-123.184,49.194,YVR,CYVR,Vancouver,1,26913561,2025,CA,CA-BC
-Changsha Huanghua International Airport,113.22,28.189,CSX,ZGHA,Changsha (Changsha),1,26911393,2019,CN,CN-HN
-Qingdao Jiaodong International Airport,120.088,36.362,TAO,ZSQD,Qingdao (Jiaozhou),1,26896534,2025,CN,CN-SD
-Stockholm-Arlanda Airport,17.929,59.648,ARN,ESSA,Stockholm,1,26846720,2018,SE,SE-AB
-Málaga-Costa del Sol Airport,-4.499,36.675,AGP,LEMG,Málaga,1,26760549,2025,ES,ES-AN
-Fukuoka Airport,130.451,33.586,FUK,RJFF,Fukuoka,1,26755262,2024,JP,JP-40
-Brussels Airport,4.484,50.901,BRU,EBBR,Zaventem,1,26360003,2019,BE,BE-VLG
-Ronald Reagan Washington National Airport,-77.038,38.852,DCA,KDCA,Washington,1,26290722,2024,US,US-VA
-Athens Eleftherios Venizelos International Airport,23.945,37.936,ATH,LGAV,Spata-Artemida,1,25573993,2019,GR,GR-I
-Düsseldorf Airport,6.767,51.29,DUS,EDDL,Düsseldorf,1,25507566,2019,DE,DE-NW
-Berlin Brandenburg Airport,13.502,52.362,BER,EDDB,Berlin,1,25465872,2024,DE,DE-BB
-Seoul Gimpo International Airport,126.791,37.558,GMP,RKSS,Seoul,1,25448416,2019,KR,KR-11
-Jorge Chávez International Airport,-77.114,-12.022,LIM,SPJC,Lima,1,25402742,2019,PE,PE-CAL
-Denpasar I Gusti Ngurah Rai International Airport,115.167,-8.748,DPS,WADD,"Kuta, Badung",1,25382335,2018,ID,ID-BA
-San Diego International Airport,-117.19,32.734,SAN,KSAN,San Diego,1,25320556,2025,US,US-CA
-Domodedovo International Airport,37.906,55.409,DME,UUDD,Moscow,1,25065087,2021,RU,RU-MOS
-Comodoro Arturo Merino Benítez International Airport,-70.786,-33.393,SCL,SCEL,Santiago,1,24925660,2023,CL,CL-RM
-Ben Gurion International Airport,34.887,32.011,TLV,LLBG,Tel Aviv,1,24821767,2019,IL,
-Tampa International Airport,-82.533,27.976,TPA,KTPA,Tampa,1,24811253,2025,US,US-FL
-Haikou Meilan International Airport,110.459,19.935,HAK,ZJHK,Haikou (Meilan),1,24216552,2019,CN,CN-HI
-Brisbane International Airport,153.117,-27.384,BNE,YBBN,Brisbane,1,24006025,2019,AU,AU-QLD
-New Chitose Airport,141.69,42.775,CTS,RJCC,Sapporo,1,23968186,2024,JP,JP-01
-Ürümqi Tianshan International Airport,87.479,43.914,URC,ZWWW,Ürümqi,1,23963167,2019,CN,CN-XJ
-Tianjin Binhai International Airport,117.346,39.124,TSN,ZBTJ,Tianjin,1,23813318,2019,CN,CN-TJ
-Zayed International Airport,54.649,24.441,AUH,OMAA,Abu Dhabi,1,22935316,2023,AE,AE-AZ
-Rajiv Gandhi International Airport,78.43,17.231,HYD,VOHS,Hyderabad,1,22622077,2018,IN,IN-TS
-Austin Bergstrom International Airport,-97.662,30.198,AUS,KAUS,Austin,1,22095876,2023,US,US-TX
-Chicago Midway International Airport,-87.752,41.786,MDW,KMDW,Chicago,1,22050489,2023,US,US-IL
-Guiyang Longdongbao International Airport,106.804,26.542,KWE,ZUGY,Guiyang (Nanming),1,21910911,2019,CN,CN-GZ
-Daniel K. Inouye International Airport,-157.926,21.318,HNL,PHNL,"Honolulu, Oahu",1,21871392,2019,US,US-HI
-Montreal / Pierre Elliott Trudeau International Airport,-73.742,45.468,YUL,CYUL,Montréal,1,21550764,2024,CA,CA-QC
-Warsaw Chopin Airport,20.967,52.166,WAW,EPWA,Warsaw,1,21261806,2024,PL,PL-14
-Naha International Airport,127.64,26.192,OKA,ROAH,Naha,1,21119768,2024,JP,JP-47
-Auckland International Airport,174.786,-37.012,AKL,NZAA,Auckland,1,21111613,2019,NZ,NZ-AUK
-Juanda International Airport,112.787,-7.38,SUB,WARR,Surabaya,1,20951063,2018,ID,ID-JI
-Pulkovo Airport,30.263,59.8,LED,ULLI,St. Petersburg,1,20900000,2024,RU,RU-SPE
-Harbin Taiping International Airport,126.25,45.623,HRB,ZYHB,Harbin,1,20779745,2019,CN,CN-HL
-Shenyang Taoxian International Airport,123.484,41.64,SHE,ZYTX,Shenyang,1,20544044,2019,CN,CN-LN
-Jinan Yaoqiang International Airport,117.216,36.857,TNA,ZSJN,Jinan (Licheng),1,20329972,2025,CN,CN-SD
-Sanya Phoenix International Airport,109.412,18.303,SYX,ZJSY,Sanya (Tianya),1,20163655,2019,CN,CN-HI
-Dalian Zhoushuizi International Airport,121.538,38.966,DLC,ZYTL,Dalian (Ganjingzi),1,20079995,2019,CN,CN-LN
-Alicante-Elche Miguel Hernández Airport,-0.558,38.282,ALC,LEAL,Alicante,2,19950394,2025,ES,ES-VC
-Portland International Airport,-122.598,45.589,PDX,KPDX,Portland,2,18563132,2025,US,US-OR
-Calgary International Airport,-114.01,51.119,YYC,CYYC,Calgary,2,18488330,2024,CA,CA-AB
-London Luton Airport,-0.368,51.875,LTN,EGGW,"Luton, Luton",2,18213901,2019,GB,GB-ENG-EE
-Vnukovo International Airport,37.262,55.591,VKO,UUWW,Moscow,2,17999084,2021,RU,RU-MOW
-Presidente Juscelino Kubitschek International Airport,-47.921,-15.869,BSB,SBBR,Brasília,2,17855163,2018,BR,BR-DF
-Geneva International Airport,6.109,46.238,GVA,LSGG,Geneva,2,17796333,2024,CH,CH-GE
-Changchun Longjia International Airport,125.685,43.996,CGQ,ZYCC,Changchun,2,17759299,2025,CN,CN-JL
-Václav Havel Airport Prague,14.26,50.101,PRG,LKPR,Prague,2,17750528,2025,CZ,CZ-10
-Guadalajara International Airport,-103.31,20.523,GDL,MMGL,Guadalajara,2,17710200,2023,MX,MX-JAL
-Budapest Liszt Ferenc International Airport,19.262,47.43,BUD,LHBP,Budapest,2,17574413,2024,HU,HU-PE
-Phuket International Airport,98.317,8.113,HKT,VTSP,Phuket,2,17474051,2025,TH,TH-83
-Mehrabad International Airport,51.314,35.689,THR,OIII,Tehran,2,17464216,2017,IR,IR-23
-Il Caravaggio International Airport,9.709,45.669,BGY,LIME,Orio al Serio (BG),2,17353573,2024,IT,IT-25
-Gimhae International Airport,128.938,35.18,PUS,RKPK,Busan,2,17064613,2018,KR,KR-26
-Bucharest Henri Coandă International Airport,26.103,44.572,OTP,LROP,Otopeni,2,17001578,2025,RO,RO-IF
-Perth International Airport,115.967,-31.94,PER,YPPH,Perth,2,16900000,2024,AU,AU-WA
-Helsinki Vantaa Airport,24.963,60.318,HEL,EFHK,Helsinki (Vantaa),2,16308814,2024,FI,FI-18
-Tocumen International Airport,-79.383,9.071,PTY,MPTO,Tocumen,2,16242679,2018,PA,PA-8
-Ningbo Lishe International Airport,121.462,29.827,NGB,ZSNB,Ningbo,2,16125459,2025,CN,CN-ZJ
-Fuzhou Changle International Airport,119.673,25.929,FOC,ZSFZ,Fuzhou (Changle),2,16118000,2025,CN,CN-FJ
-St. Louis Lambert International Airport,-90.37,38.749,STL,KSTL,St Louis,2,15946730,2024,US,US-MO
-Gran Canaria Airport,-15.387,27.932,LPA,GCLP,Gran Canaria Island,2,15826553,2025,ES,ES-CN
-Raleigh-Durham International Airport,-78.787,35.879,RDU,KRDU,Raleigh/Durham,2,15644658,2025,US,US-NC
-Da Nang International Airport,108.199,16.044,DAD,VVDN,Da Nang,2,15504650,2019,VN,VN-DN
-Kuwait International Airport,47.97,29.224,KWI,OKKK,Kuwait City,2,15448909,2019,KW,
-Hamburg Helmut Schmidt Airport,9.988,53.63,HAM,EDDH,Hamburg,2,14831711,2024,DE,DE-HH
-Edinburgh Airport,-3.372,55.95,EDI,EGPH,"Ingliston, Edinburgh",2,14733966,2019,GB,GB-SCT
-Nice-Côte d'Azur Airport,7.216,43.658,NCE,LFMN,"Nice, Alpes-Maritimes",2,14485423,2019,FR,FR-PAC
-Rio de Janeiro Galeão – Tom Jobim International Airport,-43.251,-22.81,GIG,SBGL,Rio De Janeiro,2,14443884,2024,BR,BR-RJ
-Nanning Wuxu International Airport,108.182,22.598,NNG,ZGNN,Nanning (Jiangnan),2,14005000,2024,CN,CN-GX
-Taiyuan Wusu International Airport,112.628,37.747,TYN,ZBYN,Taiyuan,2,14002582,2019,CN,CN-SX
-Esenboğa International Airport,32.995,40.128,ESB,LTAC,Ankara,2,13926680,2025,TR,TR-06
-Sochi International Airport,39.957,43.45,AER,URSS,Sochi,2,13900000,2023,RU,RU-KDA
-Nanchang Changbei International Airport,115.903,28.865,KHN,ZSCN,Nanchang,2,13637151,2019,CN,CN-JX
-Sharjah International Airport,55.517,25.329,SHJ,OMSJ,Sharjah,2,13615053,2019,AE,AE-SH
-Sultan Hasanuddin International Airport,119.554,-5.076,UPG,WAAA,Makassar,2,13537770,2018,ID,ID-SN
-Aeroparque Jorge Newbery,-58.416,-34.559,AEP,SABE,Buenos Aires,2,13363061,2018,AR,AR-C
-Monterrey International Airport,-100.107,25.779,MTY,MMMY,Monterrey,2,13326936,2023,MX,MX-NLE
-Naples International Airport,14.291,40.886,NAP,LIRN,Napoli,2,13271522,2025,IT,IT-72
-Jose Maria Córdova International Airport,-75.423,6.165,MDE,SKRG,Medellín,2,13214155,2022,CO,CO-ANT
-Addis Ababa Bole International Airport,38.799,8.978,ADD,HAAB,Addis Ababa,2,13134076,2025,ET,ET-AA
-Francisco de Sá Carneiro Airport,-8.681,41.248,OPO,LPPR,Porto,2,13105000,2019,PT,PT-13
-Wenzhou Longwan International Airport,120.853,27.911,WNZ,ZSWZ,Wenzhou (Longwan),2,13058523,2025,CN,CN-ZJ
-Cologne Bonn Airport,7.143,50.866,CGN,EDDK,Köln (Cologne),2,12958200,2018,DE,DE-NW
-Adnan Menderes International Airport,27.157,38.292,ADB,LTBJ,Gaziemir,2,12665660,2025,TR,TR-35
-Mactan Cebu International Airport,123.98,10.309,CEB,RPVM,Cebu City/Lapu-Lapu City,2,12662055,2019,PH,PH-07
-Birmingham Airport,-1.748,52.454,BHX,EGBB,"Birmingham, West Midlands",2,12646456,2019,GB,GB-ENG-WM
-Hefei Xinqiao International Airport,116.977,31.988,HFE,ZSOF,Hefei,2,12644989,2025,CN,CN-AH
-Catania-Fontanarossa Airport,15.066,37.467,CTA,LICC,Catania,2,12369485,2025,IT,IT-82
-General Abelardo L. Rodriguez International Airport,-116.97,32.541,TIJ,MMTJ,Tijuana,2,12324600,2022,MX,MX-BCN
-Luis Munoz Marin International Airport,-66.002,18.439,SJU,TJSJ,San Juan,2,12197553,2023,PR,
-Kansas City International Airport,-94.714,39.302,MCI,KMCI,Kansas City,2,12121778,2024,US,US-MO
-Mineta San Jose International Airport,-121.929,37.362,SJC,KSJC,San Jose,2,12097160,2023,US,US-CA
-Maiquetía Simón Bolívar International Airport,-66.991,10.602,CCS,SVMI,Maiquetía,2,12000000,2014,VE,VE-X
-Ezeiza International Airport - Ministro Pistarini,-58.536,-34.822,EZE,SAEZ,Buenos Aires (Ezeiza),2,11911000,2025,AR,AR-B
-Prince Mohammad Bin Abdulaziz Airport,39.705,24.553,MED,OEMA,Medina,2,11891855,2025,SA,SA-03
-Venice Marco Polo Airport,12.352,45.505,VCE,LIPZ,Venezia (VE),2,11850336,2025,IT,IT-34
-Valencia Airport,-0.481,39.489,VLC,LEVC,Valencia,2,11847527,2025,ES,ES-VC
-John Wayne Orange County International Airport,-117.869,33.675,SNA,KSNA,Santa Ana,2,11741325,2023,US,US-CA
-Lyon Saint-Exupéry Airport,5.09,45.726,LYS,LFLL,"Colombier-Saugnieu, Rhône",2,11739600,2019,FR,FR-ARA
-Almaty International Airport,77.043,43.354,ALA,UAAA,Almaty,2,11426650,2024,KZ,KZ-75
-Hurghada International Airport,33.797,27.177,HRG,HEGN,Hurghada,2,11425529,2025,EG,EG-BA
-Oakland San Francisco Bay Airport,-122.221,37.72,OAK,KOAK,Oakland,2,11239075,2023,US,US-CA
-Tenerife Sur Airport,-16.573,28.044,TFS,GCTS,Tenerife,2,11168506,2019,ES,ES-CN
-King Fahd International Airport,49.798,26.469,DMM,OEDF,Ad Dammam,2,11168383,2019,SA,SA-04
-Bologna Guglielmo Marconi Airport,11.289,44.535,BLQ,LIPE,Bologna,2,11138013,2025,IT,IT-45
-Milano Linate Airport,9.277,45.445,LIN,LIML,Segrate (MI),2,11131764,2025,IT,IT-25
-Kraków John Paul II International Airport,19.785,50.078,KRK,EPKK,Balice,2,11080830,2024,PL,PL-12
-Tancredo Neves International Airport,-43.967,-19.636,CNF,SBCF,Belo Horizonte,2,11029715,2019,BR,BR-MG
-Sunan Shuofang International Airport,120.43,31.497,WUX,ZSWX,Wuxi,2,10967778,2025,CN,CN-JS
-San Antonio International Airport,-98.47,29.534,SAT,KSAT,San Antonio,2,10676570,2023,US,US-TX
-Sardar Vallabh Patel International Airport,72.635,23.077,AMD,VAAH,Ahmedabad,2,10665822,2018,IN,IN-GJ
-Chubu Centrair International Airport,136.805,34.858,NGO,RJGG,Tokoname,2,10616189,2024,JP,JP-23
-Indianapolis International Airport,-86.294,39.717,IND,KIND,Indianapolis,2,10616093,2025,US,US-IN
-Yinchuan Hedong International Airport,106.393,38.323,INC,ZLIC,Yinchuan,2,10575393,2019,CN,CN-NX
-Mashhad International Airport,59.643,36.235,MHD,OIMM,Mashhad,2,10459377,2017,IR,IR-09
-Southwest Florida International Airport,-81.753,26.535,RSW,KRSW,Fort Myers,2,10343802,2022,US,US-FL
-Mohammed V International Airport,-7.59,33.367,CMN,GMMN,Casablanca,2,10313365,2019,MA,MA-06
-Cleveland Hopkins International Airport,-81.85,41.412,CLE,KCLE,Cleveland,2,10173861,2024,US,US-OH
-Marseille Provence Airport,5.213,43.438,MRS,LFML,"Marignane, Bouches-du-Rhône",2,10151743,2019,FR,FR-PAC
-Yantai Penglai International Airport,120.978,37.66,YNT,ZSYT,Yantai,2,10052929,2019,CN,CN-SD
-Kualanamu International Airport,98.871,3.638,KNO,WIMM,Beringin,2,10027122,2018,ID,ID-SU
-Bandaranaike International Colombo Airport,79.884,7.181,CMB,VCBI,Colombo,2,9962670,2019,LK,LK-1
-Pittsburgh International Airport,-80.233,40.492,PIT,KPIT,Pittsburgh,2,9945601,2024,US,US-PA
-Seville Airport,-5.893,37.418,SVQ,LEZL,Seville,2,9686487,2025,ES,ES-AN
-Novosibirsk Tolmachevo Airport,82.619,55.02,OVB,UNNT,Novosibirsk,2,9680000,2025,RU,RU-NVS
-Glasgow Airport,-4.433,55.872,GLA,EGPF,Glasgow,2,9652516,2018,GB,GB-SCT
-Toulouse-Blagnac Airport,1.364,43.629,TLS,LFBO,Toulouse/Blagnac,2,9652363,2018,FR,FR-OCC
-Bahrain International Airport,50.638,26.267,BAH,OBBI,Manama,2,9578797,2019,BH,
-Chiang Mai International Airport,98.963,18.767,CNX,VTCC,Chiang Mai,2,9517206,2025,TH,TH-50
-Kota Kinabalu International Airport,116.049,5.933,BKI,WBKK,Kota Kinabalu,2,9443275,2019,MY,MY-12
-Cincinnati Northern Kentucky International Airport,-84.668,39.049,CVG,KCVG,Cincinnati / Covington,2,9212348,2024,US,US-KY
-Punta Cana International Airport,-68.365,18.567,PUJ,MDPC,Punta Cana,2,9162782,2023,DO,
-Jomo Kenyatta International Airport,36.928,-1.319,NBO,HKJK,Nairobi,2,9149147,2019,KE,KE-30
-Ibiza Airport,1.373,38.873,IBZ,LEIB,Ibiza (Eivissa),2,9138224,2025,ES,ES-IB
-Stuttgart Airport,9.222,48.69,STR,EDDS,Stuttgart,2,9100000,2024,DE,DE-BW
-EuroAirport Basel–Mulhouse–Freiburg,7.521,47.601,BSL,LFSB,Bâle / Mulhouse,2,9090312,2019,FR,FR-GES
-Sharm El Sheikh International Airport,34.395,27.977,SSH,HESH,Sharm El Sheikh,2,9046690,2025,EG,EG-JS
-John Glenn Columbus International Airport,-82.892,39.998,CMH,KCMH,Columbus,2,9014264,2025,US,US-OH
-Bristol Airport,-2.716,51.382,BRS,EGGD,Bristol,2,8959679,2019,GB,GB-ENG-SW
-Queen Alia International Airport,35.993,31.723,AMM,OJAI,Amman,2,8924080,2019,JO,JO-AM
-César Manrique-Lanzarote Airport,-13.605,28.945,ACE,GCRR,San Bartolomé,2,8920901,2025,ES,ES-CN
-Hazrat Shahjalal International Airport,90.398,23.843,DAC,VGHS,Dhaka,2,8898000,2018,BD,BD-C
-Recife/Guararapes - Gilberto Freyre International Airport,-34.923,-8.127,REC,SBRF,Recife,2,8783566,2019,BR,BR-PE
-Guilin Liangjiang International Airport,110.04,25.22,KWL,ZGKL,Guilin (Lingui),2,8732176,2018,CN,CN-GX
-Quanzhou Jinjiang International Airport,118.589,24.796,JJN,ZSQZ,Quanzhou,2,8435805,2019,CN,CN-FJ
-Belgrade Nikola Tesla Airport,20.309,44.818,BEG,LYBE,Belgrade,2,8367931,2024,RS,
-Adelaide International Airport,138.533,-34.948,ADL,YPAD,Adelaide,2,8351636,2024,AU,AU-SA
-Penang International Airport,100.276,5.296,PEN,WMKP,Penang,2,8316050,2019,MY,MY-07
-Nursultan Nazarbayev International Airport,71.467,51.027,NQZ,UACC,Astana,2,8315108,2024,KZ,KZ-71
-Porto Alegre-Salgado Filho International Airport,-51.167,-29.994,POA,SBPA,Porto Alegre,2,8308361,2019,BR,BR-RS
-Koltsovo Airport,60.803,56.743,SVX,USSS,Yekaterinburg,2,8300000,2025,RU,RU-SVE
-Brussels South Charleroi Airport,4.46,50.462,CRL,EBCI,Charleroi,2,8272000,2022,BE,BE-WAL
-Heraklion International Nikos Kazantzakis Airport,25.18,35.34,HER,LGIR,Heraklion,2,8098465,2018,GR,GR-M
-Larnaca International Airport,33.625,34.875,LCA,LCLK,Larnaca,2,8062043,2018,CY,
-Deputado Luiz Eduardo Magalhães International Airport,-38.322,-12.909,SSA,SBSV,Salvador,2,8017000,2018,BR,BR-BA
-Sofia Airport,23.418,42.696,SOF,LBSF,Sofia,2,7992702,2024,BG,BG-22
-Bari Karol Wojtyła International Airport,16.761,41.139,BRI,LIBD,Bari,2,7977881,2025,IT,IT-75
-Houari Boumediene Airport,3.215,36.694,ALG,DAAG,Algiers,2,7975412,2018,DZ,DZ-16
-Riga International Airport,23.971,56.921,RIX,EVRA,Riga,2,7798394,2019,LV,
-Keflavik International Airport,-22.606,63.985,KEF,BIKF,Reykjavík,2,7776147,2023,IS,IS-2
-Bordeaux–Mérignac Airport,-0.715,44.829,BOD,LFBD,Bordeaux,2,7703143,2019,FR,FR-NAQ
-Sultan Aji Muhammad Sulaiman Sepinggan International Airport,116.895,-1.268,BPN,WALL,Balikpapan,2,7701216,2014,ID,ID-KI
-Imam Khomeini International Airport,51.152,35.416,IKA,OIIE,Tehran,2,7672152,2024,IR,IR-23
-Macau International Airport,113.592,22.15,MFM,VMMC,Nossa Senhora do Carmo,2,7641495,2024,MO,CN-GD
-Edmonton International Airport,-113.58,53.31,YEG,CYEG,Edmonton,2,7533466,2024,CA,CA-AB
-Lijiang Sanyi International Airport,100.245,26.677,LJG,ZPLJ,Lijiang,2,7529935,2018,CN,CN-YN
-Murtala Muhammed International Airport,3.321,6.577,LOS,DNMM,Lagos,2,7496318,2019,NG,NG-LA
-Los Cabos International Airport,-109.721,23.152,SJD,MMSD,San José del Cabo,2,7459841,2023,MX,MX-BCS
-Jacksonville International Airport,-81.688,30.492,JAX,KJAX,Jacksonville,2,7446084,2023,US,US-FL
-Halim Perdanakusuma International Airport,106.89,-6.267,HLP,WIHH,Jakarta,2,7400000,2018,ID,ID-JK
-Gdańsk Lech Wałęsa Airport,18.466,54.378,GDN,EPGD,Gdańsk,2,7393016,2025,PL,PL-22
-Jieyang Chaoshan International Airport,116.503,23.552,SWA,ZGOW,Jieyang (Rongcheng),2,7353521,2019,CN,CN-GD
-Tribhuvan International Airport,85.359,27.697,KTM,VNKT,Kathmandu,2,7327042,2019,NP,NP-P3
-Malta International Airport,14.492,35.846,MLA,LMML,Valletta,2,7310289,2019,MT,
-Jinnah International Airport,67.161,24.907,KHI,OPKC,Karachi,2,7267582,2017,PK,PK-SD
-Tirana International Airport Mother Teresa,19.721,41.415,TIA,LATI,Rinas,2,7257634,2023,AL,AL-02
-Nantes Atlantique Airport,-1.611,47.153,NTE,LFRS,Nantes,2,7227411,2019,FR,FR-PDL
-Pinto Martins International Airport,-38.532,-3.776,FOR,SBFZ,Fortaleza,2,7218697,2019,BR,BR-CE
-Alfonso Bonilla Aragon International Airport,-76.382,3.543,CLO,SKCL,Cali,2,7217373,2022,CO,CO-VAC
-Falcone–Borsellino Airport,13.091,38.176,PMO,LICJ,Palermo,2,7117822,2022,IT,IT-82
-Beirut Rafic Hariri International Airport,35.487,33.82,BEY,OLBA,Beirut,2,7102847,2023,LB,
-Rafael Nuñez International Airport,-75.513,10.442,CTG,SKCG,Cartagena,2,7087788,2022,CO,CO-BOL
-Felipe Ángeles International Airport,-99.015,19.744,NLU,MMSM,Mexico City,2,7079303,2025,MX,MX-MEX
-Bilbao Airport,-2.911,43.301,BIO,LEBB,Bilbao,2,7062681,2025,ES,ES-PV
-Kaohsiung International Airport,120.35,22.577,KHH,RCKH,Kaohsiung (Xiaogang),2,6971162,2025,TW,
-Christchurch International Airport,172.532,-43.489,CHC,NZCH,Christchurch,2,6931441,2019,NZ,NZ-CAN
-Thessaloniki Macedonia International Airport,22.97,40.519,SKG,LGTS,Thessaloniki,2,6897057,2019,GR,GR-B
-Fuerteventura Airport,-13.864,28.453,FUE,GCFV,El Matorral,2,6886935,2025,ES,ES-CN
-Eindhoven Airport,5.375,51.45,EIN,EHEH,Eindhoven,2,6876917,2023,NL,NL-NB
-Göteborg Landvetter Airport,12.28,57.663,GOT,ESGG,Göteborg,2,6807631,2018,SE,SE-O
-Bradley International Airport,-72.688,41.939,BDL,KBDL,Hartford,2,6752116,2019,US,US-CT
-Puerto Vallarta International Airport,-105.254,20.68,PVR,MMPR,Puerto Vallarta,2,6726336,2023,MX,MX-JAL
-"Bergen Airport, Flesland",5.218,60.293,BGO,ENBR,Bergen,2,6552286,2024,NO,NO-46
-Curitiba-Afonso Pena International Airport,-49.176,-25.529,CWB,SBCT,Curitiba,2,6543125,2019,BR,BR-PR
-Gold Coast Airport,153.507,-28.166,OOL,YBCG,Gold Coast,2,6486382,2018,AU,AU-QLD
-Wellington International Airport,174.807,-41.327,WLG,NZWN,Wellington,2,6441935,2019,NZ,NZ-WGN
-Tunis Carthage International Airport,10.227,36.851,TUN,DTTA,Tunis,2,6441886,2019,TN,TN-11
-Ontario International Airport,-117.601,34.056,ONT,KONT,Ontario,2,6430033,2023,US,US-CA
-Marrakesh Menara Airport,-8.036,31.605,RAK,GMMX,Marrakesh,2,6399145,2019,MA,MA-07
-Taipei Songshan International Airport,121.553,25.067,TSA,RCSS,Taipei (Songshan),2,6350353,2019,TW,
-General Mitchell International Airport,-87.897,42.947,MKE,KMKE,Milwaukee,2,6316245,2024,US,US-WI
-Belfast International Airport,-6.216,54.658,BFS,EGAA,Belfast,2,6286000,2018,GB,GB-NIR
-Kuching International Airport,110.353,1.487,KCH,WBGG,Kuching,2,5947478,2019,MY,MY-13
-Pisa International Airport,10.393,43.684,PSA,LIRP,Pisa (PI),2,5944769,2025,IT,IT-52
-Ciampino–G. B. Pastine International Airport,12.595,41.799,CIA,LIRA,Rome,2,5879496,2019,IT,IT-62
-"Rhodes International Airport ""Diagoras""",28.086,36.405,RHO,LGRP,Rhodes,2,5857036,2022,GR,GR-L
-Tenerife Norte-Ciudad de La Laguna Airport,-16.342,28.483,TFN,GCXO,Tenerife,2,5840483,2019,ES,ES-CN
-José Martí International Airport,-82.409,22.989,HAV,MUHA,Havana,2,5713859,2017,CU,CU-03
-Chaudhary Charan Singh International Airport,80.889,26.761,LKO,VILK,Lucknow,2,5704641,2018,IN,IN-UP
-Jenderal Ahmad Yani Airport,110.373,-6.971,SRG,WAHS,Semarang,2,5669282,2018,ID,ID-JT
-Kagoshima Airport,130.719,31.803,KOJ,RJFK,Kagoshima,2,5638677,2024,JP,JP-46
-Dalaman International Airport,28.793,36.713,DLM,LTBS,Dalaman,2,5637067,2024,TR,TR-48
-Nnamdi Azikiwe International Airport,7.263,9.007,ABV,DNAA,Abuja,2,5554302,2019,NG,NG-FC
-Juan Santamaría International Airport,-84.209,9.994,SJO,MROC,San José (Alajuela),2,5541577,2019,CR,CR-A
-Çukurova International Airport,35.071,36.891,COV,LTDB,Tarsus,2,5434070,2025,TR,TR-33
-Jaipur International Airport,75.812,26.824,JAI,VIJP,Jaipur,2,5406612,2018,IN,IN-RJ
-Kazan International Airport,49.279,55.606,KZN,UWKD,Kazan,2,5380000,2025,RU,RU-TA
-Newcastle International Airport,-1.69,55.038,NCL,EGNT,"Newcastle upon Tyne, Tyne and Wear",2,5332238,2018,GB,GB-ENG-NE
-Hannover Airport,9.685,52.461,HAJ,EDDV,Hannover,2,5330534,2025,DE,DE-NI
-Katowice Wojciech Korfanty International Airport,19.081,50.476,KTW,EPKT,Katowice,2,5297247,2023,PL,PL-24
-Las Américas International Airport,-69.669,18.43,SDQ,MDSD,Santo Domingo,2,5287206,2023,DO,
-Sangster International Airport,-77.913,18.503,MBJ,MKJS,Montego Bay,2,5267823,2023,JM,
-Cagliari Elmas Airport,9.054,39.251,CAG,LIEE,Cagliari,2,5254433,2025,IT,IT-88
-Mariscal Sucre International Airport,-78.354,-0.125,UIO,SEQM,Quito,2,5228072,2018,EC,EC-P
-Luxembourg-Findel International Airport,6.212,49.627,LUX,ELLX,Luxembourg,2,5209656,2024,LU,
-London City Airport,0.055,51.505,LCY,EGLC,London,2,5122271,2019,GB,GB-ENG-LD
-Minsk National Airport,28.04,53.888,MSQ,UMMS,Minsk,2,5101766,2019,BY,BY-HM
-Liverpool John Lennon Airport,-2.85,53.335,LPL,EGGP,Liverpool,2,5043975,2019,GB,GB-ENG-NW
-Krasnodar Pashkovsky International Airport,39.174,45.034,KRR,URKK,Krasnodar,2,5022243,2021,RU,RU-KDA
-Turin Airport,7.65,45.201,TRN,LIMF,Caselle Torinese (TO),2,5006169,2025,IT,IT-21
-Vilnius International Airport,25.286,54.634,VNO,EYVI,Vilnius,2,5004922,2019,LT,LT-VL
-Khrabrovo Airport,20.599,54.892,KGD,UMKK,Kaliningrad,2,5000000,2025,RU,RU-KGD
-Cairns International Airport,145.749,-16.879,CNS,YBCS,Cairns,3,4945798,2018,AU,AU-QLD
-Copernicus Wrocław Airport,16.882,51.104,WRO,EPWR,Wrocław,3,4907527,2025,PL,PL-02
-Ufa International Airport,55.874,54.557,UFA,UWUU,Ufa,3,4900000,2025,RU,RU-BA
-East Midlands Airport,-1.328,52.831,EMA,EGNX,"Nottingham, Leicestershire",3,4873757,2018,GB,GB-ENG-EM
-Mineralnye Vody Airport,43.082,44.225,MRV,URMM,Mineralnyye Vody,3,4860000,2024,RU,RU-STA
-Ercan International Airport,33.507,35.153,ECN,LCEN,Tymbou (Kirklar),3,4842120,2024,CY,
-Heydar Aliyev International Airport,50.051,40.473,GYD,UBBB,Baku,3,4730000,2019,AZ,
-Daegu International Airport,128.657,35.894,TAE,RKTN,Daegu,3,4669057,2019,KR,KR-27
-Beauvais-Tillé airport,2.113,49.454,BVA,LFOB,Beauvais,3,4614424,2022,FR,FR-HDF
-Ottawa Macdonald-Cartier International Airport,-75.669,45.322,YOW,CYOW,Ottawa,3,4509385,2024,CA,CA-ON
-Nuremberg Airport,11.078,49.499,NUE,EDDN,Nuremberg,3,4508700,2025,DE,DE-BY
-Abha International Airport,42.657,18.24,AHB,OEAB,Abha,3,4500000,2018,SA,SA-14
-Allama Iqbal International Airport,74.404,31.522,LHE,OPLA,Lahore,3,4490182,2018,PK,PK-PB
-Sultan Syarif Kasim II International Airport / Roesmin Nurjadin AFB,101.444,0.459,PKU,WIBB,Pekanbaru,3,4465977,2017,ID,ID-RI
-"Trondheim Airport, Værnes",10.924,63.458,TRD,ENVA,Trondheim,3,4441870,2018,NO,NO-50
-Tashkent International Airport,69.281,41.258,TAS,UZTT,Tashkent,3,4430000,2019,UZ,UZ-TK
-Winnipeg / James Armstrong Richardson International Airport,-97.24,49.91,YWG,CYWG,Winnipeg,3,4412013,2025,CA,CA-MB
-Chhatrapati Shivaji Maharaj International Airport,72.868,19.089,BOM,VABB,Mumbai,3,4407030,2018,IN,IN-MH
-Milas Bodrum International Airport,27.664,37.249,BJV,LTFE,Bodrum,3,4344767,2019,TR,TR-48
-Krabi International Airport,98.989,8.096,KBV,VTSG,Krabi,3,4344238,2017,TH,TH-81
-Husein Sastranegara International Airport,107.576,-6.901,BDO,WICC,Bandung,3,4310000,2018,ID,ID-JB
-"Stavanger Airport, Sola",5.638,58.877,SVG,ENZV,Stavanger,3,4309723,2019,NO,NO-11
-Cochin International Airport,76.401,10.151,COK,VOCI,Kochi,3,4306661,2021,IN,IN-KL
-Krasnoyarsk International Airport,92.486,56.176,KJA,UNKL,Krasnoyarsk,3,4282721,2024,RU,RU-KYA
-La Aurora International Airport,-90.528,14.583,GUA,MGGT,Guatemala City,3,4276751,2023,GT,GT-01
-Senai International Airport,103.67,1.641,JHB,WMKJ,Johor Bahru,3,4254922,2019,MY,MY-01
-Poznań-Ławica Airport,16.823,52.422,POZ,EPPO,Poznań,3,4144827,2025,PL,PL-30
-Lombok International Airport,116.278,-8.76,LOP,WADL,"Mataram (Pujut, Lombok Tengah)",3,4139371,2018,ID,ID-NB
-Lynden Pindling International Airport,-77.466,25.039,NAS,MYNN,Nassau,3,4100000,2019,BS,
-Priština Adem Jashari International Airport,21.036,42.573,PRN,BKPR,Prishtina,3,4082481,2024,XK,
-Leeds Bradford Airport,-1.661,53.866,LBA,EGNM,"Leeds, West Yorkshire",3,4037686,2018,GB,GB-ENG-YH
-Clark International Airport / Clark Air Base,120.56,15.186,CRK,RPLC,Mabalacat,3,4000211,2019,PH,PH-03
-Irkutsk International Airport,104.396,52.267,IKT,UIII,Irkutsk,3,4000000,2025,RU,RU-IRK
-José Joaquín de Olmedo International Airport,-79.884,-2.157,GYE,SEGU,Guayaquil,3,3970573,2019,EC,EC-G
-Menorca Airport,4.219,39.863,MAH,LEMH,Mahón (Maó),3,3900935,2022,ES,ES-IB
-Sir Seewoosagur Ramgoolam International Airport,57.684,-20.43,MRU,FIMP,Plaine Magnien,3,3884056,2019,MU,
-Halifax / Stanfield International Airport,-63.509,44.881,YHZ,CYHZ,Halifax,3,3881661,2024,CA,CA-NS
-Myrtle Beach International Airport,-78.928,33.68,MYR,KMYR,Myrtle Beach,3,3837052,2024,US,US-SC
-Hercílio Luz International Airport,-48.553,-27.67,FLN,SBFL,Florianópolis,3,3823250,2019,BR,BR-SC
-Tbilisi International Airport,44.955,41.669,TBS,UGTB,Tbilisi,3,3809000,2018,GE,GE-TB
-Baghdad International Airport / New Al Muthana Air Base,44.235,33.263,BGW,ORBI,Baghdad,3,3797413,2019,IQ,IQ-BG
-Corfu Ioannis Kapodistrias International Airport,19.912,39.601,CFU,LGKR,Kerkyra (Corfu),3,3749106,2022,GR,GR-F
-Billund Airport,9.157,55.74,BLL,EKBI,Billund,3,3739267,2019,DK,DK-83
-Sendai Airport,140.917,38.14,SDJ,RJSS,Natori,3,3722742,2024,JP,JP-04
-El Salvador International Airport Saint Óscar Arnulfo Romero y Galdámez,-89.056,13.444,SAL,MSLP,San Salvador (San Luis Talpa),3,3720379,2019,SV,
-Antonio B. Won Pat International Airport,144.797,13.485,GUM,PGUM,Hagåtña,3,3701842,2019,GU,
-Manas International Airport,74.478,43.061,BSZ,UCFM,Bishkek,3,3683347,2019,KG,KG-C
-Manuel Crescencio Rejón International Airport,-89.645,20.93,MID,MMMD,Mérida,3,3674103,2023,MX,MX-YUC
-Zvartnots International Airport,44.398,40.149,EVN,UDYZ,Yerevan,3,3649764,2022,AM,AM-ER
-Verona Villafranca Valerio Catullo Airport,10.887,45.395,VRN,LIPX,Caselle (VR),3,3638088,2019,IT,IT-34
-Kurumoch International Airport,50.164,53.505,KUF,UWWW,Samara,3,3600000,2025,RU,RU-SAM
-Val de Cans/Júlio Cezar Ribeiro International Airport,-48.476,-1.379,BEL,SBBE,Belém,3,3597657,2019,BR,BR-PA
-Avram Iancu Cluj International Airport,23.686,46.786,CLJ,LRCL,Cluj-Napoca,3,3582134,2025,RO,RO-CJ
-Shiraz Shahid Dastghaib International Airport,52.59,29.539,SYZ,OISS,Shiraz,3,3530525,2017,IR,IR-07
-"Florence Airport, Peretola",11.203,43.809,FLR,LIRQ,Firenze (FI),3,3516925,2024,IT,IT-52
-Khartoum International Airport,32.553,15.589,KRT,HSSK,Khartoum,3,3501512,2016,SD,SD-KH
-Zagreb Franjo Tuđman International Airport,16.069,45.743,ZAG,LDZA,Velika Gorica,3,3435531,2019,HR,HR-01
-Ingeniero Aeronáutico Ambrosio L.V. Taravella International Airport,-64.208,-31.312,COR,SACO,Cordoba,3,3387530,2018,AR,AR-X
-Treviso Airport,12.194,45.648,TSF,LIPH,Treviso (TV),3,3308955,2018,IT,IT-34
-Palm Springs International Airport,-116.507,33.83,PSP,KPSP,Palm Springs,3,3307140,2025,US,US-CA
-Hat Yai International Airport,100.393,6.933,HDY,VTSS,Hat Yai,3,3305661,2025,TH,TH-90
-Split Saint Jerome Airport,16.298,43.539,SPU,LDSP,Split,3,3301930,2019,HR,HR-17
-Chania International Airport,24.151,35.531,CHQ,LGSA,Souda,3,3290802,2022,GR,GR-M
-Lennart Meri Tallinn Airport,24.833,59.413,TLL,EETN,Tallinn,3,3267909,2019,EE,EE-37
-Vladivostok International Airport,132.148,43.396,VVO,UHWW,Artyom,3,3260000,2025,RU,RU-PRI
-Santiago-Rosalía de Castro Airport,-8.415,42.896,SCQ,LEST,Santiago de Compostela,3,3236619,2022,ES,ES-GA
-Kish International Airport,53.98,26.525,KIH,OIBK,Kish Island,3,3206496,2019,IR,IR-22
-Memmingen Allgau Airport,10.238,47.988,FMM,EDJA,Memmingen,3,3200000,2024,DE,DE-BY
-Guanajuato International Airport,-101.48,20.993,BJX,MMLO,Silao,3,3195946,2023,MX,MX-GUA
-Paphos International Airport,32.486,34.718,PFO,LCPH,Paphos,3,3179776,2022,CY,
-Cheongju International Airport/Cheongju Air Base (K-59/G-513),127.5,36.716,CJJ,RKTU,Cheongju,3,3174649,2022,KR,KR-43
-Brindisi Airport,17.947,40.658,BDS,LIBR,Brindisi,3,3168786,2023,IT,IT-75
-Olbia Costa Smeralda Airport,9.518,40.899,OLB,LIEO,Olbia (SS),3,3167368,2022,IT,IT-88
-Orlando Sanford International Airport,-81.235,28.774,SFB,KSFB,Orlando,3,3166417,2025,US,US-FL
-Miyazaki Airport,131.449,31.877,KMI,RJFM,Miyazaki,3,3157929,2024,JP,JP-45
-Warsaw Modlin Airport,20.652,52.451,WMI,EPMO,Nowy Dwór Mazowiecki,3,3126428,2022,PL,PL-14
-Iloilo International Airport,122.493,10.833,ILO,RPVI,Cabatuan,3,3101280,2025,PH,PH-06
-Aberdeen International Airport,-2.198,57.202,ABZ,EGPD,Aberdeen,3,3055995,2018,GB,GB-SCT
-Ernesto Cortissoz International Airport,-74.781,10.89,BAQ,SKBQ,Barranquilla,3,3030937,2022,CO,CO-ATL
-Kotoka International Airport,-0.167,5.605,ACC,DGAA,Accra,3,3019000,2019,GH,GH-AA
-Xuzhou Guanyin International Airport,117.555,34.059,XUZ,ZSXZ,Xuzhou,3,3005875,2019,CN,CN-JS
-Eduardo Gomes International Airport,-60.05,-3.039,MAO,SBEG,Manaus,3,3005798,2019,BR,BR-AM
-Matsuyama Airport,132.7,33.827,MYJ,RJOM,Matsuyama,3,3000352,2024,JP,JP-38
-Samui International Airport,100.062,9.548,USM,VTSM,Na Thon (Ko Samui Island),3,2996045,2025,TH,TH-84
-Chişinău International Airport,28.932,46.928,RMO,LUKK,Chişinău,3,2995530,2019,MD,
-Piarco International Airport,-61.338,10.595,POS,TTPP,Port of Spain,3,2983377,2015,TT,
-Nagasaki Airport,129.914,32.917,NGS,RJFU,Nagasaki,3,2981900,2024,JP,JP-42
-Lamezia Terme Sant'Eufemia International Airport,16.246,38.906,SUF,LICA,Lamezia Terme (CZ),3,2978110,2019,IT,IT-78
-Qasem Soleimani International Airport,48.764,31.336,AWZ,OIAW,Ahvaz,3,2939958,2017,IR,IR-06
-Dubrovnik Ruđer Bošković Airport,18.266,42.562,DBV,LDDU,Dubrovnik,3,2896227,2019,HR,HR-19
-Skopje International Airport,21.623,41.958,SKP,LWSK,Ilinden,3,2883378,2023,MK,
-Sultan Abdul Aziz Shah International Airport,101.549,3.131,SZB,WMSA,Subang,3,2880586,2017,MY,MY-10
-Hiroshima Airport,132.919,34.436,HIJ,RJOA,Hiroshima,3,2846982,2024,JP,JP-34
-Taichung International Airport / Ching Chuang Kang Air Base,120.621,24.265,RMQ,RCMQ,Taichung (Qingshui),3,2821967,2019,TW,
-Marsa Alam International Airport,34.592,25.556,RMF,HEMA,Marsa Alam,3,2817308,2025,EG,EG-BA
-Billy Bishop Toronto City Airport,-79.396,43.628,YTZ,CYTZ,Toronto,3,2800000,2018,CA,CA-ON
-"Kos International Airport ""Ippokratis""",27.091,36.795,KGS,LGKO,Kos Island,3,2791590,2022,GR,GR-L
-Isfahan Shahid Beheshti International Airport,51.884,32.755,IFN,OIFM,Isfahan,3,2784616,2017,IR,IR-10
-Roshchino International Airport,65.328,57.179,TJM,USTR,Tyumen,3,2776417,2024,RU,RU-TYU
-Santorini International Airport,25.479,36.4,JTR,LGSR,Santorini Island,3,2744650,2022,GR,GR-L
-Dortmund Airport,7.612,51.518,DTM,EDLW,Dortmund,3,2719566,2019,DE,DE-NW
-Adisoemarmo International Airport,110.757,-7.516,SOC,WAHQ,Surakarta,3,2683853,2017,ID,ID-JT
-Queen Beatrix International Airport,-70.014,12.501,AUA,TNCA,Oranjestad,3,2677882,2022,AW,
-Leipzig/Halle Airport,12.233,51.421,LEJ,EDDP,Schkeuditz,3,2615801,2019,DE,DE-SN
-Khabarovsk Novy Airport,135.189,48.528,KHV,UHHH,Khabarovsk,3,2580000,2025,RU,RU-KHA
-Al Najaf International Airport,44.405,31.991,NJF,ORNI,Najaf,3,2579355,2019,IQ,IQ-NA
-Bremen Airport,8.789,53.047,BRE,EDDW,Bremen,3,2561535,2018,DE,DE-HB
-Hulunbuir Hailar Airport,119.822,49.209,HLD,ZBLA,Hailar,3,2558413,2019,CN,CN-NM
-Kalibo International Airport,122.376,11.679,KLO,RPVK,Kalibo,3,2520168,2018,PH,PH-06
-George Best Belfast City Airport,-5.872,54.618,BHD,EGAC,Belfast,3,2510294,2018,GB,GB-NIR
-Stockholm-Bromma Airport,17.942,59.354,BMA,ESSB,Stockholm,3,2501589,2018,SE,SE-AB
-Julius Nyerere International Airport,39.207,-6.873,DAR,HTDA,Dar es Salaam,3,2496394,2015,TZ,TZ-02
-Blaise Diagne International Airport,-17.073,14.671,DSS,GOBD,Dakar,3,2491185,2019,SN,SN-TH
-Maryse Condé International Airport,-61.533,16.265,PTP,TFFR,Pointe-à-Pitre,3,2488782,2019,GP,
-Roland Garros Airport,55.519,-20.89,RUN,FMEE,Sainte-Marie,3,2488014,2019,RE,
-Ashgabat International Airport,58.361,37.987,ASB,UTAA,Ashgabat,3,2450000,2018,TM,TM-S
-Quatro de Fevereiro International Airport,13.231,-8.858,LAD,FNLU,Luanda,3,2430794,2009,AO,AO-LUA
-Cork International Airport,-8.491,51.841,ORK,EICK,Cork,3,2392821,2018,IE,IE-CO
-Tromsø Airport,18.919,69.683,TOS,ENTC,Tromsø,3,2370565,2019,NO,NO-55
-Iaşi International Airport,27.621,47.18,IAS,LRIA,Iaşi,3,2338377,2023,RO,RO-IS
-Kayseri Erkilet International Airport,35.495,38.77,ASR,LTAU,Kayseri,3,2326192,2019,TR,TR-38
-Queenstown Airport,168.746,-45.019,ZQN,NZQN,Queenstown,3,2321347,2019,NZ,NZ-OTA
-Kelowna International Airport,-119.378,49.956,YLW,CYLW,Kelowna,3,2315432,2025,CA,CA-BC
-Grantley Adams International Airport,-59.491,13.075,BGI,TBPB,Bridgetown,3,2298491,2019,BB,
-Stockholm Skavsta Airport,16.911,58.79,NYO,ESKN,Nyköping,3,2296310,2019,SE,SE-D
-M. R. Štefánik Airport,17.213,48.17,BTS,LZIB,Bratislava,3,2292712,2018,SK,SK-BL
-Félix-Houphouët-Boigny International Airport,-3.926,5.261,ABJ,DIAP,Abidjan,3,2271700,2019,CI,CI-AB
-Surgut International Airport,73.406,61.341,SGC,USRR,Surgut,3,2220000,2024,RU,RU-KHM
-Faro - Gago Coutinho International Airport,-7.971,37.016,FAO,LPFR,Faro,3,2207000,2020,PT,PT-08
-Lille Airport,3.102,50.567,LIL,LFQQ,Lesquin,3,2189206,2019,FR,FR-HDF
-Girona-Costa Brava Airport,2.762,41.905,GRO,LEGE,Girona,3,2185561,2025,ES,ES-CT
-Kurchatov Chelyabinsk International Airport,61.505,55.303,CEK,USCC,Chelyabinsk,3,2173235,2024,RU,RU-CHE
-General Ignacio L. Pesqueira International Airport,-111.053,29.093,HMO,MMHO,Hermosillo,3,2155149,2023,MX,MX-SON
-Malmö Sturup Airport,13.376,55.536,MMX,ESMS,Malmö,3,2147933,2018,SE,SE-M
-Rotterdam The Hague Airport,4.437,51.957,RTM,EHRD,Rotterdam,3,2133708,2022,NL,NL-ZH
-Netaji Subhash Chandra Bose International Airport,88.448,22.654,CCU,VECC,Kolkata,3,2100785,2019,IN,IN-WB
-Carrasco General Cesáreo L. Berisso International Airport,-56.026,-34.836,MVD,SUMU,Ciudad de la Costa,3,2097237,2024,UY,UY-CA
-Chennai International Airport,80.169,12.99,MAA,VOMM,Chennai,3,2096458,2019,IN,IN-TN
-Yancheng Nanyang International Airport,120.205,33.428,YNZ,ZSYN,Yancheng (Tinghu),3,2090304,2019,CN,CN-JS
-"Sandefjord Airport, Torp",10.259,59.187,TRF,ENTO,Sandefjord(Torp),3,2081865,2018,NO,NO-39
-Asturias Airport,-6.035,43.564,OVD,LEAS,Ranón,3,2051342,2025,ES,ES-AS
-Martinique Aimé Césaire International Airport,-61.003,14.591,FDF,TFFF,Fort-de-France,3,2050030,2019,MQ,
-Takamatsu Airport,134.015,34.215,TAK,RJOT,Takamatsu,3,2042634,2024,JP,JP-37
-Al Massira Airport,-9.412,30.322,AGA,GMAD,Agadir (Temsia),3,2009040,2019,MA,MA-09
-Entebbe International Airport,32.444,0.042,EBB,HUEN,Entebbe,3,2008230,2019,UG,
-Darwin International Airport / RAAF Darwin,130.882,-12.415,DRW,YPDN,Darwin,3,2003832,2018,AU,AU-NT
-Perm International Airport,56.021,57.915,PEE,USPP,Perm,3,2000000,2025,RU,RU-PER
-Southampton Airport,-1.357,50.95,SOU,EGHI,Southampton,3,1990930,2018,GB,GB-ENG-SE
-O.R. Tambo International Airport,28.247,-26.14,JNB,FAOR,Johannesburg,3,1986824,2019,ZA,ZA-GP
-Victoria International Airport,-123.428,48.647,YYJ,CYYJ,Victoria,3,1986057,2025,CA,CA-BC
-Djerba Zarzis International Airport,10.777,33.874,DJE,DTTJ,Mellita,3,1969043,2012,TN,TN-82
-Tabriz International Airport,46.235,38.134,TBZ,OITT,Tabriz,3,1942726,2017,IR,IR-03
-Oran Es-Sénia (Ahmed Ben Bella) International Airport,-0.622,35.621,ORN,DAOO,Es-Sénia,3,1938373,2017,DZ,DZ-31
-Montpellier-Méditerranée Airport,3.963,43.576,MPL,LFMT,Montpellier/Méditerranée,3,1935911,2019,FR,FR-OCC
-Erbil International Airport,43.947,36.236,EBL,ORER,Arbil,3,1909785,2019,IQ,IQ-AR
-General Roberto Fierro Villalobos International Airport,-105.964,28.703,CUU,MMCU,Chihuahua,3,1905714,2023,MX,MX-CHH
-Zakynthos International Airport Dionysios Solomos,20.884,37.751,ZTH,LGZA,Zakynthos,3,1903404,2022,GR,GR-F
-Toussaint Louverture International Airport,-72.293,18.58,PAP,MTPP,Port-au-Prince,3,1893470,2017,HT,HT-OU
-Cibao International Airport,-70.604,19.404,STI,MDST,Santiago,3,1884572,2021,DO,
-Varna Airport,27.825,43.232,VAR,LBWN,Varna,3,1865319,2025,BG,BG-03
-Frankfurt-Hahn Airport,7.262,49.946,HHN,EDFH,Frankfurt am Main (Lautzenhausen),3,1860000,2024,DE,DE-RP
-Burgas Airport,27.515,42.57,BOJ,LBBG,Burgas,3,1848169,2023,BG,BG-02
-Ljubljana Jože Pučnik Airport,14.458,46.224,LJU,LJLJ,Zgornji Brnik,3,1812411,2018,SI,
-Karlsruhe Baden-Baden Airport,8.081,48.779,FKB,EDSB,Rheinmünster,3,1801400,2024,DE,DE-BW
-Princess Juliana International Airport,-63.109,18.041,SXM,TNCM,Sint Maarten,3,1795117,2014,SX,
-Salzburg Airport,13.004,47.793,SZG,LOWS,Salzburg,3,1787169,2024,AT,AT-5
-Prince Sultan bin Abdulaziz International Airport,36.625,28.371,TUU,OETB,Tabuk,3,1786960,2019,SA,SA-07
-Querétaro Intercontinental Airport,-100.186,20.619,QRO,MMQT,Querétaro,3,1767376,2023,MX,MX-QUE
-Dresden Airport,13.768,51.134,DRS,EDDC,Dresden,3,1758913,2018,DE,DE-SN
-Norman Manley International Airport,-76.787,17.936,KIN,MKJP,Kingston,3,1748100,2023,JM,
-Quebec Jean Lesage International Airport,-71.393,46.791,YQB,CYQB,Quebec,3,1737803,2024,CA,CA-QC
-Omsk Central Airport,73.312,54.963,OMS,UNOO,Omsk,3,1730000,2024,RU,RU-OMS
-Jersey Airport,-2.196,49.208,JER,EGJJ,St. Peter,3,1728973,2019,JE,
-Mykonos Island National Airport,25.348,37.435,JMK,LGMK,Mykonos,3,1688037,2022,GR,GR-L
-Shah Amanat International Airport,91.813,22.25,CGP,VGEG,Chattogram (Chittagong),3,1687000,2018,BD,BD-B
-Volgograd International Airport,44.339,48.781,VOG,URWW,Volgograd,3,1680000,2024,RU,RU-VGG
-Shannon Airport,-8.925,52.702,SNN,EINN,Shannon,3,1677661,2018,IE,IE-CE
-Ajaccio Napoléon Bonaparte airport,8.803,41.924,AJA,LFKJ,Ajaccio,3,1673308,2018,FR,FR-20R
-Weeze (Niederrhein) Airport,6.141,51.601,NRN,EDLV,Weeze,3,1669476,2018,DE,DE-NW
-Robert Gabriel Mugabe International Airport,31.093,-17.932,HRE,FVRG,Harare,3,1657622,2017,ZW,ZW-HA
-Podgorica Airport / Podgorica Golubovci Airbase,19.252,42.359,TGD,LYPG,Podgorica,3,1657522,2023,ME,
-Cardiff International Airport,-3.343,51.397,CWL,EGFF,Cardiff,3,1654920,2019,GB,GB-WLS
-Prince Naif bin Abdulaziz International Airport,43.774,26.303,ELQ,OEGS,Qassim,3,1652703,2019,SA,SA-05
-Trieste Airport,13.467,45.828,TRS,LIPQ,Ronchi dei Legionari/Trieste,3,1648710,2025,IT,IT-36
-Augusto C. Sandino (Managua) International Airport,-86.168,12.142,MGA,MNMG,Managua,3,1627527,2017,NI,NI-MN
-General Rafael Buelna International Airport,-106.265,23.163,MZT,MMMZ,Mazatlàn,3,1621740,2023,MX,MX-SIN
-Alghero-Fertilia Airport,8.291,40.632,AHO,LIEA,Alghero,3,1611625,2024,IT,IT-88
-Monastir Habib Bourguiba International Airport,10.755,35.758,MIR,DTMB,Monastir,3,1586860,2019,TN,TN-52
-Bastia-Poretta International airport,9.484,42.553,BIA,LFKB,Bastia,3,1559492,2019,FR,FR-20R
-Genoa Cristoforo Colombo Airport,8.841,44.412,GOA,LIMJ,Genova (GE),3,1536136,2019,IT,IT-42
-Ramon International Airport,35.014,29.727,ETM,LLER,Eilat,3,1534056,2019,IL,JO-AQ
-Adolfo López Mateos International Airport,-99.566,19.337,TLC,MMTO,Toluca,3,1520255,2023,MX,MX-MEX
-Saskatoon John G. Diefenbaker International Airport,-106.701,52.171,YXE,CYXE,Saskatoon,3,1516840,2025,CA,CA-SK
-Moi International Airport,39.594,-4.035,MBA,HKMO,Mombasa,3,1516000,2018,KE,KE-28
-Muscat International Airport,58.285,23.6,MCT,OOMS,Muscat/Seeb,3,1507454,2019,OM,OM-MA
-Osh International Airport,72.793,40.609,OSS,UCFO,Osh,3,1499561,2019,KG,KG-O
-Zhukovsky International Airport,38.15,55.553,ZIA,UUBW,Moscow,3,1490000,2024,RU,RU-MOS
-La Palma Airport,-17.756,28.626,SPC,GCLA,"Sta Cruz de la Palma, La Palma Island",3,1483720,2019,ES,ES-CN
-Fa'a'ā International Airport,-149.607,-17.553,PPT,NTAA,Papeete,3,1476075,2019,PF,
-Nizhny Novgorod / Strigino International Airport,43.785,56.227,GOJ,UWGG,Nizhny Novgorod,3,1470000,2024,RU,RU-NIZ
-Hato International Airport,-68.96,12.189,CUR,TNCC,Willemstad,3,1465061,2022,CW,
-Yuzhno-Sakhalinsk International Airport,142.717,46.885,UUS,UHSS,Yuzhno-Sakhalinsk,3,1460000,2024,RU,RU-SAK
-Cyril E. King Airport,-64.977,18.337,STT,TIST,Charlotte Amalie,3,1458764,2016,VI,
-Komatsu Airport / JASDF Komatsu Air Base,136.407,36.393,KMQ,RJNK,Kanazawa,3,1458720,2024,JP,JP-17
-Timișoara Traian Vuia International Airport,21.338,45.81,TSR,LRTR,Timişoara,3,1458098,2025,RO,RO-TM
-Enfidha - Hammamet International Airport,10.439,36.076,NBE,DTNH,Enfidha,3,1453863,2019,TN,TN-51
-Aalborg Airport,9.85,57.095,AAL,EKYT,Aalborg,3,1446294,2019,DK,DK-81
-St. John's International Airport,-52.752,47.619,YYT,CYYT,St. John's,3,1437381,2019,CA,CA-NL
-Tangier Ibn Battuta Airport,-5.921,35.732,TNG,GMTT,Tangier,3,1432175,2022,MA,MA-01
-Dushanbe International Airport,68.823,38.544,DYU,UTDD,Dushanbe,3,1422204,2019,TJ,TJ-DU
-Fes Saïss International Airport,-4.978,33.927,FEZ,GMFF,Saïss,3,1418950,2019,MA,MA-03
-Damascus International Airport,36.516,33.411,DAM,OSDI,Damascus,3,1392699,2025,SY,SY-RD
-General Francisco J. Mujica International Airport,-101.025,19.85,MLM,MMMM,Morelia,3,1378199,2023,MX,MX-MIC
-Sarajevo International Airport,18.331,43.825,SJJ,LQSA,Sarajevo,3,1377348,2022,BA,BA-BIH
-Saipan International Airport,145.729,15.119,SPN,PGSN,"I Fadang, Saipan",3,1371284,2017,MP,
-Tivat Airport,18.723,42.405,TIV,LYTV,Tivat,3,1367282,2019,ME,
-Diego Aracena International Airport,-70.181,-20.536,IQQ,SCDA,Iquique,3,1340607,2021,CL,CL-TA
-Okayama Momotaro Airport,133.855,34.757,OKJ,RJOB,Okayama,3,1337066,2024,JP,JP-33
-Amílcar Cabral International Airport,-22.949,16.741,SID,GVAC,Espargos,3,1336994,2024,CV,
-Strasbourg Airport,7.628,48.538,SXB,LFST,Strasbourg,3,1301886,2019,FR,FR-GES
-Ramón Villeda Morales International Airport,-87.924,15.453,SAP,MHLM,San Pedro Sula,3,1270997,2023,HN,HN-CR
-Hermanos Serdán International Airport,-98.372,19.158,PBC,MMPB,Puebla,3,1255041,2025,MX,MX-PUE
-Hail International Airport,41.686,27.438,HAS,OEHL,Hail,3,1252906,2018,SA,SA-06
-Owen Roberts International Airport,-81.358,19.293,GCM,MWCR,George Town,3,1247345,2018,KY,
-Silvio Pettirossi International Airport,-57.519,-25.24,ASU,SGAS,Asunción,3,1239403,2019,PY,PY-11
-Regina International Airport,-104.661,50.432,YQR,CYQR,Regina,3,1238239,2018,CA,CA-SK
-Brest Bretagne airport,-4.419,48.448,BES,LFRB,Brest,3,1236121,2019,FR,FR-BRE
-Maya-Maya International Airport,15.253,-4.252,BZV,FCBB,Brazzaville,3,1232905,2015,CG,CG-BZV
-Gazipaşa-Alanya Airport,32.297,36.299,GZP,LTFG,Gazipaşa,3,1215627,2018,TR,TR-07
-Seychelles International Airport,55.522,-4.674,SEZ,FSIA,Victoria,3,1200000,2019,SC,
-Biarritz Pays Basque airport,-1.523,43.468,BIQ,LFBZ,Biarritz,3,1183635,2018,FR,FR-NAQ
-Sultan Iskandar Muda International Airport,95.42,5.525,BTJ,WITT,Banda Aceh,3,1175897,2018,ID,ID-AC
-Seve Ballesteros-Santander Airport,-3.82,43.427,SDR,LEXJ,Santander,3,1174896,2019,ES,ES-CB
-Taif International Airport,40.544,21.485,TIF,OETF,Taif,3,1174246,2019,SA,SA-02
-Kaunas International Airport,24.086,54.964,KUN,EYKA,Kaunas,3,1160672,2019,LT,LT-KU
-Gagarin International Airport,46.171,51.713,GSV,UWSG,Saratov,3,1150000,2024,RU,RU-SAR
-Ålesund Airport,6.111,62.56,AES,ENAL,Ålesund,3,1147666,2019,NO,NO-15
-Kigali International Airport,30.14,-1.969,KGL,HRYR,Kigali,3,1144144,2019,RW,RW-01
-Jerez Airport,-6.06,36.745,XRY,LEJR,Jerez de la Frontera,3,1133621,2018,ES,ES-AN
-Daniel Oduber Quirós International Airport,-85.544,10.593,LIR,MRLB,Liberia,3,1125000,2018,CR,CR-G
-Niigata Airport,139.112,37.954,KIJ,RJSN,Niigata,3,1121775,2024,JP,JP-15
-Mohamed Boudiaf International Airport,6.62,36.276,CZL,DABC,Constantine,3,1116415,2016,DZ,DZ-25
-Oulu Airport,25.355,64.93,OUL,EFOU,Oulu / Oulunsalo,3,1105333,2018,FI,FI-14
-Maputo Airport,32.573,-25.921,MPM,FQMA,Maputo,3,1103000,2019,MZ,MZ-MPM
-Zadar Airport,15.354,44.097,ZAD,LDZD,Zadar,3,1102381,2022,HR,HR-13
-Rabat-Salé Airport,-6.752,34.051,RBA,GMME,Rabat,3,1101117,2019,MA,MA-04
-Al Maktoum International Airport,55.162,24.896,DWC,OMDW,Dubai(Jebel Ali),3,1100000,2024,AE,AE-DU
-Region of Murcia International Airport,-1.125,37.803,RMU,LEMI,Corvera,3,1090954,2019,ES,ES-MC
-Cape Town International Airport,18.604,-33.974,CPT,FACT,Cape Town,3,1072884,2019,ZA,ZA-WC
-Aktau International Airport,51.091,43.86,SCO,UATE,Aktau,3,1068000,2017,KZ,KZ-47
-Kristiansand Airport,8.085,58.204,KRS,ENCN,Kristiansand(Kjevik),3,1064387,2019,NO,NO-42
-Douala International Airport,9.719,4.006,DLA,FKKD,Douala,3,1062570,2018,CM,CM-LT
-Hatay Airport,36.286,36.361,HTY,LTDA,Antakya,3,1058214,2022,TR,TR-31
-Reus Airport,1.168,41.148,REU,LERS,Reus,3,1046062,2019,ES,ES-CT
-Philip S. W. Goldson International Airport,-88.304,17.54,BZE,MZBZ,Belize City,3,1040000,2023,BZ,
-Hosea Kutako International Airport,17.471,-22.48,WDH,FYWH,Windhoek,3,1037794,2018,NA,NA-KH
-Exeter International Airport,-3.414,50.734,EXT,EGTE,"Exeter, Devon",3,1021705,2019,GB,GB-ENG-SW
-Münster Osnabrück Airport,7.688,52.134,FMO,EDDG,Greven,3,1020302,2018,DE,DE-NW
-Orenburg Central Airport,55.457,51.793,REN,UWOO,Orenburg,3,1000000,2024,RU,RU-ORE
-Antonio Agostinho-Neto International Airport,11.887,-4.816,PNR,FCPP,Pointe Noire,3,987179,2015,CG,CG-16
-Platon Oyunsky Yakutsk International Airport,129.771,62.093,YKS,UEEE,Yakutsk,3,986064,2022,RU,RU-SA
-Basra International Airport,47.662,30.549,BSR,ORMM,Basra,3,984985,2019,IQ,IQ-BA
-Lomé–Tokoin International Airport,1.255,6.166,LFW,DXXX,Lomé,3,960000,2021,TG,TG-M
-Shymkent International Airport,69.476,42.365,CIT,UAII,Shymkent,3,955412,2019,KZ,KZ-79
-El Alto International Airport,-68.189,-16.51,LPB,SLLP,La Paz / El Alto,3,950000,2008,BO,BO-L
-Atyrau International Airport,51.82,47.121,GUW,UATG,Atyrau,3,937032,2019,KZ,KZ-23
-Abeid Amani Karume International Airport,39.225,-6.222,ZNZ,HTZA,Zanzibar,3,934337,2014,TZ,TZ-15
-Aguascalientes International Airport,-102.318,21.7,AGU,MMAS,Aguascalientes,3,929300,2022,MX,MX-AGU
-Kenneth Kaunda International Airport,28.453,-15.331,LUN,FLKK,Lusaka,3,925077,2012,ZM,ZM-09
-Figari Sud-Corse Airport,9.097,41.502,FSC,LFKF,Figari,3,907102,2022,FR,FR-20R
-Innsbruck Airport,11.344,47.26,INN,LOWI,Innsbruck,3,906655,2023,AT,AT-7
-Gregorio Luperon International Airport,-70.57,19.758,POP,MDPP,Puerto Plata,3,901000,2018,DO,
-Muan International Airport,126.383,34.991,MWX,RKJB,Muan (Piseo-ri),3,895410,2019,KR,
-Vincenzo Florio Airport Trapani-Birgi,12.488,37.911,TPS,LICT,Trapani (TP),3,891670,2022,IT,IT-82
-Ivato International Airport,47.479,-18.797,TNR,FMMI,Antananarivo,3,890591,2017,MG,
-Malabo International Airport,8.709,3.755,SSG,FGSL,Malabo,3,886559,2016,GQ,GQ-BN
-Goa Dabolim International Airport,73.833,15.38,GOI,VOGO,Vasco da Gama,3,881843,2022,IN,IN-GA
-David the Builder Kutaisi International Airport,42.485,42.177,KUT,UGKO,Kopitnari,3,873616,2019,GE,GE-IM
-Abruzzo Airport,14.183,42.431,PSR,LIBP,Pescara,3,872701,2023,IT,IT-65
-Huangshan Tunxi International Airport,118.256,29.733,TXN,ZSTX,Huangshan,3,869681,2019,CN,CN-AH
-Astrakhan Narimanovo Boris M. Kustodiev International Airport,48.011,46.283,ASF,URWA,Astrakhan,3,864522,2021,RU,RU-AST
-Rennes-Saint-Jacques Airport,-1.735,48.069,RNS,LFRN,"Saint-Jacques-de-la-Lande, Ille-et-Vilaine",3,857000,2018,FR,FR-BRE
-Oujda Angads Airport,-1.926,34.79,OUD,GMFO,Ahl Angad,3,855911,2022,MA,MA-02
-Guernsey Airport,-2.602,49.435,GCI,EGJB,Saint Peter Port,3,855396,2019,GG,
-Isle of Man Airport,-4.624,54.083,IOM,EGNS,Castletown,3,854676,2019,IM,
-Rosario Islas Malvinas International Airport,-60.785,-32.904,ROS,SAAR,Rosario,3,847855,2018,AR,AR-S
-Nador Al Aaroui International Airport,-3.028,34.989,NDR,GMMW,Al Aaroui,3,836742,2022,MA,MA-02
-Graz Airport,15.44,46.991,GRZ,LOWG,Feldkirchen bei Graz,3,831095,2025,AT,AT-6
-Košice International Airport,21.241,48.663,KSC,LZKZ,Košice,3,827798,2025,SK,SK-KI
-Kefallinia Airport,20.5,38.12,EFL,LGKF,Kefallinia Island,3,817216,2022,GR,GR-F
-Libreville Leon M'ba International Airport,9.412,0.459,LBV,FOOL,Libreville,3,808961,2015,GA,GA-1
-Pune International Airport,73.92,18.582,PNQ,VAPO,Pune,3,806034,2022,IN,IN-MH
-Bournemouth Airport,-1.84,50.78,BOH,EGHH,Bournemouth,3,803127,2019,GB,GB-ENG-SW
-Almería Airport,-2.37,36.844,LEI,LEAM,Almería,3,801689,2025,ES,ES-AN
-Suceava Ștefan cel Mare International Airport,26.354,47.688,SCV,LRSV,Suceava,3,801617,2023,RO,RO-SV
-Pula Airport,13.922,44.894,PUY,LDPL,Pula,3,777568,2019,HR,HR-18
-Begishevo Airport,52.092,55.565,NBC,UWKE,Nizhnekamsk,3,777263,2018,RU,RU-TA
-Ireland West Airport Knock,-8.817,53.91,NOC,EIKN,Charlestown,3,775063,2018,IE,IE-MO
-Aktion National Airport,20.765,38.925,PVK,LGPZ,Preveza,3,773587,2022,GR,GR-G
-Rzeszów-Jasionka Airport,22.024,50.11,RZE,EPRZ,Jasionka,3,772238,2019,PL,PL-18
-Prince Abdulmohsen Bin Abdulaziz International Airport,38.063,24.144,YNB,OEYN,Yanbu,3,769437,2018,SA,SA-03
-V. C. Bird International Airport,-61.793,17.137,ANU,TAPA,Osbourn,3,767490,2018,AG,
-Luxor International Airport,32.706,25.671,LXR,HELX,Luxor,3,753440,2018,EG,EG-LX
-Rafael Hernández International Airport,-67.129,18.495,BQN,TJBQ,Aguadilla,3,739848,2019,PR,
-Paderborn Lippstadt Airport,8.617,51.613,PAD,EDLP,Büren,3,736158,2018,DE,DE-NW
-London Southend Airport,0.694,51.571,SEN,EGMC,"Southend-on-Sea, Essex",3,719513,2025,GB,GB-ENG-EE
-Ponciano Arriaga International Airport,-100.936,22.262,SLP,MMSP,San Luis Potosí,3,718639,2023,MX,MX-SLP
-Yaoundé Nsimalen International Airport,11.553,3.723,NSI,FKYS,Yaoundé,3,706868,2018,CM,CM-CE
-Modibo Keita International Airport,-7.95,12.534,BKO,GABS,Bamako,3,686431,2017,ML,ML-BKO
-Glasgow Prestwick Airport,-4.577,55.501,PIK,EGPK,"Prestwick, South Ayrshire",3,680958,2018,GB,GB-SCT
-Cozumel International Airport,-86.929,20.515,CZM,MMCZ,Cozumel,3,677503,2023,MX,MX-ROO
-Nelson Mandela International Airport,-23.485,14.941,RAI,GVNP,Praia,3,669697,2024,CV,
-Kilimanjaro International Airport,37.074,-3.427,JRO,HTKJ,Arusha,3,665149,2012,TZ,TZ-09
-Cheddi Jagan International Airport,-58.254,6.499,GEO,SYCJ,Georgetown,3,657433,2019,GY,GY-DE
-Ixtapa-Zihuatanejo International Airport,-101.461,17.602,ZIH,MMZH,Ixtapa,3,654392,2023,MX,MX-GRO
-Hewanorra International Airport,-60.953,13.733,UVF,TLPL,Vieux Fort,3,632478,2017,LC,
-Zaragoza Airport,-1.042,41.666,ZAZ,LEZG,Zaragoza,3,627837,2022,ES,ES-AR
-Toncontín Airport,-87.217,14.061,TGU,MHTG,Tegucigalpa,3,625593,2018,HN,HN-FM
-Alexander Kartveli Batumi International Airport,41.6,41.609,BUS,UGSB,Batumi,3,624178,2019,GE,GE-AJ
-"Haugesund Airport, Karmøy",5.208,59.345,HAU,ENHD,Karmøy,3,623130,2019,NO,NO-11
-Sibiu International Airport,24.087,45.786,SBZ,LRSB,Sibiu,3,621514,2022,RO,RO-SB
-Ouagadougou Thomas Sankara International Airport,-1.512,12.353,OUA,DFFD,Ouagadougou,3,619370,2019,BF,BF-03
-Aristides Pereira International Airport,-22.889,16.136,BVC,GVBA,Rabil,3,617595,2024,CV,
-King Shaka International Airport,31.12,-29.614,DUR,FALE,Durban,3,616062,2019,ZA,ZA-KZN
-Marche Airport,13.362,43.616,AOI,LIPY,Falconara Marittima (AN),3,606633,2025,IT,IT-57
-Mallam Aminu Kano International Airport,8.524,12.046,KAN,DNKN,Kano,3,606221,2021,NG,NG-KN
-Debrecen International Airport,21.616,47.489,DEB,LHDC,Debrecen,3,601236,2019,HU,HU-HB
-Solidarity Szczecin–Goleniów Airport,14.902,53.585,SZZ,EPSC,Szczecin(Glewice),3,598971,2018,PL,PL-32
-Craiova International Airport,23.889,44.318,CRA,LRCV,Craiova,3,597990,2023,RO,RO-DJ
-Kyushu Saga International Airport,130.302,33.15,HSG,RJFS,Saga,3,597610,2024,JP,JP-41
-Mount Fuji Shizuoka Airport,138.191,34.795,FSZ,RJNS,Makinohara / Shimada,3,583372,2024,JP,JP-22
-Jalal Talabani International Airport,45.315,35.56,ISU,ORSJ,Sulaymaniyah,3,574654,2015,IQ,IQ-SU
-President Carlos Ibáñez International Airport,-70.855,-53.003,PUQ,SCCI,Punta Arenas,3,574143,2021,CL,CL-MA
-Ahmed Sékou Touré International Airport,-13.612,9.577,CKY,GUCY,Conakry,3,573600,2019,GN,GN-C
-Suhaj International Airport,31.743,26.343,HMB,HESG,Suhaj,3,571622,2018,EG,EG-WAD
-La Tontouta International Airport,166.213,-22.015,NOU,NWWW,Nouméa (La Tontouta),3,569901,2019,NC,
-Cayenne – Félix Eboué Airport,-52.361,4.82,CAY,SOCA,Matoury,3,559777,2019,GF,
-Bacău George Enescu International  Airport,26.91,46.522,BCM,LRBC,Bacău,3,559644,2024,RO,RO-BC
-Lokpriya Gopinath Bordoloi International Airport,91.585,26.107,GAU,VEGT,Guwahati,3,555066,2018,IN,IN-AS
-Annaba Rabah Bitat Airport,7.813,36.827,AAE,DABB,Annaba,3,553349,2017,DZ,DZ-23
-Bodensee Airport Friedrichshafen,9.511,47.671,FDH,EDNY,Friedrichshafen,3,540782,2018,DE,DE-BW
-Norwich Airport,1.283,52.676,NWI,EGSH,"Norwich, Norfolk",3,536578,2018,GB,GB-ENG-EE
-Osmany International Airport,91.865,24.964,ZYL,VGSY,Sylhet,3,536000,2018,BD,BD-G
-Perugia San Francesco d'Assisi – Umbria International Airport,12.513,43.096,PEG,LIRZ,Perugia (PG),3,532474,2023,IT,IT-55
-Thiruvananthapuram International Airport,76.92,8.482,TRV,VOTV,Thiruvananthapuram,3,528412,2018,IN,IN-KL
-Bicol International Airport,123.677,13.112,DRP,RPLK,Legazpi,3,526742,2022,PH,PH-05
-Chita-Kadala International Airport,113.306,52.025,HTA,UIAA,Chita,3,514623,2021,RU,RU-ZAB
-Aarhus Airport,10.618,56.303,AAR,EKAH,Aarhus,3,500365,2019,DK,DK-82
-Samarkand International Airport,66.981,39.702,SKD,UZSS,Samarkand,3,500000,2019,UZ,UZ-SA
-Mytilene International Airport,26.599,39.057,MJT,LGMT,Mytilene,3,496577,2019,GR,GR-K
-Samos Airport,26.912,37.69,SMI,LGSM,Samos Island,3,479975,2019,GR,GR-K
-Johan Adolf Pengel International Airport,-55.188,5.453,PBM,SMJP,Paramaribo,3,478537,2016,SR,SR-PR
-Perpignan-Rivesaltes (Llabanère) Airport,2.871,42.74,PGF,LFMP,Perpignan/Rivesaltes,3,476696,2019,FR,FR-OCC
-General Leobardo C. Ruiz International Airport,-102.687,22.895,ZCL,MMZC,Zacatecas,3,475241,2019,MX,MX-ZAC
-Gibraltar Airport,-5.35,36.152,GIB,LXGB,Gibraltar,3,473803,2023,GI,ES-AN
-Cotonou Cadjehoun International Airport,2.384,6.357,COO,DBBB,Cotonou,3,471288,2019,BJ,BJ-LI
-Tarbes-Lourdes-Pyrénées Airport,-0.006,43.179,LDE,LFBT,Tarbes/Lourdes/Pyrénées,3,466330,2019,FR,FR-OCC
-Carcassonne Salvaza Airport,2.306,43.216,CCF,LFMK,Carcassonne,3,455629,2018,FR,FR-OCC
-Turku Airport,22.263,60.514,TKU,EFTU,Turku,3,452927,2019,FI,FI-19
-Henry E. Rohlsen Airport,-64.803,17.701,STX,TISX,Christiansted,3,451766,2019,VI,
-Niš Constantine the Great Airport,21.856,43.337,INI,LYNI,Niš,3,448312,2023,RS,
-Prince Said Ibrahim International Airport,43.272,-11.534,HAH,FMCH,Moroni,3,446789,2018,KM,KM-G
-Ignacy Jan Paderewski Bydgoszcz Airport,17.978,53.097,BZG,EPBY,Bydgoszcz,3,439632,2025,PL,PL-04
-Ezhou Huahu International Airport,115.039,30.341,EHU,ZHEC,Ezhou,3,438562,2024,CN,CN-HB
-Maastricht Aachen Airport,5.769,50.911,MST,EHBK,Maastricht,3,435977,2019,NL,NL-LI
-Clermont-Ferrand Auvergne airport,3.169,45.787,CFE,LFLC,Clermont-Ferrand,3,432339,2019,FR,FR-ARA
-Manzhouli Xijiao Airport,117.33,49.567,NZH,ZBMZ,Manzhouli,3,428080,2018,CN,CN-NM
-Djibouti-Ambouli Airport,43.16,11.547,JIB,HDAM,Djibouti City,3,426854,2019,DJ,
-Comiso Airport,14.609,36.996,CIY,LICB,Comiso,3,424487,2018,IT,IT-82
-Vágar Airport,-7.276,62.063,FAE,EKVG,Vágar,3,424281,2019,FO,
-Cristiano Ronaldo International Airport,-16.775,32.698,FNC,LPMA,Funchal,3,421016,2022,PT,PT-30
-Sir Seretse Khama International Airport,25.918,-24.555,GBE,FBSK,Gaborone,3,407813,2024,BW,BW-SE
-Kavala Alexander the Great International Airport,24.619,40.913,KVA,LGKV,Kavala,3,406949,2018,GR,GR-A
-L.F. Wade International Airport,-64.678,32.364,BDA,TXKF,Hamilton,3,402925,2016,BM,
-Dzaoudzi Pamandzi International Airport,45.282,-12.809,DZA,FMCZ,Dzaoudzi,3,400866,2022,YT,
-Toyama Kitokito Airport,137.187,36.648,TOY,RJNT,Toyama,3,396373,2024,JP,JP-16
-Federico Fellini International Airport,12.612,44.02,RMI,LIPR,Rimini (RN),3,395194,2019,IT,IT-45
-Flamingo International Airport,-68.269,12.131,BON,TNCB,Kralendijk,3,384450,2019,BQ,
-Leoš Janáček Airport Ostrava,18.111,49.696,OSR,LKMT,Mošnov,3,377936,2018,CZ,CZ-80
-Baikal International Airport,107.44,51.809,UUD,UIUU,Ulan Ude,3,376774,2018,RU,RU-BU
-Juan Manuel Gálvez International Airport,-86.523,16.317,RTB,MHRO,Coxen Hole,3,371657,2016,HN,HN-IB
-Kerry Airport,-9.524,52.181,KIR,EIKY,Farranfore,3,365339,2018,IE,IE-KY
-Diori Hamani International Airport,2.184,13.482,NIM,DRRN,Niamey,3,363093,2019,NE,NE-8
-Urgench International Airport,60.643,41.583,UGC,UZNU,Urgench,3,360000,2019,UZ,UZ-XO
-Łódź Władysław Reymont Airport,19.398,51.722,LCJ,EPLL,Łódź,3,356878,2023,PL,PL-10
-Casa De Campo International Airport,-68.911,18.452,LRM,MDLR,La Romana,3,355874,2021,DO,
-Kalamata Airport,22.025,37.068,KLX,LGKL,Kalamata,3,354546,2022,GR,GR-J
-Nouakchott–Oumtounsy International Airport,-15.97,18.31,NKC,GQNO,Nouakchott,3,350373,2017,MR,MR-06
-Calvi Sainte Catherine Airport,8.793,42.53,CLY,LFKC,Calvi,3,346496,2022,FR,FR-20R
-Calicut International Airport,75.955,11.136,CCJ,VOCL,Calicut,3,345210,2018,IN,IN-KL
-Banja Luka International Airport,17.298,44.941,BNX,LQBK,Mahovljani,3,343009,2022,BA,BA-SRP
-Palanga International Airport,21.094,55.973,PLQ,EYPA,Palanga,3,338309,2019,LT,LT-KL
-Suhar International Airport,56.625,24.386,OHS,OOSH,Suhar,3,336235,2018,OM,OM-BS
-Asyut International Airport,31.013,27.046,ATZ,HEAT,Asyut,3,329416,2018,EG,EG-AST
-Soummam–Abane Ramdane Airport,5.07,36.713,BJA,DAAE,Béjaïa,3,318186,2016,DZ,DZ-06
-Ohrid St. Paul the Apostle Airport,20.742,41.18,OHD,LWOH,Ohrid,3,317218,2019,MK,
-Bagdogra Airport,88.329,26.681,IXB,VEBD,Siliguri,3,305781,2019,IN,IN-WB
-Al Ain International Airport,55.609,24.262,AAN,OMAL,Al Ain,3,302766,2016,AE,AE-AZ
-Limoges Airport,1.179,45.863,LIG,LFBL,Limoges/Bellegarde,3,301493,2018,FR,FR-NAQ
-Cesaria Evora International Airport,-25.055,16.833,VXE,GVSV,São Pedro,3,300681,2024,CV,
-Kamuzu International Airport,33.781,-13.789,LLW,FWKI,Lumbadzi,3,296190,2009,MW,MW-C
-Coimbatore International Airport,77.043,11.03,CJB,VOCB,Coimbatore,3,292104,2019,IN,IN-TN
-Bukhara International Airport,64.482,39.775,BHK,UZSB,Bukhara,3,290000,2019,UZ,UZ-BU
-Bergerac Dordogne-Périgord airport,0.519,44.825,EGC,LFBE,Bergerac,3,286456,2018,FR,FR-NAQ
-João Paulo II Airport,-25.698,37.741,PDL,LPPD,Ponta Delgada,3,284549,2022,PT,PT-20
-Sary-Arka Airport,73.334,49.671,KGF,UAKK,Karaganda,3,281931,2015,KZ,KZ-35
-Växjö Kronoberg Airport,14.728,56.929,VXO,ESMX,Växjö,3,278397,2019,SE,SE-G
-Roman Tmetuchl International Airport,134.544,7.367,ROR,PTRO,Babelthuap Island,3,276084,2017,PW,
-Maun International Airport,23.431,-19.97,MUB,FBMN,Maun,3,271414,2018,BW,BW-NW
-Béziers Vias airport,3.354,43.324,BZR,LFMU,Béziers,3,267565,2019,FR,FR-OCC
-Târgu Mureş Transilvania International Airport,24.413,46.468,TGM,LRTM,Recea,3,262997,2023,RO,RO-MS
-Erfurt-Weimar Airport,10.961,50.978,ERF,EDDE,Erfurt,3,262530,2018,DE,DE-TH
-Sri Guru Ram Das Ji International Airport,74.797,31.71,ATQ,VIAR,Amritsar,3,260174,2018,IN,IN-PB
-Bujumbura Melchior Ndadaye International Airport,29.319,-3.324,BJM,HBBA,Bujumbura,3,257806,2018,BI,
-Dakhla Airport,-15.932,23.718,VIL,GMMH,Dakhla,3,256975,2019,MA,MA-12
-Laayoune Hassan I International Airport,-13.225,27.142,EUN,GMML,El Aaiún,3,255640,2019,MA,MA-11
-Ain Arnat Airport,5.33,36.178,QSF,DAAS,Sétif,3,248225,2017,DZ,DZ-19
-Presidente Nicolau Lobato International Airport,125.525,-8.547,DIL,WPDL,Dili,3,246600,2017,TL,
-Nampula Airport,39.282,-15.106,APL,FQNP,Nampula,3,242000,2018,MZ,MZ-N
-La Rochelle Île de Ré Airport,-1.195,46.179,LRH,LFBH,La Rochelle,3,240154,2018,FR,FR-NAQ
-Namangan International Airport,71.558,40.985,NMA,UZFN,Namangan,3,240000,2019,UZ,UZ-NG
-Fergana International Airport,71.745,40.359,FEG,UZFF,Fergana,3,240000,2019,UZ,UZ-FA
-Nîmes-Arles-Camargue Airport,4.416,43.757,FNI,LFTW,Nîmes/Garons,3,236633,2018,FR,FR-OCC
-N'Djamena International Airport,15.034,12.134,NDJ,FTTJ,N'Djamena,3,233957,2015,TD,TD-ND
-Linz-Hörsching Airport,14.188,48.235,LNZ,LOWL,Linz,3,232950,2023,AT,AT-4
-Piloto Civil Norberto Fernández International Airport,-69.309,-51.609,RGL,SAWG,Rio Gallegos,3,232135,2018,AR,AR-Z
-Groningen Airport Eelde,6.578,53.119,GRQ,EHGG,Groningen,3,230722,2018,NL,NL-DR
-Tampere-Pirkkala Airport,23.604,61.414,TMP,EFTP,Tampere / Pirkkala,3,228379,2018,FI,FI-11
-Brașov-Ghimbav International Airport,25.523,45.706,GHV,LRBV,Brașov (Ghimbav),3,227900,2024,RO,RO-BV
-Aleppo International Airport,37.227,36.181,ALP,OSAP,Aleppo,3,226260,2025,SY,SY-HL
-Mangaluru International Airport,74.887,12.955,IXE,VOML,Mangaluru,3,223662,2018,IN,IN-KA
-Plovdiv International Airport,24.851,42.068,PDV,LBPD,Plovdiv,3,221721,2022,BG,BG-16
-Salalah International Airport,54.091,17.039,SLL,OOSA,Salalah,3,221170,2017,OM,OM-ZU
-St. Jean Airport,-62.843,17.904,SBH,TFFJ,Gustavia,3,218984,2022,BL,
-Maiduguri International Airport,13.081,11.854,MIU,DNMA,Maiduguri,3,213458,2021,NG,NG-BO
-Rijeka Airport,14.571,45.216,RJK,LDRI,Rijeka(Omišalj),3,200841,2019,HR,HR-08
-Tours Val de Loire Airport,0.728,47.432,TUF,LFOT,"Tours, Indre-et-Loire",3,197109,2019,FR,FR-CVL
-Nosy Be International Airport,48.315,-13.312,NOS,FMNN,Nosy Be,3,184000,2016,MG,
-Patras Araxos Agamemnon Airport,21.426,38.151,GPA,LGRX,Patras,3,180996,2018,GR,GR-G
-Samaná El Catey International Airport,-69.737,19.269,AZS,MDCY,Samana,3,178000,2018,DO,
-Liège Airport,5.444,50.639,LGG,EBLG,Grâce-Hollogne,3,175606,2023,BE,BE-WAL
-Nukus International Airport,59.623,42.488,NCU,UZNN,Nukus,3,170000,2019,UZ,UZ-QR
-Bern Airport,7.499,46.913,BRN,LSZB,Bern,3,167566,2017,CH,CH-BE
-Tiruchirappalli International Airport,78.718,10.763,TRZ,VOTR,Tiruchirappalli,3,159222,2020,IN,IN-TN
-Kannur International Airport,75.545,11.916,CNN,VOKN,Kannur,3,159051,2019,IN,IN-KL
-Bangui M'Poko International Airport,18.519,4.398,BGF,FEFF,Bangui,3,156995,2016,CF,CF-MP
-Xigaze Peace Airport / Shigatse Air Base,89.299,29.351,RKZ,ZURK,Xigazê (Samzhubzê),3,155432,2019,CN,CN-XZ
-Ganja International Airport,46.32,40.739,GNJ,UBBG,Ganja,3,154000,2019,AZ,
-Klagenfurt Airport,14.338,46.643,KLU,LOWK,Klagenfurt am Wörthersee,3,153536,2023,AT,AT-2
-Pemba Airport,40.525,-12.993,POL,FQPB,Pemba,3,153000,2021,MZ,MZ-P
-Pardubice Airport,15.74,50.015,PED,LKPD,Pardubice,3,147572,2018,CZ,CZ-53
-Linköping City Airport,15.684,58.405,LPI,ESSL,Linköping,3,144585,2019,SE,SE-E
-Zenata – Messali El Hadj Airport,-1.457,35.013,TLM,DAON,Zenata,3,137907,2010,DZ,DZ-13
-Biskra - Mohamed Khider Airport,5.739,34.793,BSK,DAUB,Biskra,3,136718,2019,DZ,DZ-07
-Asmara International Airport,38.911,15.292,ASM,HHAS,Asmara,3,136526,2004,ER,ER-MA
-Roberts International Airport,-10.362,6.234,ROB,GLRB,Monrovia,3,133656,2009,LR,LR-MG
-Kassel Airport,9.392,51.418,KSF,EDVK,Calden,3,131817,2018,DE,DE-HE
-Toowoomba Wellcamp Airport,151.793,-27.558,WTB,YBWW,Toowoomba,3,127642,2018,AU,AU-QLD
-Lublin Airport,22.713,51.24,LUZ,EPLB,Lublin,3,124199,2020,PL,PL-06
-Walvis Bay International Airport,14.647,-22.979,WVB,FYWB,Walvis Bay(Rooikop),3,124122,2019,NA,NA-ER
-Dole Tavaux Airport,5.428,47.039,DLE,LFGJ,Dole,3,111161,2019,FR,FR-BFC
-Stockholm Västerås Airport,16.634,59.589,VST,ESOW,Stockholm / Västerås,3,109133,2019,SE,SE-U
-Bucharest Băneasa Aurel Vlaicu International Airport,26.103,44.503,BBU,LRBS,Bucharest,3,107087,2024,RO,RO-B
-Karlovy Vary Airport,12.915,50.203,KLV,LKKV,Karlovy Vary,3,100779,2013,CZ,CZ-41
-Brive Souillac airport,1.486,45.04,BVE,LFSL,Brive,3,93266,2019,FR,FR-NAQ
-Rodez–Aveyron Airport,2.483,44.408,RDZ,LFCR,Rodez/Marcillac,3,87124,2019,FR,FR-OCC
-Egal International Airport,44.083,9.514,HGA,HCMH,Hargeisa,3,85800,2012,SO,SO-WO
-Jijel Ferhat Abbas Airport,5.874,36.794,GJL,DAAV,Tahir,3,85312,2017,DZ,DZ-18
-Osvaldo Vieira International Airport,-15.654,11.894,OXB,GGOV,Bissau,3,83616,2016,GW,GW-BM
-Lübeck Blankensee Airport,10.719,53.805,LBC,EDHL,Lübeck,3,82590,2022,DE,DE-SH
-Batna Mostefa Ben Boulaid Airport,6.309,35.752,BLJ,DABT,Batna,3,81092,2016,DZ,DZ-05
-Douglas-Charles Airport,-61.301,15.547,DOM,TDPD,Marigot,3,70608,2014,DM,
-Norfolk Island International Airport,167.939,-29.042,NLK,YSNF,Burnt Pine,3,67959,2022,NF,
-Shirdi International Airport,74.374,19.689,SAG,VASD,Kakadi,3,67277,2020,IN,IN-MH
-Taraz International Airport,71.304,42.854,DMB,UADD,Taraz,3,63261,2018,KZ,KZ-31
-A.N.R. Robinson International Airport,-60.831,11.15,TAB,TTCP,Scarborough,3,58736,2019,TT,
-Duqm International Airport,57.634,19.502,DQM,OODQ,Duqm,3,50505,2018,OM,OM-WU
-Nea Anchialos National Airport,22.794,39.22,VOL,LGBL,Nea Anchialos,3,45244,2022,GR,GR-E
-Hihifo Airport,-176.199,-13.239,WLS,NLWW,Wallis Island,3,44386,2019,WF,
-Felipe Carrillo Puerto International Airport Tulum,-87.66,20.172,TQO,MMTL,Tulum,3,39768,2023,MX,MX-ROO
-Saint-Pierre Pointe-Blanche Airport,-56.175,46.763,FSP,LFVP,Saint-Pierre,3,38808,2019,PM,
-Lappeenranta Airport,28.145,61.045,LPP,EFLP,Lappeenranta,3,35792,2015,FI,FI-02
-Port Said International Airport,32.241,31.279,PSD,HEPS,Port Said,3,26902,2018,EG,EG-PTS
-Odense Hans Christian Andersen Airport,10.327,55.475,ODE,EKOD,Odense,3,23183,2016,DK,DK-83
-Mersa Matruh International Airport,27.222,31.324,MUH,HEMM,Marsa Matruh,3,23105,2018,EG,EG-MT
-John A. Osborne Airport,-62.193,16.792,MNI,TRPG,Gerald's Park,3,23093,2016,MS,
-Scandinavian Mountains Airport,12.834,61.165,SCR,ESKS,Malung-Sälen,3,17961,2022,SE,SE-W
-Subic Bay International Airport / Naval Air Station Cubi Point,120.272,14.795,SFS,RPLB,Olongapo,3,17648,2007,PH,PH-03
-Zagora Airport,-5.861,30.266,OZG,GMAZ,Zagora,3,17156,2019,MA,MA-08
-Nashik International Airport,73.913,20.119,ISK,VAOZ,Nashik,3,16561,2022,IN,IN-MH
-Pécs-Pogány International Airport,18.242,45.989,PEV,LHPP,Pécs,3,15008,2024,HU,HU-BA
-São Tomé International Airport,6.712,0.378,TMS,FPST,São Tomé,3,10516,2005,ST,
-Neom Bay Airport,35.294,27.924,NUM,OENN,Sharma,3,6443,2021,SA,SA-07
-Sphinx International Airport,30.896,30.108,SPX,HESX,Al Jiza,3,5414,2022,EG,EG-GZ
-Mattala Rajapaksa International Airport,81.124,6.284,HRI,VCRI,Mattala,3,5251,2021,LK,LK-3
-Marina di Campo Airport,10.24,42.761,EBA,LIRJ,Campo nell'Elba (LI),3,5249,2022,IT,IT-52
-Brest International Airport,23.897,52.108,BQT,UMBB,Brest,3,4197,2018,BY,BY-BR
-Beni Mellal Airport,-6.316,32.402,BEM,GMMD,Oulad Yaich,3,3315,2018,MA,MA-05
-El Alamein International Airport,28.462,30.924,DBB,HEAL,El Alamein,3,2006,2018,EG,EG-MT
-Jaffna International Airport,80.07,9.792,JAF,VCCJ,Jaffna,3,1214,2020,LK,LK-4
-General Ulpiano Paez International Airport,-80.985,-2.21,SNC,SESA,Salinas/La Libertad,3,1131,2018,EC,EC-SE
-San Bernardino International Airport,-117.237,34.097,SBD,KSBD,San Bernardino,3,228,2018,US,US-CA
-Maharaja Agrasen International Airport,75.741,29.186,HSS,VIHR,Hisar,3,99,2021,IN,IN-HR
-Honiara International Airport,160.055,-9.428,HIR,AGGH,Honiara,3,,,SB,SB-GU
-Nauru International Airport,166.92,-0.548,INU,ANYN,Yaren,3,,,NR,
-Port Moresby Jacksons International Airport,147.22,-9.443,POM,AYPY,Port Moresby,3,,,PG,PG-NCD
-Nuuk International Airport,-51.679,64.191,GOH,BGGH,Nuuk,3,,,GL,
-Sir Abubakar Tafawa Balewa Bauchi State International Airport,9.744,10.483,BCU,DNBC,Bauchi,3,,,NG,NG-BA
-Dublin Airport,-6.262,53.429,DUB,EIDW,Dublin,3,,,IE,IE-D
-King Mswati III International Airport,31.717,-26.359,SHO,FDSK,Mpaka,3,,,SZ,
-Harry Mwanga Nkumbula International Airport,25.82,-17.822,LVI,FLHN,Livingstone,3,,,ZM,ZM-07
-Simon Mwansa Kapwepwe International Airport,28.516,-12.965,NLA,FLSK,Ndola,3,,,ZM,ZM-08
-Dr. Antonio Agostinho Neto International Airport,13.499,-9.051,NBJ,FNBJ,Luanda (Ícolo e Bengo),3,,,AO,
-Victoria Falls International Airport,25.837,-18.097,VFA,FVFA,Victoria Falls,3,,,ZW,ZW-MN
-Chileka International Airport,34.972,-15.677,BLZ,FWCL,Blantyre,3,,,MW,MW-S
-Ndjili International Airport,15.445,-4.386,FIH,FZAA,Kinshasa,3,,,CD,CD-KN
-Lubumbashi International Airport,27.531,-11.591,FBM,FZQA,Lubumbashi,3,,,CD,CD-HK
-Tombouktou Airport,-3.008,16.73,TOM,GATB,Timbuktu,3,,,ML,ML-6
-Banjul International Airport,-16.652,13.338,BJL,GBYD,Banjul (Yundum),3,,,GM,
-Lungi International Airport,-13.195,8.616,FNA,GFLL,Freetown (Lungi-Town),3,,,SL,SL-NW
-Hawassa International Airport,38.396,7.101,AWA,HALA,Hawassa,3,,,ET,ET-SI
-Berbera Airport,44.937,10.385,BBO,HCMI,Berbera,3,,,SO,
-Aden Adde International Airport,45.305,2.014,MGQ,HCMM,Mogadishu,3,,,SO,SO-BN
-El Arish International Airport,33.828,31.055,AAC,HEAR,El Arish,3,0,2021,EG,EG-SIN
-Alexandria International Airport,29.696,30.932,HBE,HEAX,Alexandria,3,,,EG,EG-ALX
-Juba International Airport,31.601,4.872,JUB,HJJJ,Juba,3,,,SS,SS-EC
-Benina International Airport,20.27,32.097,BEN,HLLB,Benina,3,,,LY,LY-BA
-Mitiga International Airport,13.288,32.892,MJI,HLLM,Tripoli,3,,,LY,LY-TB
-Port Sudan New International Airport,37.234,19.435,PZU,HSPN,Port Sudan,3,,,SD,SD-RS
-Navi Mumbai International Airport,73.065,18.985,NMI,VANM,Navi Mumbai,3,,,IN,IN-MH
-Noida International Airport,77.612,28.18,DXN,VIND,Gautam Buddha Nagar,3,,,IN,IN-UP
-Dara Sakor International Airport,103.227,10.914,DSY,VDDS,Ta Noun,3,,,KH,KH-9
-Techo International Airport,104.921,11.36,KTI,VDTI,Phnom Penh (Boeng Khyang),3,,,KH,KH-8
-President Donald J. Trump International Airport,-80.096,26.683,DJT,KDJT,West Palm Beach,3,,,US,US-FL
-České Budějovice South Bohemian Airport,14.428,48.948,JCL,LKCS,České Budějovice,3,,,CZ,CZ-31
-Providenciales International Airport,-72.268,21.774,PLS,MBPV,Providenciales,3,,,TC,
-Palmerola International Airport,-87.621,14.382,XPL,MHPR,Palmerola,3,,,HN,HN-CM
-Jardines Del Rey Airport,-78.328,22.461,CCC,MUCC,Cayo Coco,3,,,CU,CU-08
-Ignacio Agramonte International Airport,-77.848,21.42,CMW,MUCM,Camaguey,3,,,CU,CU-09
-Antonio Maceo International Airport,-75.836,19.975,SCU,MUCU,Santiago,3,,,CU,CU-13
-Frank Pais International Airport,-76.316,20.785,HOG,MUHG,Holguin,3,,,CU,CU-11
-Abel Santamaria International Airport,-79.943,22.492,SNU,MUSC,Santa Clara,3,,,CU,CU-05
-Juan Gualberto Gomez International Airport,-81.435,23.034,VRA,MUVR,Matanzas,3,,,CU,CU-04
-Leonard M. Thompson International Airport,-77.084,26.511,MHH,MYAM,Marsh Harbour,3,,,BS,
-Exuma International Airport,-75.878,23.563,GGT,MYEF,Moss Town,3,,,BS,
-Grand Bahama International Airport,-78.696,26.558,FPO,MYGF,Freeport,3,,,BS,
-San Salvador International Airport,-74.523,24.063,ZSA,MYSM,San Salvador,3,,,BS,
-Rarotonga International Airport,-159.806,-21.203,RAR,NCRG,Avarua,3,,,CK,
-Nadi International Airport,177.438,-17.762,NAN,NFFN,Nadi,3,,,FJ,
-Nausori International Airport,178.561,-18.044,SUV,NFNA,Nausori,3,,,FJ,
-Fua'amotu International Airport,-175.149,-21.241,TBU,NFTF,Nuku'alofa,3,,,TO,
-Vava'u International Airport,-173.962,-18.585,VAV,NFTV,Vava'u Island,3,,,TO,
-Bonriki International Airport,173.147,1.382,TRW,NGTA,South Tarawa,3,,,KI,
-Pokhara International Airport,84.015,28.184,PHH,VNPR,Pokhara,3,,,NP,NP-P4
-Faleolo International Airport,-172.008,-13.83,APW,NSFA,Apia,3,,,WS,
-Bauerfield International Airport,168.32,-17.699,VLI,NVVV,Port Vila,3,,,VU,
-Herat - Khwaja Abdullah Ansari International Airport,62.228,34.21,HEA,OAHR,Guzara,3,,,AF,AF-HER
-Kabul International Airport,69.212,34.566,KBL,OAKB,Kabul,3,,,AF,AF-KAB
-Ahmad Shah Baba International Airport,65.848,31.506,KDH,OAKN,Kandahar,3,,,AF,AF-KAN
-Mazar-i-Sharif International Airport,67.21,36.704,MZR,OAMS,Mazar-i-Sharif,3,,,AF,AF-BAL
-Corisco International Airport,9.33,0.911,OCS,FGCO,Corisco Island,3,,,GQ,GQ-LI
-Payam International Airport,50.827,35.776,PYK,OIIP,Karaj,3,,,IR,IR-30
-Lar Airport,54.383,27.675,LRR,OISL,Lar,3,,,IR,IR-07
-Marka International (Amman Civil) Airport,35.992,31.973,ADJ,OJAM,Amman,3,,,JO,JO-AM
-Ras Al Khaimah International Airport,55.939,25.614,RKT,OMRK,Ras Al Khaimah,3,,,AE,AE-RK
-Islamabad International Airport,72.826,33.549,ISB,OPIS,Attock,3,,,PK,PK-PB
-Multan International Airport,71.419,30.203,MUX,OPMT,Multan,3,,,PK,PK-PB
-Bacha Khan International Airport,71.515,33.994,PEW,OPPS,Peshawar,3,,,PK,PK-KP
-Quetta International Airport,66.938,30.251,UET,OPQT,Quetta,3,,,PK,PK-BA
-Sialkot International Airport,74.365,32.536,SKT,OPST,Sialkot,3,,,PK,PK-PB
-Turbat International Airport,63.029,25.985,TUK,OPTU,Turbat,3,,,PK,PK-BA
-Kirkuk International Airport,44.349,35.47,KIK,ORKK,Kirkuk,3,,,IQ,IQ-KI
-Doha International Airport,51.566,25.259,DIA,OTBD,Doha,3,,,QA,
-Aden International Airport,45.03,12.83,ADE,OYAA,Aden,3,,,YE,YE-AD
-Riyan International Airport,49.375,14.662,RIY,OYRN,Mukalla(Riyan),3,,,YE,YE-HD
-Sanaa International Airport,44.22,15.476,SAH,OYSN,Sanaa,3,,,YE,YE-SA
-Seiyun Hadhramaut International Airport,48.788,15.966,GXF,OYSY,Seiyun,3,,,YE,YE-HD
-Taiz International Airport,44.139,13.686,TAI,OYTZ,Taiz,3,,,YE,YE-TA
-Marshall Islands International Airport,171.272,7.065,MAJ,PKMJ,Majuro Atoll,3,,,MH,
-Cassidy International Airport,-157.35,1.986,CXI,PLCH,Kiritimati,3,,,KI,
-Yap International Airport,138.083,9.499,YAP,PTYA,Yap Island,3,,,FM,FM-YAP
-Red Sea International Airport,37.089,25.628,RSI,OERS,Hanak,3,,,SA,SA-07
-Teniente Ramon A. Ayub Gonzalez International Airport,-55.838,-27.228,ENO,SGEN,Encarnación,3,,,PY,PY-7
-Viru Viru International Airport,-63.135,-17.645,VVI,SLVR,Santa Cruz,3,,,BO,BO-S
-General José Antonio Anzoategui International Airport,-64.692,10.111,BLA,SVBC,Barcelona,3,,,VE,VE-B
-La Chinita International Airport,-71.729,10.558,MAR,SVMC,Maracaibo,3,,,VE,VE-V
-Del Caribe Santiago Mariño International Airport,-63.967,10.913,PMV,SVMG,Isla Margarita,3,,,VE,VE-O
-Arturo Michelena International Airport,-67.928,10.15,VLN,SVVA,Valencia,3,,,VE,VE-G
-Maurice Bishop International Airport,-61.785,12.004,GND,TGPY,Saint George's,3,,,GD,
-Robert L. Bradshaw International Airport,-62.719,17.311,SKB,TKPK,Basseterre,3,,,KN,KN-K
-Vance W. Amory International Airport,-62.59,17.206,NEV,TKPN,Charlestown,3,,,KN,KN-N
-George F. L. Charles Airport,-60.993,14.02,SLU,TLPC,Castries,3,,,LC,
-Clayton J. Lloyd International Airport,-63.054,18.205,AXA,TQPF,The Valley,3,,,AI,
-Terrance B. Lettsome International Airport,-64.542,18.445,EIS,TUPJ,Beef Island,3,,,VG,
-Argyle International Airport,-61.149,13.16,SVD,TVSA,Kingstown,3,,,VC,
-Hazrat Sultan International Airport,68.55,43.311,HSA,UAIT,Turkıstan,3,,,KZ,KZ-61
-Baikonur Krayniy International Airport,63.211,45.622,BXY,UAOL,Baikonur,3,,,KZ,KZ-43
-Issyk-Kul International Airport,76.701,42.586,IKU,UCFL,Tamchy,3,,,KG,KG-Y
-Vladislav Ardzinba Sukhum International Airport,41.128,42.858,SUI,UGSS,Sukhumi,3,,,GE,GE-AB
-Dashoguz International Airport,59.836,41.76,TAZ,UTAT,Daşoguz,3,,,TM,TM-D
-Türkmenabat International Airport,63.564,38.931,CRZ,UTAV,Türkmenabat,3,,,TM,TM-L
-Kulob International Airport,69.805,37.988,TJU,UTDK,Kulob,3,,,TJ,TJ-KT
-Khujand International Airport,69.695,40.215,LBD,UTDL,Khujand,3,,,TJ,TJ-SU
-Bokhtar International Airport,68.864,37.866,KQT,UTDT,Bokhtar,3,,,TJ,TJ-KT
-Rajkot International Airport,71.039,22.379,HSR,VAHS,Rajkot,3,,,IN,IN-GJ
-Colombo Ratmalana International Airport,79.886,6.822,RML,VCCC,Colombo,3,,,LK,LK-1
-Siem Reap-Angkor International Airport,104.224,13.37,SAI,VDSA,Siem Reap,3,,,KH,KH-17
-Halwara International Airport,75.63,30.749,HWR,VIHX,Halwara,3,,,IN,IN-PB
-Luang Phabang International Airport,102.167,19.904,LPQ,VLLB,Luang Phabang,3,,,LA,LA-LP
-Wattay International Airport,102.567,17.985,VTE,VLVT,Vientiane,3,,,LA,LA-VT
-Manohar International Airport,73.861,15.744,GOX,VOGA,Mopa,3,,,IN,IN-GA
-Paro International Airport,89.425,27.403,PBH,VQPR,Paro,3,,,BT,
-Velana International Airport,73.529,4.192,MLE,VRMM,Malé,3,,,MV,
-Mandalay International Airport,95.978,21.702,MDL,VYMD,Mandalay,3,,,MM,MM-04
-Nay Pyi Taw International Airport,96.201,19.624,NYT,VYNT,Naypyitaw,3,,,MM,MM-18
-Yangon International Airport,96.133,16.907,RGN,VYYY,Yangon,3,,,MM,MM-07
-Yogyakarta International Airport,110.057,-7.905,YIA,WAHI,Yogyakarta,3,,,ID,ID-YO
-Brunei International Airport,114.928,4.944,BWN,WBSB,Bandar Seri Begawan,3,,,BN,
-Oecusse Route of the Sandalwood International Airport,124.338,-9.198,OEC,WPOC,Oecussi-Ambeno,3,,,TL,
-Pyongyang Sunan International Airport,125.67,39.224,FNJ,ZKPY,Pyongyang,3,,,KP,KP-01
-Ulaanbaatar Chinggis Khaan International Airport,106.82,47.647,UBN,ZMCK,Ulaanbaatar (Sergelen),3,,,MN,MN-047
+# data/airports.csv -- the international airports (build/points.py): [XX] Name a country, its airports under it, the
+# busiest first; passengers a year, each airport's latest known (Wikidata P3872), to two digits (k, M); level 1-3 by them
+name,lon,lat,iata,icao,city,level,passengers,region
+[AF] Afghanistan
+Herat - Khwaja Abdullah Ansari International Airport,62.228,34.21,HEA,OAHR,Guzara,3,,AF-HER
+Kabul International Airport,69.212,34.566,KBL,OAKB,Kabul,3,,AF-KAB
+Ahmad Shah Baba International Airport,65.848,31.506,KDH,OAKN,Kandahar,3,,AF-KAN
+Mazar-i-Sharif International Airport,67.21,36.704,MZR,OAMS,Mazar-i-Sharif,3,,AF-BAL
+[AL] Albania
+Tirana International Airport Mother Teresa,19.721,41.415,TIA,LATI,Rinas,2,7.3M,AL-02
+[DZ] Algeria
+Houari Boumediene Airport,3.215,36.694,ALG,DAAG,Algiers,2,8M,DZ-16
+Oran Es-Sénia (Ahmed Ben Bella) International Airport,-0.622,35.621,ORN,DAOO,Es-Sénia,3,1.9M,DZ-31
+Mohamed Boudiaf International Airport,6.62,36.276,CZL,DABC,Constantine,3,1.1M,DZ-25
+Annaba Rabah Bitat Airport,7.813,36.827,AAE,DABB,Annaba,3,550k,DZ-23
+Soummam–Abane Ramdane Airport,5.07,36.713,BJA,DAAE,Béjaïa,3,320k,DZ-06
+Ain Arnat Airport,5.33,36.178,QSF,DAAS,Sétif,3,250k,DZ-19
+Zenata – Messali El Hadj Airport,-1.457,35.013,TLM,DAON,Zenata,3,140k,DZ-13
+Biskra - Mohamed Khider Airport,5.739,34.793,BSK,DAUB,Biskra,3,140k,DZ-07
+Jijel Ferhat Abbas Airport,5.874,36.794,GJL,DAAV,Tahir,3,85k,DZ-18
+Batna Mostefa Ben Boulaid Airport,6.309,35.752,BLJ,DABT,Batna,3,81k,DZ-05
+[AO] Angola
+Quatro de Fevereiro International Airport,13.231,-8.858,LAD,FNLU,Luanda,3,2.4M,AO-LUA
+Dr. Antonio Agostinho Neto International Airport,13.499,-9.051,NBJ,FNBJ,Luanda (Ícolo e Bengo),3,,
+[AI] Anguilla
+Clayton J. Lloyd International Airport,-63.054,18.205,AXA,TQPF,The Valley,3,,
+[AG] Antigua and Barbuda
+V. C. Bird International Airport,-61.793,17.137,ANU,TAPA,Osbourn,3,770k,
+[AR] Argentina
+Aeroparque Jorge Newbery,-58.416,-34.559,AEP,SABE,Buenos Aires,2,13M,AR-C
+Ezeiza International Airport - Ministro Pistarini,-58.536,-34.822,EZE,SAEZ,Buenos Aires (Ezeiza),2,12M,AR-B
+Ingeniero Aeronáutico Ambrosio L.V. Taravella International Airport,-64.208,-31.312,COR,SACO,Cordoba,3,3.4M,AR-X
+Rosario Islas Malvinas International Airport,-60.785,-32.904,ROS,SAAR,Rosario,3,850k,AR-S
+Piloto Civil Norberto Fernández International Airport,-69.309,-51.609,RGL,SAWG,Rio Gallegos,3,230k,AR-Z
+[AM] Armenia
+Zvartnots International Airport,44.398,40.149,EVN,UDYZ,Yerevan,3,3.6M,AM-ER
+[AW] Aruba
+Queen Beatrix International Airport,-70.014,12.501,AUA,TNCA,Oranjestad,3,2.7M,
+[AU] Australia
+Sydney Kingsford Smith International Airport,151.177,-33.946,SYD,YSSY,Sydney (Mascot),1,44M,AU-NSW
+Melbourne Airport,144.838,-37.671,MEL,YMML,Melbourne,1,37M,AU-VIC
+Brisbane International Airport,153.117,-27.384,BNE,YBBN,Brisbane,1,24M,AU-QLD
+Perth International Airport,115.967,-31.94,PER,YPPH,Perth,2,17M,AU-WA
+Adelaide International Airport,138.533,-34.948,ADL,YPAD,Adelaide,2,8.4M,AU-SA
+Gold Coast Airport,153.507,-28.166,OOL,YBCG,Gold Coast,2,6.5M,AU-QLD
+Cairns International Airport,145.749,-16.879,CNS,YBCS,Cairns,3,4.9M,AU-QLD
+Darwin International Airport / RAAF Darwin,130.882,-12.415,DRW,YPDN,Darwin,3,2M,AU-NT
+Toowoomba Wellcamp Airport,151.793,-27.558,WTB,YBWW,Toowoomba,3,130k,AU-QLD
+[AT] Austria
+Vienna International Airport,16.57,48.11,VIE,LOWW,Vienna,1,33M,AT-3
+Salzburg Airport,13.004,47.793,SZG,LOWS,Salzburg,3,1.8M,AT-5
+Innsbruck Airport,11.344,47.26,INN,LOWI,Innsbruck,3,910k,AT-7
+Graz Airport,15.44,46.991,GRZ,LOWG,Feldkirchen bei Graz,3,830k,AT-6
+Linz-Hörsching Airport,14.188,48.235,LNZ,LOWL,Linz,3,230k,AT-4
+Klagenfurt Airport,14.338,46.643,KLU,LOWK,Klagenfurt am Wörthersee,3,150k,AT-2
+[AZ] Azerbaijan
+Heydar Aliyev International Airport,50.051,40.473,GYD,UBBB,Baku,3,4.7M,
+Ganja International Airport,46.32,40.739,GNJ,UBBG,Ganja,3,150k,
+[BS] Bahamas
+Lynden Pindling International Airport,-77.466,25.039,NAS,MYNN,Nassau,3,4.1M,
+Leonard M. Thompson International Airport,-77.084,26.511,MHH,MYAM,Marsh Harbour,3,,
+Exuma International Airport,-75.878,23.563,GGT,MYEF,Moss Town,3,,
+Grand Bahama International Airport,-78.696,26.558,FPO,MYGF,Freeport,3,,
+San Salvador International Airport,-74.523,24.063,ZSA,MYSM,San Salvador,3,,
+[BH] Bahrain
+Bahrain International Airport,50.638,26.267,BAH,OBBI,Manama,2,9.6M,
+[BD] Bangladesh
+Hazrat Shahjalal International Airport,90.398,23.843,DAC,VGHS,Dhaka,2,8.9M,BD-C
+Shah Amanat International Airport,91.813,22.25,CGP,VGEG,Chattogram (Chittagong),3,1.7M,BD-B
+Osmany International Airport,91.865,24.964,ZYL,VGSY,Sylhet,3,540k,BD-G
+[BB] Barbados
+Grantley Adams International Airport,-59.491,13.075,BGI,TBPB,Bridgetown,3,2.3M,
+[BY] Belarus
+Minsk National Airport,28.04,53.888,MSQ,UMMS,Minsk,2,5.1M,BY-HM
+Brest International Airport,23.897,52.108,BQT,UMBB,Brest,3,4.2k,BY-BR
+[BE] Belgium
+Brussels Airport,4.484,50.901,BRU,EBBR,Zaventem,1,26M,BE-VLG
+Brussels South Charleroi Airport,4.46,50.462,CRL,EBCI,Charleroi,2,8.3M,BE-WAL
+Liège Airport,5.444,50.639,LGG,EBLG,Grâce-Hollogne,3,180k,BE-WAL
+[BZ] Belize
+Philip S. W. Goldson International Airport,-88.304,17.54,BZE,MZBZ,Belize City,3,1M,
+[BJ] Benin
+Cotonou Cadjehoun International Airport,2.384,6.357,COO,DBBB,Cotonou,3,470k,BJ-LI
+[BM] Bermuda
+L.F. Wade International Airport,-64.678,32.364,BDA,TXKF,Hamilton,3,400k,
+[BT] Bhutan
+Paro International Airport,89.425,27.403,PBH,VQPR,Paro,3,,
+[BO] Bolivia
+El Alto International Airport,-68.189,-16.51,LPB,SLLP,La Paz / El Alto,3,950k,BO-L
+Viru Viru International Airport,-63.135,-17.645,VVI,SLVR,Santa Cruz,3,,BO-S
+[BQ] Bonaire
+Flamingo International Airport,-68.269,12.131,BON,TNCB,Kralendijk,3,380k,
+[BA] Bosnia and Herzegovina
+Sarajevo International Airport,18.331,43.825,SJJ,LQSA,Sarajevo,3,1.4M,BA-BIH
+Banja Luka International Airport,17.298,44.941,BNX,LQBK,Mahovljani,3,340k,BA-SRP
+[BW] Botswana
+Sir Seretse Khama International Airport,25.918,-24.555,GBE,FBSK,Gaborone,3,410k,BW-SE
+Maun International Airport,23.431,-19.97,MUB,FBMN,Maun,3,270k,BW-NW
+[BR] Brazil
+São Paulo/Guarulhos–Governor André Franco Montoro International Airport,-46.47,-23.431,GRU,SBGR,São Paulo,1,43M,BR-SP
+Presidente Juscelino Kubitschek International Airport,-47.921,-15.869,BSB,SBBR,Brasília,2,18M,BR-DF
+Rio de Janeiro Galeão – Tom Jobim International Airport,-43.251,-22.81,GIG,SBGL,Rio De Janeiro,2,14M,BR-RJ
+Tancredo Neves International Airport,-43.967,-19.636,CNF,SBCF,Belo Horizonte,2,11M,BR-MG
+Recife/Guararapes - Gilberto Freyre International Airport,-34.923,-8.127,REC,SBRF,Recife,2,8.8M,BR-PE
+Porto Alegre-Salgado Filho International Airport,-51.167,-29.994,POA,SBPA,Porto Alegre,2,8.3M,BR-RS
+Deputado Luiz Eduardo Magalhães International Airport,-38.322,-12.909,SSA,SBSV,Salvador,2,8M,BR-BA
+Pinto Martins International Airport,-38.532,-3.776,FOR,SBFZ,Fortaleza,2,7.2M,BR-CE
+Curitiba-Afonso Pena International Airport,-49.176,-25.529,CWB,SBCT,Curitiba,2,6.5M,BR-PR
+Hercílio Luz International Airport,-48.553,-27.67,FLN,SBFL,Florianópolis,3,3.8M,BR-SC
+Val de Cans/Júlio Cezar Ribeiro International Airport,-48.476,-1.379,BEL,SBBE,Belém,3,3.6M,BR-PA
+Eduardo Gomes International Airport,-60.05,-3.039,MAO,SBEG,Manaus,3,3M,BR-AM
+[VG] British Virgin Islands
+Terrance B. Lettsome International Airport,-64.542,18.445,EIS,TUPJ,Beef Island,3,,
+[BN] Brunei
+Brunei International Airport,114.928,4.944,BWN,WBSB,Bandar Seri Begawan,3,,
+[BG] Bulgaria
+Sofia Airport,23.418,42.696,SOF,LBSF,Sofia,2,8M,BG-22
+Varna Airport,27.825,43.232,VAR,LBWN,Varna,3,1.9M,BG-03
+Burgas Airport,27.515,42.57,BOJ,LBBG,Burgas,3,1.8M,BG-02
+Plovdiv International Airport,24.851,42.068,PDV,LBPD,Plovdiv,3,220k,BG-16
+[BF] Burkina Faso
+Ouagadougou Thomas Sankara International Airport,-1.512,12.353,OUA,DFFD,Ouagadougou,3,620k,BF-03
+[BI] Burundi
+Bujumbura Melchior Ndadaye International Airport,29.319,-3.324,BJM,HBBA,Bujumbura,3,260k,
+[KH] Cambodia
+Dara Sakor International Airport,103.227,10.914,DSY,VDDS,Ta Noun,3,,KH-9
+Techo International Airport,104.921,11.36,KTI,VDTI,Phnom Penh (Boeng Khyang),3,,KH-8
+Siem Reap-Angkor International Airport,104.224,13.37,SAI,VDSA,Siem Reap,3,,KH-17
+[CM] Cameroon
+Douala International Airport,9.719,4.006,DLA,FKKD,Douala,3,1.1M,CM-LT
+Yaoundé Nsimalen International Airport,11.553,3.723,NSI,FKYS,Yaoundé,3,710k,CM-CE
+[CA] Canada
+Toronto Pearson International Airport,-79.629,43.676,YYZ,CYYZ,Toronto,1,46M,CA-ON
+Vancouver International Airport,-123.184,49.194,YVR,CYVR,Vancouver,1,27M,CA-BC
+Montreal / Pierre Elliott Trudeau International Airport,-73.742,45.468,YUL,CYUL,Montréal,1,22M,CA-QC
+Calgary International Airport,-114.01,51.119,YYC,CYYC,Calgary,2,18M,CA-AB
+Edmonton International Airport,-113.58,53.31,YEG,CYEG,Edmonton,2,7.5M,CA-AB
+Ottawa Macdonald-Cartier International Airport,-75.669,45.322,YOW,CYOW,Ottawa,3,4.5M,CA-ON
+Winnipeg / James Armstrong Richardson International Airport,-97.24,49.91,YWG,CYWG,Winnipeg,3,4.4M,CA-MB
+Halifax / Stanfield International Airport,-63.509,44.881,YHZ,CYHZ,Halifax,3,3.9M,CA-NS
+Billy Bishop Toronto City Airport,-79.396,43.628,YTZ,CYTZ,Toronto,3,2.8M,CA-ON
+Kelowna International Airport,-119.378,49.956,YLW,CYLW,Kelowna,3,2.3M,CA-BC
+Victoria International Airport,-123.428,48.647,YYJ,CYYJ,Victoria,3,2M,CA-BC
+Quebec Jean Lesage International Airport,-71.393,46.791,YQB,CYQB,Quebec,3,1.7M,CA-QC
+Saskatoon John G. Diefenbaker International Airport,-106.701,52.171,YXE,CYXE,Saskatoon,3,1.5M,CA-SK
+St. John's International Airport,-52.752,47.619,YYT,CYYT,St. John's,3,1.4M,CA-NL
+Regina International Airport,-104.661,50.432,YQR,CYQR,Regina,3,1.2M,CA-SK
+[CV] Cape Verde
+Amílcar Cabral International Airport,-22.949,16.741,SID,GVAC,Espargos,3,1.3M,
+Nelson Mandela International Airport,-23.485,14.941,RAI,GVNP,Praia,3,670k,
+Aristides Pereira International Airport,-22.889,16.136,BVC,GVBA,Rabil,3,620k,
+Cesaria Evora International Airport,-25.055,16.833,VXE,GVSV,São Pedro,3,300k,
+[KY] Cayman Islands
+Owen Roberts International Airport,-81.358,19.293,GCM,MWCR,George Town,3,1.2M,
+[CF] Central African Republic
+Bangui M'Poko International Airport,18.519,4.398,BGF,FEFF,Bangui,3,160k,CF-MP
+[TD] Chad
+N'Djamena International Airport,15.034,12.134,NDJ,FTTJ,N'Djamena,3,230k,TD-ND
+[CL] Chile
+Comodoro Arturo Merino Benítez International Airport,-70.786,-33.393,SCL,SCEL,Santiago,1,25M,CL-RM
+Diego Aracena International Airport,-70.181,-20.536,IQQ,SCDA,Iquique,3,1.3M,CL-TA
+President Carlos Ibáñez International Airport,-70.855,-53.003,PUQ,SCCI,Punta Arenas,3,570k,CL-MA
+[CN] China
+Shanghai Pudong International Airport,121.805,31.143,PVG,ZSPD,Shanghai (Pudong),1,85M,CN-SH
+Guangzhou Baiyun International Airport,113.299,23.392,CAN,ZGGG,Guangzhou (Huadu),1,76M,CN-GD
+Shenzhen Bao'an International Airport,113.803,22.639,SZX,ZGSZ,Shenzhen,1,66M,CN-GD
+Chengdu Tianfu International Airport,104.441,30.313,TFU,ZUTF,Chengdu (Jianyang),1,55M,CN-SC
+Beijing Daxing International Airport,116.414,39.501,PKX,ZBAD,Beijing,1,54M,CN-HE
+Beijing Capital International Airport,116.597,40.077,PEK,ZBAA,Beijing,1,53M,CN-BJ
+Hangzhou Xiaoshan International Airport,120.429,30.236,HGH,ZSHC,Hangzhou,1,50M,CN-ZJ
+Shanghai Hongqiao International Airport,121.334,31.198,SHA,ZSSS,Shanghai (Minhang),1,50M,CN-SH
+Kunming Changshui International Airport,102.937,25.11,KMG,ZPPP,Kunming,1,50M,CN-YN
+Xi'an Xianyang International Airport,108.762,34.442,XIY,ZLXY,Xi'an,1,47M,CN-SN
+Chongqing Jiangbei International Airport,106.652,29.712,CKG,ZUCK,Chongqing,1,45M,CN-CQ
+Chengdu Shuangliu International Airport,103.946,30.558,CTU,ZUUU,Chengdu (Shuangliu),1,40M,CN-SC
+Nanjing Lukou International Airport,118.866,31.735,NKG,ZSNJ,Nanjing,1,31M,CN-JS
+Zhengzhou Xinzheng International Airport,113.849,34.526,CGO,ZHCC,Zhengzhou,1,29M,CN-HA
+Xiamen Gaoqi International Airport,118.127,24.544,XMN,ZSAM,Xiamen,1,27M,CN-FJ
+Wuhan Tianhe International Airport,114.214,30.775,WUH,ZHHH,Wuhan (Huangpi),1,27M,CN-HB
+Changsha Huanghua International Airport,113.22,28.189,CSX,ZGHA,Changsha (Changsha),1,27M,CN-HN
+Qingdao Jiaodong International Airport,120.088,36.362,TAO,ZSQD,Qingdao (Jiaozhou),1,27M,CN-SD
+Haikou Meilan International Airport,110.459,19.935,HAK,ZJHK,Haikou (Meilan),1,24M,CN-HI
+Ürümqi Tianshan International Airport,87.479,43.914,URC,ZWWW,Ürümqi,1,24M,CN-XJ
+Tianjin Binhai International Airport,117.346,39.124,TSN,ZBTJ,Tianjin,1,24M,CN-TJ
+Guiyang Longdongbao International Airport,106.804,26.542,KWE,ZUGY,Guiyang (Nanming),1,22M,CN-GZ
+Harbin Taiping International Airport,126.25,45.623,HRB,ZYHB,Harbin,1,21M,CN-HL
+Shenyang Taoxian International Airport,123.484,41.64,SHE,ZYTX,Shenyang,1,21M,CN-LN
+Jinan Yaoqiang International Airport,117.216,36.857,TNA,ZSJN,Jinan (Licheng),1,20M,CN-SD
+Sanya Phoenix International Airport,109.412,18.303,SYX,ZJSY,Sanya (Tianya),1,20M,CN-HI
+Dalian Zhoushuizi International Airport,121.538,38.966,DLC,ZYTL,Dalian (Ganjingzi),1,20M,CN-LN
+Changchun Longjia International Airport,125.685,43.996,CGQ,ZYCC,Changchun,2,18M,CN-JL
+Ningbo Lishe International Airport,121.462,29.827,NGB,ZSNB,Ningbo,2,16M,CN-ZJ
+Fuzhou Changle International Airport,119.673,25.929,FOC,ZSFZ,Fuzhou (Changle),2,16M,CN-FJ
+Nanning Wuxu International Airport,108.182,22.598,NNG,ZGNN,Nanning (Jiangnan),2,14M,CN-GX
+Taiyuan Wusu International Airport,112.628,37.747,TYN,ZBYN,Taiyuan,2,14M,CN-SX
+Nanchang Changbei International Airport,115.903,28.865,KHN,ZSCN,Nanchang,2,14M,CN-JX
+Wenzhou Longwan International Airport,120.853,27.911,WNZ,ZSWZ,Wenzhou (Longwan),2,13M,CN-ZJ
+Hefei Xinqiao International Airport,116.977,31.988,HFE,ZSOF,Hefei,2,13M,CN-AH
+Sunan Shuofang International Airport,120.43,31.497,WUX,ZSWX,Wuxi,2,11M,CN-JS
+Yinchuan Hedong International Airport,106.393,38.323,INC,ZLIC,Yinchuan,2,11M,CN-NX
+Yantai Penglai International Airport,120.978,37.66,YNT,ZSYT,Yantai,2,10M,CN-SD
+Guilin Liangjiang International Airport,110.04,25.22,KWL,ZGKL,Guilin (Lingui),2,8.7M,CN-GX
+Quanzhou Jinjiang International Airport,118.589,24.796,JJN,ZSQZ,Quanzhou,2,8.4M,CN-FJ
+Lijiang Sanyi International Airport,100.245,26.677,LJG,ZPLJ,Lijiang,2,7.5M,CN-YN
+Jieyang Chaoshan International Airport,116.503,23.552,SWA,ZGOW,Jieyang (Rongcheng),2,7.4M,CN-GD
+Xuzhou Guanyin International Airport,117.555,34.059,XUZ,ZSXZ,Xuzhou,3,3M,CN-JS
+Hulunbuir Hailar Airport,119.822,49.209,HLD,ZBLA,Hailar,3,2.6M,CN-NM
+Yancheng Nanyang International Airport,120.205,33.428,YNZ,ZSYN,Yancheng (Tinghu),3,2.1M,CN-JS
+Huangshan Tunxi International Airport,118.256,29.733,TXN,ZSTX,Huangshan,3,870k,CN-AH
+Ezhou Huahu International Airport,115.039,30.341,EHU,ZHEC,Ezhou,3,440k,CN-HB
+Manzhouli Xijiao Airport,117.33,49.567,NZH,ZBMZ,Manzhouli,3,430k,CN-NM
+Xigaze Peace Airport / Shigatse Air Base,89.299,29.351,RKZ,ZURK,Xigazê (Samzhubzê),3,160k,CN-XZ
+[CO] Colombia
+El Dorado International Airport,-74.147,4.702,BOG,SKBO,Bogota,1,36M,CO-DC
+Jose Maria Córdova International Airport,-75.423,6.165,MDE,SKRG,Medellín,2,13M,CO-ANT
+Alfonso Bonilla Aragon International Airport,-76.382,3.543,CLO,SKCL,Cali,2,7.2M,CO-VAC
+Rafael Nuñez International Airport,-75.513,10.442,CTG,SKCG,Cartagena,2,7.1M,CO-BOL
+Ernesto Cortissoz International Airport,-74.781,10.89,BAQ,SKBQ,Barranquilla,3,3M,CO-ATL
+[KM] Comoros
+Prince Said Ibrahim International Airport,43.272,-11.534,HAH,FMCH,Moroni,3,450k,KM-G
+[CK] Cook Islands
+Rarotonga International Airport,-159.806,-21.203,RAR,NCRG,Avarua,3,,
+[CR] Costa Rica
+Juan Santamaría International Airport,-84.209,9.994,SJO,MROC,San José (Alajuela),2,5.5M,CR-A
+Daniel Oduber Quirós International Airport,-85.544,10.593,LIR,MRLB,Liberia,3,1.1M,CR-G
+[HR] Croatia
+Zagreb Franjo Tuđman International Airport,16.069,45.743,ZAG,LDZA,Velika Gorica,3,3.4M,HR-01
+Split Saint Jerome Airport,16.298,43.539,SPU,LDSP,Split,3,3.3M,HR-17
+Dubrovnik Ruđer Bošković Airport,18.266,42.562,DBV,LDDU,Dubrovnik,3,2.9M,HR-19
+Zadar Airport,15.354,44.097,ZAD,LDZD,Zadar,3,1.1M,HR-13
+Pula Airport,13.922,44.894,PUY,LDPL,Pula,3,780k,HR-18
+Rijeka Airport,14.571,45.216,RJK,LDRI,Rijeka(Omišalj),3,200k,HR-08
+[CU] Cuba
+José Martí International Airport,-82.409,22.989,HAV,MUHA,Havana,2,5.7M,CU-03
+Jardines Del Rey Airport,-78.328,22.461,CCC,MUCC,Cayo Coco,3,,CU-08
+Ignacio Agramonte International Airport,-77.848,21.42,CMW,MUCM,Camaguey,3,,CU-09
+Antonio Maceo International Airport,-75.836,19.975,SCU,MUCU,Santiago,3,,CU-13
+Frank Pais International Airport,-76.316,20.785,HOG,MUHG,Holguin,3,,CU-11
+Abel Santamaria International Airport,-79.943,22.492,SNU,MUSC,Santa Clara,3,,CU-05
+Juan Gualberto Gomez International Airport,-81.435,23.034,VRA,MUVR,Matanzas,3,,CU-04
+[CW] Curacao
+Hato International Airport,-68.96,12.189,CUR,TNCC,Willemstad,3,1.5M,
+[CY] Cyprus
+Larnaca International Airport,33.625,34.875,LCA,LCLK,Larnaca,2,8.1M,
+Ercan International Airport,33.507,35.153,ECN,LCEN,Tymbou (Kirklar),3,4.8M,
+Paphos International Airport,32.486,34.718,PFO,LCPH,Paphos,3,3.2M,
+[CZ] Czechia
+Václav Havel Airport Prague,14.26,50.101,PRG,LKPR,Prague,2,18M,CZ-10
+Leoš Janáček Airport Ostrava,18.111,49.696,OSR,LKMT,Mošnov,3,380k,CZ-80
+Pardubice Airport,15.74,50.015,PED,LKPD,Pardubice,3,150k,CZ-53
+Karlovy Vary Airport,12.915,50.203,KLV,LKKV,Karlovy Vary,3,100k,CZ-41
+České Budějovice South Bohemian Airport,14.428,48.948,JCL,LKCS,České Budějovice,3,,CZ-31
+[CD] Democratic Republic of the Congo
+Ndjili International Airport,15.445,-4.386,FIH,FZAA,Kinshasa,3,,CD-KN
+Lubumbashi International Airport,27.531,-11.591,FBM,FZQA,Lubumbashi,3,,CD-HK
+[DK] Denmark
+Copenhagen Kastrup Airport,12.656,55.618,CPH,EKCH,Copenhagen,1,30M,DK-84
+Billund Airport,9.157,55.74,BLL,EKBI,Billund,3,3.7M,DK-83
+Aalborg Airport,9.85,57.095,AAL,EKYT,Aalborg,3,1.4M,DK-81
+Aarhus Airport,10.618,56.303,AAR,EKAH,Aarhus,3,500k,DK-82
+Odense Hans Christian Andersen Airport,10.327,55.475,ODE,EKOD,Odense,3,23k,DK-83
+[DJ] Djibouti
+Djibouti-Ambouli Airport,43.16,11.547,JIB,HDAM,Djibouti City,3,430k,
+[DM] Dominica
+Douglas-Charles Airport,-61.301,15.547,DOM,TDPD,Marigot,3,71k,
+[DO] Dominican Republic
+Punta Cana International Airport,-68.365,18.567,PUJ,MDPC,Punta Cana,2,9.2M,
+Las Américas International Airport,-69.669,18.43,SDQ,MDSD,Santo Domingo,2,5.3M,
+Cibao International Airport,-70.604,19.404,STI,MDST,Santiago,3,1.9M,
+Gregorio Luperon International Airport,-70.57,19.758,POP,MDPP,Puerto Plata,3,900k,
+Casa De Campo International Airport,-68.911,18.452,LRM,MDLR,La Romana,3,360k,
+Samaná El Catey International Airport,-69.737,19.269,AZS,MDCY,Samana,3,180k,
+[TL] East Timor
+Presidente Nicolau Lobato International Airport,125.525,-8.547,DIL,WPDL,Dili,3,250k,
+Oecusse Route of the Sandalwood International Airport,124.338,-9.198,OEC,WPOC,Oecussi-Ambeno,3,,
+[EC] Ecuador
+Mariscal Sucre International Airport,-78.354,-0.125,UIO,SEQM,Quito,2,5.2M,EC-P
+José Joaquín de Olmedo International Airport,-79.884,-2.157,GYE,SEGU,Guayaquil,3,4M,EC-G
+General Ulpiano Paez International Airport,-80.985,-2.21,SNC,SESA,Salinas/La Libertad,3,1.1k,EC-SE
+[EG] Egypt
+Cairo International Airport,31.397,30.112,CAI,HECA,Cairo,1,31M,EG-C
+Hurghada International Airport,33.797,27.177,HRG,HEGN,Hurghada,2,11M,EG-BA
+Sharm El Sheikh International Airport,34.395,27.977,SSH,HESH,Sharm El Sheikh,2,9M,EG-JS
+Marsa Alam International Airport,34.592,25.556,RMF,HEMA,Marsa Alam,3,2.8M,EG-BA
+Luxor International Airport,32.706,25.671,LXR,HELX,Luxor,3,750k,EG-LX
+Suhaj International Airport,31.743,26.343,HMB,HESG,Suhaj,3,570k,EG-WAD
+Asyut International Airport,31.013,27.046,ATZ,HEAT,Asyut,3,330k,EG-AST
+Port Said International Airport,32.241,31.279,PSD,HEPS,Port Said,3,27k,EG-PTS
+Mersa Matruh International Airport,27.222,31.324,MUH,HEMM,Marsa Matruh,3,23k,EG-MT
+Sphinx International Airport,30.896,30.108,SPX,HESX,Al Jiza,3,5.4k,EG-GZ
+El Alamein International Airport,28.462,30.924,DBB,HEAL,El Alamein,3,2k,EG-MT
+El Arish International Airport,33.828,31.055,AAC,HEAR,El Arish,3,0,EG-SIN
+Alexandria International Airport,29.696,30.932,HBE,HEAX,Alexandria,3,,EG-ALX
+[SV] El Salvador
+El Salvador International Airport Saint Óscar Arnulfo Romero y Galdámez,-89.056,13.444,SAL,MSLP,San Salvador (San Luis Talpa),3,3.7M,
+[GQ] Equatorial Guinea
+Malabo International Airport,8.709,3.755,SSG,FGSL,Malabo,3,890k,GQ-BN
+Corisco International Airport,9.33,0.911,OCS,FGCO,Corisco Island,3,,GQ-LI
+[ER] Eritrea
+Asmara International Airport,38.911,15.292,ASM,HHAS,Asmara,3,140k,ER-MA
+[EE] Estonia
+Lennart Meri Tallinn Airport,24.833,59.413,TLL,EETN,Tallinn,3,3.3M,EE-37
+[SZ] Eswatini
+King Mswati III International Airport,31.717,-26.359,SHO,FDSK,Mpaka,3,,
+[ET] Ethiopia
+Addis Ababa Bole International Airport,38.799,8.978,ADD,HAAB,Addis Ababa,2,13M,ET-AA
+Hawassa International Airport,38.396,7.101,AWA,HALA,Hawassa,3,,ET-SI
+[FO] Faroe Islands
+Vágar Airport,-7.276,62.063,FAE,EKVG,Vágar,3,420k,
+[FM] Federated States of Micronesia
+Yap International Airport,138.083,9.499,YAP,PTYA,Yap Island,3,,FM-YAP
+[FJ] Fiji
+Nadi International Airport,177.438,-17.762,NAN,NFFN,Nadi,3,,
+Nausori International Airport,178.561,-18.044,SUV,NFNA,Nausori,3,,
+[FI] Finland
+Helsinki Vantaa Airport,24.963,60.318,HEL,EFHK,Helsinki (Vantaa),2,16M,FI-18
+Oulu Airport,25.355,64.93,OUL,EFOU,Oulu / Oulunsalo,3,1.1M,FI-14
+Turku Airport,22.263,60.514,TKU,EFTU,Turku,3,450k,FI-19
+Tampere-Pirkkala Airport,23.604,61.414,TMP,EFTP,Tampere / Pirkkala,3,230k,FI-11
+Lappeenranta Airport,28.145,61.045,LPP,EFLP,Lappeenranta,3,36k,FI-02
+[FR] France
+Charles de Gaulle International Airport,2.554,49.009,CDG,LFPG,"Paris (Roissy-en-France, Val-d'Oise)",1,72M,FR-IDF
+Paris-Orly Airport,2.359,48.729,ORY,LFPO,"Paris (Orly, Val-de-Marne)",1,32M,FR-IDF
+Nice-Côte d'Azur Airport,7.216,43.658,NCE,LFMN,"Nice, Alpes-Maritimes",2,14M,FR-PAC
+Lyon Saint-Exupéry Airport,5.09,45.726,LYS,LFLL,"Colombier-Saugnieu, Rhône",2,12M,FR-ARA
+Marseille Provence Airport,5.213,43.438,MRS,LFML,"Marignane, Bouches-du-Rhône",2,10M,FR-PAC
+Toulouse-Blagnac Airport,1.364,43.629,TLS,LFBO,Toulouse/Blagnac,2,9.7M,FR-OCC
+EuroAirport Basel–Mulhouse–Freiburg,7.521,47.601,BSL,LFSB,Bâle / Mulhouse,2,9.1M,FR-GES
+Bordeaux–Mérignac Airport,-0.715,44.829,BOD,LFBD,Bordeaux,2,7.7M,FR-NAQ
+Nantes Atlantique Airport,-1.611,47.153,NTE,LFRS,Nantes,2,7.2M,FR-PDL
+Beauvais-Tillé airport,2.113,49.454,BVA,LFOB,Beauvais,3,4.6M,FR-HDF
+Lille Airport,3.102,50.567,LIL,LFQQ,Lesquin,3,2.2M,FR-HDF
+Montpellier-Méditerranée Airport,3.963,43.576,MPL,LFMT,Montpellier/Méditerranée,3,1.9M,FR-OCC
+Ajaccio Napoléon Bonaparte airport,8.803,41.924,AJA,LFKJ,Ajaccio,3,1.7M,FR-20R
+Bastia-Poretta International airport,9.484,42.553,BIA,LFKB,Bastia,3,1.6M,FR-20R
+Strasbourg Airport,7.628,48.538,SXB,LFST,Strasbourg,3,1.3M,FR-GES
+Brest Bretagne airport,-4.419,48.448,BES,LFRB,Brest,3,1.2M,FR-BRE
+Biarritz Pays Basque airport,-1.523,43.468,BIQ,LFBZ,Biarritz,3,1.2M,FR-NAQ
+Figari Sud-Corse Airport,9.097,41.502,FSC,LFKF,Figari,3,910k,FR-20R
+Rennes-Saint-Jacques Airport,-1.735,48.069,RNS,LFRN,"Saint-Jacques-de-la-Lande, Ille-et-Vilaine",3,860k,FR-BRE
+Perpignan-Rivesaltes (Llabanère) Airport,2.871,42.74,PGF,LFMP,Perpignan/Rivesaltes,3,480k,FR-OCC
+Tarbes-Lourdes-Pyrénées Airport,-0.006,43.179,LDE,LFBT,Tarbes/Lourdes/Pyrénées,3,470k,FR-OCC
+Carcassonne Salvaza Airport,2.306,43.216,CCF,LFMK,Carcassonne,3,460k,FR-OCC
+Clermont-Ferrand Auvergne airport,3.169,45.787,CFE,LFLC,Clermont-Ferrand,3,430k,FR-ARA
+Calvi Sainte Catherine Airport,8.793,42.53,CLY,LFKC,Calvi,3,350k,FR-20R
+Limoges Airport,1.179,45.863,LIG,LFBL,Limoges/Bellegarde,3,300k,FR-NAQ
+Bergerac Dordogne-Périgord airport,0.519,44.825,EGC,LFBE,Bergerac,3,290k,FR-NAQ
+Béziers Vias airport,3.354,43.324,BZR,LFMU,Béziers,3,270k,FR-OCC
+La Rochelle Île de Ré Airport,-1.195,46.179,LRH,LFBH,La Rochelle,3,240k,FR-NAQ
+Nîmes-Arles-Camargue Airport,4.416,43.757,FNI,LFTW,Nîmes/Garons,3,240k,FR-OCC
+Tours Val de Loire Airport,0.728,47.432,TUF,LFOT,"Tours, Indre-et-Loire",3,200k,FR-CVL
+Dole Tavaux Airport,5.428,47.039,DLE,LFGJ,Dole,3,110k,FR-BFC
+Brive Souillac airport,1.486,45.04,BVE,LFSL,Brive,3,93k,FR-NAQ
+Rodez–Aveyron Airport,2.483,44.408,RDZ,LFCR,Rodez/Marcillac,3,87k,FR-OCC
+[GF] French Guiana
+Cayenne – Félix Eboué Airport,-52.361,4.82,CAY,SOCA,Matoury,3,560k,
+[PF] French Polynesia
+Fa'a'ā International Airport,-149.607,-17.553,PPT,NTAA,Papeete,3,1.5M,
+[GA] Gabon
+Libreville Leon M'ba International Airport,9.412,0.459,LBV,FOOL,Libreville,3,810k,GA-1
+[GE] Georgia
+Tbilisi International Airport,44.955,41.669,TBS,UGTB,Tbilisi,3,3.8M,GE-TB
+David the Builder Kutaisi International Airport,42.485,42.177,KUT,UGKO,Kopitnari,3,870k,GE-IM
+Alexander Kartveli Batumi International Airport,41.6,41.609,BUS,UGSB,Batumi,3,620k,GE-AJ
+Vladislav Ardzinba Sukhum International Airport,41.128,42.858,SUI,UGSS,Sukhumi,3,,GE-AB
+[DE] Germany
+Frankfurt Main Airport,8.558,50.027,FRA,EDDF,Frankfurt am Main,1,62M,DE-HE
+Munich Airport,11.786,48.354,MUC,EDDM,Munich,1,42M,DE-BY
+Düsseldorf Airport,6.767,51.29,DUS,EDDL,Düsseldorf,1,26M,DE-NW
+Berlin Brandenburg Airport,13.502,52.362,BER,EDDB,Berlin,1,25M,DE-BB
+Hamburg Helmut Schmidt Airport,9.988,53.63,HAM,EDDH,Hamburg,2,15M,DE-HH
+Cologne Bonn Airport,7.143,50.866,CGN,EDDK,Köln (Cologne),2,13M,DE-NW
+Stuttgart Airport,9.222,48.69,STR,EDDS,Stuttgart,2,9.1M,DE-BW
+Hannover Airport,9.685,52.461,HAJ,EDDV,Hannover,2,5.3M,DE-NI
+Nuremberg Airport,11.078,49.499,NUE,EDDN,Nuremberg,3,4.5M,DE-BY
+Memmingen Allgau Airport,10.238,47.988,FMM,EDJA,Memmingen,3,3.2M,DE-BY
+Dortmund Airport,7.612,51.518,DTM,EDLW,Dortmund,3,2.7M,DE-NW
+Leipzig/Halle Airport,12.233,51.421,LEJ,EDDP,Schkeuditz,3,2.6M,DE-SN
+Bremen Airport,8.789,53.047,BRE,EDDW,Bremen,3,2.6M,DE-HB
+Frankfurt-Hahn Airport,7.262,49.946,HHN,EDFH,Frankfurt am Main (Lautzenhausen),3,1.9M,DE-RP
+Karlsruhe Baden-Baden Airport,8.081,48.779,FKB,EDSB,Rheinmünster,3,1.8M,DE-BW
+Dresden Airport,13.768,51.134,DRS,EDDC,Dresden,3,1.8M,DE-SN
+Weeze (Niederrhein) Airport,6.141,51.601,NRN,EDLV,Weeze,3,1.7M,DE-NW
+Münster Osnabrück Airport,7.688,52.134,FMO,EDDG,Greven,3,1M,DE-NW
+Paderborn Lippstadt Airport,8.617,51.613,PAD,EDLP,Büren,3,740k,DE-NW
+Bodensee Airport Friedrichshafen,9.511,47.671,FDH,EDNY,Friedrichshafen,3,540k,DE-BW
+Erfurt-Weimar Airport,10.961,50.978,ERF,EDDE,Erfurt,3,260k,DE-TH
+Kassel Airport,9.392,51.418,KSF,EDVK,Calden,3,130k,DE-HE
+Lübeck Blankensee Airport,10.719,53.805,LBC,EDHL,Lübeck,3,83k,DE-SH
+[GH] Ghana
+Kotoka International Airport,-0.167,5.605,ACC,DGAA,Accra,3,3M,GH-AA
+[GI] Gibraltar
+Gibraltar Airport,-5.35,36.152,GIB,LXGB,Gibraltar,3,470k,ES-AN
+[GR] Greece
+Athens Eleftherios Venizelos International Airport,23.945,37.936,ATH,LGAV,Spata-Artemida,1,26M,GR-I
+Heraklion International Nikos Kazantzakis Airport,25.18,35.34,HER,LGIR,Heraklion,2,8.1M,GR-M
+Thessaloniki Macedonia International Airport,22.97,40.519,SKG,LGTS,Thessaloniki,2,6.9M,GR-B
+"Rhodes International Airport ""Diagoras""",28.086,36.405,RHO,LGRP,Rhodes,2,5.9M,GR-L
+Corfu Ioannis Kapodistrias International Airport,19.912,39.601,CFU,LGKR,Kerkyra (Corfu),3,3.7M,GR-F
+Chania International Airport,24.151,35.531,CHQ,LGSA,Souda,3,3.3M,GR-M
+"Kos International Airport ""Ippokratis""",27.091,36.795,KGS,LGKO,Kos Island,3,2.8M,GR-L
+Santorini International Airport,25.479,36.4,JTR,LGSR,Santorini Island,3,2.7M,GR-L
+Zakynthos International Airport Dionysios Solomos,20.884,37.751,ZTH,LGZA,Zakynthos,3,1.9M,GR-F
+Mykonos Island National Airport,25.348,37.435,JMK,LGMK,Mykonos,3,1.7M,GR-L
+Kefallinia Airport,20.5,38.12,EFL,LGKF,Kefallinia Island,3,820k,GR-F
+Aktion National Airport,20.765,38.925,PVK,LGPZ,Preveza,3,770k,GR-G
+Mytilene International Airport,26.599,39.057,MJT,LGMT,Mytilene,3,500k,GR-K
+Samos Airport,26.912,37.69,SMI,LGSM,Samos Island,3,480k,GR-K
+Kavala Alexander the Great International Airport,24.619,40.913,KVA,LGKV,Kavala,3,410k,GR-A
+Kalamata Airport,22.025,37.068,KLX,LGKL,Kalamata,3,350k,GR-J
+Patras Araxos Agamemnon Airport,21.426,38.151,GPA,LGRX,Patras,3,180k,GR-G
+Nea Anchialos National Airport,22.794,39.22,VOL,LGBL,Nea Anchialos,3,45k,GR-E
+[GL] Greenland
+Nuuk International Airport,-51.679,64.191,GOH,BGGH,Nuuk,3,,
+[GD] Grenada
+Maurice Bishop International Airport,-61.785,12.004,GND,TGPY,Saint George's,3,,
+[GP] Guadeloupe
+Maryse Condé International Airport,-61.533,16.265,PTP,TFFR,Pointe-à-Pitre,3,2.5M,
+[GU] Guam
+Antonio B. Won Pat International Airport,144.797,13.485,GUM,PGUM,Hagåtña,3,3.7M,
+[GT] Guatemala
+La Aurora International Airport,-90.528,14.583,GUA,MGGT,Guatemala City,3,4.3M,GT-01
+[GG] Guernsey
+Guernsey Airport,-2.602,49.435,GCI,EGJB,Saint Peter Port,3,860k,
+[GN] Guinea
+Ahmed Sékou Touré International Airport,-13.612,9.577,CKY,GUCY,Conakry,3,570k,GN-C
+[GW] Guinea-Bissau
+Osvaldo Vieira International Airport,-15.654,11.894,OXB,GGOV,Bissau,3,84k,GW-BM
+[GY] Guyana
+Cheddi Jagan International Airport,-58.254,6.499,GEO,SYCJ,Georgetown,3,660k,GY-DE
+[HT] Haiti
+Toussaint Louverture International Airport,-72.293,18.58,PAP,MTPP,Port-au-Prince,3,1.9M,HT-OU
+[HN] Honduras
+Ramón Villeda Morales International Airport,-87.924,15.453,SAP,MHLM,San Pedro Sula,3,1.3M,HN-CR
+Toncontín Airport,-87.217,14.061,TGU,MHTG,Tegucigalpa,3,630k,HN-FM
+Juan Manuel Gálvez International Airport,-86.523,16.317,RTB,MHRO,Coxen Hole,3,370k,HN-IB
+Palmerola International Airport,-87.621,14.382,XPL,MHPR,Palmerola,3,,HN-CM
+[HK] Hong Kong
+Hong Kong International Airport,113.915,22.312,HKG,VHHH,Hong Kong,1,53M,
+[HU] Hungary
+Budapest Liszt Ferenc International Airport,19.262,47.43,BUD,LHBP,Budapest,2,18M,HU-PE
+Debrecen International Airport,21.616,47.489,DEB,LHDC,Debrecen,3,600k,HU-HB
+Pécs-Pogány International Airport,18.242,45.989,PEV,LHPP,Pécs,3,15k,HU-BA
+[IS] Iceland
+Keflavik International Airport,-22.606,63.985,KEF,BIKF,Reykjavík,2,7.8M,IS-2
+[IN] India
+Indira Gandhi International Airport,77.095,28.556,DEL,VIDP,New Delhi,1,78M,IN-DL
+Kempegowda International Airport Bengaluru,77.706,13.198,BLR,VOBL,Bengaluru,1,42M,IN-KA
+Rajiv Gandhi International Airport,78.43,17.231,HYD,VOHS,Hyderabad,1,23M,IN-TS
+Sardar Vallabh Patel International Airport,72.635,23.077,AMD,VAAH,Ahmedabad,2,11M,IN-GJ
+Chaudhary Charan Singh International Airport,80.889,26.761,LKO,VILK,Lucknow,2,5.7M,IN-UP
+Jaipur International Airport,75.812,26.824,JAI,VIJP,Jaipur,2,5.4M,IN-RJ
+Chhatrapati Shivaji Maharaj International Airport,72.868,19.089,BOM,VABB,Mumbai,3,4.4M,IN-MH
+Cochin International Airport,76.401,10.151,COK,VOCI,Kochi,3,4.3M,IN-KL
+Netaji Subhash Chandra Bose International Airport,88.448,22.654,CCU,VECC,Kolkata,3,2.1M,IN-WB
+Chennai International Airport,80.169,12.99,MAA,VOMM,Chennai,3,2.1M,IN-TN
+Goa Dabolim International Airport,73.833,15.38,GOI,VOGO,Vasco da Gama,3,880k,IN-GA
+Pune International Airport,73.92,18.582,PNQ,VAPO,Pune,3,810k,IN-MH
+Lokpriya Gopinath Bordoloi International Airport,91.585,26.107,GAU,VEGT,Guwahati,3,560k,IN-AS
+Thiruvananthapuram International Airport,76.92,8.482,TRV,VOTV,Thiruvananthapuram,3,530k,IN-KL
+Calicut International Airport,75.955,11.136,CCJ,VOCL,Calicut,3,350k,IN-KL
+Bagdogra Airport,88.329,26.681,IXB,VEBD,Siliguri,3,310k,IN-WB
+Coimbatore International Airport,77.043,11.03,CJB,VOCB,Coimbatore,3,290k,IN-TN
+Sri Guru Ram Das Ji International Airport,74.797,31.71,ATQ,VIAR,Amritsar,3,260k,IN-PB
+Mangaluru International Airport,74.887,12.955,IXE,VOML,Mangaluru,3,220k,IN-KA
+Tiruchirappalli International Airport,78.718,10.763,TRZ,VOTR,Tiruchirappalli,3,160k,IN-TN
+Kannur International Airport,75.545,11.916,CNN,VOKN,Kannur,3,160k,IN-KL
+Shirdi International Airport,74.374,19.689,SAG,VASD,Kakadi,3,67k,IN-MH
+Nashik International Airport,73.913,20.119,ISK,VAOZ,Nashik,3,17k,IN-MH
+Maharaja Agrasen International Airport,75.741,29.186,HSS,VIHR,Hisar,3,99,IN-HR
+Navi Mumbai International Airport,73.065,18.985,NMI,VANM,Navi Mumbai,3,,IN-MH
+Noida International Airport,77.612,28.18,DXN,VIND,Gautam Buddha Nagar,3,,IN-UP
+Rajkot International Airport,71.039,22.379,HSR,VAHS,Rajkot,3,,IN-GJ
+Halwara International Airport,75.63,30.749,HWR,VIHX,Halwara,3,,IN-PB
+Manohar International Airport,73.861,15.744,GOX,VOGA,Mopa,3,,IN-GA
+[ID] Indonesia
+Soekarno-Hatta International Airport,106.656,-6.126,CGK,WIII,Jakarta,1,55M,ID-BT
+Denpasar I Gusti Ngurah Rai International Airport,115.167,-8.748,DPS,WADD,"Kuta, Badung",1,25M,ID-BA
+Juanda International Airport,112.787,-7.38,SUB,WARR,Surabaya,1,21M,ID-JI
+Sultan Hasanuddin International Airport,119.554,-5.076,UPG,WAAA,Makassar,2,14M,ID-SN
+Kualanamu International Airport,98.871,3.638,KNO,WIMM,Beringin,2,10M,ID-SU
+Sultan Aji Muhammad Sulaiman Sepinggan International Airport,116.895,-1.268,BPN,WALL,Balikpapan,2,7.7M,ID-KI
+Halim Perdanakusuma International Airport,106.89,-6.267,HLP,WIHH,Jakarta,2,7.4M,ID-JK
+Jenderal Ahmad Yani Airport,110.373,-6.971,SRG,WAHS,Semarang,2,5.7M,ID-JT
+Sultan Syarif Kasim II International Airport / Roesmin Nurjadin AFB,101.444,0.459,PKU,WIBB,Pekanbaru,3,4.5M,ID-RI
+Husein Sastranegara International Airport,107.576,-6.901,BDO,WICC,Bandung,3,4.3M,ID-JB
+Lombok International Airport,116.278,-8.76,LOP,WADL,"Mataram (Pujut, Lombok Tengah)",3,4.1M,ID-NB
+Adisoemarmo International Airport,110.757,-7.516,SOC,WAHQ,Surakarta,3,2.7M,ID-JT
+Sultan Iskandar Muda International Airport,95.42,5.525,BTJ,WITT,Banda Aceh,3,1.2M,ID-AC
+Yogyakarta International Airport,110.057,-7.905,YIA,WAHI,Yogyakarta,3,,ID-YO
+[IR] Iran
+Mehrabad International Airport,51.314,35.689,THR,OIII,Tehran,2,17M,IR-23
+Mashhad International Airport,59.643,36.235,MHD,OIMM,Mashhad,2,10M,IR-09
+Imam Khomeini International Airport,51.152,35.416,IKA,OIIE,Tehran,2,7.7M,IR-23
+Shiraz Shahid Dastghaib International Airport,52.59,29.539,SYZ,OISS,Shiraz,3,3.5M,IR-07
+Kish International Airport,53.98,26.525,KIH,OIBK,Kish Island,3,3.2M,IR-22
+Qasem Soleimani International Airport,48.764,31.336,AWZ,OIAW,Ahvaz,3,2.9M,IR-06
+Isfahan Shahid Beheshti International Airport,51.884,32.755,IFN,OIFM,Isfahan,3,2.8M,IR-10
+Tabriz International Airport,46.235,38.134,TBZ,OITT,Tabriz,3,1.9M,IR-03
+Payam International Airport,50.827,35.776,PYK,OIIP,Karaj,3,,IR-30
+Lar Airport,54.383,27.675,LRR,OISL,Lar,3,,IR-07
+[IQ] Iraq
+Baghdad International Airport / New Al Muthana Air Base,44.235,33.263,BGW,ORBI,Baghdad,3,3.8M,IQ-BG
+Al Najaf International Airport,44.405,31.991,NJF,ORNI,Najaf,3,2.6M,IQ-NA
+Erbil International Airport,43.947,36.236,EBL,ORER,Arbil,3,1.9M,IQ-AR
+Basra International Airport,47.662,30.549,BSR,ORMM,Basra,3,980k,IQ-BA
+Jalal Talabani International Airport,45.315,35.56,ISU,ORSJ,Sulaymaniyah,3,570k,IQ-SU
+Kirkuk International Airport,44.349,35.47,KIK,ORKK,Kirkuk,3,,IQ-KI
+[IE] Ireland
+Cork International Airport,-8.491,51.841,ORK,EICK,Cork,3,2.4M,IE-CO
+Shannon Airport,-8.925,52.702,SNN,EINN,Shannon,3,1.7M,IE-CE
+Ireland West Airport Knock,-8.817,53.91,NOC,EIKN,Charlestown,3,780k,IE-MO
+Kerry Airport,-9.524,52.181,KIR,EIKY,Farranfore,3,370k,IE-KY
+Dublin Airport,-6.262,53.429,DUB,EIDW,Dublin,3,,IE-D
+[IM] Isle of Man
+Isle of Man Airport,-4.624,54.083,IOM,EGNS,Castletown,3,850k,
+[IL] Israel
+Ben Gurion International Airport,34.887,32.011,TLV,LLBG,Tel Aviv,1,25M,
+Ramon International Airport,35.014,29.727,ETM,LLER,Eilat,3,1.5M,JO-AQ
+[IT] Italy
+Rome–Fiumicino Leonardo da Vinci International Airport,12.252,41.805,FCO,LIRF,Rome,1,51M,IT-62
+Milan Malpensa International Airport,8.728,45.631,MXP,LIMC,Ferno (VA),1,31M,IT-25
+Il Caravaggio International Airport,9.709,45.669,BGY,LIME,Orio al Serio (BG),2,17M,IT-25
+Naples International Airport,14.291,40.886,NAP,LIRN,Napoli,2,13M,IT-72
+Catania-Fontanarossa Airport,15.066,37.467,CTA,LICC,Catania,2,12M,IT-82
+Venice Marco Polo Airport,12.352,45.505,VCE,LIPZ,Venezia (VE),2,12M,IT-34
+Bologna Guglielmo Marconi Airport,11.289,44.535,BLQ,LIPE,Bologna,2,11M,IT-45
+Milano Linate Airport,9.277,45.445,LIN,LIML,Segrate (MI),2,11M,IT-25
+Bari Karol Wojtyła International Airport,16.761,41.139,BRI,LIBD,Bari,2,8M,IT-75
+Falcone–Borsellino Airport,13.091,38.176,PMO,LICJ,Palermo,2,7.1M,IT-82
+Pisa International Airport,10.393,43.684,PSA,LIRP,Pisa (PI),2,5.9M,IT-52
+Ciampino–G. B. Pastine International Airport,12.595,41.799,CIA,LIRA,Rome,2,5.9M,IT-62
+Cagliari Elmas Airport,9.054,39.251,CAG,LIEE,Cagliari,2,5.3M,IT-88
+Turin Airport,7.65,45.201,TRN,LIMF,Caselle Torinese (TO),2,5M,IT-21
+Verona Villafranca Valerio Catullo Airport,10.887,45.395,VRN,LIPX,Caselle (VR),3,3.6M,IT-34
+"Florence Airport, Peretola",11.203,43.809,FLR,LIRQ,Firenze (FI),3,3.5M,IT-52
+Treviso Airport,12.194,45.648,TSF,LIPH,Treviso (TV),3,3.3M,IT-34
+Brindisi Airport,17.947,40.658,BDS,LIBR,Brindisi,3,3.2M,IT-75
+Olbia Costa Smeralda Airport,9.518,40.899,OLB,LIEO,Olbia (SS),3,3.2M,IT-88
+Lamezia Terme Sant'Eufemia International Airport,16.246,38.906,SUF,LICA,Lamezia Terme (CZ),3,3M,IT-78
+Trieste Airport,13.467,45.828,TRS,LIPQ,Ronchi dei Legionari/Trieste,3,1.6M,IT-36
+Alghero-Fertilia Airport,8.291,40.632,AHO,LIEA,Alghero,3,1.6M,IT-88
+Genoa Cristoforo Colombo Airport,8.841,44.412,GOA,LIMJ,Genova (GE),3,1.5M,IT-42
+Vincenzo Florio Airport Trapani-Birgi,12.488,37.911,TPS,LICT,Trapani (TP),3,890k,IT-82
+Abruzzo Airport,14.183,42.431,PSR,LIBP,Pescara,3,870k,IT-65
+Marche Airport,13.362,43.616,AOI,LIPY,Falconara Marittima (AN),3,610k,IT-57
+Perugia San Francesco d'Assisi – Umbria International Airport,12.513,43.096,PEG,LIRZ,Perugia (PG),3,530k,IT-55
+Comiso Airport,14.609,36.996,CIY,LICB,Comiso,3,420k,IT-82
+Federico Fellini International Airport,12.612,44.02,RMI,LIPR,Rimini (RN),3,400k,IT-45
+Marina di Campo Airport,10.24,42.761,EBA,LIRJ,Campo nell'Elba (LI),3,5.2k,IT-52
+[CI] Ivory Coast
+Félix-Houphouët-Boigny International Airport,-3.926,5.261,ABJ,DIAP,Abidjan,3,2.3M,CI-AB
+[JM] Jamaica
+Sangster International Airport,-77.913,18.503,MBJ,MKJS,Montego Bay,2,5.3M,
+Norman Manley International Airport,-76.787,17.936,KIN,MKJP,Kingston,3,1.7M,
+[JP] Japan
+Tokyo Haneda International Airport,139.787,35.55,HND,RJTT,Tokyo,1,86M,JP-13
+Narita International Airport,140.389,35.769,NRT,RJAA,Narita,1,40M,JP-12
+Kansai International Airport,135.244,34.427,KIX,RJBB,Osaka,1,31M,JP-27
+Fukuoka Airport,130.451,33.586,FUK,RJFF,Fukuoka,1,27M,JP-40
+New Chitose Airport,141.69,42.775,CTS,RJCC,Sapporo,1,24M,JP-01
+Naha International Airport,127.64,26.192,OKA,ROAH,Naha,1,21M,JP-47
+Chubu Centrair International Airport,136.805,34.858,NGO,RJGG,Tokoname,2,11M,JP-23
+Kagoshima Airport,130.719,31.803,KOJ,RJFK,Kagoshima,2,5.6M,JP-46
+Sendai Airport,140.917,38.14,SDJ,RJSS,Natori,3,3.7M,JP-04
+Miyazaki Airport,131.449,31.877,KMI,RJFM,Miyazaki,3,3.2M,JP-45
+Matsuyama Airport,132.7,33.827,MYJ,RJOM,Matsuyama,3,3M,JP-38
+Nagasaki Airport,129.914,32.917,NGS,RJFU,Nagasaki,3,3M,JP-42
+Hiroshima Airport,132.919,34.436,HIJ,RJOA,Hiroshima,3,2.8M,JP-34
+Takamatsu Airport,134.015,34.215,TAK,RJOT,Takamatsu,3,2M,JP-37
+Komatsu Airport / JASDF Komatsu Air Base,136.407,36.393,KMQ,RJNK,Kanazawa,3,1.5M,JP-17
+Okayama Momotaro Airport,133.855,34.757,OKJ,RJOB,Okayama,3,1.3M,JP-33
+Niigata Airport,139.112,37.954,KIJ,RJSN,Niigata,3,1.1M,JP-15
+Kyushu Saga International Airport,130.302,33.15,HSG,RJFS,Saga,3,600k,JP-41
+Mount Fuji Shizuoka Airport,138.191,34.795,FSZ,RJNS,Makinohara / Shimada,3,580k,JP-22
+Toyama Kitokito Airport,137.187,36.648,TOY,RJNT,Toyama,3,400k,JP-16
+[JE] Jersey
+Jersey Airport,-2.196,49.208,JER,EGJJ,St. Peter,3,1.7M,
+[JO] Jordan
+Queen Alia International Airport,35.993,31.723,AMM,OJAI,Amman,2,8.9M,JO-AM
+Marka International (Amman Civil) Airport,35.992,31.973,ADJ,OJAM,Amman,3,,JO-AM
+[KZ] Kazakhstan
+Almaty International Airport,77.043,43.354,ALA,UAAA,Almaty,2,11M,KZ-75
+Nursultan Nazarbayev International Airport,71.467,51.027,NQZ,UACC,Astana,2,8.3M,KZ-71
+Aktau International Airport,51.091,43.86,SCO,UATE,Aktau,3,1.1M,KZ-47
+Shymkent International Airport,69.476,42.365,CIT,UAII,Shymkent,3,960k,KZ-79
+Atyrau International Airport,51.82,47.121,GUW,UATG,Atyrau,3,940k,KZ-23
+Sary-Arka Airport,73.334,49.671,KGF,UAKK,Karaganda,3,280k,KZ-35
+Taraz International Airport,71.304,42.854,DMB,UADD,Taraz,3,63k,KZ-31
+Hazrat Sultan International Airport,68.55,43.311,HSA,UAIT,Turkıstan,3,,KZ-61
+Baikonur Krayniy International Airport,63.211,45.622,BXY,UAOL,Baikonur,3,,KZ-43
+[KE] Kenya
+Jomo Kenyatta International Airport,36.928,-1.319,NBO,HKJK,Nairobi,2,9.1M,KE-30
+Moi International Airport,39.594,-4.035,MBA,HKMO,Mombasa,3,1.5M,KE-28
+[KI] Kiribati
+Bonriki International Airport,173.147,1.382,TRW,NGTA,South Tarawa,3,,
+Cassidy International Airport,-157.35,1.986,CXI,PLCH,Kiritimati,3,,
+[XK] Kosovo
+Priština Adem Jashari International Airport,21.036,42.573,PRN,BKPR,Prishtina,3,4.1M,
+[KW] Kuwait
+Kuwait International Airport,47.97,29.224,KWI,OKKK,Kuwait City,2,15M,
+[KG] Kyrgyzstan
+Manas International Airport,74.478,43.061,BSZ,UCFM,Bishkek,3,3.7M,KG-C
+Osh International Airport,72.793,40.609,OSS,UCFO,Osh,3,1.5M,KG-O
+Issyk-Kul International Airport,76.701,42.586,IKU,UCFL,Tamchy,3,,KG-Y
+[LA] Laos
+Luang Phabang International Airport,102.167,19.904,LPQ,VLLB,Luang Phabang,3,,LA-LP
+Wattay International Airport,102.567,17.985,VTE,VLVT,Vientiane,3,,LA-VT
+[LV] Latvia
+Riga International Airport,23.971,56.921,RIX,EVRA,Riga,2,7.8M,
+[LB] Lebanon
+Beirut Rafic Hariri International Airport,35.487,33.82,BEY,OLBA,Beirut,2,7.1M,
+[LR] Liberia
+Roberts International Airport,-10.362,6.234,ROB,GLRB,Monrovia,3,130k,LR-MG
+[LY] Libya
+Benina International Airport,20.27,32.097,BEN,HLLB,Benina,3,,LY-BA
+Mitiga International Airport,13.288,32.892,MJI,HLLM,Tripoli,3,,LY-TB
+[LT] Lithuania
+Vilnius International Airport,25.286,54.634,VNO,EYVI,Vilnius,2,5M,LT-VL
+Kaunas International Airport,24.086,54.964,KUN,EYKA,Kaunas,3,1.2M,LT-KU
+Palanga International Airport,21.094,55.973,PLQ,EYPA,Palanga,3,340k,LT-KL
+[LU] Luxembourg
+Luxembourg-Findel International Airport,6.212,49.627,LUX,ELLX,Luxembourg,2,5.2M,
+[MO] Macau
+Macau International Airport,113.592,22.15,MFM,VMMC,Nossa Senhora do Carmo,2,7.6M,CN-GD
+[MG] Madagascar
+Ivato International Airport,47.479,-18.797,TNR,FMMI,Antananarivo,3,890k,
+Nosy Be International Airport,48.315,-13.312,NOS,FMNN,Nosy Be,3,180k,
+[MW] Malawi
+Kamuzu International Airport,33.781,-13.789,LLW,FWKI,Lumbadzi,3,300k,MW-C
+Chileka International Airport,34.972,-15.677,BLZ,FWCL,Blantyre,3,,MW-S
+[MY] Malaysia
+Kuala Lumpur International Airport,101.71,2.746,KUL,WMKK,Sepang,1,62M,MY-10
+Kota Kinabalu International Airport,116.049,5.933,BKI,WBKK,Kota Kinabalu,2,9.4M,MY-12
+Penang International Airport,100.276,5.296,PEN,WMKP,Penang,2,8.3M,MY-07
+Kuching International Airport,110.353,1.487,KCH,WBGG,Kuching,2,5.9M,MY-13
+Senai International Airport,103.67,1.641,JHB,WMKJ,Johor Bahru,3,4.3M,MY-01
+Sultan Abdul Aziz Shah International Airport,101.549,3.131,SZB,WMSA,Subang,3,2.9M,MY-10
+[MV] Maldives
+Velana International Airport,73.529,4.192,MLE,VRMM,Malé,3,,
+[ML] Mali
+Modibo Keita International Airport,-7.95,12.534,BKO,GABS,Bamako,3,690k,ML-BKO
+Tombouktou Airport,-3.008,16.73,TOM,GATB,Timbuktu,3,,ML-6
+[MT] Malta
+Malta International Airport,14.492,35.846,MLA,LMML,Valletta,2,7.3M,
+[MH] Marshall Islands
+Marshall Islands International Airport,171.272,7.065,MAJ,PKMJ,Majuro Atoll,3,,
+[MQ] Martinique
+Martinique Aimé Césaire International Airport,-61.003,14.591,FDF,TFFF,Fort-de-France,3,2.1M,
+[MR] Mauritania
+Nouakchott–Oumtounsy International Airport,-15.97,18.31,NKC,GQNO,Nouakchott,3,350k,MR-06
+[MU] Mauritius
+Sir Seewoosagur Ramgoolam International Airport,57.684,-20.43,MRU,FIMP,Plaine Magnien,3,3.9M,
+[YT] Mayotte
+Dzaoudzi Pamandzi International Airport,45.282,-12.809,DZA,FMCZ,Dzaoudzi,3,400k,
+[MX] Mexico
+Mexico City Benito Juárez International Airport,-99.07,19.436,MEX,MMMX,Mexico City,1,48M,MX-CMX
+Cancún International Airport,-86.873,21.041,CUN,MMUN,Cancún,1,33M,MX-ROO
+Guadalajara International Airport,-103.31,20.523,GDL,MMGL,Guadalajara,2,18M,MX-JAL
+Monterrey International Airport,-100.107,25.779,MTY,MMMY,Monterrey,2,13M,MX-NLE
+General Abelardo L. Rodriguez International Airport,-116.97,32.541,TIJ,MMTJ,Tijuana,2,12M,MX-BCN
+Los Cabos International Airport,-109.721,23.152,SJD,MMSD,San José del Cabo,2,7.5M,MX-BCS
+Felipe Ángeles International Airport,-99.015,19.744,NLU,MMSM,Mexico City,2,7.1M,MX-MEX
+Puerto Vallarta International Airport,-105.254,20.68,PVR,MMPR,Puerto Vallarta,2,6.7M,MX-JAL
+Manuel Crescencio Rejón International Airport,-89.645,20.93,MID,MMMD,Mérida,3,3.7M,MX-YUC
+Guanajuato International Airport,-101.48,20.993,BJX,MMLO,Silao,3,3.2M,MX-GUA
+General Ignacio L. Pesqueira International Airport,-111.053,29.093,HMO,MMHO,Hermosillo,3,2.2M,MX-SON
+General Roberto Fierro Villalobos International Airport,-105.964,28.703,CUU,MMCU,Chihuahua,3,1.9M,MX-CHH
+Querétaro Intercontinental Airport,-100.186,20.619,QRO,MMQT,Querétaro,3,1.8M,MX-QUE
+General Rafael Buelna International Airport,-106.265,23.163,MZT,MMMZ,Mazatlàn,3,1.6M,MX-SIN
+Adolfo López Mateos International Airport,-99.566,19.337,TLC,MMTO,Toluca,3,1.5M,MX-MEX
+General Francisco J. Mujica International Airport,-101.025,19.85,MLM,MMMM,Morelia,3,1.4M,MX-MIC
+Hermanos Serdán International Airport,-98.372,19.158,PBC,MMPB,Puebla,3,1.3M,MX-PUE
+Aguascalientes International Airport,-102.318,21.7,AGU,MMAS,Aguascalientes,3,930k,MX-AGU
+Ponciano Arriaga International Airport,-100.936,22.262,SLP,MMSP,San Luis Potosí,3,720k,MX-SLP
+Cozumel International Airport,-86.929,20.515,CZM,MMCZ,Cozumel,3,680k,MX-ROO
+Ixtapa-Zihuatanejo International Airport,-101.461,17.602,ZIH,MMZH,Ixtapa,3,650k,MX-GRO
+General Leobardo C. Ruiz International Airport,-102.687,22.895,ZCL,MMZC,Zacatecas,3,480k,MX-ZAC
+Felipe Carrillo Puerto International Airport Tulum,-87.66,20.172,TQO,MMTL,Tulum,3,40k,MX-ROO
+[MD] Moldova
+Chişinău International Airport,28.932,46.928,RMO,LUKK,Chişinău,3,3M,
+[MN] Mongolia
+Ulaanbaatar Chinggis Khaan International Airport,106.82,47.647,UBN,ZMCK,Ulaanbaatar (Sergelen),3,,MN-047
+[ME] Montenegro
+Podgorica Airport / Podgorica Golubovci Airbase,19.252,42.359,TGD,LYPG,Podgorica,3,1.7M,
+Tivat Airport,18.723,42.405,TIV,LYTV,Tivat,3,1.4M,
+[MS] Montserrat
+John A. Osborne Airport,-62.193,16.792,MNI,TRPG,Gerald's Park,3,23k,
+[MA] Morocco
+Mohammed V International Airport,-7.59,33.367,CMN,GMMN,Casablanca,2,10M,MA-06
+Marrakesh Menara Airport,-8.036,31.605,RAK,GMMX,Marrakesh,2,6.4M,MA-07
+Al Massira Airport,-9.412,30.322,AGA,GMAD,Agadir (Temsia),3,2M,MA-09
+Tangier Ibn Battuta Airport,-5.921,35.732,TNG,GMTT,Tangier,3,1.4M,MA-01
+Fes Saïss International Airport,-4.978,33.927,FEZ,GMFF,Saïss,3,1.4M,MA-03
+Rabat-Salé Airport,-6.752,34.051,RBA,GMME,Rabat,3,1.1M,MA-04
+Oujda Angads Airport,-1.926,34.79,OUD,GMFO,Ahl Angad,3,860k,MA-02
+Nador Al Aaroui International Airport,-3.028,34.989,NDR,GMMW,Al Aaroui,3,840k,MA-02
+Dakhla Airport,-15.932,23.718,VIL,GMMH,Dakhla,3,260k,MA-12
+Laayoune Hassan I International Airport,-13.225,27.142,EUN,GMML,El Aaiún,3,260k,MA-11
+Zagora Airport,-5.861,30.266,OZG,GMAZ,Zagora,3,17k,MA-08
+Beni Mellal Airport,-6.316,32.402,BEM,GMMD,Oulad Yaich,3,3.3k,MA-05
+[MZ] Mozambique
+Maputo Airport,32.573,-25.921,MPM,FQMA,Maputo,3,1.1M,MZ-MPM
+Nampula Airport,39.282,-15.106,APL,FQNP,Nampula,3,240k,MZ-N
+Pemba Airport,40.525,-12.993,POL,FQPB,Pemba,3,150k,MZ-P
+[MM] Myanmar
+Mandalay International Airport,95.978,21.702,MDL,VYMD,Mandalay,3,,MM-04
+Nay Pyi Taw International Airport,96.201,19.624,NYT,VYNT,Naypyitaw,3,,MM-18
+Yangon International Airport,96.133,16.907,RGN,VYYY,Yangon,3,,MM-07
+[NA] Namibia
+Hosea Kutako International Airport,17.471,-22.48,WDH,FYWH,Windhoek,3,1M,NA-KH
+Walvis Bay International Airport,14.647,-22.979,WVB,FYWB,Walvis Bay(Rooikop),3,120k,NA-ER
+[NR] Nauru
+Nauru International Airport,166.92,-0.548,INU,ANYN,Yaren,3,,
+[NP] Nepal
+Tribhuvan International Airport,85.359,27.697,KTM,VNKT,Kathmandu,2,7.3M,NP-P3
+Pokhara International Airport,84.015,28.184,PHH,VNPR,Pokhara,3,,NP-P4
+[NL] Netherlands
+Amsterdam Airport Schiphol,4.764,52.309,AMS,EHAM,Amsterdam,1,67M,NL-NH
+Eindhoven Airport,5.375,51.45,EIN,EHEH,Eindhoven,2,6.9M,NL-NB
+Rotterdam The Hague Airport,4.437,51.957,RTM,EHRD,Rotterdam,3,2.1M,NL-ZH
+Maastricht Aachen Airport,5.769,50.911,MST,EHBK,Maastricht,3,440k,NL-LI
+Groningen Airport Eelde,6.578,53.119,GRQ,EHGG,Groningen,3,230k,NL-DR
+[NC] New Caledonia
+La Tontouta International Airport,166.213,-22.015,NOU,NWWW,Nouméa (La Tontouta),3,570k,
+[NZ] New Zealand
+Auckland International Airport,174.786,-37.012,AKL,NZAA,Auckland,1,21M,NZ-AUK
+Christchurch International Airport,172.532,-43.489,CHC,NZCH,Christchurch,2,6.9M,NZ-CAN
+Wellington International Airport,174.807,-41.327,WLG,NZWN,Wellington,2,6.4M,NZ-WGN
+Queenstown Airport,168.746,-45.019,ZQN,NZQN,Queenstown,3,2.3M,NZ-OTA
+[NI] Nicaragua
+Augusto C. Sandino (Managua) International Airport,-86.168,12.142,MGA,MNMG,Managua,3,1.6M,NI-MN
+[NE] Niger
+Diori Hamani International Airport,2.184,13.482,NIM,DRRN,Niamey,3,360k,NE-8
+[NG] Nigeria
+Murtala Muhammed International Airport,3.321,6.577,LOS,DNMM,Lagos,2,7.5M,NG-LA
+Nnamdi Azikiwe International Airport,7.263,9.007,ABV,DNAA,Abuja,2,5.6M,NG-FC
+Mallam Aminu Kano International Airport,8.524,12.046,KAN,DNKN,Kano,3,610k,NG-KN
+Maiduguri International Airport,13.081,11.854,MIU,DNMA,Maiduguri,3,210k,NG-BO
+Sir Abubakar Tafawa Balewa Bauchi State International Airport,9.744,10.483,BCU,DNBC,Bauchi,3,,NG-BA
+[NF] Norfolk Island
+Norfolk Island International Airport,167.939,-29.042,NLK,YSNF,Burnt Pine,3,68k,
+[KP] North Korea
+Pyongyang Sunan International Airport,125.67,39.224,FNJ,ZKPY,Pyongyang,3,,KP-01
+[MK] North Macedonia
+Skopje International Airport,21.623,41.958,SKP,LWSK,Ilinden,3,2.9M,
+Ohrid St. Paul the Apostle Airport,20.742,41.18,OHD,LWOH,Ohrid,3,320k,
+[MP] Northern Mariana Islands
+Saipan International Airport,145.729,15.119,SPN,PGSN,"I Fadang, Saipan",3,1.4M,
+[NO] Norway
+Oslo-Gardermoen International Airport,11.1,60.194,OSL,ENGM,Oslo (Gardermoen),1,29M,NO-32
+"Bergen Airport, Flesland",5.218,60.293,BGO,ENBR,Bergen,2,6.6M,NO-46
+"Trondheim Airport, Værnes",10.924,63.458,TRD,ENVA,Trondheim,3,4.4M,NO-50
+"Stavanger Airport, Sola",5.638,58.877,SVG,ENZV,Stavanger,3,4.3M,NO-11
+Tromsø Airport,18.919,69.683,TOS,ENTC,Tromsø,3,2.4M,NO-55
+"Sandefjord Airport, Torp",10.259,59.187,TRF,ENTO,Sandefjord(Torp),3,2.1M,NO-39
+Ålesund Airport,6.111,62.56,AES,ENAL,Ålesund,3,1.1M,NO-15
+Kristiansand Airport,8.085,58.204,KRS,ENCN,Kristiansand(Kjevik),3,1.1M,NO-42
+"Haugesund Airport, Karmøy",5.208,59.345,HAU,ENHD,Karmøy,3,620k,NO-11
+[OM] Oman
+Muscat International Airport,58.285,23.6,MCT,OOMS,Muscat/Seeb,3,1.5M,OM-MA
+Suhar International Airport,56.625,24.386,OHS,OOSH,Suhar,3,340k,OM-BS
+Salalah International Airport,54.091,17.039,SLL,OOSA,Salalah,3,220k,OM-ZU
+Duqm International Airport,57.634,19.502,DQM,OODQ,Duqm,3,51k,OM-WU
+[PK] Pakistan
+Jinnah International Airport,67.161,24.907,KHI,OPKC,Karachi,2,7.3M,PK-SD
+Allama Iqbal International Airport,74.404,31.522,LHE,OPLA,Lahore,3,4.5M,PK-PB
+Islamabad International Airport,72.826,33.549,ISB,OPIS,Attock,3,,PK-PB
+Multan International Airport,71.419,30.203,MUX,OPMT,Multan,3,,PK-PB
+Bacha Khan International Airport,71.515,33.994,PEW,OPPS,Peshawar,3,,PK-KP
+Quetta International Airport,66.938,30.251,UET,OPQT,Quetta,3,,PK-BA
+Sialkot International Airport,74.365,32.536,SKT,OPST,Sialkot,3,,PK-PB
+Turbat International Airport,63.029,25.985,TUK,OPTU,Turbat,3,,PK-BA
+[PW] Palau
+Roman Tmetuchl International Airport,134.544,7.367,ROR,PTRO,Babelthuap Island,3,280k,
+[PA] Panama
+Tocumen International Airport,-79.383,9.071,PTY,MPTO,Tocumen,2,16M,PA-8
+[PG] Papua New Guinea
+Port Moresby Jacksons International Airport,147.22,-9.443,POM,AYPY,Port Moresby,3,,PG-NCD
+[PY] Paraguay
+Silvio Pettirossi International Airport,-57.519,-25.24,ASU,SGAS,Asunción,3,1.2M,PY-11
+Teniente Ramon A. Ayub Gonzalez International Airport,-55.838,-27.228,ENO,SGEN,Encarnación,3,,PY-7
+[PE] Peru
+Jorge Chávez International Airport,-77.114,-12.022,LIM,SPJC,Lima,1,25M,PE-CAL
+[PH] Philippines
+Ninoy Aquino International Airport,121.02,14.509,MNL,RPLL,Manila (Pasay),1,50M,PH-00
+Mactan Cebu International Airport,123.98,10.309,CEB,RPVM,Cebu City/Lapu-Lapu City,2,13M,PH-07
+Clark International Airport / Clark Air Base,120.56,15.186,CRK,RPLC,Mabalacat,3,4M,PH-03
+Iloilo International Airport,122.493,10.833,ILO,RPVI,Cabatuan,3,3.1M,PH-06
+Kalibo International Airport,122.376,11.679,KLO,RPVK,Kalibo,3,2.5M,PH-06
+Bicol International Airport,123.677,13.112,DRP,RPLK,Legazpi,3,530k,PH-05
+Subic Bay International Airport / Naval Air Station Cubi Point,120.272,14.795,SFS,RPLB,Olongapo,3,18k,PH-03
+[PL] Poland
+Warsaw Chopin Airport,20.967,52.166,WAW,EPWA,Warsaw,1,21M,PL-14
+Kraków John Paul II International Airport,19.785,50.078,KRK,EPKK,Balice,2,11M,PL-12
+Gdańsk Lech Wałęsa Airport,18.466,54.378,GDN,EPGD,Gdańsk,2,7.4M,PL-22
+Katowice Wojciech Korfanty International Airport,19.081,50.476,KTW,EPKT,Katowice,2,5.3M,PL-24
+Copernicus Wrocław Airport,16.882,51.104,WRO,EPWR,Wrocław,3,4.9M,PL-02
+Poznań-Ławica Airport,16.823,52.422,POZ,EPPO,Poznań,3,4.1M,PL-30
+Warsaw Modlin Airport,20.652,52.451,WMI,EPMO,Nowy Dwór Mazowiecki,3,3.1M,PL-14
+Rzeszów-Jasionka Airport,22.024,50.11,RZE,EPRZ,Jasionka,3,770k,PL-18
+Solidarity Szczecin–Goleniów Airport,14.902,53.585,SZZ,EPSC,Szczecin(Glewice),3,600k,PL-32
+Ignacy Jan Paderewski Bydgoszcz Airport,17.978,53.097,BZG,EPBY,Bydgoszcz,3,440k,PL-04
+Łódź Władysław Reymont Airport,19.398,51.722,LCJ,EPLL,Łódź,3,360k,PL-10
+Lublin Airport,22.713,51.24,LUZ,EPLB,Lublin,3,120k,PL-06
+[PT] Portugal
+Lisbon Humberto Delgado Airport,-9.136,38.781,LIS,LPPT,Lisbon,1,31M,PT-11
+Francisco de Sá Carneiro Airport,-8.681,41.248,OPO,LPPR,Porto,2,13M,PT-13
+Faro - Gago Coutinho International Airport,-7.971,37.016,FAO,LPFR,Faro,3,2.2M,PT-08
+Cristiano Ronaldo International Airport,-16.775,32.698,FNC,LPMA,Funchal,3,420k,PT-30
+João Paulo II Airport,-25.698,37.741,PDL,LPPD,Ponta Delgada,3,280k,PT-20
+[PR] Puerto Rico
+Luis Munoz Marin International Airport,-66.002,18.439,SJU,TJSJ,San Juan,2,12M,
+Rafael Hernández International Airport,-67.129,18.495,BQN,TJBQ,Aguadilla,3,740k,
+[QA] Qatar
+Hamad International Airport,51.608,25.273,DOH,OTHH,Doha,1,39M,
+Doha International Airport,51.566,25.259,DIA,OTBD,Doha,3,,
+[CG] Republic of the Congo
+Maya-Maya International Airport,15.253,-4.252,BZV,FCBB,Brazzaville,3,1.2M,CG-BZV
+Antonio Agostinho-Neto International Airport,11.887,-4.816,PNR,FCPP,Pointe Noire,3,990k,CG-16
+[RO] Romania
+Bucharest Henri Coandă International Airport,26.103,44.572,OTP,LROP,Otopeni,2,17M,RO-IF
+Avram Iancu Cluj International Airport,23.686,46.786,CLJ,LRCL,Cluj-Napoca,3,3.6M,RO-CJ
+Iaşi International Airport,27.621,47.18,IAS,LRIA,Iaşi,3,2.3M,RO-IS
+Timișoara Traian Vuia International Airport,21.338,45.81,TSR,LRTR,Timişoara,3,1.5M,RO-TM
+Suceava Ștefan cel Mare International Airport,26.354,47.688,SCV,LRSV,Suceava,3,800k,RO-SV
+Sibiu International Airport,24.087,45.786,SBZ,LRSB,Sibiu,3,620k,RO-SB
+Craiova International Airport,23.889,44.318,CRA,LRCV,Craiova,3,600k,RO-DJ
+Bacău George Enescu International  Airport,26.91,46.522,BCM,LRBC,Bacău,3,560k,RO-BC
+Târgu Mureş Transilvania International Airport,24.413,46.468,TGM,LRTM,Recea,3,260k,RO-MS
+Brașov-Ghimbav International Airport,25.523,45.706,GHV,LRBV,Brașov (Ghimbav),3,230k,RO-BV
+Bucharest Băneasa Aurel Vlaicu International Airport,26.103,44.503,BBU,LRBS,Bucharest,3,110k,RO-B
+[RU] Russia
+Sheremetyevo International Airport,37.411,55.977,SVO,UUEE,Moscow,1,44M,RU-MOS
+Domodedovo International Airport,37.906,55.409,DME,UUDD,Moscow,1,25M,RU-MOS
+Pulkovo Airport,30.263,59.8,LED,ULLI,St. Petersburg,1,21M,RU-SPE
+Vnukovo International Airport,37.262,55.591,VKO,UUWW,Moscow,2,18M,RU-MOW
+Sochi International Airport,39.957,43.45,AER,URSS,Sochi,2,14M,RU-KDA
+Novosibirsk Tolmachevo Airport,82.619,55.02,OVB,UNNT,Novosibirsk,2,9.7M,RU-NVS
+Koltsovo Airport,60.803,56.743,SVX,USSS,Yekaterinburg,2,8.3M,RU-SVE
+Kazan International Airport,49.279,55.606,KZN,UWKD,Kazan,2,5.4M,RU-TA
+Krasnodar Pashkovsky International Airport,39.174,45.034,KRR,URKK,Krasnodar,2,5M,RU-KDA
+Khrabrovo Airport,20.599,54.892,KGD,UMKK,Kaliningrad,2,5M,RU-KGD
+Ufa International Airport,55.874,54.557,UFA,UWUU,Ufa,3,4.9M,RU-BA
+Mineralnye Vody Airport,43.082,44.225,MRV,URMM,Mineralnyye Vody,3,4.9M,RU-STA
+Krasnoyarsk International Airport,92.486,56.176,KJA,UNKL,Krasnoyarsk,3,4.3M,RU-KYA
+Irkutsk International Airport,104.396,52.267,IKT,UIII,Irkutsk,3,4M,RU-IRK
+Kurumoch International Airport,50.164,53.505,KUF,UWWW,Samara,3,3.6M,RU-SAM
+Vladivostok International Airport,132.148,43.396,VVO,UHWW,Artyom,3,3.3M,RU-PRI
+Roshchino International Airport,65.328,57.179,TJM,USTR,Tyumen,3,2.8M,RU-TYU
+Khabarovsk Novy Airport,135.189,48.528,KHV,UHHH,Khabarovsk,3,2.6M,RU-KHA
+Surgut International Airport,73.406,61.341,SGC,USRR,Surgut,3,2.2M,RU-KHM
+Kurchatov Chelyabinsk International Airport,61.505,55.303,CEK,USCC,Chelyabinsk,3,2.2M,RU-CHE
+Perm International Airport,56.021,57.915,PEE,USPP,Perm,3,2M,RU-PER
+Omsk Central Airport,73.312,54.963,OMS,UNOO,Omsk,3,1.7M,RU-OMS
+Volgograd International Airport,44.339,48.781,VOG,URWW,Volgograd,3,1.7M,RU-VGG
+Zhukovsky International Airport,38.15,55.553,ZIA,UUBW,Moscow,3,1.5M,RU-MOS
+Nizhny Novgorod / Strigino International Airport,43.785,56.227,GOJ,UWGG,Nizhny Novgorod,3,1.5M,RU-NIZ
+Yuzhno-Sakhalinsk International Airport,142.717,46.885,UUS,UHSS,Yuzhno-Sakhalinsk,3,1.5M,RU-SAK
+Gagarin International Airport,46.171,51.713,GSV,UWSG,Saratov,3,1.2M,RU-SAR
+Orenburg Central Airport,55.457,51.793,REN,UWOO,Orenburg,3,1M,RU-ORE
+Platon Oyunsky Yakutsk International Airport,129.771,62.093,YKS,UEEE,Yakutsk,3,990k,RU-SA
+Astrakhan Narimanovo Boris M. Kustodiev International Airport,48.011,46.283,ASF,URWA,Astrakhan,3,860k,RU-AST
+Begishevo Airport,52.092,55.565,NBC,UWKE,Nizhnekamsk,3,780k,RU-TA
+Chita-Kadala International Airport,113.306,52.025,HTA,UIAA,Chita,3,510k,RU-ZAB
+Baikal International Airport,107.44,51.809,UUD,UIUU,Ulan Ude,3,380k,RU-BU
+[RW] Rwanda
+Kigali International Airport,30.14,-1.969,KGL,HRYR,Kigali,3,1.1M,RW-01
+[RE] Réunion
+Roland Garros Airport,55.519,-20.89,RUN,FMEE,Sainte-Marie,3,2.5M,
+[BL] Saint Barthélemy
+St. Jean Airport,-62.843,17.904,SBH,TFFJ,Gustavia,3,220k,
+[KN] Saint Kitts and Nevis
+Robert L. Bradshaw International Airport,-62.719,17.311,SKB,TKPK,Basseterre,3,,KN-K
+Vance W. Amory International Airport,-62.59,17.206,NEV,TKPN,Charlestown,3,,KN-N
+[LC] Saint Lucia
+Hewanorra International Airport,-60.953,13.733,UVF,TLPL,Vieux Fort,3,630k,
+George F. L. Charles Airport,-60.993,14.02,SLU,TLPC,Castries,3,,
+[PM] Saint Pierre and Miquelon
+Saint-Pierre Pointe-Blanche Airport,-56.175,46.763,FSP,LFVP,Saint-Pierre,3,39k,
+[VC] Saint Vincent and the Grenadines
+Argyle International Airport,-61.149,13.16,SVD,TVSA,Kingstown,3,,
+[WS] Samoa
+Faleolo International Airport,-172.008,-13.83,APW,NSFA,Apia,3,,
+[SA] Saudi Arabia
+King Abdulaziz International Airport,39.157,21.68,JED,OEJN,Jeddah,1,41M,SA-02
+King Khalid International Airport,46.699,24.958,RUH,OERK,Riyadh,1,29M,SA-01
+Prince Mohammad Bin Abdulaziz Airport,39.705,24.553,MED,OEMA,Medina,2,12M,SA-03
+King Fahd International Airport,49.798,26.469,DMM,OEDF,Ad Dammam,2,11M,SA-04
+Abha International Airport,42.657,18.24,AHB,OEAB,Abha,3,4.5M,SA-14
+Prince Sultan bin Abdulaziz International Airport,36.625,28.371,TUU,OETB,Tabuk,3,1.8M,SA-07
+Prince Naif bin Abdulaziz International Airport,43.774,26.303,ELQ,OEGS,Qassim,3,1.7M,SA-05
+Hail International Airport,41.686,27.438,HAS,OEHL,Hail,3,1.3M,SA-06
+Taif International Airport,40.544,21.485,TIF,OETF,Taif,3,1.2M,SA-02
+Prince Abdulmohsen Bin Abdulaziz International Airport,38.063,24.144,YNB,OEYN,Yanbu,3,770k,SA-03
+Neom Bay Airport,35.294,27.924,NUM,OENN,Sharma,3,6.4k,SA-07
+Red Sea International Airport,37.089,25.628,RSI,OERS,Hanak,3,,SA-07
+[SN] Senegal
+Blaise Diagne International Airport,-17.073,14.671,DSS,GOBD,Dakar,3,2.5M,SN-TH
+[RS] Serbia
+Belgrade Nikola Tesla Airport,20.309,44.818,BEG,LYBE,Belgrade,2,8.4M,
+Niš Constantine the Great Airport,21.856,43.337,INI,LYNI,Niš,3,450k,
+[SC] Seychelles
+Seychelles International Airport,55.522,-4.674,SEZ,FSIA,Victoria,3,1.2M,
+[SL] Sierra Leone
+Lungi International Airport,-13.195,8.616,FNA,GFLL,Freetown (Lungi-Town),3,,SL-NW
+[SG] Singapore
+Singapore Changi Airport,103.994,1.35,SIN,WSSS,Singapore,1,68M,
+[SX] Sint Maarten
+Princess Juliana International Airport,-63.109,18.041,SXM,TNCM,Sint Maarten,3,1.8M,
+[SK] Slovakia
+M. R. Štefánik Airport,17.213,48.17,BTS,LZIB,Bratislava,3,2.3M,SK-BL
+Košice International Airport,21.241,48.663,KSC,LZKZ,Košice,3,830k,SK-KI
+[SI] Slovenia
+Ljubljana Jože Pučnik Airport,14.458,46.224,LJU,LJLJ,Zgornji Brnik,3,1.8M,
+[SB] Solomon Islands
+Honiara International Airport,160.055,-9.428,HIR,AGGH,Honiara,3,,SB-GU
+[SO] Somalia
+Egal International Airport,44.083,9.514,HGA,HCMH,Hargeisa,3,86k,SO-WO
+Berbera Airport,44.937,10.385,BBO,HCMI,Berbera,3,,
+Aden Adde International Airport,45.305,2.014,MGQ,HCMM,Mogadishu,3,,SO-BN
+[ZA] South Africa
+O.R. Tambo International Airport,28.247,-26.14,JNB,FAOR,Johannesburg,3,2M,ZA-GP
+Cape Town International Airport,18.604,-33.974,CPT,FACT,Cape Town,3,1.1M,ZA-WC
+King Shaka International Airport,31.12,-29.614,DUR,FALE,Durban,3,620k,ZA-KZN
+[KR] South Korea
+Incheon International Airport,126.451,37.469,ICN,RKSI,Seoul,1,74M,KR-28
+Jeju International Airport,126.493,33.512,CJU,RKPC,Jeju City,1,31M,KR-49
+Seoul Gimpo International Airport,126.791,37.558,GMP,RKSS,Seoul,1,25M,KR-11
+Gimhae International Airport,128.938,35.18,PUS,RKPK,Busan,2,17M,KR-26
+Daegu International Airport,128.657,35.894,TAE,RKTN,Daegu,3,4.7M,KR-27
+Cheongju International Airport/Cheongju Air Base (K-59/G-513),127.5,36.716,CJJ,RKTU,Cheongju,3,3.2M,KR-43
+Muan International Airport,126.383,34.991,MWX,RKJB,Muan (Piseo-ri),3,900k,
+[SS] South Sudan
+Juba International Airport,31.601,4.872,JUB,HJJJ,Juba,3,,SS-EC
+[ES] Spain
+Adolfo Suárez Madrid–Barajas Airport,-3.572,40.493,MAD,LEMD,Madrid,1,66M,ES-MD
+Josep Tarradellas Barcelona-El Prat Airport,2.078,41.297,BCN,LEBL,Barcelona,1,57M,ES-CT
+Palma de Mallorca Airport,2.739,39.552,PMI,LEPA,Palma de Mallorca,1,34M,ES-IB
+Málaga-Costa del Sol Airport,-4.499,36.675,AGP,LEMG,Málaga,1,27M,ES-AN
+Alicante-Elche Miguel Hernández Airport,-0.558,38.282,ALC,LEAL,Alicante,2,20M,ES-VC
+Gran Canaria Airport,-15.387,27.932,LPA,GCLP,Gran Canaria Island,2,16M,ES-CN
+Valencia Airport,-0.481,39.489,VLC,LEVC,Valencia,2,12M,ES-VC
+Tenerife Sur Airport,-16.573,28.044,TFS,GCTS,Tenerife,2,11M,ES-CN
+Seville Airport,-5.893,37.418,SVQ,LEZL,Seville,2,9.7M,ES-AN
+Ibiza Airport,1.373,38.873,IBZ,LEIB,Ibiza (Eivissa),2,9.1M,ES-IB
+César Manrique-Lanzarote Airport,-13.605,28.945,ACE,GCRR,San Bartolomé,2,8.9M,ES-CN
+Bilbao Airport,-2.911,43.301,BIO,LEBB,Bilbao,2,7.1M,ES-PV
+Fuerteventura Airport,-13.864,28.453,FUE,GCFV,El Matorral,2,6.9M,ES-CN
+Tenerife Norte-Ciudad de La Laguna Airport,-16.342,28.483,TFN,GCXO,Tenerife,2,5.8M,ES-CN
+Menorca Airport,4.219,39.863,MAH,LEMH,Mahón (Maó),3,3.9M,ES-IB
+Santiago-Rosalía de Castro Airport,-8.415,42.896,SCQ,LEST,Santiago de Compostela,3,3.2M,ES-GA
+Girona-Costa Brava Airport,2.762,41.905,GRO,LEGE,Girona,3,2.2M,ES-CT
+Asturias Airport,-6.035,43.564,OVD,LEAS,Ranón,3,2.1M,ES-AS
+La Palma Airport,-17.756,28.626,SPC,GCLA,"Sta Cruz de la Palma, La Palma Island",3,1.5M,ES-CN
+Seve Ballesteros-Santander Airport,-3.82,43.427,SDR,LEXJ,Santander,3,1.2M,ES-CB
+Jerez Airport,-6.06,36.745,XRY,LEJR,Jerez de la Frontera,3,1.1M,ES-AN
+Region of Murcia International Airport,-1.125,37.803,RMU,LEMI,Corvera,3,1.1M,ES-MC
+Reus Airport,1.168,41.148,REU,LERS,Reus,3,1M,ES-CT
+Almería Airport,-2.37,36.844,LEI,LEAM,Almería,3,800k,ES-AN
+Zaragoza Airport,-1.042,41.666,ZAZ,LEZG,Zaragoza,3,630k,ES-AR
+[LK] Sri Lanka
+Bandaranaike International Colombo Airport,79.884,7.181,CMB,VCBI,Colombo,2,10M,LK-1
+Mattala Rajapaksa International Airport,81.124,6.284,HRI,VCRI,Mattala,3,5.3k,LK-3
+Jaffna International Airport,80.07,9.792,JAF,VCCJ,Jaffna,3,1.2k,LK-4
+Colombo Ratmalana International Airport,79.886,6.822,RML,VCCC,Colombo,3,,LK-1
+[SD] Sudan
+Khartoum International Airport,32.553,15.589,KRT,HSSK,Khartoum,3,3.5M,SD-KH
+Port Sudan New International Airport,37.234,19.435,PZU,HSPN,Port Sudan,3,,SD-RS
+[SR] Suriname
+Johan Adolf Pengel International Airport,-55.188,5.453,PBM,SMJP,Paramaribo,3,480k,SR-PR
+[SE] Sweden
+Stockholm-Arlanda Airport,17.929,59.648,ARN,ESSA,Stockholm,1,27M,SE-AB
+Göteborg Landvetter Airport,12.28,57.663,GOT,ESGG,Göteborg,2,6.8M,SE-O
+Stockholm-Bromma Airport,17.942,59.354,BMA,ESSB,Stockholm,3,2.5M,SE-AB
+Stockholm Skavsta Airport,16.911,58.79,NYO,ESKN,Nyköping,3,2.3M,SE-D
+Malmö Sturup Airport,13.376,55.536,MMX,ESMS,Malmö,3,2.1M,SE-M
+Växjö Kronoberg Airport,14.728,56.929,VXO,ESMX,Växjö,3,280k,SE-G
+Linköping City Airport,15.684,58.405,LPI,ESSL,Linköping,3,140k,SE-E
+Stockholm Västerås Airport,16.634,59.589,VST,ESOW,Stockholm / Västerås,3,110k,SE-U
+Scandinavian Mountains Airport,12.834,61.165,SCR,ESKS,Malung-Sälen,3,18k,SE-W
+[CH] Switzerland
+Zürich Airport,8.548,47.458,ZRH,LSZH,Zurich,1,33M,CH-ZH
+Geneva International Airport,6.109,46.238,GVA,LSGG,Geneva,2,18M,CH-GE
+Bern Airport,7.499,46.913,BRN,LSZB,Bern,3,170k,CH-BE
+[SY] Syria
+Damascus International Airport,36.516,33.411,DAM,OSDI,Damascus,3,1.4M,SY-RD
+Aleppo International Airport,37.227,36.181,ALP,OSAP,Aleppo,3,230k,SY-HL
+[ST] São Tomé and Príncipe
+São Tomé International Airport,6.712,0.378,TMS,FPST,São Tomé,3,11k,
+[TW] Taiwan
+Taiwan Taoyuan International Airport,121.233,25.078,TPE,RCTP,Taoyuan,1,48M,
+Kaohsiung International Airport,120.35,22.577,KHH,RCKH,Kaohsiung (Xiaogang),2,7M,
+Taipei Songshan International Airport,121.553,25.067,TSA,RCSS,Taipei (Songshan),2,6.4M,
+Taichung International Airport / Ching Chuang Kang Air Base,120.621,24.265,RMQ,RCMQ,Taichung (Qingshui),3,2.8M,
+[TJ] Tajikistan
+Dushanbe International Airport,68.823,38.544,DYU,UTDD,Dushanbe,3,1.4M,TJ-DU
+Kulob International Airport,69.805,37.988,TJU,UTDK,Kulob,3,,TJ-KT
+Khujand International Airport,69.695,40.215,LBD,UTDL,Khujand,3,,TJ-SU
+Bokhtar International Airport,68.864,37.866,KQT,UTDT,Bokhtar,3,,TJ-KT
+[TZ] Tanzania
+Julius Nyerere International Airport,39.207,-6.873,DAR,HTDA,Dar es Salaam,3,2.5M,TZ-02
+Abeid Amani Karume International Airport,39.225,-6.222,ZNZ,HTZA,Zanzibar,3,930k,TZ-15
+Kilimanjaro International Airport,37.074,-3.427,JRO,HTKJ,Arusha,3,670k,TZ-09
+[TH] Thailand
+Suvarnabhumi Airport,100.747,13.681,BKK,VTBS,Bangkok,1,63M,TH-11
+Don Mueang International Airport,100.607,13.913,DMK,VTBD,Bangkok,1,32M,TH-10
+Phuket International Airport,98.317,8.113,HKT,VTSP,Phuket,2,17M,TH-83
+Chiang Mai International Airport,98.963,18.767,CNX,VTCC,Chiang Mai,2,9.5M,TH-50
+Krabi International Airport,98.989,8.096,KBV,VTSG,Krabi,3,4.3M,TH-81
+Hat Yai International Airport,100.393,6.933,HDY,VTSS,Hat Yai,3,3.3M,TH-90
+Samui International Airport,100.062,9.548,USM,VTSM,Na Thon (Ko Samui Island),3,3M,TH-84
+[GM] The Gambia
+Banjul International Airport,-16.652,13.338,BJL,GBYD,Banjul (Yundum),3,,
+[TG] Togo
+Lomé–Tokoin International Airport,1.255,6.166,LFW,DXXX,Lomé,3,960k,TG-M
+[TO] Tonga
+Fua'amotu International Airport,-175.149,-21.241,TBU,NFTF,Nuku'alofa,3,,
+Vava'u International Airport,-173.962,-18.585,VAV,NFTV,Vava'u Island,3,,
+[TT] Trinidad and Tobago
+Piarco International Airport,-61.338,10.595,POS,TTPP,Port of Spain,3,3M,
+A.N.R. Robinson International Airport,-60.831,11.15,TAB,TTCP,Scarborough,3,59k,
+[TN] Tunisia
+Tunis Carthage International Airport,10.227,36.851,TUN,DTTA,Tunis,2,6.4M,TN-11
+Djerba Zarzis International Airport,10.777,33.874,DJE,DTTJ,Mellita,3,2M,TN-82
+Monastir Habib Bourguiba International Airport,10.755,35.758,MIR,DTMB,Monastir,3,1.6M,TN-52
+Enfidha - Hammamet International Airport,10.439,36.076,NBE,DTNH,Enfidha,3,1.5M,TN-51
+[TR] Turkey
+İstanbul Airport,28.732,41.275,IST,LTFM,Istanbul,1,84M,TR-34
+Istanbul Sabiha Gökçen International Airport,29.309,40.899,SAW,LTFJ,"Pendik, Istanbul",1,48M,TR-34
+Antalya International Airport,30.801,36.899,AYT,LTAI,Antalya,1,39M,TR-07
+Esenboğa International Airport,32.995,40.128,ESB,LTAC,Ankara,2,14M,TR-06
+Adnan Menderes International Airport,27.157,38.292,ADB,LTBJ,Gaziemir,2,13M,TR-35
+Dalaman International Airport,28.793,36.713,DLM,LTBS,Dalaman,2,5.6M,TR-48
+Çukurova International Airport,35.071,36.891,COV,LTDB,Tarsus,2,5.4M,TR-33
+Milas Bodrum International Airport,27.664,37.249,BJV,LTFE,Bodrum,3,4.3M,TR-48
+Kayseri Erkilet International Airport,35.495,38.77,ASR,LTAU,Kayseri,3,2.3M,TR-38
+Gazipaşa-Alanya Airport,32.297,36.299,GZP,LTFG,Gazipaşa,3,1.2M,TR-07
+Hatay Airport,36.286,36.361,HTY,LTDA,Antakya,3,1.1M,TR-31
+[TM] Turkmenistan
+Ashgabat International Airport,58.361,37.987,ASB,UTAA,Ashgabat,3,2.4M,TM-S
+Dashoguz International Airport,59.836,41.76,TAZ,UTAT,Daşoguz,3,,TM-D
+Türkmenabat International Airport,63.564,38.931,CRZ,UTAV,Türkmenabat,3,,TM-L
+[TC] Turks and Caicos Islands
+Providenciales International Airport,-72.268,21.774,PLS,MBPV,Providenciales,3,,
+[UG] Uganda
+Entebbe International Airport,32.444,0.042,EBB,HUEN,Entebbe,3,2M,
+[AE] United Arab Emirates
+Dubai International Airport,55.371,25.25,DXB,OMDB,Dubai,1,95M,AE-DU
+Zayed International Airport,54.649,24.441,AUH,OMAA,Abu Dhabi,1,23M,AE-AZ
+Sharjah International Airport,55.517,25.329,SHJ,OMSJ,Sharjah,2,14M,AE-SH
+Al Maktoum International Airport,55.162,24.896,DWC,OMDW,Dubai(Jebel Ali),3,1.1M,AE-DU
+Al Ain International Airport,55.609,24.262,AAN,OMAL,Al Ain,3,300k,AE-AZ
+Ras Al Khaimah International Airport,55.939,25.614,RKT,OMRK,Ras Al Khaimah,3,,AE-RK
+[GB] United Kingdom
+London Heathrow Airport,-0.46,51.471,LHR,EGLL,London,1,84M,GB-ENG-LD
+London Gatwick Airport,-0.186,51.149,LGW,EGKK,London,1,47M,GB-ENG-SE
+Manchester Airport,-2.28,53.349,MAN,EGCC,"Manchester, Greater Manchester",1,29M,GB-ENG-NW
+London Stansted Airport,0.235,51.885,STN,EGSS,"London, Essex",1,28M,GB-ENG-EE
+London Luton Airport,-0.368,51.875,LTN,EGGW,"Luton, Luton",2,18M,GB-ENG-EE
+Edinburgh Airport,-3.372,55.95,EDI,EGPH,"Ingliston, Edinburgh",2,15M,GB-SCT
+Birmingham Airport,-1.748,52.454,BHX,EGBB,"Birmingham, West Midlands",2,13M,GB-ENG-WM
+Glasgow Airport,-4.433,55.872,GLA,EGPF,Glasgow,2,9.7M,GB-SCT
+Bristol Airport,-2.716,51.382,BRS,EGGD,Bristol,2,9M,GB-ENG-SW
+Belfast International Airport,-6.216,54.658,BFS,EGAA,Belfast,2,6.3M,GB-NIR
+Newcastle International Airport,-1.69,55.038,NCL,EGNT,"Newcastle upon Tyne, Tyne and Wear",2,5.3M,GB-ENG-NE
+London City Airport,0.055,51.505,LCY,EGLC,London,2,5.1M,GB-ENG-LD
+Liverpool John Lennon Airport,-2.85,53.335,LPL,EGGP,Liverpool,2,5M,GB-ENG-NW
+East Midlands Airport,-1.328,52.831,EMA,EGNX,"Nottingham, Leicestershire",3,4.9M,GB-ENG-EM
+Leeds Bradford Airport,-1.661,53.866,LBA,EGNM,"Leeds, West Yorkshire",3,4M,GB-ENG-YH
+Aberdeen International Airport,-2.198,57.202,ABZ,EGPD,Aberdeen,3,3.1M,GB-SCT
+George Best Belfast City Airport,-5.872,54.618,BHD,EGAC,Belfast,3,2.5M,GB-NIR
+Southampton Airport,-1.357,50.95,SOU,EGHI,Southampton,3,2M,GB-ENG-SE
+Cardiff International Airport,-3.343,51.397,CWL,EGFF,Cardiff,3,1.7M,GB-WLS
+Exeter International Airport,-3.414,50.734,EXT,EGTE,"Exeter, Devon",3,1M,GB-ENG-SW
+Bournemouth Airport,-1.84,50.78,BOH,EGHH,Bournemouth,3,800k,GB-ENG-SW
+London Southend Airport,0.694,51.571,SEN,EGMC,"Southend-on-Sea, Essex",3,720k,GB-ENG-EE
+Glasgow Prestwick Airport,-4.577,55.501,PIK,EGPK,"Prestwick, South Ayrshire",3,680k,GB-SCT
+Norwich Airport,1.283,52.676,NWI,EGSH,"Norwich, Norfolk",3,540k,GB-ENG-EE
+[US] United States
+Hartsfield Jackson Atlanta International Airport,-84.428,33.637,ATL,KATL,Atlanta,1,110M,US-GA
+Dallas Fort Worth International Airport,-97.038,32.897,DFW,KDFW,Dallas-Fort Worth,1,88M,US-TX
+Chicago O'Hare International Airport,-87.905,41.979,ORD,KORD,Chicago,1,85M,US-IL
+Denver International Airport,-104.674,39.86,DEN,KDEN,Denver,1,82M,US-CO
+Los Angeles International Airport,-118.408,33.943,LAX,KLAX,Los Angeles,1,77M,US-CA
+John F. Kennedy International Airport,-73.779,40.639,JFK,KJFK,New York,1,63M,US-NY
+Charlotte Douglas International Airport,-80.943,35.214,CLT,KCLT,Charlotte,1,59M,US-NC
+Harry Reid International Airport,-115.152,36.083,LAS,KLAS,Las Vegas,1,58M,US-NV
+Orlando International Airport,-81.309,28.429,MCO,KMCO,Orlando,1,58M,US-FL
+Miami International Airport,-80.29,25.796,MIA,KMIA,Miami,1,56M,US-FL
+San Francisco International Airport,-122.375,37.62,SFO,KSFO,San Francisco,1,55M,US-CA
+Seattle–Tacoma International Airport,-122.31,47.448,SEA,KSEA,Seattle,1,53M,US-WA
+Phoenix Sky Harbor International Airport,-112.006,33.435,PHX,KPHX,Phoenix,1,52M,US-AZ
+Newark Liberty International Airport,-74.171,40.689,EWR,KEWR,Newark,1,49M,US-NJ
+George Bush Intercontinental Airport,-95.341,29.984,IAH,KIAH,Houston,1,48M,US-TX
+Boston Logan International Airport,-71.008,42.362,BOS,KBOS,Boston,1,44M,US-MA
+Minneapolis–Saint Paul International Airport / Wold–Chamberlain Field,-93.222,44.88,MSP,KMSP,Minneapolis,1,37M,US-MN
+Fort Lauderdale Hollywood International Airport,-80.153,26.073,FLL,KFLL,Fort Lauderdale,1,35M,US-FL
+LaGuardia Airport,-73.873,40.777,LGA,KLGA,New York,1,34M,US-NY
+Detroit Metropolitan Wayne County Airport,-83.354,42.214,DTW,KDTW,Detroit,1,33M,US-MI
+Philadelphia International Airport,-75.241,39.872,PHL,KPHL,Philadelphia,1,31M,US-PA
+Salt Lake City International Airport,-111.98,40.789,SLC,KSLC,Salt Lake City,1,28M,US-UT
+Washington Dulles International Airport,-77.456,38.944,IAD,KIAD,Dulles,1,27M,US-VA
+Baltimore/Washington International Thurgood Marshall Airport,-76.668,39.175,BWI,KBWI,Baltimore,1,27M,US-MD
+Ronald Reagan Washington National Airport,-77.038,38.852,DCA,KDCA,Washington,1,26M,US-VA
+San Diego International Airport,-117.19,32.734,SAN,KSAN,San Diego,1,25M,US-CA
+Tampa International Airport,-82.533,27.976,TPA,KTPA,Tampa,1,25M,US-FL
+Austin Bergstrom International Airport,-97.662,30.198,AUS,KAUS,Austin,1,22M,US-TX
+Chicago Midway International Airport,-87.752,41.786,MDW,KMDW,Chicago,1,22M,US-IL
+Daniel K. Inouye International Airport,-157.926,21.318,HNL,PHNL,"Honolulu, Oahu",1,22M,US-HI
+Portland International Airport,-122.598,45.589,PDX,KPDX,Portland,2,19M,US-OR
+St. Louis Lambert International Airport,-90.37,38.749,STL,KSTL,St Louis,2,16M,US-MO
+Raleigh-Durham International Airport,-78.787,35.879,RDU,KRDU,Raleigh/Durham,2,16M,US-NC
+Kansas City International Airport,-94.714,39.302,MCI,KMCI,Kansas City,2,12M,US-MO
+Mineta San Jose International Airport,-121.929,37.362,SJC,KSJC,San Jose,2,12M,US-CA
+John Wayne Orange County International Airport,-117.869,33.675,SNA,KSNA,Santa Ana,2,12M,US-CA
+Oakland San Francisco Bay Airport,-122.221,37.72,OAK,KOAK,Oakland,2,11M,US-CA
+San Antonio International Airport,-98.47,29.534,SAT,KSAT,San Antonio,2,11M,US-TX
+Indianapolis International Airport,-86.294,39.717,IND,KIND,Indianapolis,2,11M,US-IN
+Southwest Florida International Airport,-81.753,26.535,RSW,KRSW,Fort Myers,2,10M,US-FL
+Cleveland Hopkins International Airport,-81.85,41.412,CLE,KCLE,Cleveland,2,10M,US-OH
+Pittsburgh International Airport,-80.233,40.492,PIT,KPIT,Pittsburgh,2,9.9M,US-PA
+Cincinnati Northern Kentucky International Airport,-84.668,39.049,CVG,KCVG,Cincinnati / Covington,2,9.2M,US-KY
+John Glenn Columbus International Airport,-82.892,39.998,CMH,KCMH,Columbus,2,9M,US-OH
+Jacksonville International Airport,-81.688,30.492,JAX,KJAX,Jacksonville,2,7.4M,US-FL
+Bradley International Airport,-72.688,41.939,BDL,KBDL,Hartford,2,6.8M,US-CT
+Ontario International Airport,-117.601,34.056,ONT,KONT,Ontario,2,6.4M,US-CA
+General Mitchell International Airport,-87.897,42.947,MKE,KMKE,Milwaukee,2,6.3M,US-WI
+Myrtle Beach International Airport,-78.928,33.68,MYR,KMYR,Myrtle Beach,3,3.8M,US-SC
+Palm Springs International Airport,-116.507,33.83,PSP,KPSP,Palm Springs,3,3.3M,US-CA
+Orlando Sanford International Airport,-81.235,28.774,SFB,KSFB,Orlando,3,3.2M,US-FL
+San Bernardino International Airport,-117.237,34.097,SBD,KSBD,San Bernardino,3,230,US-CA
+President Donald J. Trump International Airport,-80.096,26.683,DJT,KDJT,West Palm Beach,3,,US-FL
+[VI] United States Virgin Islands
+Cyril E. King Airport,-64.977,18.337,STT,TIST,Charlotte Amalie,3,1.5M,
+Henry E. Rohlsen Airport,-64.803,17.701,STX,TISX,Christiansted,3,450k,
+[UY] Uruguay
+Carrasco General Cesáreo L. Berisso International Airport,-56.026,-34.836,MVD,SUMU,Ciudad de la Costa,3,2.1M,UY-CA
+[UZ] Uzbekistan
+Tashkent International Airport,69.281,41.258,TAS,UZTT,Tashkent,3,4.4M,UZ-TK
+Samarkand International Airport,66.981,39.702,SKD,UZSS,Samarkand,3,500k,UZ-SA
+Urgench International Airport,60.643,41.583,UGC,UZNU,Urgench,3,360k,UZ-XO
+Bukhara International Airport,64.482,39.775,BHK,UZSB,Bukhara,3,290k,UZ-BU
+Namangan International Airport,71.558,40.985,NMA,UZFN,Namangan,3,240k,UZ-NG
+Fergana International Airport,71.745,40.359,FEG,UZFF,Fergana,3,240k,UZ-FA
+Nukus International Airport,59.623,42.488,NCU,UZNN,Nukus,3,170k,UZ-QR
+[VU] Vanuatu
+Bauerfield International Airport,168.32,-17.699,VLI,NVVV,Port Vila,3,,
+[VE] Venezuela
+Maiquetía Simón Bolívar International Airport,-66.991,10.602,CCS,SVMI,Maiquetía,2,12M,VE-X
+General José Antonio Anzoategui International Airport,-64.692,10.111,BLA,SVBC,Barcelona,3,,VE-B
+La Chinita International Airport,-71.729,10.558,MAR,SVMC,Maracaibo,3,,VE-V
+Del Caribe Santiago Mariño International Airport,-63.967,10.913,PMV,SVMG,Isla Margarita,3,,VE-O
+Arturo Michelena International Airport,-67.928,10.15,VLN,SVVA,Valencia,3,,VE-G
+[VN] Vietnam
+Tan Son Nhat International Airport,106.652,10.819,SGN,VVTS,Ho Chi Minh City,1,41M,VN-SG
+Noi Bai International Airport,105.807,21.221,HAN,VVNB,Hanoi (Soc Son),1,29M,VN-HN
+Da Nang International Airport,108.199,16.044,DAD,VVDN,Da Nang,2,16M,VN-DN
+[WF] Wallis and Futuna
+Hihifo Airport,-176.199,-13.239,WLS,NLWW,Wallis Island,3,44k,
+[YE] Yemen
+Aden International Airport,45.03,12.83,ADE,OYAA,Aden,3,,YE-AD
+Riyan International Airport,49.375,14.662,RIY,OYRN,Mukalla(Riyan),3,,YE-HD
+Sanaa International Airport,44.22,15.476,SAH,OYSN,Sanaa,3,,YE-SA
+Seiyun Hadhramaut International Airport,48.788,15.966,GXF,OYSY,Seiyun,3,,YE-HD
+Taiz International Airport,44.139,13.686,TAI,OYTZ,Taiz,3,,YE-TA
+[ZM] Zambia
+Kenneth Kaunda International Airport,28.453,-15.331,LUN,FLKK,Lusaka,3,930k,ZM-09
+Harry Mwanga Nkumbula International Airport,25.82,-17.822,LVI,FLHN,Livingstone,3,,ZM-07
+Simon Mwansa Kapwepwe International Airport,28.516,-12.965,NLA,FLSK,Ndola,3,,ZM-08
+[ZW] Zimbabwe
+Robert Gabriel Mugabe International Airport,31.093,-17.932,HRE,FVRG,Harare,3,1.7M,ZW-HA
+Victoria Falls International Airport,25.837,-18.097,VFA,FVFA,Victoria Falls,3,,ZW-MN

@@ -77,7 +77,7 @@ export function indexUnions(t) {
     const u = { code: r.code, short: r.short || r.code, name: r.name, kind: r.kind, since: r.since, isos: feats.map((f) => f.properties.iso) };
     S.unions.push(u);
     addToIndex({ cat: "union", name: r.name, alt: [r.short, r.code].filter((x, k, a) => x && x !== r.name && a.indexOf(x) === k).join(" / ") || null, kind: `${r.kind} · since ${r.since}`, feats, ids, layer: "countries", mask: "land",
-                 weight: 1e10, union: r.code, flag: at.has(r.code) ? null : r.code,
+                 weight: 1e10, union: r.code, flag: at.has(r.code) ? r.code + "-union" : r.code,
                  info: [`${ids.length} countries`, people ? `${fmtPop(people)} people` : null, area ? `${fmt(Math.round(area))} km²` : null] });
   }
 }
@@ -132,8 +132,8 @@ export function indexPoints(k) {
   for (const [set, kindOf, weight, info] of [
     [S.src.cities, (p) => `${p.capital === "country" ? "capital" : "city"} · ${p.country || "?"}`, (p) => p.population, (p) => [`${fmtPop(p.population)} people`, countryName[p.country]]],
     [S.src.monuments, (p) => `${p.kind} · ${p.country || "?"}`, (p) => (4 - (p.level ?? 3)) * 2e4 + (p.visitors || 0) / 1e3, (p) => [p.visitors ? `${fmt(p.visitors)} visitors/yr${p.visitors_year ? " (" + p.visitors_year + ")" : ""}` : null, countryName[p.country]]],
-    [S.src.airports, (p) => `airport · ${p.country || "?"}`, (p) => (p.passengers || 0) / 10, (p) => [[p.iata, p.icao].filter(Boolean).join(" / "), p.city, p.passengers ? `${fmtPop(p.passengers)} passengers/yr${p.passengers_year ? " (" + p.passengers_year + ")" : ""}` : null]],
-    [S.src.mines, (p) => `${p.type.replace(/\//g, ", ")} mine · ${p.country || "?"}`, (p) => 50 - (p.rank || 0), (p) => [p.status, p.opened && `opened ${p.opened}`, countryName[p.country]]],
+    [S.src.airports, (p) => `airport · ${p.country || "?"}`, (p) => (p.passengers || 0) / 10, (p) => [[p.iata, p.icao].filter(Boolean).join(" / "), p.city, p.passengers ? `${fmtPop(p.passengers)} passengers/yr` : null]],
+    [S.src.mines, (p) => `${p.type.replace(/\//g, ", ")} mine · ${p.country || "?"}`, (p) => 50 - (p.rank || 0), (p) => [p.status, p.output && `${p.output} a year`, p.opened && `opened ${p.opened}`, p.closed && `closed ${p.closed}`, countryName[p.country]]],
     [S.src.dams, (p) => `dam · ${p.country || "?"}`, (p) => 40 - (p.rank || 0), (p) => [p.height && `${fmt(+p.height)} m high`, p.river && `on the ${p.river}`, p.reservoir, p.opened && `opened ${p.opened}`, countryName[p.country]]],
     [S.src.nature, (p) => p.kind, (p) => (p.elevation_m || 0) * 100, (p) => [p.elevation_m != null && `${fmt(p.elevation_m)} m`]],
     [S.src.events, (p) => `${p.kind} · ${showDay(p.date)}`, (p) => (p.wikipedias || 0) * 100, (p) => [p.part_of, p.calendar === "julian" ? "Julian calendar" : null, p.place === "location" ? "at the place it happened in" : null, `${p.wikipedias} Wikipedias`]],
@@ -141,9 +141,10 @@ export function indexPoints(k) {
     if (!set || set !== S.src[k]) continue;
     for (const c of set.sets || []) {                               // (a conurbation: found as one, its members listed -- data.js citiesOf)
       const names = c.members.map((i) => set.features[i].properties).map((p) => p.country === c.country || countryName[p.country] === p.name ? p.name : `${p.name} (${countryName[p.country] || p.country})`);
-      add({ cat: "point", src: k, name: c.name, alt: c.aka || null, kind: `conurbation · ${c.country}`, at: c.at, weight: c.population,
-            feats: [{ type: "Feature", geometry: { type: "Point", coordinates: c.at }, properties: { name: c.name, population: c.population, country: c.country, region: c.region } }],
-            info: [`${fmtPop(c.population)} people`, countryName[c.country], `${names.length} cities: ${names.join(", ")}`] });
+      const mines = k === "mines";                                  // (a mining district: data.js minesOf)
+      add({ cat: "point", src: k, name: c.name, alt: c.aka || null, kind: `${mines ? "mining district" : "conurbation"} · ${c.country}`, at: c.at, weight: mines ? 60 + c.members.length : c.population,
+            feats: [{ type: "Feature", geometry: { type: "Point", coordinates: c.at }, properties: { name: c.name, population: c.population, country: c.country, region: c.region, district: mines ? c.members.length : undefined } }],
+            info: mines ? [`${names.length} mines`, countryName[c.country], names.join(", ")] : [`${fmtPop(c.population)} people`, countryName[c.country], `${names.length} cities: ${names.join(", ")}`] });
     }
     for (const f of set.features) {
       const p = f.properties;

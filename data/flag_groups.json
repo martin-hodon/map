@@ -619,6 +619,7 @@
 "WS": ["Oceania", "country"],
 "XG": ["Africa", "country"],
 "XK": ["Europe", "country"],
+"XS": ["South America", "dependency", "NL"],
 "XW": ["Asia", "country"],
 "YE": ["Asia", "country"],
 "YT": ["Africa", "dependency", "FR"],

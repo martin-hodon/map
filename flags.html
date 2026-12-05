@@ -18,6 +18,8 @@
   #out figure { margin: 0; text-align: center; font-size: 11px; color: var(--dim); }
   #out svg, #out canvas { display: block; filter: drop-shadow(0 1px 2px #0003); }
   @media (max-width: 760px) { #edit { grid-template-columns: 1fr; } }
+  .flagpop { position: fixed; z-index: 50; padding: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 24px #0006; pointer-events: none; text-align: center; max-width: 90vw; }
+  .flagpop svg { display: block; margin: 0 auto 6px; max-width: 86vw; height: auto; filter: drop-shadow(0 1px 2px #0004); }
   details { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin-top: 12px; }
   summary { cursor: pointer; font-weight: 600; }
   table { border-collapse: collapse; font-size: 13px; margin: 6px 0; }
@@ -33,6 +35,10 @@
   .motif svg, .motif canvas { background: #5b6b7c; border-radius: 4px; }
   .grid b { font-weight: 600; } .grid .code, .grid .used { color: var(--dim); font-size: 10.5px; }
   .grid .used { font-style: italic; }
+  .grid.words { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  .grid.words .pic { gap: 6px; } .grid.words .pic i { font-style: normal; color: var(--dim); }
+  .grid.words .what { color: var(--dim); font-size: 11px; }
+  section h3 { font-size: 13px; margin: 14px 0 0; color: var(--dim); font-weight: 600; }
   section h2 .dim { font-weight: 400; } section > .dim { font-size: 12.5px; margin: -4px 0 0; }
   #cur { margin: 0 0 8px; font-size: 16px; } #cur .dim { font-size: 12.5px; margin-left: 6px; }
   #rel { font-size: 12.5px; margin-top: 6px; } #rel > div { margin-top: 8px; }
@@ -53,7 +59,7 @@
 <body>
 <main>
   <h1>Flags and coats of arms, written as text</h1>
-  <div class="dim">The definitions are in <code>data/flags.txt</code> and the engine is <code>flags.js</code>. The map uses them in its info panel and its flag game. Click any of them below to open it in the editor, with what it uses and what uses it.</div>
+  <div class="dim">The definitions are in <code>data/flags/</code> (components -- the parts and motifs --, crowns, countries, dependencies, states, unions, arms) and the engine is <code>flags.js</code>. The map uses them in its info panel and its flag game. Click any of them below to open it in the editor, with what it uses and what uses it.</div>
 
   <h2>Try one</h2>
   <div id="edit">
@@ -75,16 +81,22 @@
       <tr><td><code>a / b / c</code></td><td>horizontal bands, from top to bottom (Germany: <code>black / red / gold</code>). <code>/</code> binds looser than <code>|</code>, so <code>a | b / c</code> is <code>(a | b) / c</code></td></tr>
       <tr><td><code>b*2</code></td><td>a band's share, 1 by default (Spain: <code>red / gold*2 / red</code>)</td></tr>
       <tr><td><code>( … )</code></td><td>a part that is a whole flag of its own: <code>white | (red / green)*2</code> (Madagascar). It can carry its own charges, centred in it and kept inside it: <code>(crimson + gold castle size 0.5) | white</code> (Castile-La Mancha), <code>(blue + gold crown at 0.25,0.5) / red</code> (Liechtenstein); there <code>at</code> and <code>size</code> are shares of that part</td></tr>
-      <tr><td><code>[h:w]</code> <code>[shield]</code></td><td>at the very start: the ratio, height to width (2:3 by default; Switzerland <code>[1:1]</code>), or a shape: <code>[shield]</code> for a coat of arms (pointed at the foot; <code>[iberian]</code> round at the foot, Spain's and Portugal's; <code>[french]</code> square with a small point; each may take its own ratio: <code>[iberian 6:5]</code>, and <code>[round 5:4]</code> is an oval cartouche), <code>[pennant]</code> (Nepal), <code>[round]</code></td></tr>
+      <tr><td><code>[h:w]</code> <code>[shield]</code></td><td>at the very start: the ratio, height to width (2:3 by default; Switzerland <code>[1:1]</code>), or a shape: <code>[shield]</code> for a coat of arms (pointed at the foot; <code>[iberian]</code> round at the foot, Spain's and Portugal's; <code>[french]</code> square with a small point; each may take its own ratio: <code>[iberian 6:5]</code>, and <code>[round 5:4]</code> is an oval cartouche), <code>[pennant]</code> (Nepal), <code>[burgee]</code> (Ohio, swallow-tailed, 8:13), <code>[round]</code></td></tr>
       <tr><td><code>+ … + …</code></td><td>a motif: a definition that is only charges, with no field (it starts with <code>+</code>), reused by others as one charge: <code>southern-cross: [1:1] + star size 0.14 at 0.5,0.17 + …</code>, then <code>navy + @southern-cross points 7 at 0.75,0.5</code>. Placed like any charge, <code>size</code> 1 (the field's height) unless given, <code>rot</code> turning it about its centre and <code>flip</code> mirroring it (Hong Kong is one petal, <code>@hk-petal</code>, five times: <code>+ white @hk-petal rot 72</code> …); its charges that name no colour take the one it is given (<code>+ gold @southern-cross</code>), its stars that name no <code>points</code> those it is given</td></tr>
       <tr><td><code>@CODE</code></td><td>another definition, as a field (each quarter of a coat of arms can be a flag) or as a charge (<code>+ @ES-arms size 0.4</code>, drawn in its own shape)</td></tr>
-      <tr><td><code>+ charge</code></td><td>something drawn over the field, in order: <code>+ red disc</code>. A charge starts with its colour (white if none is given; two for <code>taegeuk</code> and <code>sun</code>)</td></tr>
+      <tr><td><code>+ charge</code></td><td>something drawn over the field, in order: <code>+ red disc</code>. A charge that sits in one stripe or part goes in that part, its place and size then that part's: <code>((royalblue + white star size 0.5) | white*2) / red</code> (Chile: the star in a circle half the blue square) -- drawn no further than its part, so a sun can rise from behind the stripes below it. A charge starts with its colour (white if none is given; two for <code>taegeuk</code> and <code>sun</code>)</td></tr>
       <tr><td>divisions</td><td><code>quarterly(a, b, c, d)</code> · <code>up(a, b)</code> (split by a line rising to the fly's top corner: <code>a</code> above it) · <code>down(a, b)</code> (a line falling to the fly's bottom corner) · <code>x(top, fly, bottom, hoist)</code> (split by both diagonals) · <code>stripes(13, red, white)</code> · <code>pales(9, gold, red)</code> · <code>checky(5, 5, red, white)</code> (the second part charges alone makes a semé, them in every other square: <code>checky(7, 6, blue, (+ gold fleur size 0.8))</code>, France ancient) · <code>lozengy(4, 9, white, blue)</code> (diamonds, <code>r</code> rows and <code>c</code> columns; a fifth number turns them by that many degrees about the top of the hoist, the rows and columns then any numbers: Bavaria's bendwise <code>lozengy(2.75, 2.2, white, cerulean, 39)</code>)</td></tr>
-      <tr><td>lines</td><td><code>cross</code> · <code>nordic</code> (off to the hoist) · <code>saltire</code> · <code>band</code> (across) · <code>pale</code> (down) · <code>bend</code> (top left to bottom right) · <code>rise</code> (bottom left to top right) · <code>pall</code> (a Y on its side) · <code>border</code> · <code>wave</code> (across, <code>n</code> waves of height <code>r</code>: Kiribati). <code>w</code> is a line's width as a share of the height</td></tr>
-      <tr><td>shapes</td><td><code>disc</code> <code>ring</code> (<code>size w,h</code> an ellipse, <code>rot</code> turning it: Portugal's armillary sphere) <code>star</code> (<code>points 7</code>) <code>stars 12</code> <code>crescent</code> (<code>k</code>, <code>d</code>) <code>plus</code> <code>square</code> <code>diamond</code> <code>triangle</code> (from the hoist; <code>flip</code>: from the fly) <code>sun</code> (<code>n</code> rays) <code>wheel</code> <code>taegeuk</code> <code>script</code> (writing, as a mere impression: Arabic) <code>text "WORDS"</code> (letters drawn as strokes -- A-Z, digits, accents --, <code>size</code> their height, <code>w</code> the pen, <code>r</code> bending their line round a circle that wide, minus the other way) <code>ribbon "WORDS"</code> (a band, <code>size length,width</code>, its ends forked, bent by <code>r</code> as text, its words in the second colour: the Dominican Republic's mottos) <code>steps x,y dy dx dy …</code> (an outline of right angles from a corner, down, across, down…; <code>grid gx,gy</code> to give them in a drawing's own units: Belarus's ornament) <code>triskele</code> (three legs) <code>trigram 101</code> (three bars from the top, 1 whole, 0 broken: Korea) <code>poly x,y x,y …</code> (corners, as shares of the width and height; more outlines after <code>/</code>, where they overlap a hole: <code>poly … / …</code>) <code>line x,y x,y …</code> (the same, a stroke of a pen: <code>w</code> wide, round at its ends: the writing of Saudi Arabia) · <code>branch</code> (a stalk <code>from x,y to x,y</code>, bowed by <code>span</code> degrees, to the right of the way from <code>from</code> to <code>to</code> — minus, the left — with <code>n</code> pairs of leaves and one at its tip, all alike: <code>size</code> a leaf's length, <code>k</code> its width (of the length), <code>rot</code> its angle off the stalk (40), <code>w</code> the stalk's width; Cyprus's olive branches, Eritrea's wreath)</td></tr>
+      <tr><td>lines</td><td><code>cross</code> · <code>nordic</code> (off to the hoist) · <code>saltire</code> · <code>band</code> (across) · <code>pale</code> (down) · <code>bend</code> (top left to bottom right) · <code>rise</code> (bottom left to top right) · <code>pall</code> (a Y on its side) · <code>border</code> · <code>wave</code> (across, <code>n</code> waves of height <code>r</code>: Kiribati; with <code>rot</code> turned about <code>at</code>, a crest there, running right across: Nouvelle-Aquitaine's pales). <code>w</code> is a line's width as a share of the height</td></tr>
+      <tr><td>shapes</td><td><code>disc</code> <code>pie</code> (a disc less a slice <code>span</code> degrees wide toward the fly: Colorado's C) <code>ring</code> (<code>size w,h</code> an ellipse, <code>rot</code> turning it: Portugal's armillary sphere) <code>star</code> (<code>points 7</code>; <code>size</code> the circle through its points, <code>inner</code> its notches' share of it, <code>cross 0.716</code> the four rays up, down and across at full length, the others that share: the Marshall Islands) <code>stars 12</code> <code>crescent</code> (<code>k</code>, <code>d</code>) <code>plus</code> <code>square</code> <code>diamond</code> <code>triangle</code> (from the hoist; <code>flip</code>: from the fly) <code>sun</code> (<code>n</code> rays; <code>grain</code>: each a kernel, one shape turned round, clear of the disc: Kazakhstan) <code>wheel</code> <code>taegeuk</code> <code>script</code> (writing, as a mere impression: Arabic) <code>text "WORDS"</code> (letters drawn as strokes -- A-Z, digits, accents --, <code>size</code> their height, <code>w</code> the pen, <code>space</code> the gap between letters (1.5, in sixths of their height), <code>r</code> bending their line round a circle that wide, minus the other way) <code>ribbon "WORDS"</code> (a band, <code>size length,width</code>, its ends forked, bent by <code>r</code> as text, its words in the second colour: the Dominican Republic's mottos) <code>steps x,y dy dx dy …</code> (an outline of right angles from a corner, down, across, down…; <code>grid gx,gy</code> to give them in a drawing's own units: Belarus's ornament) <code>triskele</code> (three legs) <code>trigram 101</code> (three bars from the top, 1 whole, 0 broken: Korea) <code>poly x,y x,y …</code> (corners, as shares of the width and height; more outlines after <code>/</code>, where they overlap a hole: <code>poly … / …</code>; one shape drawn again: <code>turn 4</code> n times turned round the middle (the Zia's four groups of rays, Ethiopia's star; <code>oval</code>: round an oval the box's shape, the Arab League's 24 chain links), <code>repeat 3 by 0.155,0</code> n times each shifted by x,y (Tyumen's three crowns)) <code>line x,y x,y …</code> (the same, a stroke of a pen: <code>w</code> wide, round at its ends: the writing of Saudi Arabia) · <code>branch</code> (a stalk <code>from x,y to x,y</code>, bowed by <code>span</code> degrees, to the right of the way from <code>from</code> to <code>to</code> — minus, the left — with <code>n</code> pairs of leaves and one at its tip, all alike: <code>size</code> a leaf's length, <code>k</code> its width (of the length), <code>rot</code> its angle off the stalk (40), <code>w</code> the stalk's width; Cyprus's olive branches, Eritrea's wreath) · figures of their parts, a pose in quotes: <code>figure "la 30 le 60 hat"</code> (a person <code>size</code> high: head, body, arms of two parts ending in hands, legs; colours clothes, skin, legs, hair; <code>la</code>/<code>ra</code> an upper arm's angle out from hanging, <code>le</code>/<code>re</code> the forearm's bend on from it, <code>ll</code>/<code>rl</code> a leg's; <code>robe</code> <code>skirt</code> <code>coat</code> <code>hat</code> <code>cap</code> <code>helmet</code> <code>hair</code> <code>long</code> <code>kneel</code> <code>cape</code>: Virginia's Virtue, West Virginia's miner and farmer) <code>beast "horns walk"</code> (four legs, body, neck, head, tail, <code>size</code> long, facing the fly; <code>horns</code> <code>antlers</code> <code>hump</code> <code>mane</code> <code>long</code> <code>graze</code> <code>lie</code> <code>walk</code> <code>short</code> <code>ears</code> <code>lion</code>: Manitoba's bison, New Brunswick's lion) <code>bird "spread"</code> (<code>spread</code> displayed as on arms, <code>perch</code>, <code>fly</code>; <code>left</code> <code>long</code> <code>low</code> <code>crest</code>; colours body, head and tail, beak and feet: Iowa's eagle, Louisiana's pelican)</td></tr>
+      <tr><td>star styles</td><td>How the flag's stars look, said once after its shape: <code>[1:2] {star points 7 inner 0.4444} navy + …</code> — every <code>star</code>, <code>stars</code> and <code>crux</code> of it (and of its motifs) takes it, its own words first. A second look gets a name, <code>{small points 5}</code>, and a star picks it with <code>style small</code>. A style may give colours and <code>edge e</code>: a rim of the second colour e wider (New Zealand: <code>{star #c8102e white edge 0.09}</code>).</td></tr>
+      <tr><td>arch, volute</td><td><code>green black arch size 0.92,0.26 t 0.36 edge 0.004</code>: a round arch's band, <code>size</code> its outer width and height from the springing, <code>t</code> its thickness (of the half-width), <code>span</code> degrees; <code>black volute size 0.05 w 0.003</code>: a scroll, a spiral <code>n</code> turns (<code>flip</code> the other way) -- Andalusia's arch and Ionic columns. <code>edge</code> also rims <code>text</code> (gold letters edged black).</td></tr>
+      <tr><td>quills</td><td><code>white #21231e quills smooth x,y … / x,y … n 8 w 0.026 edge 0.004</code>: <code>n</code> strokes with round ends, the i-th from the first curve to the second at the same share along each — a row of feathers, a fanned tail (Serbia's eagle); <code>edge</code> rims each in the second colour. <code>edge</code> also rims a <code>poly</code> or a <code>line</code>. <code>taper</code>: each a pointed feather, <code>w</code> wide at its base (Zambia's eagle), <code>blunt</code> its tip round, <code>k</code> bowed that share of its length to its left; <code>mirror</code>: the row again about the middle -- Montenegro's eagle is layers of such rows, quills, secondaries and coverts over an arm, the belly and the tail.</td></tr>
+      <tr><td>strings</td><td><code>white strings smooth x,y … / x,y … n 13 w 0.008</code>: <code>n</code> lines straight down, evenly spaced, each from the first curve to the second — a harp's strings between its neck and soundbox (<code>@harp</code>: a soundbox, the strings, a pillar and a neck as thick <code>line smooth</code> curves).</td></tr>
+      <tr><td>Southern Cross</td><td><code>crux "au"</code>: its five stars as a flag sets them — <code>size</code> the distance from γ (top) to α (bottom), <code>at</code> the middle of it. Layouts, from the official drawings: <code>au</code> (Australia, ACT, Cocos), <code>nz</code> (New Zealand, Tokelau: no ε), <code>ws</code> (Samoa), <code>pg</code> (Papua New Guinea), <code>vic</code> and <code>nt</code> (Victoria, the Northern Territory: 8, 7, 7, 6 and 5 points). <code>big</code> γ's size (the others in proportion), <code>small</code> ε's (<code>small 0</code>: none), both shares of the distance.</td></tr>
+      <tr><td>crowns</td><td><code>crown "words"</code> (colours: metal, cap, lining, and the edges of <code>line</code>; every word drawn below, under Crowns), built from its parts and <code>size</code> high (or wide, if it is wider): a band seen a little from above, ornaments on it, arches over a cap, an orb and cross. Colours: metal, cap, lining (<code>gold crown "royal" #a52a2a</code>). Words: <code>royal</code> (arches, cap, orb, crosses and fleurs, jewels, ermine) · <code>arches 3</code> or <code>5</code>, <code>dip</code> (sagging where they meet: St Edward's), <code>high 0.8</code> (lower arches: Serbia's), <code>mitre</code> (the cap in two halves, an arch between: Austria's, Russia's), <code>bent</code> (the cross leaning: Hungary's), <code>pendants</code>, <code>tiara</code> (three crowns round a hive, lappets: the papal tiara), <code>pearls</code> · ornaments <code>fleurs</code> <code>crosses</code> <code>leaves</code> <code>points</code> <code>pearls</code> <code>towers</code> (a mural crown), taken in turn from the middle out, <code>n 5</code> of them seen · <code>cap</code> <code>orb</code> <code>jewels</code> <code>ermine</code> on their own · <code>line</code> (black edges) · <code>plain</code> (all in the metal: a silhouette; <code>@crown</code> is <code>crown "royal plain"</code>). Northern Ireland: <code>gold crown "royal dip line n 5"</code>. <code>hat</code>: the princely hat (lobed ermine brim, fringe, two loops ringed with pearls, a middle arch; <code>hatched</code> lines the loops in stripes); <code>lozenge</code>: a cross of lozenges; <code>banded</code>: the orb banded. Liechtenstein: <code>#ffd83d #000000 crown "hat hatched lozenge banded line"</code>.</td></tr>
       <tr><td>emblems</td><td>Motifs of the file, in a 1:1 box, placed as any motif (<code>+ gold @lion size 0.6</code>): <code>@lion</code> (rampant) <code>@eagle</code> (Germany's) <code>@eagle2</code> (two heads: Albania's) <code>@eagle-at</code> (Austria's) <code>@eagle-ru</code> (Russia's) <code>@polish-eagle</code> <code>@bear</code> (Berlin's) <code>@horse</code> (Lower Saxony's) <code>@irish-harp</code>, traced from the arms' own drawings and simplified; and plain ones: <code>@castle</code> <code>@tower</code> <code>@fleur</code> <code>@crown</code> <code>@tree</code> <code>@maple</code> <code>@bird</code> <code>@dragon</code> <code>@shieldform</code>. Busier emblems are motifs traced from the flags' own drawings and simplified, in their colours: <code>@druk</code> (Bhutan's dragon), <code>@mx-arms</code>, <code>@sisserou</code> (Dominica's parrot), <code>@frigatebird</code>, <code>@tm-guls</code>, <code>@sa-shahada</code>… A definition is kept under 5,000 characters (longer ones are reported): built of the parts above where it can be — a ring of stars is <code>stars 12 r 0.33</code>, not twelve stars placed one by one — and traced only roughly where it can't</td></tr>
       <tr><td>fields as charges</td><td><code>canton( … )</code> (the top-left corner, <code>size w,h</code>), <code>box( … )</code>, <code>shield( … )</code>, <code>circle( … )</code>: a smaller flag drawn inside</td></tr>
-      <tr><td>modifiers</td><td><code>at x,y</code> (the centre, as shares of the width and height) · <code>size s</code> (a share of the height) or <code>size w,h</code> (shares of the width and height) · <code>rot 30</code> (degrees) · <code>flip</code> <code>flipv</code> (mirror) · <code>smooth</code> (a <code>poly</code> or <code>line</code> as a curve through its points, <code>x,y!</code> a corner in it) · <code>mirror</code> (the charge again, mirrored about its middle: a <code>poly</code> or <code>line</code> gives one side only, and an outline that starts and ends on <code>x</code> = 0.5 is joined to its image: a crown is half a crown) · <code>outline</code> (the shape as lines <code>w</code> wide; a star as its line star: Morocco, Israel) · for <code>stars</code>: <code>ring</code> with <code>r</code>, <code>row</code>, <code>from x,y to x,y</code>, <code>arc</code> with <code>r</code> and <code>span</code>, <code>grid rows,cols</code></td></tr>
+      <tr><td>modifiers</td><td><code>at x,y</code> (the centre, as shares of the width and height) · <code>size s</code> (a share of the height) or <code>size w,h</code> (shares of the width and height) · <code>rot 30</code> (degrees) · <code>flip</code> <code>flipv</code> (mirror) · <code>smooth</code> (a <code>poly</code> or <code>line</code> as a curve through its points, <code>x,y!</code> a corner in it) · <code>mirror</code> (the charge again, mirrored about its middle: a <code>poly</code> or <code>line</code> gives one side only, and an outline that starts and ends on <code>x</code> = 0.5 is joined to its image: a crown is half a crown) · <code>outline</code> (the shape as lines <code>w</code> wide; a star as its line star: Morocco, Israel) · for <code>stars</code>: <code>ring</code> with <code>r</code>, <code>row</code>, <code>from x,y to x,y</code>, <code>arc</code> with <code>r</code> and <code>span</code> (centred at the top, <code>tilt</code> degrees turning it clockwise: Mississippi's two arcs), <code>grid rows,cols</code></td></tr>
       <tr><td>colours</td><td>by name, each the usual shade on flags (near enough, not exact), or <code>#rrggbb</code>:<div id="swatches"></div></td></tr>
       <tr><td>the file</td><td><code>CODE Name: definition</code>, one per line (<code>FR France: blue | white | red</code>; the name is optional). Codes are ISO 3166 codes for countries (<code>FR</code>) and states (<code>DE-BY</code>), <code>CODE-arms</code> for a coat of arms, <code>h365</code> for a state of the historical map (its id there) and <code>h365.1923-11-12</code> for its flag from that day on (the latest not after the day shown counts; a year alone is its first day), or any word for a part used by others (<code>castile</code>). The definition <code>-</code> is no flag (<code>h255.1935-09-15 Germany 1935-45: -</code>: none drawn from that day). A line that starts with a space continues the previous one. <code>#</code> followed by a space starts a comment (<code>#c8102e</code> stays a colour)</td></tr>
     </table>
@@ -96,6 +108,12 @@
   <section><h2>Components <span class="dim" data-n="parts"></span></h2>
     <div class="dim">The parts and motifs of the file (by code: <code>@castile</code>, <code>+ gold @lion</code>), with what uses each</div>
     <div class="grid" id="g-parts"></div></section>
+  <section><h2>Crowns <span class="dim" data-n="crowns"></span></h2>
+    <div class="dim">The crown engine (<code>gold crown "royal dip"</code>, colours: metal, cap, lining; the crowns of the file are in <code>data/flags/crowns.txt</code>). Click one to try it in the editor</div>
+    <h3>The language, word by word: a crown without the word, then with it</h3>
+    <div class="grid words" id="g-crownwords"></div>
+    <h3>Samples, then every crown the file uses, with what uses it</h3>
+    <div class="grid" id="g-crowns"></div></section>
   <section><h2>Coats of arms <span class="dim" data-n="arms"></span></h2><div class="grid" id="g-arms"></div></section>
   <section><h2>Flags <span class="dim" data-n="flags"></span></h2>
     <div class="dim">By continent: its countries, its dependencies (under the country they belong to) and its states (under their country). Pick a group here, or click any heading below</div>
@@ -163,8 +181,9 @@ function rel(code) {                                              // (under the 
 }
 function show(code) { current = code; $("src").value = sourceOf(code); preview(); title(code); rel(code); }
 function gallery() {
-  const q = $("filter").value.trim().toLowerCase(), n = { parts: 0, arms: 0, flags: 0, hist: 0 }, tiles = [];
+  const q = $("filter").value.trim().toLowerCase(), n = { parts: 0, crowns: 0, arms: 0, flags: 0, hist: 0 }, tiles = [];
   for (const k in n) $("g-" + k).innerHTML = "";
+  n.crowns = crownTiles(q);
   for (const code of lib.codes) {
     const name = lib.names.get(code) || "";
     if (q && !code.toLowerCase().includes(q) && !name.toLowerCase().includes(q)) continue;
@@ -173,15 +192,81 @@ function gallery() {
     const p = picture(code, 46);
     b.innerHTML = `<span class="pic${p.motif ? " motif" : ""}">${p.svg}</span><b></b><span class="code"></span>${by.length ? `<span class="used">used by ${by.length}</span>` : ""}`;
     b.querySelector("b").textContent = name || code; b.querySelector(".code").textContent = name ? code : "";
-    b.title = `${code}: ${sourceOf(code)}`;
+    b.title = `${code}: ${sourceOf(code)}`; b.dataset.code = code;
     b.onclick = () => { history.replaceState(null, "", "#" + encodeURIComponent(code)); show(code); scrollTo({ top: 0, behavior: "smooth" }); };
     if (kind === "flags") tiles.push([code, b]); else $("g-" + kind).append(b);
   }
   n.flags = layFlags(tiles);
   for (const k in n) { document.querySelector(`[data-n="${k}"]`).textContent = `· ${n[k]}`; $("g-" + k).closest("section").hidden = !n[k] && k !== "flags"; }
-  $("count").textContent = `· ${Object.values(n).reduce((a, b) => a + b)} of ${lib.codes.length}`;
+  $("count").textContent = `· ${Object.values(n).reduce((a, b) => a + b) - n.crowns} of ${lib.codes.length}`;
 }
 $("filter").addEventListener("input", gallery);
+// hovering a tile (the gallery's, or what the one shown uses / is used by) shows it large beside the tile, kept in the window
+let pop = null;
+const unpop = () => { pop?.remove(); pop = null; };
+document.addEventListener("mouseover", (ev) => {
+  const t = ev.target.closest?.("button[data-code], #rel a");
+  if (!t) return unpop();
+  const code = t.dataset.code || decodeURIComponent((t.getAttribute("href") || "").slice(1));
+  if (!code || !lib.has(code) || pop?.dataset.code === code) return;
+  unpop(); pop = document.createElement("div"); pop.className = "flagpop"; pop.dataset.code = code;
+  pop.innerHTML = picture(code, 240).svg + `<div>${esc(lib.names.get(code) || code)}</div>`; document.body.append(pop);
+  const r = t.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, gap = 10;
+  const x = r.right + gap + w <= innerWidth - 8 ? r.right + gap : Math.max(8, r.left - w - gap);
+  pop.style.left = x + "px"; pop.style.top = Math.max(8, Math.min(r.top + r.height / 2 - h / 2, innerHeight - h - 8)) + "px";
+});
+addEventListener("scroll", unpop, { passive: true });
+
+// ---- THE CROWNS: one for each of the engine's words, then each crown "words" of the file (its colours, what uses it)
+const CROWN_SAMPLES = [["royal", "arches, cap, orb, jewels, ermine"], ["hat hatched lozenge banded", "the princely hat (Liechtenstein's): lobed ermine brim, loops, lozenge cross, banded orb"], ["flat cap arches 3 bent budded band 1.4 arcs gables n 7 stones enamel beads panels jewels", "Hungary's: flat band, plates, stones, pearls, enamels"], ["arcs gables n 5 flat", "round-topped and gabled plates"], ["royal dip", "arches sagging where they meet"], ["royal plain", "of one colour"],
+  ["royal line", "inked"], ["arches 5 high 0.8 pearls orb jewels leaves line n 7", "lower arches (Serbia's)"], ["fleurs n 5", "open, fleurs"], ["crosses fleurs n 5", "crosses and fleurs"],
+  ["points pearls n 7", "points, pearls (a coronet)"], ["pearls n 9", "pearls"], ["leaves n 5", "leaves"], ["towers n 5", "a mural crown"],
+  ["mitre arches 1 pearls jewels fleurs line n 5", "a mitre crown (Austria's)"], ["arches 3 points bent pendants jewels line", "a bent cross, pendants (Hungary's)"], ["tiara line", "a tiara of three crowns"]];
+const COLOUR_WORD = (t) => /^#[0-9a-f]{6}$/i.test(t) || t in Flags.COLORS;
+let crownUses = new Map();                                       // (words and colours -> the codes that use that crown)
+function gatherCrowns() {
+  crownUses = new Map();
+  for (const c of lib.codes) for (const m of lib.source(c).matchAll(/((?:\S+\s+){0,3})crown "([^"]*)"/g)) {
+    const cols = m[1].trim().split(/\s+/).filter(Boolean), k = cols.length; let i = k; while (i > 0 && COLOUR_WORD(cols[i - 1])) i--;
+    const key = `${cols.slice(i).join(" ") || "gold"} crown "${m[2]}"`;
+    if (!crownUses.has(key)) crownUses.set(key, []); crownUses.get(key).push(c);
+  }
+}
+const crownDef = (key) => `[1:1] + ${key.startsWith("crown") ? "gold " + key : key} size 0.9`;
+function showCrown(key, users) {
+  current = ""; $("src").value = crownDef(key); preview();
+  $("cur").innerHTML = `<b>${esc(key)}</b><span class="dim">crown</span>`;
+  const tile = (c) => { const p = picture(c, 30); return `<a href="#${encodeURIComponent(c)}" title="${esc(lib.names.get(c) || c)}"><span class="pic${p.motif ? " motif" : ""}">${p.svg}</span>${esc(c)}</a>`; };
+  $("rel").innerHTML = users.length ? `<div><span class="dim">used by ${users.length}:</span><div class="tiles">${users.map(tile).join("")}</div></div>` : `<div class="dim">a sample of the engine</div>`;
+}
+const dropWord = (pose, word) => { const w = word.split(" ")[0], t = pose.split(/\s+/), o = [];   // (the sample without its word, and its number)
+  for (let i = 0; i < t.length; i++) { if (t[i] === w) { if (/^-?[\d.]+$/.test(t[i + 1] ?? "")) i++; continue; } o.push(t[i]); } return o.join(" "); };
+function crownWordTiles(q) {
+  const g = $("g-crownwords"); g.innerHTML = ""; let n = 0;
+  const pic = (pose) => { try { return lib.render(Flags.parse(crownDef(`gold crown "${pose}"`)), { height: 54 }); } catch (e) { return `<span style="color:var(--err)">${esc(e.message)}</span>`; } };
+  for (const [word, sample, what] of Flags.CROWN_WORDS) {
+    if (q && !word.toLowerCase().includes(q) && !what.toLowerCase().includes(q) && !"crown".includes(q)) continue;
+    const key = `gold crown "${sample}"`, b = document.createElement("button");
+    b.innerHTML = `<span class="pic motif">${pic(dropWord(sample, word))}<i>→</i>${pic(sample)}</span><b><code></code></b><span class="what"></span><span class="code"></span>`;
+    b.querySelector("code").textContent = word; b.querySelector(".what").textContent = what; b.querySelector(".code").textContent = `crown "${sample}"`;
+    b.title = crownDef(key); b.onclick = () => { showCrown(key, []); scrollTo({ top: 0, behavior: "smooth" }); }; g.append(b); n++;
+  }
+  return n;
+}
+function crownTiles(q) {
+  const n0 = crownWordTiles(q), g = $("g-crowns"); g.innerHTML = ""; let n = n0;
+  const add = (key, label, users) => {
+    if (q && !key.toLowerCase().includes(q) && !label.toLowerCase().includes(q) && !users.some((c) => c.toLowerCase().includes(q))) return;
+    const b = document.createElement("button"); let svg;
+    try { svg = lib.render(Flags.parse(crownDef(key)), { height: 46 }); } catch (e) { svg = `<span style="color:var(--err)">${esc(e.message)}</span>`; }
+    b.innerHTML = `<span class="pic motif">${svg}</span><b></b><span class="code"></span>${users.length ? `<span class="used">used by ${users.length}</span>` : ""}`;
+    b.querySelector("b").textContent = label; b.querySelector(".code").textContent = key; b.title = crownDef(key);
+    b.onclick = () => { showCrown(key, users); scrollTo({ top: 0, behavior: "smooth" }); }; g.append(b); n++;
+  };
+  for (const [w, label] of CROWN_SAMPLES) add(`gold crown "${w}"`, label, []);
+  for (const [key, users] of [...crownUses].sort((a, b) => b[1].length - a[1].length)) add(key, users.slice(0, 3).map((c) => lib.names.get(c) || c).join(", ") + (users.length > 3 ? " …" : ""), users);
+  return n;
+}
 
 // ---- THE FLAGS BY GROUP (data/flag_groups.json, build/flaggroups.py): each country's, dependency's and state's continent,
 // and the country a dependency or a state belongs to. A state the file does not list goes by its code (ES-AN: Spain's)
@@ -237,15 +322,17 @@ function layFlags(tiles) {
 }
 const groupBy = (list, key) => { const m = new Map(); for (const x of list) { const k = key(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); } return m; };
 
-Promise.all([fetch("data/flags.txt").then((r) => r.text()), fetch("data/flag_groups.json").then((r) => r.json()).catch(() => ({}))]).then(([t, groups]) => {
-  lib = Flags.library(t); GROUPS = groups; fillPick();
-  $("errors").textContent = lib.errors.map((e) => `line ${e.line}${e.code ? " (" + e.code + ")" : ""}: ${e.msg}`).join(" · ");
-  relations();
+Promise.all([Promise.all(Flags.FILES.map((f) => fetch(`data/flags/${f}.txt`).then((r) => { if (!r.ok) throw new Error(f); return r.text(); }))),
+  fetch("data/flag_groups.json").then((r) => r.json()).catch(() => ({}))]).then(([ts, groups]) => {
+  lib = Flags.library(ts.join("\n")); GROUPS = groups; fillPick();
+  const where = (n) => { for (let i = 0; i < ts.length; i++) { const k = ts[i].split("\n").length; if (n <= k) return `${Flags.FILES[i]}.txt line ${n}`; n -= k; } return `line ${n}`; };   // (a line of the joined text: its file's)
+  $("errors").textContent = lib.errors.map((e) => `${where(e.line)}${e.code ? " (" + e.code + ")" : ""}: ${e.msg}`).join(" · ");
+  relations(); gatherCrowns();
   const want = decodeURIComponent(location.hash.slice(1));
   if (want && lib.has(want)) show(want); else preview();
   gallery();
   if (!(want && lib.has(want)) && Object.keys(pick).some((k) => pick[k].value)) $("pick").scrollIntoView();   // (a link to a group opens at it)
-}).catch(() => { $("errors").textContent = "data/flags.txt could not be read (open this page over http)."; preview(); });
+}).catch(() => { $("errors").textContent = "data/flags/*.txt could not be read (open this page over http)."; preview(); });
 </script>
 </body>
 </html>

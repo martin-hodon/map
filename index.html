@@ -65,6 +65,8 @@
   /* a country's or a state's flag and arms (flags.js), under its name; small beside a name in the search */
   #info .flags { display: flex; gap: 8px; align-items: flex-end; margin: 6px 0 2px; width: fit-content; }
   #info .flags svg, #g-flag svg { display: block; filter: drop-shadow(0 1px 1.5px #0004); }
+  .flagpop { position: fixed; z-index: 50; display: flex; gap: 14px; align-items: flex-end; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 24px #0006; pointer-events: none; }
+  .flagpop svg { display: block; filter: drop-shadow(0 1px 2px #0004); }
   svg.fl { height: 11px; width: auto; vertical-align: -1px; margin-right: 6px; filter: drop-shadow(0 0 1px #0005); }
   #info ul { list-style: none; margin: 4px 0 0; padding: 0; }
   #info button { float: right; border: 0; background: none; color: var(--dim); cursor: pointer; font-size: 15px; line-height: 1; padding: 0 2px; }
@@ -108,9 +110,8 @@
   #tip { position: fixed; pointer-events: none; background: var(--panel); padding: 4px 8px; border-radius: 5px; display: none; box-shadow: 0 1px 4px #0003; }
   #game-btn { position: fixed; top: 12px; right: 12px; border: 0; background: var(--panel); color: var(--ink); padding: 7px 12px; border-radius: 8px; box-shadow: 0 1px 6px #0003; cursor: pointer; font: 600 13px system-ui, sans-serif; }
   /* the rankings: a side view on the right (on a phone the whole screen, the map back when a row is chosen) */
-  #ranks-btn { position: fixed; top: 12px; right: 84px; border: 0; background: var(--panel); color: var(--ink); padding: 7px 12px; border-radius: 8px; box-shadow: 0 1px 6px #0003; cursor: pointer; font: 600 13px system-ui, sans-serif; }
-  #lists-btn { position: fixed; top: 12px; right: 184px; border: 0; background: var(--panel); color: var(--ink); padding: 7px 12px; border-radius: 8px; box-shadow: 0 1px 6px #0003; cursor: pointer; font: 600 13px system-ui, sans-serif; }   /* (the lists: the same panel, unranked) */
-  body.gaming #ranks-btn, body.gaming #lists-btn, body.gaming #ranks, body.ranking #game-btn, #ranks-btn[hidden], #lists-btn[hidden] { display: none; }
+  #lists-btn { position: fixed; top: 12px; right: 84px; border: 0; background: var(--panel); color: var(--ink); padding: 7px 12px; border-radius: 8px; box-shadow: 0 1px 6px #0003; cursor: pointer; font: 600 13px system-ui, sans-serif; }   /* (the lists: the same panel, unranked) */
+  body.gaming #lists-btn, body.gaming #ranks, body.ranking #game-btn, #lists-btn[hidden] { display: none; }
   #ranks { position: fixed; top: 12px; right: 12px; bottom: 12px; width: 360px; max-width: calc(100vw - 24px); box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel); padding: 10px 12px; border-radius: 8px; box-shadow: 0 1px 6px #0003; }
   #ranks[hidden] { display: none; }
   #ranks h1 { font-size: 14px; margin: 0 0 6px; }
@@ -133,7 +134,7 @@
   #rk-rows .v { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 12px; }
   #rk-rows i { position: absolute; left: 38px; bottom: 1px; height: 3px; max-width: calc(100% - 44px); background: var(--hi); opacity: .55; border-radius: 2px; }
   #rk-rows li.more { color: var(--dim); justify-content: center; }
-  @media (max-width: 1040px) { #ranks-btn, #lists-btn, #ranks { top: 64px; } }   /* (under the search, which spans the top) */
+  @media (max-width: 1040px) { #lists-btn, #ranks { top: 64px; } }   /* (under the search, which spans the top) */
   @media (max-width: 700px) { #ranks { inset: 0; width: auto; max-width: none; border-radius: 0; z-index: 5; background: var(--field); } }
   #game { position: fixed; top: 12px; right: 12px; background: var(--panel); padding: 10px 12px; border-radius: 8px; width: 280px; max-width: calc(100vw - 48px); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow-y: auto; box-shadow: 0 1px 6px #0003; }
   #game h1 { font-size: 14px; margin: 0 0 6px; }
@@ -242,10 +243,9 @@
 <div id="update-note" hidden><span id="update-text"></span> <button id="noteUpdate">update now</button></div>
 <div id="tip"></div>
 <button id="game-btn" title="Name cities or countries, find them on the map">Game</button>
-<button id="ranks-btn" title="Rankings: countries, states, cities, rivers, mountains, seas -- ordered by a number">Rankings</button>
-<button id="lists-btn" title="Lists: voyages, wars, unions, conurbations, capitals, currents, plates, time offsets">Lists</button>
-<aside id="ranks" hidden aria-label="Rankings">
-  <h1><span id="rk-title">Rankings</span> <button id="rk-close" title="Close">×</button></h1>
+<button id="lists-btn" title="Lists: countries, states, cities, rivers, mountains, seas ranked by a number; voyages, wars, unions, capitals, currents, plates, time offsets in their own order">Lists</button>
+<aside id="ranks" hidden aria-label="Lists">
+  <h1><span id="rk-title">Lists</span> <button id="rk-close" title="Close">×</button></h1>
   <div class="ctrl"><select id="rk-list" aria-label="What"></select><select id="rk-by" aria-label="By"></select><select id="rk-within" aria-label="Within"></select></div>
   <label id="rk-paint-l"><input type="checkbox" id="rk-paint" checked> colour the map</label>
   <div id="rk-key"></div>
@@ -276,7 +276,7 @@
       <option value="chain" title="Each one next to the last">Neighbour chain</option>
       <option value="route" title="From one to another, across borders">Border route</option>
     </optgroup>
-    <optgroup label="rankings (as in Rankings)">
+    <optgroup label="rankings (as in Lists)">
       <option value="higher" title="Two of a ranking: which has more (people, area, length, height)?">Which is bigger?</option>
       <option value="top" title="Name the first so many of a ranking: the most populous countries, the longest rivers…">Name the top</option>
     </optgroup>

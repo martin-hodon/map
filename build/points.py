@@ -45,6 +45,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 RAW = os.path.join(ROOT, "raw")
 MIN_POP = 100_000
 ALSO_CITIES = {"Q4011", "Q4074",   # (2026-11-30: Wesel, Euskirchen)
+    "Q810963", "Q323873", "Q1101382", "Q5724", "Q3088741", "Q508753",   # (2026-12-05: Sri Lanka's east coast, user: Batticaloa, Trincomalee, Kalmunai -- 91-99k; Anuradhapura, 63k; Puttalam, 45k; Ratnapura, 52k)
     "Q202158", "Q103717", "Q6157", "Q190583", "Q207891",   # (2026-12-01: Finland's Hämeenlinna, Rovaniemi, Seinäjoki, Mikkeli, Kokkola -- regional capitals of 48-69k)
     "Q26518", "Q26040", "Q26152", "Q26521", "Q26498", "Q26515",   # (2026-12-01: Sweden's Södertälje, Borås, Växjö, Halmstad, Eskilstuna, Östersund -- 44-70k)
     "Q26345", "Q200733",   # (2026-12-01: Sweden's Kalmar, Montenegro's Nikšić)
@@ -138,6 +139,7 @@ METRO_NOT = {"Q26590", "Q738353", "Q328846"}
 # OSM places that are no towns, without a Wikidata item (hidden till 2026-11-26 by a filter's slip, view.js): a node named
 # CAPITAL RIFT on Bouvet Island, Chinese development zones, Indian villages with a district's count
 NOT_CITIES = {"node/10060610996", "node/246215983", "node/246987846",   # (2026-11-30: Uzbekistan's Pskent, Quva, Asaka)
+    "node/3275779630", "node/9649624598", "node/634253347", "node/633759246", "node/1135433343", "node/1877296501", "node/247220841",   # (2026-12-05, user: Sri Jayewardenepura Kotte, part of Colombo; Hikkaduwa, a resort town with its division's count; Kilinochchi, Mullaitivu, Moneragala, Ampara, Hambantota -- their districts' counts)
     "node/31264129", "node/33767375", "node/25963545", "node/30871749",   # (2026-12-01: Oslo's Sandvika and Asker, Helsinki's Espoo and Vantaa -- its suburbs)
     "node/62517071",   # (2026-12-01: Busto Arsizio, among Milan's northern towns)
     "node/8647442778", "node/4784580877",   # (2026-12-02: Turkey's Silivri and Kapaklı -- district-sized towns)
@@ -294,7 +296,7 @@ NO_STATE_CAPITALS = {"DK", "KG", "AM", "GE"}
 # assemblies, their voivodes in Bydgoszcz and Gorzów --, Nagpur and Belagavi -- Maharashtra's and Karnataka's winter
 # sessions, their capitals Mumbai and Bengaluru)
 NOT_STATE_CAPITAL = {"Q93347", "Q37776", "Q47554", "Q104720", "Q1513", "Q270176"}
-CITY_POPULATION = {"Q641": 249_881, "Q3437": 162_529, "Q891949": 60_000, "Q487070": 74_000, "Q211037": 65_000, "Q189692": 67_000, "Q52101": 49_000, "Q988": 74_000, "Q6903267": 78_000, "Q9799": 87_000, "Q3322237": 103_000, "Q239": 1_250_000, "Q2088506": 104_083, "Q205905": 87_246, "Q662291": 118_632, "Q1722": 41_562, "Q225376": 98_000, "Q737270": 120_000, "Q2320876": 120_137, "Q27274": 92_072, "Q867586": 88_900}   # (2026-11-28: As-Salt -- OSM has none --; Wikidata's over OSM's older or smaller figures: Dubrovnik 2021, Ibri 2006, Sur 2017, Seiyun 2005, Rabigh -- its governorate -- 2010) (2026-11-27: Rundu, Namibia -- its 2023 census, Wikidata; OSM has 2011's 63,431; Lancaster with Morecambe, 52,660 + 34,586, both 2021 by Wikidata; Nkayi, Congo -- its 2023 count, Wikidata; OSM has 2007's 71,620) (the population wanted, over OSM's, Wikidata's and Wikipedia's: Brussels -- OSM's node is the City of Brussels, a municipality of 200,000; its article gives the Region's 1.25 million and no urban figure)   (2026-12-01: Venice, its comune with Mestre by Wikidata -- OSM's node has the islands' 43,879; Perugia's comune -- OSM's 68,946)
+CITY_POPULATION = {"Q1101382": 91_457, "Q641": 249_881, "Q3437": 162_529, "Q891949": 60_000, "Q487070": 74_000, "Q211037": 65_000, "Q189692": 67_000, "Q52101": 49_000, "Q988": 74_000, "Q6903267": 78_000, "Q9799": 87_000, "Q3322237": 103_000, "Q239": 1_250_000, "Q2088506": 104_083, "Q205905": 87_246, "Q662291": 118_632, "Q1722": 41_562, "Q225376": 98_000, "Q737270": 120_000, "Q2320876": 120_137, "Q27274": 92_072, "Q867586": 88_900}   # (2026-12-05: Kalmunai, Wikidata's 2001 count -- OSM has 25,000) (2026-11-28: As-Salt -- OSM has none --; Wikidata's over OSM's older or smaller figures: Dubrovnik 2021, Ibri 2006, Sur 2017, Seiyun 2005, Rabigh -- its governorate -- 2010) (2026-11-27: Rundu, Namibia -- its 2023 census, Wikidata; OSM has 2011's 63,431; Lancaster with Morecambe, 52,660 + 34,586, both 2021 by Wikidata; Nkayi, Congo -- its 2023 count, Wikidata; OSM has 2007's 71,620) (the population wanted, over OSM's, Wikidata's and Wikipedia's: Brussels -- OSM's node is the City of Brussels, a municipality of 200,000; its article gives the Region's 1.25 million and no urban figure)   (2026-12-01: Venice, its comune with Mestre by Wikidata -- OSM's node has the islands' 43,879; Perugia's comune -- OSM's 68,946)
 ALSO_MONUMENTS = {"Q857763": ("Caminito del Rey", "landform", -4.773, 36.916, 25, "relation/4678863")}   # (wanted all the same, though of no kind KINDS knows and with no count, by Wikidata item: its name, kind, lon, lat, Wikipedias, OSM -- a walkway in a gorge)
 MIN_HERITAGE_WIKIPEDIAS = 10   # a World Heritage Site's item is kept when this many Wikipedias write about it (not each part)
 CATALOGUE = re.compile(r"[A-Z]{1,4} ?\d+[A-Za-z]?")     # a name that is only a number in a list: the Valley of the
@@ -407,7 +409,6 @@ class Where:
 
 
 MONUMENT_COLUMNS = ["name", "lon", "lat", "kind", "level", "visitors", "visitors_year", "country", "region", "name_local", "wikidata", "osm"]
-AIRPORT_COLUMNS = ["name", "lon", "lat", "iata", "icao", "city", "level", "passengers", "passengers_year", "country", "region"]
 
 
 COORD_DECIMALS = 3          # a point's lon and lat: 0.001 degree, 111 m -- finer than the map's grid (config.QUANT_DEG, 278 m) needs
@@ -1181,11 +1182,11 @@ def airports(where):
     cc, rc = where(lon, lat)
     out = [{"name": r["name"], "lon": x, "lat": y, "iata": r["iata_code"], "icao": r["icao_code"] or r["gps_code"] or None,
             "city": r["municipality"] or None, "level": level(pax.get(r["iata_code"], [None])[0], AIRPORT_LEVELS),
-            "passengers": pax.get(r["iata_code"], [None])[0], "passengers_year": pax.get(r["iata_code"], [None, None])[1],
+            "passengers": pax.get(r["iata_code"], [None])[0],
             "country": c or r["iso_country"], "region": g}
            for r, x, y, c, g in zip(keep, lon.tolist(), lat.tolist(), cc, rc)]
-    path = os.path.join(ROOT, "data/airports.csv")
-    write_points(out, AIRPORT_COLUMNS, path)
+    path = citiescsv.AIRPORTS
+    citiescsv.write_airports([{**r, "lon": round(r["lon"], COORD_DECIMALS) + 0.0, "lat": round(r["lat"], COORD_DECIMALS) + 0.0} for r in out], path)   # (grouped by country)
     print(f"{path}: {len(out)} international airports ({sum(r['passengers'] is not None for r in out)} with a passenger count;",
           f"by level {dict(sorted(collections.Counter(r['level'] for r in out).items()))})", flush=True)
 

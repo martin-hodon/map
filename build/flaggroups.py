@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""flaggroups.py -- data/flag_groups.json: for each country's, dependency's and state's flag in data/flags.txt, what it
+"""flaggroups.py -- data/flag_groups.json: for each country's, dependency's and state's flag in data/flags/*.txt, what it
 is and where, from the map's own layers (full/world.topo.json) -- so flags.html can show them by continent, countries
 apart from dependencies and states, and those by their country:
 
@@ -11,7 +11,7 @@ page takes a state's country from its code and its continent from the country's.
 
   python3 build/flaggroups.py
 """
-import json, os, re
+import glob, json, os, re
 
 # the flags the map has no polygon for (the map draws Western Sahara and Palestine by other codes, England as its nine
 # regions), placed here; the EU is none of the three
@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 
 def main():
     codes = set()
-    for line in open(os.path.join(ROOT, "data", "flags.txt"), encoding="utf-8"):
+    for line in (l for p in sorted(glob.glob(os.path.join(ROOT, "data", "flags", "*.txt"))) for l in open(p, encoding="utf-8")):
         m = re.match(r"([A-Z]{2}(?:-[A-Z0-9]+)*)[ :]", line)
         if m and not m.group(1).endswith("-arms"): codes.add(m.group(1))
     topo = json.load(open(os.path.join(ROOT, "full", "world.topo.json"), encoding="utf-8"))["objects"]

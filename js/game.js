@@ -220,7 +220,7 @@ export function gameScore() {
 // border (the arcs two share: topojson.neighbors). A dependency's borders are its country's (French Guiana: France and
 // Brazil); a disputed piece (Bir Tawil, the Golan) is no unit, and the ones round it border each other across it.
 // "which": one is shown (the map flies to it), its name asked -- so many of them; "flag": its flag is shown (the map
-// stays where it is), its name asked -- of those with a flag in data/flags.txt; "all": every one named is filled in,
+// stays where it is), its name asked -- of those with a flag in data/flags/*.txt; "all": every one named is filled in,
 // against the clock; "chain": each one named borders the last, none twice, as long as it goes; "route": from one to
 // another, each one named bordering one named before, in as few as can be (the shortest way said at the end).
 export const ALSO = { US: "USA / United States of America / America", GB: "UK / Great Britain / Britain", CZ: "Czech Republic", CI: "Côte d'Ivoire",

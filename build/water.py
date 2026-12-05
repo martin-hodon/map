@@ -51,6 +51,21 @@ BRIDGE_KM = 10.0           # a gap between two ways of one river (a lake without
 FAR_BRIDGE_KM = 30.0       # ...and up to this where the gap lies ahead, the way the river was going (a long reservoir)
 MOUTH_DEG = 0.0015         # a way ending this near (~150 m: a wide river's centerline) a way of another river flows into it: no gap after it
 TILE = 2.0                 # degrees: the rivers are measured tile by tile
+# (2026-12-03) RIVERS WANTED THOUGH NEVER 50 m WIDE -- by their OSM names (each country's): traced from their ways as a
+# wide one is, down to their end and up to their source (the Ipeľ, the Hornád, the Slaná/Sajó, the Latorica)
+ALSO_RIVERS = {"Ipeľ", "Ipoly / Ipeľ", "Hornád", "Hernád", "Hernád/Hornád", "Slaná", "Sajó", "Latorica", "Латориця", "Eger"}
+# ...and ONE RIVER UNDER TWO NAMES with no way named in both where they meet (a border): each name stands for the other
+# on the walk (water.track `same`) -- OSM's names, lower case, without an article
+ALIAS = {"slaná": "sajó", "sajó": "slaná", "латориця": "latorica", "latorica": "латориця", "eger": "ohře", "ohře": "eger",
+         "rio douro": "río duero", "río duero": "rio douro"}
+# ...and ITEMS OSM PUTS ON A RIVER'S WAY THAT ARE NO RIVER: their name would name the whole river ("Memorial site by
+# the Ohře river" named the Ohře, then dropped as unknown)
+BAD_ITEMS = {"Q38148144"}
+# ...and the English name of a river traced under a name that is no English one -- OSM's in its own language, or in two
+EN_NAME = {"Латориця": "Latorica", "Ipoly / Ipeľ": "Ipeľ", "Hernád": "Hornád", "Hernád/Hornád": "Hornád", "Slaná": "Sajó",
+           "Bug / Західний Буг": "Western Bug", "Bug / Заходні Буг": "Western Bug", "Західний Буг": "Western Bug", "Bug": "Western Bug",
+           "Río Duero": "Douro", "Rio Douro": "Douro", "Río Duero - Rio Douro": "Douro", "La Sarthe": "Sarthe", "La Maine": "Maine",
+           "Eger": "Ohře", "Ohře": "Ohře"}
 MARGIN = 0.1               # ...with the water this far round each tile (so the banks just outside it count)
 T0 = time.time()
 
@@ -356,6 +371,46 @@ def collect_ways(by):
     return ways
 
 
+def name_parts(n):
+    """a way's name in its parts, lower case, without an article: "Río Duero - Rio Douro" -> {"río duero", "rio douro"}"""
+    art = _re.compile(r"^(?:(?:the|le|la|les|el|il|lo|los|las|der|die|das)\s+|l['’]\s*)")
+    return {art.sub("", x.strip().lower()) for x in _re.split(r"\s*[/;,]\s*|\s+-\s+", n or "") if len(x.strip()) >= 3} - {""}
+
+
+def collect_more(by, base):
+    """(2026-12-03) the ways collect_ways left: those named in two languages or as two names, one of them a wide
+    river's (the Douro's 122 km on the Spanish-Portuguese border, "Río Duero - Rio Douro", narrow in its gorge, cut the
+    Duero from the Douro), and those of ALSO_RIVERS -- appended after them, so the rivers' ids (the first way of each)
+    stay as they were"""
+    path = os.path.join(ROOT, "work/river_ways_more.pkl")
+    if os.path.exists(path):
+        return pickle.load(open(path, "rb"))
+    want = set()
+    for k in by:
+        want |= name_parts(k[0])
+    for n in ALSO_RIVERS:
+        want |= name_parts(n)
+    have = {w["oid"] for w in base}
+    ways, seen = [], set()
+    tiles = sorted(tuple(int(v) for v in f[:-4].split("_")) for f in os.listdir(TILES) if f.endswith(".pkl"))
+    for n, (i, j) in enumerate(tiles):
+        for s, g, oid, name, wd, w in read_tile(i, j):
+            if s != "river" or g != "line" or not name or oid in have or oid in seen or not (name in ALSO_RIVERS or name_parts(name) & want):
+                continue
+            seen.add(oid)
+            for part, p in enumerate(shapely.get_parts(shapely.from_wkb(w))):
+                c = shapely.get_coordinates(p)
+                c = c[np.r_[True, np.any(c[1:] != c[:-1], axis=1)]]
+                if len(c) < 2:
+                    continue
+                c = c[geo.simplify(geo.to_xyz(c), config.FINE_KM)]
+                ways.append({"oid": oid, "part": part, "name": name, "wikidata": wd, "c": c, "length_km": geo.length_km(c)})
+        if n % 500 == 0:
+            log(f"  more: {n}/{len(tiles)} tiles, {len(ways):,} ways")
+    pickle.dump(ways, open(path, "wb"))
+    return ways
+
+
 def track(by, ways):
     """each river that is wide somewhere, from its source to its end: from the wide stretch down along its ways in
     the direction OSM draws them (the flow), way to way of the same name, over gaps under BRIDGE_KM (a lake without a
@@ -396,7 +451,7 @@ def track(by, ways):
     article = _re.compile(r"^(?:(?:the|le|la|les|el|il|lo|los|las|der|die|das)\s+|l['’]\s*)")
     def names(w):
         t = {article.sub("", x.strip().lower()) for n in (w["name"], w["osm_name"]) if n for x in _re.split(r"\s*[/;,]\s*|\s+-\s+", n) if x.strip()}
-        return t - {""}
+        return (t | {ALIAS[x] for x in t if x in ALIAS}) - {""}
     tok = [names(w) for w in ways]
     heads = collections.defaultdict(list)
     for k, w in enumerate(ways):
@@ -562,7 +617,18 @@ def rivers(con):
         pickle.dump(by, open(path, "wb"))
     log(sum(len(v) for v in by.values()), "wide stretches of", len(by), "rivers")
     ways = collect_ways(by)
-    log(f"{len(ways):,} ways of those rivers")
+    more = collect_more(by, ways)
+    ways = ways + more
+    for w in ways:                                          # (BAD_ITEMS: a way's item that is no river)
+        if w.get("wikidata") in BAD_ITEMS:
+            w["wikidata"] = None
+    log(f"{len(ways):,} ways of those rivers ({len(more):,} more: named in two ways, or wanted though narrow)")
+    # (a wanted river that is nowhere wide: its walk starts at its longest way's head, as at a wide stretch's)
+    by = dict(by)
+    for n in sorted(ALSO_RIVERS):
+        ks = [w for w in ways if w["name"] == n]
+        if ks and not any(k[0] == n for k in by):
+            by[(n, None)] = [(max(ks, key=lambda w: w["length_km"])["c"][:2].copy(), 0.0, 0.0)]
     ne_name = natural_earth_names()
     def weigh(ks, f):                                       # (a property's most common value, by length)
         c = collections.Counter()
@@ -582,6 +648,9 @@ def rivers(con):
         name = weigh(ks, lambda w: w["name"] if w.get("name_local") or w.get("wikidata") else None)   # (an item's own name too)
         if name:
             return name, False
+        own0 = weigh(ks, lambda w: w["osm_name"])
+        if own0 and (own0[0][0] in EN_NAME or own0[0][0] in ALSO_RIVERS):   # (a wanted river: by its own name, not Natural Earth's)
+            return [(EN_NAME.get(own0[0][0], own0[0][0]), own0[0][1])], False
         ne, own = ne_name(segs), weigh(ks, lambda w: w["name"])
         if ne and own and _re.search(r"(?<!\w)" + _re.escape(ne.lower()) + r"(?!\w)", own[0][0].lower()):
             return own, False                               # (OSM's own name says it in full: "Peace River", not Natural Earth's "Peace")
@@ -589,6 +658,7 @@ def rivers(con):
             return own, False                               # (Natural Earth's name another river's: NE_WRONG)
         return ([(ne, 0)], True) if ne else (own, False)
     rivs = [(rid, ks, segs, ws, *english(ks, segs)) for rid, ks, segs, ws in track(by, ways)]
+    rivs = [(rid, ks, segs, ws, [(EN_NAME.get(n, n), v) for n, v in nm] if nm else nm, ne) for rid, ks, segs, ws, nm, ne in rivs]   # (EN_NAME)
     # pieces that meet end to end under the same English name are one river: a border where the ways share no name
     # (the Danube's Hungarian "Duna" and Serbian "Дунав", with no Wikidata item on either). A tributary's name is not
     # its river's. (The walk itself goes on through a name change where the items say it is one river.)
@@ -616,7 +686,7 @@ def rivers(con):
         ks = [k for i in g for k in rivs[i][1]]; segs = [c for i in g for c in rivs[i][2]]; ws = [w for i in g for w in rivs[i][3]]
         name, ne = max(((rivs[i][4], rivs[i][5]) for i in g), key=lambda x: sum(v for _, v in x[0]) if x[0] else -1)
         total = sum(geo.length_km(c) for c in segs)
-        if total < MIN_RIVER_KM:
+        if total < MIN_RIVER_KM and not (name and name[0][0] in set(EN_NAME.values()) | ALSO_RIVERS):   # (a wanted one however short: the Maine, the Sarthe's last 12 km to the Loire)
             short += 1
             continue
         from_ne += ne
@@ -672,6 +742,7 @@ def name_rivers():
     pts = collections.defaultdict(list)
     for g, smp in zip(geoms, samples):
         pts[g["properties"].get("river")].append(smp)
+    wanted = {rid for rid, p in first.items() if p.get("name") in set(EN_NAME.values()) | ALSO_RIVERS}   # (kept, items or not)
     lost = [rid for rid, p in first.items() if not p.get("wikidata") and p.get("name")]
     def variants(n):                                        # (Wikidata's "Mekong River"; "Río Paraná": "Paraná River")
         core = GENERIC.sub("", n)
@@ -788,7 +859,7 @@ def name_rivers():
     wp = wdnames.wikipedias(sorted({p["wikidata"] for p in first.values() if p.get("wikidata")}))
     by_len = sorted(first, key=lambda r: -(first[r].get("river_km") or 0))[:BIG]
     by_width = sorted(first, key=lambda r: -(first[r].get("width_max_m") or 0))[:BIG]
-    keep = {r for r, p in first.items() if p.get("name") and (r in by_len or r in by_width or wp.get(p.get("wikidata"), 0) > 0)}
+    keep = {r for r, p in first.items() if p.get("name") and (r in by_len or r in by_width or r in wanted or wp.get(p.get("wikidata"), 0) > 0)}
     for p in props:
         p["wikipedias"] = wp.get(p.get("wikidata")) or None
     gone = [g for g in geoms if g["properties"].get("river") not in keep]

@@ -1,0 +1,13 @@
+# CROWNS: the motifs drawn by the crown engine (crown "words", flags.js; every word is shown in flags.html, Crowns).
+# A crown is never traced: a new one is a motif here of the engine's words, used as @name. Read after components.txt.
+
+# ---- the crown as a charge of one colour ----
+crown Crown, a royal one of its parts as one colour (the crown engine, crown "royal plain"): [1:1] + crown "royal plain" size 0.8
+
+# ---- the crowns of the countries ----
+me-crown The crown of Montenegro, of the crown engine -- low pearled arches bulging past the band, a blue orb, all edged: [1:1] + #ffc000 #0071bc #ffc000 #d17624 crown "arches 5 high 0.95 wide 1.35 thick 1.6 pearls globe jewels gilt leaves orn 0.5 n 7 band 0.8 line" size 1
+royal-crown A royal crown (Spain, Serbia, San Marino), of the crown engine: [0.8:1] + gold #c8102e crown "arches 5 cap orb jewels pearls leaves n 5" size 1
+pt-crown The royal crown of Portugal, of the crown engine -- a red cap under pearled arches, leaves on a jewelled rim, orb and cross: [0.85:1] + gold #c8102e crown "arches 5 cap orb jewels pearls leaves n 5" size 1
+at-crown The Imperial Crown of Austria (Rudolf's), of the crown engine -- the mitre in two halves, the arch between them: [0.95:1] + gold gold crown "mitre arches 1 pearls jewels fleurs line n 5" size 1
+hu-crown The Holy Crown of Hungary (St Stephen's), of the crown engine -- the arched bands, the bent cross, the pendants: [0.8:1] + gold gold crown "flat cap arches 3 high 0.8 bent budded band 1.4 arcs gables n 7 orn 0.9 stones enamel beads panels jewels line" size 1
+va-tiara The papal tiara (Vatican City), of the crown engine -- three crowns round a hive, lappets: [1.25:1] + gold #c8102e white crown "tiara line" size 1

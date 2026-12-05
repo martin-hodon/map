@@ -4789,20 +4789,19 @@ Huesca,-0.408,42.138,55k,city,,ES-AR,,Q11967,node/2469923579
 Cuenca,-2.131,40.066,55k,city,,ES-CM,,Q15098,node/240422991
 Segovia,-4.117,40.948,50k,city,,ES-CL,,Q15684,node/29215168
 [LK] Sri Lanka
-Colombo,79.854,6.939,2.2M,city,country,LK-1,,Q35381,node/50794342
+Colombo,79.854,6.939,2.3M,city,country,LK-1,,Q35381,node/50794342
 Jaffna,80.009,9.665,600k,city,state,LK-4,,Q215277,node/2050947471
 Negombo,79.833,7.209,140k,city,,LK-1,,Q668616,node/2064194449
 Kandy,80.635,7.293,120k,city,state,LK-2,,Q203197,node/2908772560
 Galle,80.215,6.033,120k,city,state,LK-3,,Q319366,node/3639546887
-Hambantota,81.124,6.125,120k,city,,LK-3,,Q1025283,node/247220841
-Sri Jayewardenepura Kotte,79.919,6.888,120k,city,country,LK-1,,,node/3275779630
 Matara,80.548,5.948,110k,city,,LK-3,,Q13360574,node/3639539242
-Moneragala,81.351,6.873,110k,city,,LK-8,,,node/1135433343
 Badulla,81.057,6.99,110k,city,state,LK-8,,Q390096,node/1945604886
-Ampara,81.679,7.298,110k,city,,LK-5,,Q696444,node/1877296501
-Hikkaduwa,80.103,6.141,100k,town,,LK-3,,Q1618065,node/9649624598
-Kilinochchi,80.409,9.384,100k,city,,LK-4,,Q303317,node/634253347
-Mullaitivu,80.815,9.27,100k,city,,LK-4,,Q507144,node/633759246
+Trincomalee,81.234,8.576,100k,city,state,LK-5,,Q323873,node/335253618
+Batticaloa,81.694,7.736,90k,city,,LK-5,,Q810963,node/3668151968
+Kalmunai,81.827,7.413,90k,town,,LK-5,,Q1101382,node/3318180364
+Anuradhapura,80.411,8.335,65k,city,state,LK-7,,Q5724,node/566574942
+Ratnapura,80.402,6.68,50k,city,state,LK-9,,Q508753,node/637897018
+Puttalam,79.83,8.032,45k,city,,LK-6,,Q3088741,node/330173100
 [SD] Sudan
 Khartoum,32.535,15.564,7.2M,city,country,SD-KH,,Q1963,node/27565117
 Omdurman,32.478,15.645,2.4M,city,,SD-KH,,Q180921,node/1980789690

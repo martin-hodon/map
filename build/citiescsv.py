@@ -21,7 +21,7 @@ page (js/data.js citiesRows, the same rules).
 
 read() gives every city as before the layout (the conurbations left out: sets() gives them) -- a dict of all of COLUMNS, strings, the population in digits -- the
 biggest first (of the same count, as the file has them: by country and state) -- and `aka`, its other names (" / ")."""
-import csv, io, json, os
+import collections, csv, io, json, os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PATH = os.path.join(ROOT, "data", "cities.csv")
@@ -50,6 +50,47 @@ def long(s):
     s = s.strip()
     mult = {"M": 1_000_000, "k": 1000}.get(s[-1:], 1)
     return round(float(s[:-1] if mult > 1 else s) * mult) if s else 0
+
+
+AIRPORTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "airports.csv")
+AIRPORT_COLUMNS = ["name", "lon", "lat", "iata", "icao", "city", "level", "passengers", "region"]
+
+
+def two(n):
+    """a count to two digits, as written: 108,067,766 -> 110M, 4,236,000 -> 4.2M, 857,300 -> 860k"""
+    n = int(n)
+    step = 10 ** max(0, len(str(n)) - 2)
+    return short(round(n / step) * step)
+
+
+def write_airports(rows, path=AIRPORTS):
+    """data/airports.csv (2026-12-04): "[XX] Name" a country, its airports under it, the busiest first; passengers a
+    year to two digits (k, M), each airport's latest known"""
+    nm, by = names(), collections.defaultdict(list)
+    for r in rows:
+        by[r["country"]].append(r)
+    with open(path + ".new", "w", newline="", encoding="utf-8") as f:
+        f.write("# data/airports.csv -- the international airports (build/points.py): [XX] Name a country, its airports under it, the\n"
+                "# busiest first; passengers a year, each airport's latest known (Wikidata P3872), to two digits (k, M); level 1-3 by them\n")
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(AIRPORT_COLUMNS)
+        for cc in sorted(by, key=lambda c: nm.get(c, c).lower()):
+            f.write(f"[{cc}] {nm.get(cc, cc)}\n")
+            for r in sorted(by[cc], key=lambda r: -(int(r["passengers"] or 0))):
+                w.writerow(["" if r.get(c) in (None, "") else two(r[c]) if c == "passengers" else r[c] for c in AIRPORT_COLUMNS])
+    os.replace(path + ".new", path)
+
+
+def read_airports(path=AIRPORTS):
+    """back: dicts, country filled, passengers an int (0: none known)"""
+    out, cols, cc = [], None, ""
+    for line in open(path, encoding="utf-8"):
+        line = line.rstrip("\n")
+        if not line or line[0] == "#": continue
+        if cols is None: cols = next(csv.reader([line])); continue
+        if line[0] == "[": cc = line[1:line.index("]")]; continue
+        r = dict(zip(cols, next(csv.reader([line])))); r["country"] = cc; r["passengers"] = long(r["passengers"]); out.append(r)
+    return out
 
 
 def names():

@@ -382,8 +382,9 @@ def wikidata_mines():
     """data/mines.csv -> [(lon, lat, [what it yields])]"""
     out = []
     for line in open(MINES, encoding="utf-8"):
-        if line.startswith(("#", "[", "name,")) or not line.strip(): continue
+        if line.startswith(("#", "[", "{", "<", "name,")) or not line.strip(): continue   # ({District}: build/mines.py DISTRICTS)
         r = next(csv.reader([line]))
+        if not r[-1].startswith("Q"): continue   # (Wikidata's alone: the rest came from the mine database and the surveys, counted there)
         out.append((float(r[1]), float(r[2]), [t.strip() for t in r[3].split("/")]))
     return out
 

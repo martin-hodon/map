@@ -1361,11 +1361,11 @@ def city_airport(lon0, lat0, spec=None):
         return {"iata": iata, "lon": lon, "lat": lat}
     kx, ky = 111320 * math.cos(math.radians(lat0)), 110574
     near = []
-    with open(os.path.join(ROOT, "data", "airports.csv"), encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            d = math.hypot((float(r["lon"]) - lon0) * kx, (float(r["lat"]) - lat0) * ky) / 1000
-            if d < AIRPORT_KM and r["iata"]:
-                near.append((-int(r["passengers"] or 0), int(r["level"] or 3), d, r))
+    import citiescsv
+    for r in citiescsv.read_airports():
+        d = math.hypot((float(r["lon"]) - lon0) * kx, (float(r["lat"]) - lat0) * ky) / 1000
+        if d < AIRPORT_KM and r["iata"]:
+            near.append((-r["passengers"], int(r["level"] or 3), d, r))
     return min(near, key=lambda t: t[:3])[3] if near else None
 
 

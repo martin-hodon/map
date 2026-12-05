@@ -196,7 +196,14 @@ def network(lines):
             main[rid] = (km(c), id(c))
     todo = [(c, rid, True, ks) for rid, c, ks, _ in sorted(tr, key=lambda x: (-river_km.get(x[0], 0), -km(x[1]) if x[1] is not None else 0))
             if c is not None and main[rid][1] == id(c)]
-    todo += sorted([(c, rid, False, ks) for rid, c, ks, _ in tr if c is not None and main[rid][1] != id(c)] +
+    # (a part that goes on from its trunk's end -- a gap of a few hundred metres in the river's ways: the Sarthe's last
+    #  39 km to Angers -- is the trunk going on)
+    ends = collections.defaultdict(list)
+    for c, rid, _, _ in todo:
+        ends[rid] += [c[0], c[-1]]
+    def goes_on(c, rid):
+        return any(km(np.array([e, q])) < 1.0 for e in ends[rid] for q in (c[0], c[-1]))
+    todo += sorted([(c, rid, goes_on(c, rid), ks) for rid, c, ks, _ in tr if c is not None and main[rid][1] != id(c)] +
                    [(lines[k][0], rid, False, {k}) for rid, _, _, rest in tr for k in rest], key=lambda x: -km(x[0]))
     log(f"{len(lines):,} pieces of {len(props):,} rivers: {len(main):,} trunks, {len(todo) - len(main):,} other pieces (and trunks of the smaller parts)")
     idx, kept, inserts, attached, used = Index(), [], collections.defaultdict(list), set(), set()
@@ -233,7 +240,8 @@ def network(lines):
         got = 0
         for g in groups:
             a, b = g[0][0], g[-1][1]
-            if sum(along[y] - along[x] for x, y in g if not cov[x]) < need:
+            # (a trunk's last stretch that reaches a line kept: its mouth, whatever its length -- the Sarthe below the Loir)
+            if sum(along[y] - along[x] for x, y in g if not cov[x]) < (min(need, 1.0) if trunk and b == n - 1 and cov[-1] else need):
                 stats["short"] += 1; continue
             # the piece from sample a to sample b (a cut end begins on the sample before it, carried onto that line)
             lo, hi = (a - 1 if a > 0 else a), (b + 1 if b < n - 1 else b)
@@ -256,7 +264,7 @@ def network(lines):
         return got
 
     for c, rid, trunk, ks in todo:
-        if len(c) >= 2 and consider(c, rid, trunk, PIECE_KM if trunk else BRANCH_KM):
+        if len(c) >= 2 and consider(c, rid, trunk, min(PIECE_KM, 0.4 * km(c)) if trunk else BRANCH_KM):   # (a short river's trunk: the most of it -- the Maine's 11 km)
             used.update(ks)
     log(f"kept {len(kept):,} lines ({stats['covered']:,} pieces the same water as a line kept, {stats['short']:,} pieces too short, {stats['cut']:,} ends carried onto a line)")
     # SIDE ARMS BACK: a side arm kept with an end that meets nothing goes on along its own river's channels (those not
@@ -393,10 +401,12 @@ def water_of(world):
     geoms = [g for k in ("continents", "islands", "land") for g in world["objects"].get(k, {"geometries": []})["geometries"]]   # (land: a file of before the split)
     land = [shapely.Polygon(ring(arcs, g["arcs"][0]), [ring(arcs, h) for h in g["arcs"][1:]]) for g in geoms if g["type"] == "Polygon"]
     land += [shapely.Polygon(ring(arcs, p[0]), [ring(arcs, h) for h in p[1:]]) for g in geoms if g["type"] == "MultiPolygon" for p in g["arcs"]]
-    lakes = [shapely.Polygon(ring(arcs, a[0])) for g in world["objects"]["lakes"]["geometries"] for a in ([g["arcs"]] if g["type"] == "Polygon" else g["arcs"])]
+    lg = [(g, a) for g in world["objects"]["lakes"]["geometries"] for a in ([g["arcs"]] if g["type"] == "Polygon" else g["arcs"])]
+    lakes = [shapely.Polygon(ring(arcs, a[0])) for g, a in lg]
+    dammed = np.array([g.get("properties", {}).get("type") == "reservoir" for g, a in lg])
     coast_ids = sorted({i if i >= 0 else ~i for line in world["objects"]["coastline"]["geometries"][0]["arcs"] for i in line})
     coast = [shapely.LineString(arcs[i]) for i in coast_ids]
-    return SimpleNamespace(land=land, land_tree=shapely.STRtree(land), lakes=lakes, lake_tree=shapely.STRtree(lakes),
+    return SimpleNamespace(land=land, land_tree=shapely.STRtree(land), lakes=lakes, lake_tree=shapely.STRtree(lakes), dammed=dammed,
                            coast_ids=coast_ids, coast=coast, coast_tree=shapely.STRtree(coast))
 
 
@@ -572,6 +582,55 @@ def coast_points(world, into):
     log(f"{n:,} mouths put into the coast")
 
 
+LAKE_DASH_KM = 12.0  # a stretch between two lakes shorter than this: the line goes on across both
+LAKE_GAP_KM = 1.0    # a river's stretch across a lake of the map's this long or longer is not drawn (the lake is)
+
+
+def through_lakes(kept, water):
+    """(2026-12-03) A RIVER THROUGH A LAKE stops at its shore and goes on from the shore where it leaves: its line
+    across the lake (OSM's centerline over the water, or water.py's bridge over a gap) is cut out where it runs
+    LAKE_GAP_KM or more inside one of the map's lakes -- the Rhine into Lake Constance and out of it at Stein, the
+    Volga's reservoirs. A shorter dip (a bay's corner) stays.
+    (2026-12-03, the user's) A RESERVOIR IS THE RIVER: dammed water (lakes of type reservoir) is not cut out -- the
+    Yangtze, the Yellow River, the Volga, the Dnieper run on unbroken through theirs. And no dash between two lakes: a
+    stretch out of them shorter than LAKE_DASH_KM, lake on both its ends, goes with the lakes either side (the line on
+    across them both)."""
+    out, cut, dashes = [], 0, 0
+    for c, rid, trunk in kept:
+        L = shapely.linestrings(c)
+        near = [k for k in water.lake_tree.query(L, predicate="intersects").tolist() if not water.dammed[k]]
+        if not near:
+            out.append((c, rid, trunk)); continue
+        lakes = shapely.union_all([shapely.make_valid(water.lakes[k]) for k in near])   # (a lake's ring may cross itself)
+        outside = [g for g in shapely.get_parts(shapely.difference(L, lakes)) if g.geom_type == "LineString" and not g.is_empty]
+        if not outside:                                     # (all of it in a lake: left as it is)
+            out.append((c, rid, trunk)); continue
+        span = sorted((L.project(shapely.points(g.coords[0])), L.project(shapely.points(g.coords[-1]))) for g in outside)
+        runs = [list(span[0])]
+        for a, b in span[1:]:
+            gap = shapely.ops.substring(L, runs[-1][1], a)
+            if km(np.asarray(gap.coords)) < LAKE_GAP_KM if gap.length > 0 else True:
+                runs[-1][1] = max(runs[-1][1], b)
+            else:
+                runs.append([a, b]); cut += 1
+        i = 1                                               # (a dash between two lakes: one run with both its neighbours)
+        while i < len(runs) - 1:
+            dash = shapely.ops.substring(L, runs[i][0], runs[i][1])
+            if km(np.asarray(dash.coords)) < LAKE_DASH_KM:
+                runs[i - 1][1] = runs[i + 1][1]; del runs[i:i + 2]; cut -= 2; dashes += 1
+            else:
+                i += 1
+        if len(runs) == 1 and runs[0][0] <= 1e-9 and runs[0][1] >= L.length - 1e-9:
+            out.append((c, rid, trunk)); continue
+        for a, b in runs:
+            g = shapely.ops.substring(L, a, b)
+            cc = np.asarray(g.coords)
+            if len(cc) >= 2 and km(cc) >= 0.5:
+                out.append((cc, rid, trunk))
+    log(f"lakes: {cut:,} stretches across a lake cut out (reservoirs not; {dashes:,} dashes between lakes joined over them)")
+    return out
+
+
 def main():
     if not os.path.exists(TRACKED):
         raise SystemExit(f"{TRACKED}: missing -- build/water.py writes it")
@@ -587,6 +646,7 @@ def main():
     kept = apply_inserts(kept, inserts, ext)
     kept, into = mouths(kept, world, attached, water)
     coast_points(world, into)
+    kept = through_lakes(kept, water)
     # the arcs: every line cut at every junction (an end of another line on it), so a join is an arc's end
     q = config.QUANT_DEG
     grid = [np.column_stack((np.round((c[:, 0] + 180) / q), np.round((c[:, 1] + 90) / q))).astype(np.int64) for c, _, _ in kept]

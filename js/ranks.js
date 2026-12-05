@@ -19,22 +19,45 @@
 // reports). A country whose figure is not shared out over its states (none, or too little known of its mines) is
 // ranked among the states as itself, whole. Each list has only what makes 1 % of its first or more (stats.py prune);
 // stats.json "shared" names the countries shared out over their states, "how_crops" by what (2026-11-30).
-// AIRPORTS AND PORTS (2026-11-30): the map's cities by their airports' passengers a year, or by their container port's
-// TEU a year (data/hubs.csv: build/hubs.py -- an airport or a port is its city's, or its metropolis's, or none).
-import { S, $, index, fmt, fmtPop, dark, make } from "./state.js";
+// AIRPORTS AND PORTS (2026-11-30): the airports each by its passengers a year (2026-12-03: data/airports.csv, to 2
+// digits -- the years differ), the map's cities by their container port's TEU a year (data/hubs.csv: build/hubs.py -- an airport or a port is its city's, or its metropolis's, or none).
+import { S, $, index, trees, fmt, fmtPop, dark, make } from "./state.js";
 import { Map0 } from "./geom.js";
 import { fetchText, LAYERS, layerLoad } from "./data.js";
 import { game } from "./groups.js";
 import { flagCode, flagSvg } from "./flags.js";
 import { select, fly } from "./select.js";
 import { collect } from "./search.js";
-import { draw } from "./view.js";
+import { draw, query } from "./view.js";
 import { scheme } from "./style.js";
 
 S.measures = null; S.stats = null;
 const WATER = { "oceans and seas": ["ocean", "sea"], "gulfs and bays": ["gulf", "bay", "inlet", "fjord", "sound", "lagoon", "estuary"], "straits and channels": ["strait", "channel"] };
-const LAND = { "mountain ranges": ["mountains"], "deserts": ["desert"], "plateaus": ["plateau"], "peninsulas": ["peninsula"], "islands": ["island"] };
+const LAND = { "plateaus": ["plateau"], "plains and basins": ["plain", "basin", "lowland"], "valleys": ["valley", "gorge"] };
+// (2026-12-03) the islands, the ranges, the deserts, the peninsulas (2026-12-04) each a ranking of its own, all of them --
+// their area Wikidata's, else as the map draws it (data/islands.csv, ranges.csv, deserts.csv, peninsulas.csv:
+// build/lite.py), within a continent or a country
+const AREAS = { islands: ["island"], ranges: ["mountains"], deserts: ["desert"], peninsulas: ["peninsula"] };
+// (2026-12-04) the lakes and the reservoirs (the lakes layer's type) each a ranking too, within a place: a lake's countries
+// those some point in it lies in (Victoria's three)
+const WATERS = { lakes: (k) => k !== "reservoir", reservoirs: (k) => k === "reservoir" };
+function lakeCountries(e) {
+  if (e.countries) return e.countries;
+  const C = Map0.countries, got = new Set();
+  for (const f of e.feats) {
+    if (!f.has()) continue;
+    const [[x0, y0], [x1, y1]] = d3.geoBounds(f), cand = query(trees.countries, [[x0, y0, x1, y1]]);
+    const pts = [d3.geoCentroid(f)];
+    for (let i = 1; i < 6; i++) for (let j = 1; j < 6; j++) pts.push([x0 + (x1 - x0) * i / 6, y0 + (y1 - y0) * j / 6]);
+    for (const ll of pts) {
+      if (!d3.geoContains(f, ll)) continue;
+      for (const i of cand) if (!got.has(C[i].properties.iso) && C[i].has() && d3.geoContains(C[i], ll)) got.add(C[i].properties.iso);
+    }
+  }
+  return (e.countries = [...got]);
+}
 const km2 = (v) => `${fmt(v)} km²`;
+const two = (v) => v >= 1e9 ? `${+(v / 1e9).toPrecision(2)} billion` : v >= 1e6 ? `${+(v / 1e6).toPrecision(2)} million` : `${+(v / 1e3).toPrecision(2)}k`;   // (2 digits: a year's count, its year each airport's own)
 const tonnes = (v) => v >= 1e6 ? `${+(v / 1e6).toPrecision(3)} million t` : `${fmt(v)} t`;
 const STAT = (noun, label) => ({ noun, label, by: {}, within: "stat", short: (v) => v >= 1e6 ? `${+(v / 1e6).toPrecision(2)}M` : v >= 1e4 ? `${+(v / 1e3).toPrecision(2)}k` : fmt(v), add: true, share: true });
 // each list: what it orders (rows), by which numbers, within what
@@ -42,12 +65,18 @@ export const LISTS = {
   countries: { noun: "countries", label: "countries", by: { population: fmtPop, area: km2, density: (v) => `${fmt(v)} /km²` }, within: "continent" },
   states: { noun: "states", label: "states of a country", by: { population: fmtPop, area: km2, density: (v) => `${fmt(v)} /km²` }, within: "country" },
   cities: { noun: "cities", label: "cities", by: { population: fmtPop }, within: "place" },
-  airports: { noun: "cities", label: "airports", by: { passengers: (v) => `${fmtPop(v)} passengers` }, within: "place", hub: "passengers", short: (v) => fmtPop(v), add: true, share: true },
+  airports: { noun: "airports", label: "airports", by: { passengers: (v) => `${two(v)} passengers` }, within: "place", short: (v) => two(v), add: true, share: true },
   ports: { noun: "cities", label: "container ports", by: { containers: (v) => `${fmtPop(v)} TEU` }, within: "place", hub: "teu", short: (v) => fmtPop(v), add: true, share: true },
   rivers: { noun: "rivers", label: "rivers", by: { length: (v) => `${fmt(v)} km` } },
   peaks: { noun: "peaks", label: "mountains (peaks)", by: { height: (v) => `${fmt(v)} m` } },
   water: { noun: "", label: "seas, gulfs, straits", by: { area: km2 }, within: "water" },
-  land: { noun: "", label: "ranges, deserts, islands…", by: { area: km2 }, within: "land" },
+  islands: { noun: "islands", label: "islands", by: { area: km2 }, within: "place" },
+  ranges: { noun: "ranges", label: "mountain ranges", by: { area: km2 }, within: "place" },
+  deserts: { noun: "deserts", label: "deserts", by: { area: km2 }, within: "place" },
+  peninsulas: { noun: "peninsulas", label: "peninsulas", by: { area: km2 }, within: "place" },
+  lakes: { noun: "lakes", label: "lakes", by: { area: km2 }, within: "place" },
+  reservoirs: { noun: "reservoirs", label: "reservoirs", by: { area: km2 }, within: "place" },
+  land: { noun: "", label: "plateaus, plains, valleys", by: { area: km2 }, within: "land" },
   crops: STAT("places", "crops grown (t a year)"),
   mining: STAT("places", "mined (t a year)"),
 };
@@ -56,6 +85,7 @@ export const LISTS = {
 const year = (e) => +(/^-?\d+/.exec(e.span?.[0] || "") || [0])[0];
 const span = (e) => e.kind.split(" · ")[1] || "";
 const byName = (a, b) => a.name.localeCompare(b.name);
+const nameOf = (e) => Map0.countries.find((f) => f.properties.iso === e.feats[0].properties.country)?.properties.name || "";
 export const LISTED = {
   voyages: { label: "voyages of discovery", noun: "voyages", of: (e) => e.cat === "voyage", sort: (a, b) => year(a) - year(b), sub: (e) => e.alt, v: span },
   wars: { label: "wars and campaigns", noun: "wars", of: (e) => e.cat === "war" && !(S.wars?.G[e.war]?.parent >= 0), sort: (a, b) => year(a) - year(b) || byName(a, b), sub: (e) => e.kind.split(" · ")[0], v: span,
@@ -65,7 +95,19 @@ export const LISTED = {
   capitals: { label: "capitals of countries", noun: "capitals", of: (e) => e.cat === "point" && e.src === "cities" && e.feats[0].properties.capital === "country", sort: byName,
               sub: (e) => Map0.countries.find((f) => f.properties.iso === e.feats[0].properties.country)?.properties.name, v: () => "" },
   currents: { label: "ocean currents", noun: "currents", of: (e) => e.cat === "current", sort: byName, sub: () => "", v: (e) => e.kind.split(" ")[0] },
-  plates: { label: "tectonic plates", noun: "plates", of: (e) => e.cat === "plate", sort: byName, sub: () => "", v: () => "" },
+  plates: { label: "tectonic plates", noun: "plates", note: "the largest first", of: (e) => e.cat === "plate", sort: (a, b) => b.feats[0].properties.km2 - a.feats[0].properties.km2,
+            sub: () => "", v: (e) => km2(e.feats[0].properties.km2) },
+  mines: { label: "mines", noun: "mines", note: "by country, the best known first", of: (e) => e.cat === "point" && e.src === "mines" && !e.feats[0].properties.district,
+           sort: (a, b) => !nameOf(a) - !nameOf(b) || nameOf(a).localeCompare(nameOf(b)) || b.weight - a.weight, sub: nameOf,
+           v: (e) => [e.feats[0].properties.type?.replace(/\//g, ", "), e.feats[0].properties.output].filter(Boolean).join(" · ") },
+  districts: { label: "mining districts", noun: "districts", note: "the most mines first", of: (e) => e.kind?.startsWith("mining district"),
+               sort: (a, b) => b.weight - a.weight || byName(a, b), sub: (e) => Map0.countries.find((f) => f.properties.iso === e.kind.split(" · ")[1])?.properties.name,
+               v: (e) => `${e.feats[0].properties.district} mines` },
+  dams: { label: "dams", noun: "dams", note: "the tallest first, then those of no known height, the best known first", of: (e) => e.cat === "point" && e.src === "dams",
+          sort: (a, b) => (+b.feats[0].properties.height || 0) - (+a.feats[0].properties.height || 0) || b.weight - a.weight,
+          sub: (e) => [e.feats[0].properties.river, nameOf(e)].filter(Boolean).join(", "), v: (e) => e.feats[0].properties.height ? `${fmt(+e.feats[0].properties.height)} m` : "" },
+  bridges: { label: "bridges", noun: "bridges", note: "the best known first", of: (e) => e.cat === "point" && e.src === "monuments" && e.feats[0].properties.kind === "bridge",
+             sort: (a, b) => b.weight - a.weight, sub: nameOf, v: () => "" },
   zones: { label: "time offsets", noun: "offsets", of: (e) => e.cat === "zone" && e.kind.startsWith("time offset"), sort: (a, b) => a.offset - b.offset, sub: (e) => e.alt || "", v: (e) => e.feats.length === 1 ? "1 country or state" : `${e.feats.length} countries and states` },
 };
 const R = { list: "countries", by: "population", within: "", open: false, paint: true, mode: "rank", listed: "voyages" }, RS = R;
@@ -98,9 +140,18 @@ export function rows(R = RS) {
       if (e.cat !== "point" || !F.has(e.feats[0])) continue;
       const p = p0(e), cont = (p.region && Rg[p.region]?.continent) || C[p.country]?.continent;
       if ((scope === "continent" && cont !== code) || (scope === "country" && p.country !== code) || (scope === "state" && p.region !== code)) continue;
-      const h = hub && S.hubs?.get(p.wikidata);
+      const h = hub && S.hubs?.get(p.wikidata || `${p.name}|${p.country}`);   // (no Wikidata id: hubs.csv names it "name|XX")
       if (hub && !h?.[hub]) continue;
       out.push({ e, name: e.name, sub: hub ? [hub === "teu" ? h.ports : h.airports, C[p.country]?.name].filter((x) => x && x !== e.name).join(", ") : [p.capital === "country" ? "capital" : null, Rg[p.region]?.name, C[p.country]?.name].filter(Boolean).join(", "), v: hub ? h[hub] : p.population });
+    }
+  }
+  if (R.list === "airports" && S.src.airports) {                    // (each airport its own row: data/airports.csv, Wikidata's passengers)
+    const Rg = regionOf(), F = new Set(S.src.airports.features), [scope, code] = (R.within || "world:").split(":");
+    for (const e of index) {
+      if (e.cat !== "point" || !F.has(e.feats[0])) continue;
+      const p = p0(e), cont = (p.region && Rg[p.region]?.continent) || C[p.country]?.continent;
+      if (!p.passengers || (scope === "continent" && cont !== code) || (scope === "country" && p.country !== code) || (scope === "state" && p.region !== code)) continue;
+      out.push({ e, name: e.name, sub: [p.iata, p.city, C[p.country]?.name].filter(Boolean).join(", "), v: p.passengers });
     }
   }
   if (R.list === "rivers") for (const e of index) {
@@ -136,6 +187,33 @@ export function rows(R = RS) {
       }
     }
   }
+  if (AREAS[R.list]) {                                              // (an item in parts -- Hawaii's, the Alps' -- once)
+    const [scope, code] = (R.within || "world:").split(":"), best = new Map(), cc = scope === "state" ? code.split("-")[0] : code;
+    for (const e of index) {
+      if (e.cat !== "area" || !AREAS[R.list].includes(e.kind)) continue;
+      const p = p0(e), isos = p.countries || [], wd = S.measures?.area_km2[p.wikidata], key = p.wikidata || e.name;
+      // (Wikidata's, unless far off the drawn one: an island's coast is traced, so 3 times -- Ceram's 70,400 km2 its
+      //  province's; a range's or a desert's outline rough, so 8 -- Atacama's 1.8 million km2, the Western Ghats' 7,950)
+      const off = R.list === "islands" ? 3 : 8, v = wd && !(p.area_km2 && (wd > off * p.area_km2 || wd < p.area_km2 / off)) ? wd : p.area_km2;
+      if ((scope === "continent" && !isos.some((i) => C[i]?.continent === code)) || ((scope === "country" || scope === "state") && !isos.includes(cc))) continue;
+      if (v && (!best.has(key) || e.feats.length > best.get(key).e.feats.length))
+        best.set(key, { e, name: e.name, sub: [p.part_of && `part of the ${p.part_of}`, isos.slice(0, 3).map((i) => C[i]?.name).filter(Boolean).join(", ") + (isos.length > 3 ? "…" : "")].filter(Boolean).join(" · "), v });
+    }
+    out.push(...best.values());
+  }
+  if (WATERS[R.list]) {                                            // (a lake in pieces -- OSM's -- once: search.js put them together)
+    const [scope, code] = (R.within || "world:").split(":"), C = Object.fromEntries(Map0.countries.map((f) => [f.properties.iso, f.properties]));
+    const cc = scope === "state" ? code.split("-")[0] : code;
+    for (const e of index) {
+      if (e.cat !== "lake" || !WATERS[R.list](e.kind)) continue;
+      const p = p0(e), drawn = Math.max(...e.feats.map((f) => f.properties.area_km2 || 0)), wd = S.measures?.area_km2[p.wikidata];
+      const v = wd && !(drawn && (wd > 3 * drawn || wd < drawn / 3)) ? wd : drawn;
+      if (!v) continue;
+      const isos = lakeCountries(e);
+      if ((scope === "continent" && !isos.some((i) => C[i]?.continent === code)) || ((scope === "country" || scope === "state") && !isos.includes(cc))) continue;
+      out.push({ e, name: e.name, sub: [e.alt && e.alt !== e.name && e.alt, isos.slice(0, 3).map((i) => C[i]?.name).filter(Boolean).join(", ") + (isos.length > 3 ? "…" : "")].filter(Boolean).join(" · "), v });
+    }
+  }
   if (R.list === "water" || R.list === "land") {
     const kinds = (R.list === "water" ? WATER : LAND)[R.within] || [], best = new Map();
     for (const e of index) {                                // (a sea in parts -- the North and South Pacific -- once, whole)
@@ -151,7 +229,7 @@ export function rows(R = RS) {
 // the choices: what, by what, within what (each list its own) -- into the panel's selects, or a game's (ids: PANEL's)
 export function choices(R, ids) {
   const L = LISTS[R.list];
-  $(ids.list).value = R.list;
+  $(ids.list).value = ids.list === "rk-list" ? `rank:${R.list}` : R.list;   // (the panel's menu: the rankings and the lists, menu())
   const by = $(ids.by), groups = S.stats?.group?.[R.list]; by.innerHTML = "";
   if (groups) for (const [label, ks] of Object.entries(groups)) {   // (the crops by kind: stats.json "group")
     const g = make("optgroup", { label }); ks.filter((k) => L.by[k]).forEach((k) => g.append(new Option(k, k))); by.append(g);
@@ -241,7 +319,7 @@ function paintOf() {
   const e0 = shown[0].e, n = shown.length;
   if (e0.cat === "point") {
     const top = shown[0].v;
-    return { peaks: R.list === "peaks", dots: shown.map((r, k) => ({ at: r.e.feats[0].geometry.coordinates, shade: shadeOf(k), r: R.list === "cities" || LISTS[R.list].hub ? 2 + 7 * Math.sqrt(r.v / top) : 2.5 + 0.6 * shadeOf(k) })).reverse() };
+    return { peaks: R.list === "peaks", dots: shown.map((r, k) => ({ at: r.e.feats[0].geometry.coordinates, shade: shadeOf(k), r: R.list === "cities" || R.list === "airports" || LISTS[R.list].hub ? 2 + 7 * Math.sqrt(r.v / top) : 2.5 + 0.6 * shadeOf(k) })).reverse() };
   }
   const by = Array.from({ length: 7 }, () => []), by2 = Array.from({ length: 7 }, () => []);
   let mixed = false;
@@ -277,17 +355,16 @@ export function flyWithin(R = RS) {
 }
 let shown = [], limit = 100;
 export function render() {
-  $("rk-title").textContent = R.mode === "list" ? "Lists" : "Rankings";
+  menu();
   $("rk-paint-l").hidden = $("rk-key").hidden = R.mode === "list";
   if (R.mode === "list") return renderList();
   const L = LISTS[R.list];
-  if ($("rk-list").dataset.mode !== "rank") { $("rk-list").innerHTML = ""; for (const [k, x] of Object.entries(LISTS)) $("rk-list").append(new Option(x.label, k)); $("rk-list").dataset.mode = "rank"; }
   choices(R, PANEL); save();
   shown = rows(); limit = 100; cuts = cutsOf(shown.map((r) => r.v));
   const sum = shown.reduce((s, r) => s + r.v, 0), add = L.add || R.by === "population" || (R.list !== "water" && R.list !== "land" && R.by === "area");
   $("rk-sum").textContent = `${fmt(shown.length)} ${L.noun || R.within}` + (add && shown.length ? ` · ${L.by[R.by](sum)} in all` : "")
-    + (R.list === "rivers" ? " · the whole river's length (Wikidata)" : R.list === "water" || R.list === "land" ? " · area (Wikidata)"
-      : R.list === "airports" ? " · a year, each airport's latest known (Wikidata); a city's airports summed" : R.list === "ports" ? " · a year, 2024 (Lloyd's List, via Wikipedia): the 70 busiest container ports"
+    + (R.list === "rivers" ? " · the whole river's length (Wikidata)" : R.list === "water" || R.list === "land" ? " · area (Wikidata)" : AREAS[R.list] || WATERS[R.list] ? " · area: Wikidata's, else as the map draws it"
+      : R.list === "airports" ? " · a year, each airport's latest known (Wikidata), to 2 digits" : R.list === "ports" ? " · a year, 2024 (Lloyd's List, via Wikipedia): the 70 busiest container ports"
       : R.list === "crops" ? (S.stats?.year[R.by] ? ` · a year to ${Math.max(...Object.values(S.stats.year[R.by]))} (FAOSTAT)${Object.keys(S.stats.how_crops?.[R.by] || {}).length ? `; by state in ${Object.keys(S.stats.how_crops[R.by]).length === 1 ? "1 country" : Object.keys(S.stats.how_crops[R.by]).length + " countries"} (${[...new Set(Object.values(S.stats.how_crops[R.by]))].join(", ")})` : ", whole countries"}` : " · a year about 2010 (MapSPAM)") : R.list === "mining" ? ` · a year to ${Math.max(...Object.values(S.stats?.year[R.by] || { a: 2024 }))} (USGS, BGS); a state's estimated from its mines` : "");
   painted = paintOf(); key(); $("rk-paint").checked = R.paint;
   fill(); draw();
@@ -312,8 +389,7 @@ function fill() {
 // a list: its rows in their order, a short note at the right (the years, the people) instead of a number
 function renderList() {
   const L = LISTED[R.listed] || LISTED[R.listed = "voyages"], sel = $("rk-list");
-  if (sel.dataset.mode !== "list") { sel.innerHTML = ""; for (const [k, x] of Object.entries(LISTED)) sel.append(new Option(x.label, k)); sel.dataset.mode = "list"; }
-  sel.value = R.listed; $("rk-by").hidden = $("rk-within").hidden = true;
+  menu(); $("rk-by").hidden = $("rk-within").hidden = true;
   save(); painted = null;
   const es = index.filter((e) => { try { return L.of(e); } catch (er) { return false; } }).sort(L.sort);
   $("rk-sum").textContent = `${fmt(es.length)} ${L.noun}` + (L.note ? ` · ${L.note}` : "");
@@ -329,8 +405,18 @@ function renderList() {
   });
   draw();
 }
+// one menu of both: a ranking is a list ordered by a number (rank:), the others keep their own order (list:)
+function menu() {
+  const sel = $("rk-list");
+  if (!sel.options.length) {
+    for (const [label, pre, of] of [["ranked by a number", "rank", LISTS], ["in their own order", "list", LISTED]]) {
+      const g = make("optgroup", { label }); for (const [k, x] of Object.entries(of)) g.append(new Option(x.label, `${pre}:${k}`)); sel.append(g);
+    }
+  }
+  sel.value = R.mode === "list" ? `list:${R.listed}` : `rank:${R.list}`;
+}
 export async function openRanks(open, keep = false, mode = R.mode) {
-  R.open = open; R.mode = mode; kept = keep; $("ranks").hidden = !open; $("ranks-btn").hidden = $("lists-btn").hidden = open; document.body.classList.toggle("ranking", open);
+  R.open = open; R.mode = mode; kept = keep; $("ranks").hidden = !open; $("lists-btn").hidden = open; document.body.classList.toggle("ranking", open);
   if (!open) return void draw();
   await loadMeasures(); await riversReady(R.list); render();
 }
@@ -346,10 +432,13 @@ export async function loadStats() {
 export async function loadMeasures() { if (!S.measures) { const t = await fetchText("measures.json"); S.measures = t ? JSON.parse(t) : { length_km: {}, area_km2: {} }; } await loadStats(); }
 export function init() {
   for (const id of ["g-rlist"]) { $(id).innerHTML = ""; for (const [k, L] of Object.entries(LISTS)) $(id).append(new Option(L.label, k)); }
-  $("ranks-btn").onclick = () => { if (S.src) openRanks(true, false, "rank"); };
-  $("lists-btn").onclick = () => { if (S.src) openRanks(true, false, "list"); };
+  $("lists-btn").onclick = () => { if (S.src) openRanks(true, false); };
   $("rk-close").onclick = () => openRanks(false);
-  $("rk-list").onchange = async () => { if (R.mode === "list") { R.listed = $("rk-list").value; return renderList(); } R.list = $("rk-list").value; R.within = ""; await riversReady(R.list); render(); };
+  $("rk-list").onchange = async () => {
+    const [pre, k] = $("rk-list").value.split(":"); R.mode = pre;
+    if (pre === "list") { R.listed = k; return render(); }
+    R.list = k; R.within = ""; await riversReady(R.list); render();
+  };
   $("rk-by").onchange = () => { R.by = $("rk-by").value; render(); };
   $("rk-within").onchange = () => { R.within = $("rk-within").value; render(); flyWithin(); };
   $("rk-paint").onchange = () => { R.paint = $("rk-paint").checked; render(); };

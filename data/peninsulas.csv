@@ -1,0 +1,148 @@
+# data/peninsulas.csv -- the peninsulas (build/lite.py, from full/world.topo.json): a row an item, the largest first;
+# area_km2 as the map draws it; countries: its ISO codes, most of it first; lon/lat: where its name goes;
+# shapes: its rows in data/world.txt ("areas 12": @areas, row 12)
+# every row: kind peninsula, mask land
+name,area_km2,countries,lon,lat,part_of,name_en,wikidata,rank,shapes
+Indian subcontinent,3183592,IN|PK|BD,79.219,22.509,,,Q60140,1,areas 844
+Arabian Peninsula,2812374,SA|YE|OM|AE|IQ,47.31,20.167,,,Q31945,1,areas 847
+Mainland Southeast Asia,1861817,MM|TH|VN|LA|KH|CN,101.277,19.158,,,Q27617163,1,areas 846
+Labrador Peninsula,1404411,CA,-71.602,54.348,,,Q84170,2,areas 2472
+horn of Africa,1032965,SO|ET|KE,44.249,5.472,,,Q40556,2,areas 818
+Scandinavia,810097,SE|NO|FI,13.763,61.489,,,Q21195,1,areas 845
+Iberian Peninsula,580392,ES|PT,-4.856,40.044,,,Q12837,1,areas 851
+Anatolia,521421,TR,33.896,39.043,,,Q51614,2,areas 2471
+Balkans,481373,BG|GR|RS|BA|HR|AL|MK|TR|RO|ME|XK|SI,21.567,42.316,,,Q23522,2,areas 819
+Kamchatka Peninsula,299007,RU,158.012,55.276,,,Q993,2,areas 781
+Ungava Peninsula,252321,CA,-74.059,59.486,Labrador Peninsula,,Q84127,4,areas 605
+Yucatan Peninsula,196398,MX|GT|BZ,-89.871,17.973,,,Q130978,3,areas 720
+Antarctic Peninsula,190902,AQ,-64.556,-71.338,,,Q185605,1,areas 888
+Malay Peninsula,188121,MY|TH,102.084,4.464,,,Q18758,2,areas 782
+Korean Peninsula,180071,KR|KP|CN,128.095,36.321,,,Q483134,4,areas 607
+Lower Peninsula of Michigan,154725,US,-84.6,43.78,,,Q3596,4,areas 2478
+Apennine Peninsula,138369,IT,14.263,41.479,,,Q145694,2,areas 2456
+Taymyr Peninsula,129903,RU,103.309,75.22,,,Q37056,2,areas 779
+Arnhem Land,124628,AU,133.89,-13.478,,,,3,areas 715
+Baja California Peninsula,122747,MX,-113.391,27.589,,,Q178543,3,areas 719
+Yamal Peninsula,115275,RU,70.038,70.658,,,Q488266,2,areas 780
+Florida,109456,US,-81.466,27.709,,,Q812,3,areas 722
+Chukchi Peninsula,93967,RU,-177.351,66.908,,,Q1002,4,areas 602
+Kola,89502,RU,35.706,67.793,,,Q165608,3,areas 717
+Cape York Peninsula,76594,AU,142.543,-13.762,,,Q233770,3,areas 714
+Upper Peninsula of Michigan,74195,US,-87.325,46.445,,,Q1338,4,areas 2477
+Alaska Peninsula,63449,US,-156.17,58.39,,,Q60064,3,areas 721
+Sinai Peninsula,59775,EG,33.662,29.803,,,Q36755,3,areas 2474
+Melville Peninsula,58890,CA,-83.777,68.038,,,Q1352266,4,areas 604
+Eyre Peninsula,58069,AU,135.808,-33.434,,,Q1385889,4,areas 2479
+Bird's Head Peninsula,55777,ID,132.213,-1.404,,,Q646290,4,areas 2480
+Kathiawar Pen.,50678,IN,70.886,21.773,,Kathiawar,Q1408929,4,areas 611
+Mangyshlak Peninsula,50459,KZ,52.517,44.402,,,Q1474188,5,areas 2487
+Seward Peninsula,49341,US,-164.721,65.503,,,Q971586,5,areas 446
+Gyda Peninsula,48211,RU,77.281,70.079,,,,4,areas 608
+Jutland,43610,DK|DE,9.008,56.345,,,Q25389,3,areas 2473
+Nova Scotia peninsula,42555,CA,-63.245,44.867,,,Q2657206,4,areas 2476
+Shandong Pen.,41086,CN,119.662,36.528,,Shandong Peninsula,Q858306,3,areas 724
+Cumberland Peninsula,41085,CA,-66.065,67.119,,,Q3815319,4,areas 603
+Peary Land,36969,GL,-31.0,82.801,,,Q1484427,5,areas 2495
+Edward VII Peninsula,36967,AQ,-151.203,-78.497,,King Edward VII Land,Q1253855,4,areas 899
+Taz Pen.,33713,RU,75.943,67.778,,Taz Peninsula,Q1878522,5,areas 346
+Boothia Peninsula,31953,CA,-94.097,70.609,,,Q893152,5,areas 442
+Liaodong Pen.,31401,CN,123.24,40.44,,Liaodong Peninsula,Q326917,4,areas 610
+Datu Pen.,26796,ID|MY,109.743,1.126,,Dau Peninsula,Q7446846,5,areas 438
+Crimean Peninsula,25527,UA,34.176,45.312,,,Q7835,3,areas 716
+Gaspé Peninsula,23087,CA,-65.373,48.641,,,Q151559,4,areas 606
+Kenai Peninsula,22619,US,-150.512,60.266,,,Q60010,5,areas 445
+Peloponnese,21539,GR,22.071,37.339,Balkans,,Q78967,3,areas 2475
+Taygonos Pen.,20498,RU,160.922,61.596,,Taygonos,Q766931,5,areas 439
+Meta Incognita Pen.,16654,CA,-68.808,62.944,,Meta Incognita Peninsula,Q3307186,5,areas 444
+Huon Peninsula,15218,PG,147.261,-6.105,,,Q1350254,6,areas 2519
+Olympic Peninsula,14932,US,-123.911,47.623,,,Q780293,5,areas 2484
+Delmarva Peninsula,14147,US,-75.51,38.563,,,Q1044515,5,areas 2485
+Foxe Pen.,12543,CA,-76.901,64.837,,Foxe Peninsula,Q1440216,5,areas 443
+South West Peninsula,12474,GB,-4.067,50.712,,,Q11832366,4,areas 2481
+Kanin Pen.,11510,RU,44.927,68.056,,Kanin Peninsula,,5,areas 432
+Pen. de la Guajira,10719,CO|VE,-71.639,12.053,,Guajira Peninsula,,5,areas 447
+Canisteo Peninsula,9998,AQ,-99.443,-74.341,,,Q2646770,5,areas 928
+Kii Peninsula,9551,JP,136.165,33.913,,,Q1053290,5,areas 2488
+Avalon Peninsula,9524,CA,-53.121,47.075,,,Q790092,5,areas 2486
+Riiser-Larsen Peninsula,9409,AQ,33.435,-69.385,,,Q2681634,5,areas 874
+Westfjords,8611,IS,-23.086,65.893,,,Q727267,5,areas 2482
+Minahasa Peninsula,8454,ID,124.975,1.175,,,Q2741496,5,areas 2489
+Leizhou Pen.,7815,CN,109.947,21.072,,Leizhou Peninsula,Q875712,4,areas 612
+Yorke Peninsula,7614,AU,137.693,-34.184,,,Q1422995,5,areas 2483
+Pen. de Azuero,7143,PA,-80.619,7.704,,Azuero Peninsula,Q794263,5,areas 448
+King Peninsula,6432,AQ,-99.278,-73.282,,,Q2646966,5,areas 927
+Varanger Peninsula,5930,NO,29.473,70.456,,,Q911240,6,areas 2523
+Oshima Peninsula,5700,JP,140.363,41.935,,,Q1370712,6,areas 2505
+Salento,5297,IT,18.325,40.125,Apennine Peninsula,,Q735628,5,areas 2492
+Pen. de Nicoya,5206,CR,-85.518,10.173,,Nicoya Peninsula,Q1415043,6,areas 308
+Chalkidiki,4523,GR,23.748,40.343,Balkans,,Q204728,5,areas 2491
+Península Valdés,3938,AR,-63.883,-42.562,,Valdes Peninsula,Q213237,3,areas 723
+Bear Peninsula,3550,AQ,-111.22,-74.59,,,Q2646673,5,areas 929
+Bōsō Peninsula,3478,JP,140.256,35.276,,,Q1022115,6,areas 2504
+Istria,3399,HR|SI,13.801,45.157,,,Q639912,5,areas 2494
+Martin Peninsula,3273,AQ,-114.228,-74.378,,,Q649354,5,areas 930
+Kerch Peninsula,3107,UA,35.991,45.255,Crimean Peninsula,,Q2084527,6,areas 2498
+Fleurieu Peninsula,2881,AU,138.551,-35.361,,,Q1353372,6,areas 2518
+P’yagina Pen.,2597,RU,154.127,59.297,,Pyagina Peninsula,Q4371020,5,areas 440
+Cà Mau Point,2514,VN,105.057,8.837,,Cape Cà Mau,Q1394226,3,areas 718
+Kemp Peninsula,2345,AQ,-60.774,-72.986,,,Q2680567,5,areas 889
+Médoc,2306,FR,-1.056,45.179,,,Q1435049,6,areas 2529
+Cape Zhelaniya,2244,RU,68.041,76.63,,,Q2464613,5,areas 347
+Absheron Pen.,2166,AZ,49.634,40.429,,Absheron peninsula,Q336969,5,areas 433
+Coromandel,2104,NZ,175.714,-37.002,,Coromandel Peninsula,Q763064,5,areas 945
+Paraguaná Peninsula,2101,VE,-69.917,11.999,,,Q1851445,6,areas 2520
+Cotentin Peninsula,2002,FR,-1.67,49.471,,,Q463529,5,areas 2490
+Cape Chelyuskin,1966,RU,104.28,77.442,,,Q837325,4,areas 609
+Noto Pen.,1934,JP,136.881,36.955,,Noto Peninsula,Q691151,5,areas 436
+Snæfellsnes,1919,IS,-22.466,64.886,,,Q593025,6,areas 2508
+Paria Peninsula,1887,VE,-62.259,10.662,,,Q1668558,6,areas 2521
+Koni Pen.,1885,RU,151.569,59.014,,Koni Peninsula,Q30890769,5,areas 441
+Bruce Peninsula,1848,CA,-81.217,44.91,,,Q991438,6,areas 2524
+Gargano,1822,IT,15.884,41.743,Apennine Peninsula,,Q763332,6,areas 2501
+Cobourg Pen.,1784,AU,132.292,-11.327,,Cobourg Peninsula,Q1104735,5,areas 435
+Mawson Peninsula,1776,AQ,154.031,-68.62,,,Q2680905,6,areas 866
+Fife,1767,GB,-2.975,56.245,,,Q201149,6,areas 2496
+Ōsumi Peninsula,1732,JP,130.909,31.349,,,Q386078,7,areas 2537
+Shimokita Peninsula,1566,JP,141.221,41.257,,,Q1321564,6,areas 2506
+Fletcher Peninsula,1508,AQ,-88.763,-72.941,,,Q2646682,5,areas 926
+Península de Taitao,1425,CL,-75.192,-46.482,,Taitailei,Q1521286,5,areas 431
+Taman Peninsula,1422,RU,36.825,45.193,,,Q216664,6,areas 2497
+San Francisco Peninsula,1379,US,-122.386,37.5,,,Q1827082,7,areas 2541
+Tarkhankut Peninsula,1368,UA,32.64,45.468,Crimean Peninsula,,Q2028610,6,areas 2499
+Izu Peninsula,1362,JP,138.936,34.864,,,Q822822,6,areas 2503
+Musandam Peninsula,1292,OM|AE,56.281,25.999,,,Q3246200,5,areas 434
+Iveragh Peninsula,1251,IE,-9.952,51.908,,,Q1475521,6,areas 2527
+Pen. de Osa,1157,CR,-83.519,8.561,,Osa Peninsula,Q2333457,6,areas 307
+Jaffna Peninsula,1132,LK,80.187,9.763,,,Q2495624,6,areas 2522
+Rybachy Peninsula,1086,RU,32.5,69.775,,,Q973752,7,areas 2530
+Banks Pen.,1039,NZ,172.707,-43.695,,Banks Peninsula,Q806836,5,areas 941
+Cape Cod,1028,US,-70.109,41.763,,,Q49152,6,areas 2500
+Gallipoli Peninsula,899,TR,26.373,40.304,Balkans,,Q192860,5,areas 2493
+Inishowen,861,IE|GB,-7.41,55.221,,,Q1432599,6,areas 2525
+Kintyre,841,GB,-5.645,55.442,,,Q242083,6,areas 2516
+Muravyov-Amursky Peninsula,830,RU,131.989,43.301,,,Q715179,7,areas 2540
+Smith Peninsula,825,AQ,-61.921,-74.352,,,Q2680627,5,areas 890
+Reykjanes,797,IS,-22.732,63.921,,,Q374269,6,areas 2509
+Shiretoko Peninsula,728,JP,145.061,44.042,,,Q629238,6,areas 2507
+Mani Peninsula,704,GR,22.396,36.623,Peloponnese,,Q745295,6,areas 2511
+Tasman Peninsula,683,AU,147.832,-43.057,,,Q1417350,7,areas 2539
+Dingle Peninsula,597,IE,-10.469,52.181,,,Q1127558,6,areas 2526
+Karpaz Peninsula,588,CY,34.375,35.5,,,Q1418724,6,areas 2510
+Wilsons Promontory,506,AU,146.376,-38.972,,,Q1936166,5,areas 437
+Cape Peninsula,485,ZA,18.42,-34.275,,,Q748494,6,areas 2517
+Sithonia,427,GR,23.825,40.11,Chalkidiki,,Q922342,6,areas 2513
+Shimabara Peninsula,423,JP,130.284,32.691,,,Q522605,7,areas 2538
+Athos peninsula,388,GR,24.327,40.134,Chalkidiki,,Q18524242,6,areas 2514
+Llŷn Peninsula,379,GB,-4.43,52.909,,,Q1541249,6,areas 2528
+Cap Corse,368,FR,9.4,42.875,,,Q858102,7,areas 2535
+Pelješac,364,HR|BA,17.419,42.944,,,Q725896,6,areas 2515
+Kassandra Peninsula,359,GR,23.397,40.039,Chalkidiki,,Q2625955,6,areas 2512
+Ardnamurchan,251,GB,-6.115,56.731,,,Q639680,7,areas 2534
+Sorrento Peninsula,236,IT,14.5,40.609,Apennine Peninsula,,Q59116,6,areas 2502
+Wirral Peninsula,231,GB,-3.048,53.341,,,Q1191558,7,areas 2532
+Otago Pen.,218,NZ,170.662,-45.806,,Otago Peninsula,Q43849,5,areas 948
+Gower Peninsula,188,GB,-4.252,51.596,,,Q1141148,7,areas 2531
+Miura Peninsula,184,JP,139.635,35.23,,,Q536757,7,areas 2536
+Sõrve Peninsula,172,EE,22.075,57.985,,,Q1634832,7,areas 2543
+Hanko Peninsula,170,FI,23.075,59.875,,,Q1575641,7,areas 2542
+The Lizard,159,GB,-5.195,50.015,South West Peninsula,,Q602760,7,areas 2533

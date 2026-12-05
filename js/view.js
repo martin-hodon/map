@@ -96,6 +96,15 @@ canvas.addEventListener("painters-lost", () => draw());            // (wasm.js: 
 // (main: the sphere, a selection, a clip) -- then the painters (paint.js) paint the ops in parallel and the bitmaps are
 // stacked, or, with no painters, the ops are run here one after the other; the labels and the points come on top
 // (after). The one-thread way and the painted way give the same pixels.
+// (a nesting level's shade -- style.js SHADES steps: the whole as it is, a part darker, a part of a part lighter again)
+const DEPTH_SHADE = [0, 3, 2, 3, 2];
+let depthsOf = null, depths = null;
+function areaDepths(A) {                                            // each area's depth in its `part_of` chain, by name
+  if (depthsOf === A) return depths;
+  const named = new Map(A.map((f) => [f.properties.name, f.properties.part_of]));
+  depths = A.map((f) => { let d = 0, n = f.properties.part_of; const seen = new Set(); while (n && !seen.has(n) && d < 6) { seen.add(n); d++; n = named.get(n); } return d; });
+  depthsOf = A; return depths;
+}
 export function drawMap(fast) {
   const t0 = performance.now();
   if (S.proj) { syncProj(); drawScale(); }
@@ -140,10 +149,20 @@ export function drawMap(fast) {
     for (const c in by) fillAll(F, by[c], c);
   };
   const geoFill = (mask) => {                                      // the areas of one side of the coast, by kind, the bigger first
-    const by = {};
-    for (const i of v("areas")) { const p = L.areas[i].properties; if (p.mask === mask && GEO[p.kind] && L.areas[i].has(lv)) (by[p.kind] ??= []).push(i); }
-    const order = Object.keys(by).sort((a, b) => Math.min(...by[a].map((i) => L.areas[i].properties.rank ?? 9)) - Math.min(...by[b].map((i) => L.areas[i].properties.rank ?? 9)));
-    for (const k of order) fillAll(L.areas, by[k].sort((i, j) => (L.areas[i].properties.rank ?? 9) - (L.areas[j].properties.rank ?? 9)), geoColour(k));
+    // (a range's parts -- GMBA's sub-ranges, PARTS -- inside it: drawn after it, a shade off its colour by depth, outlined,
+    //  so the Western Carpathians show within the Carpathians and the Tatras within them)
+    const by = {}, dep = areaDepths(L.areas), lines = {};
+    for (const i of v("areas")) { const p = L.areas[i].properties; if (p.mask === mask && GEO[p.kind] && L.areas[i].has(lv)) (by[`${dep[i]}|${p.kind}`] ??= []).push(i); }
+    const top = (k) => k === "mountains" ? 2 : k === "foothills" ? 1 : 0;   // (the ranges over the plateaus and plains they rise from)
+    const rk = (ids) => Math.min(...ids.map((i) => L.areas[i].properties.rank ?? 9));
+    const order = Object.keys(by).map((k) => [k, +k.split("|")[0], k.split("|")[1]])
+      .sort((a, b) => a[1] - b[1] || top(a[2]) - top(b[2]) || rk(by[a[0]]) - rk(by[b[0]]));
+    for (const [k, d, kind] of order) {
+      const ids = by[k].sort((i, j) => (L.areas[i].properties.rank ?? 9) - (L.areas[j].properties.rank ?? 9));
+      fillAll(L.areas, ids, shade(geoColour(kind), DEPTH_SHADE[Math.min(d, DEPTH_SHADE.length - 1)]));
+      if (d > 0) (lines[shade(geoColour(kind), 5)] ??= []).push(...ids);
+    }
+    for (const c in lines) stroke(L.areas, lines[c], c, 0.6);
   };
   if (geo && on("areas")) geoFill("water");
   if (rk?.mask === "water") rankFill(dk ? 0.85 : 1);
@@ -333,6 +352,25 @@ function iconLayers(boxes, placed, dk, city, bigParks) {
     ctx.fillStyle = dk ? "#2f6d9e" : "#7fb3dc"; ctx.beginPath(); ctx.moveTo(x - 4 * s, y - 3 * s); ctx.lineTo(x + 4 * s, y - 3 * s); ctx.lineTo(x, y + 0.5 * s); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = damInk; ctx.lineWidth = 2.2 * s; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(x, y - 6 * s, 6.5 * s, 0.25 * Math.PI, 0.75 * Math.PI); ctx.stroke(); ctx.lineCap = "butt";
   });
+  // (a MINING DISTRICT -- data.js minesOf: its mines' hull, washed and dashed in the mines' brown, its name in italics at its
+  //  middle while the mines are few on the screen (below zoom 7.5); from build/mines.py DISTRICTS)
+  if (on("mines") && S.src.mines?.sets) {
+    const ink = dk ? "#d8c9b0" : "#5a4632";
+    for (const d of S.src.mines.sets) {
+      if (!d.area || !visible(d.at)) continue;
+      ctx.beginPath(); S.path(d.area);
+      ctx.globalAlpha = dk ? 0.16 : 0.10; ctx.fillStyle = ink; ctx.fill();
+      ctx.globalAlpha = 0.7; ctx.strokeStyle = ink; ctx.lineWidth = 1.2; ctx.setLineDash([5, 3]); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    }
+    if (S.zoom < 7.5) {
+      ctx.font = "italic 600 11px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = 3;
+      ctx.strokeStyle = dk ? "rgba(0,0,0,.7)" : "rgba(255,255,255,.85)"; ctx.fillStyle = ink;
+      for (const d of S.src.mines.sets) {
+        if (!d.area || !visible(d.at)) continue;
+        const [x, y] = S.proj(d.at); ctx.strokeText(d.name, x, y - 9); ctx.fillText(d.name, x, y - 9);
+      }
+    }
+  }
   // (a mine a small diamond in the colour of what it yields, its main thing; one closed hollow)
   each("mines", dk ? "#d8c9b0" : "#5a4632", (f, x, y) => {
     const c = MINE_COLOURS[f.properties.type.split("/")[0]] || "#888";

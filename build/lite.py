@@ -33,7 +33,7 @@ dk < 0), w the last such stretch's (in the file, from 0) plus dw -- and the step
 (as do those of a line that starts with one).
 index.html reads it into typed arrays (parseLite; the map loads only these, never full/*.topo.json).
 """
-import os, sys, csv, io, json, heapq, collections
+import unicodedata, os, re, sys, csv, io, json, heapq, collections
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wdnames
@@ -250,12 +250,85 @@ def land_necks(t):
     return out
 
 
+# (2026-12-03) A RIVER BY ITS NAME ALONE: "Mekong", not "Mekong River"; "Tajo", not "Río Tajo" -- the map draws it as
+# a river already. Kept where the rest would be no name ("Rio Grande", "Río de la Plata", "Rivière aux Feuilles") or a
+# plain English word ("Red River", "Snake River", "Black River")
+_WORDS = set("""red black white green blue yellow brown grey gray orange pink silver golden big little great long deep
+clear muddy crooked broken dead cold hot warm salt sand sandy rock rocky stone milk powder peace pearl snake battle wind
+smoky rainy swift grand south north east west middle fork old new still sweet bitter flint iron copper coal lead tin
+bear deer elk moose beaver otter swan fox wolf buffalo horse eagle crow raven goose duck fish trout salmon pike bass
+cedar pine birch oak elm ash willow maple spruce poplar cypress grass reed rice rush tongue thunder lightning sun moon
+star cloud snow ice frost rain fall falls spring hay mill boat ferry bridge rapid rapids canyon valley mountain hill
+lake pond marsh swamp bog prairie plain forest wood woods""".split())
+_LEAD = re.compile(r"^(?:R[ií]o|Rivi[eè]re|Fleuve|Fiume|River)\s+(?=\S)")
+_BARE = {"grande", "negro", "blanco", "branco", "rouge", "verde", "chico", "claro", "bravo", "seco", "salado", "dulce", "preto", "frio", "frío"}
+
+
+def short_river(n):
+    if not n:
+        return n
+    m = re.match(r"^(.+?)\s+River$", n)
+    if m and not (" " not in m.group(1) and m.group(1).lower() in _WORDS):
+        return m.group(1)
+    m = _LEAD.match(n)
+    if m:
+        rest = n[m.end():]
+        if rest[:1].isupper() and rest.split()[0].lower() not in _BARE:
+            return rest
+    return n
+
+
+# A RIVER'S NAME IN LATIN LETTERS (2026-12-03): one with none -- not its name, nor a local one (most with no Wikidata
+# item, so no English label came) -- is written in Latin letters where its script is Cyrillic (BGN/PCGN, plainly:
+# Конда Konda, Туул гол Tuul gol, Хилок Khilok), else left off the map's light files (潭江, a Burmese or Thai name: a
+# reader of the map could not say it); its own name stays in names_local
+_CYR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюяіїєґөү",
+                "a b v g d e yo zh z i y k l m n o p r s t u f kh ts ch sh shch _ y _ e yu ya i yi ye g ö ü".split()))
+
+
+def latin(n):
+    return any(ch.isalpha() and "LATIN" in unicodedata.name(ch, "") for ch in n or "")
+
+
+def in_latin(n):
+    """a name -> itself if it has a Latin letter, Cyrillic written so, else None"""
+    if latin(n):
+        return n
+    if not any("CYRILLIC" in unicodedata.name(ch, "") for ch in n or ""):
+        return None
+    out = []
+    for ch in n:
+        t = _CYR.get(ch.lower())
+        t = ch if t is None else "" if t == "_" else t
+        out.append(t.capitalize() if ch.isupper() else t)
+    return "".join(out)
+
+
 def load(name):
     """full/NAME.topo.json, its arcs as absolute grid points (numpy) -> the topology, or None"""
     src = os.path.join(ROOT, "full", name + ".topo.json")
     if not os.path.exists(src):
         return None
     t = json.load(open(src))
+    if name == "rivers":
+        for o in t["objects"].values():
+            keep = []
+            for g in o["geometries"]:
+                pr = g.get("properties") or {}
+                if pr.get("name") and not latin(pr["name"]):
+                    local = pr.get("names_local") or []
+                    local = local.split("|") if isinstance(local, str) else local
+                    alt = next((x for x in local if latin(x)), None) or in_latin(pr["name"])
+                    if alt is None:
+                        continue
+                    pr["names_local"] = [pr["name"]] + [x for x in local if x != alt]
+                    pr["name"] = alt
+                keep.append(g)
+            o["geometries"] = keep
+            for g in o["geometries"]:
+                pr = g.get("properties") or {}
+                if pr.get("name"):
+                    pr["name"] = short_river(pr["name"])
     t["arcs"] = [np.cumsum(np.array(a, dtype=np.int64), axis=0) for a in t["arcs"]]
     return t
 
@@ -357,6 +430,8 @@ def lighten(name, height_km, tri_km2, base=None):
         own(np.vstack((start, q[pos + 1:] if pos < len(q) - 1 else q[-1:])), True)
         kept.append(None)
         lines.append(" ".join(toks))
+    if name == "world":
+        named_files(t, sc, tr)
     apart = APART.get(name, [])
     files = [(name, {k: o for k, o in t["objects"].items() if k not in apart})] + [(k, {k: t["objects"][k]}) for k in apart if k in t["objects"]]
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
@@ -375,6 +450,121 @@ def lighten(name, height_km, tri_km2, base=None):
         print(f"{dest}: {len(arcs):,} arcs, {os.path.getsize(dest) / 2**20:.1f} MB", flush=True)
     print(f"{name}: {before:,} -> {after:,} points ({100 * after / before:.0f} %), {os.path.getsize(src) / 2**20:.1f} MB before", flush=True)
     return t, kept
+
+
+# THE NAMED AREAS IN FILES OF THEIR OWN (2026-12-03): the islands, the ranges, the deserts, the peninsulas (2026-12-04)
+# and the other areas (seas, gulfs, plateaus...) as readable tables -- data/islands.csv, ranges.csv, deserts.csv,
+# peninsulas.csv, areas.csv: a row an item, its
+# kind, its area (km2, as the map draws it, all its parts), the countries it lies in (most of it first; an island the
+# one its label point is in), its label point, and `shapes`: its rows in data/world.txt ("areas 12", "islands 3404";
+# an item in parts, or an island both a landmass and Natural Earth's area, all of them). world.txt's @areas and
+# @islands keep only the shapes, the geodata; js/data.js puts the names back on them.
+NAMED = [("islands", "the islands: the landmasses Wikidata or Natural Earth names, and Natural Earth's island areas", ("island",)),
+         ("ranges", "the mountain ranges (and foothills), a range's parts with `part_of`", ("mountains", "foothills")),
+         ("deserts", "the deserts", ("desert",)),
+         ("peninsulas", "the peninsulas", ("peninsula",)),
+         ("areas", "the other named areas: oceans, seas, gulfs, straits; plateaus, plains, basins, valleys...", None)]
+NAMED_COLS = ["name", "kind", "area_km2", "countries", "lon", "lat", "part_of", "name_en", "name_local", "wikidata", "wikipedias",
+              "rank", "mask", "src", "shapes"]
+
+
+def named_files(t, sc, tr):
+    """write data/islands.csv... from the world's @areas and @islands, and leave those rows only their shapes"""
+    import shapely
+    from pyproj import Geod
+    geod = Geod(ellps="WGS84")
+    def rings_of(g):
+        polys = [g["arcs"]] if g["type"] == "Polygon" else g["arcs"] if g["type"] == "MultiPolygon" else []
+        out = []
+        for poly in polys:
+            rs = []
+            for ring in poly:
+                pts = [(t["arcs"][a] if a >= 0 else t["arcs"][~a][::-1])[(1 if k else 0):] for k, a in enumerate(ring)]
+                rs.append(np.vstack(pts) * sc + tr)
+            out.append(rs)
+        return out
+    def shape(g):
+        ps = [shapely.Polygon(rs[0], rs[1:]) for rs in rings_of(g) if len(rs[0]) >= 4]
+        return shapely.MultiPolygon(ps) if ps else None
+    def km2(g):
+        a = 0.0
+        for rs in rings_of(g):
+            for k, r in enumerate(rs):
+                if r[:, 1].min() < -89.5 or np.ptp(r[:, 0]) > 300:
+                    return None                              # (round a pole, or the whole way round: not measured so)
+                v = abs(geod.polygon_area_perimeter(r[:, 0], r[:, 1])[0]) / 1e6
+                a += -v if k else v
+        return a
+    C = [(g["properties"]["iso"], shape(g)) for g in t["objects"]["countries"]["geometries"] if (g.get("properties") or {}).get("iso")]
+    C = [(iso, shapely.simplify(c, 0.01)) for iso, c in C if c is not None and not c.is_empty]
+    tree = shapely.STRtree([c for _, c in C])
+    def countries(G, label, island):
+        if island:
+            pt = shapely.Point(label)
+            hit = tree.query(pt, predicate="intersects")
+            if not len(hit):
+                j = tree.query_nearest(pt, max_distance=0.3)
+                hit = j[:1]
+            return [C[i][0] for i in hit[:1]]
+        x0, y0, x1, y1 = G.bounds                             # (points on a grid in it, ~2000: which countries they fall in)
+        step = max(((x1 - x0) * (y1 - y0) / 2000) ** 0.5, 0.005)
+        xs, ys = np.meshgrid(np.arange(x0 + step / 2, x1, step), np.arange(y0 + step / 2, y1, step))
+        xs, ys = xs.ravel(), ys.ravel()
+        shapely.prepare(G)
+        inside = shapely.contains_xy(G, xs, ys)
+        pts = shapely.points(xs[inside], ys[inside]) if inside.any() else shapely.points([G.representative_point().coords[0]])
+        hit = tree.query(pts, predicate="intersects")
+        got = collections.Counter(C[i][0] for i in hit[1])
+        return [iso for iso, n in got.most_common() if n >= 0.01 * len(pts)]
+    items, by = [], {}
+    for obj in ("areas", "islands"):
+        for ri, g in enumerate(t["objects"][obj]["geometries"]):
+            p = g.get("properties") or {}
+            if not p.get("name"):
+                g["properties"] = {}; continue
+            p = wdnames.drop_unread(dict(p))
+            kind = p.get("kind") or "island"
+            key = ("wd", p["wikidata"], "island" if kind == "island" else kind) if p.get("wikidata") else ("name", obj, p["name"], kind)
+            G = shape(g)
+            if key not in by:
+                by[key] = {"p": p, "kind": kind, "mask": p.get("mask") or "land", "shapes": [], "G": [], "km2": 0.0, "big": -1}
+                items.append(by[key])
+            it = by[key]
+            it["shapes"].append(f"{obj} {ri}")
+            a = km2(g)
+            it["km2"] = None if a is None or it["km2"] is None else it["km2"] + a
+            if G is not None and not G.is_empty:
+                it["G"].append(G)
+                if G.area > it["big"]:
+                    it["big"] = G.area; it["label"] = p.get("label") or [G.representative_point().x, G.representative_point().y]
+            g["properties"] = {}
+    rows = {f: [] for f, _, _ in NAMED}
+    for it in items:
+        p, kind = it["p"], it["kind"]
+        f = next(f for f, _, kinds in NAMED if kinds is None or kind in kinds)
+        G = (it["G"][0] if len(it["G"]) == 1 else shapely.union_all([shapely.make_valid(g) for g in it["G"]])) if it["G"] else None
+        lab = it.get("label") or p.get("label") or [None, None]
+        isos = countries(G, lab, kind == "island" and it["shapes"][0].startswith("islands")) if G is not None and it["mask"] == "land" else []
+        loc = p.get("name_local")
+        rows[f].append([p["name"], kind, round(it["km2"]) if it["km2"] else "", "|".join(isos), lab[0], lab[1], p.get("part_of") or "",
+                        p.get("name_en") or "", "|".join(loc) if isinstance(loc, list) else loc or "", p.get("wikidata") or "",
+                        p.get("wikipedias") or "", p.get("rank") if p.get("rank") is not None else "", it["mask"], p.get("src") or "", "|".join(it["shapes"])])
+    for f, what, _ in NAMED:
+        rs = sorted(rows[f], key=lambda r: (-(r[2] or 0), r[0]))
+        out = io.StringIO()
+        out.write(f"# data/{f}.csv -- {what} (build/lite.py, from full/world.topo.json): a row an item, the largest first;\n"
+                  "# area_km2 as the map draws it; countries: its ISO codes, most of it first; lon/lat: where its name goes;\n"
+                  "# shapes: its rows in data/world.txt (\"areas 12\": @areas, row 12)\n")
+        # (a column the same in every row said once, "# every row: kind desert, mask land"; one empty in all, not at all)
+        same = {c: rs[0][k] for k, c in enumerate(NAMED_COLS) if c not in ("name", "shapes") and len({str(r[k]) for r in rs}) == 1}
+        if any(v != "" for v in same.values()):
+            out.write("# every row: " + ", ".join(f"{c} {v}" for c, v in same.items() if v != "") + "\n")
+        keep = [k for k, c in enumerate(NAMED_COLS) if c not in same]
+        w = csv.writer(out, lineterminator="\n")
+        w.writerow([NAMED_COLS[k] for k in keep])
+        w.writerows([[r[k] for k in keep] for r in rs])
+        open(os.path.join(ROOT, "data", f + ".csv"), "w", encoding="utf-8").write(out.getvalue())
+        print(f"data/{f}.csv: {len(rs):,} items", flush=True)
 
 
 if __name__ == "__main__":

@@ -69,10 +69,13 @@ export const unitsBySize = {};
 // the geographical map (2026-11-28): on the others the land is the countries', the seas' names alone are the same on all
 export function areaLabels(boxes, land = true) {
   const dk = dark(), maxRank = Math.log2(S.zoom) * 1.6 + 1.2, A = Map0.areas;
+  // (a range in its parts -- build/areas.py PARTS: the Western, Eastern, Southern Carpathians -- named by its parts
+  //  from the zoom they show, its own name then gone; a plain within a basin keeps the basin's)
+  const split = new Set(A.filter((f) => f.properties.part_of && f.properties.kind === "mountains" && (f.properties.rank ?? 9) <= maxRank).map((f) => f.properties.part_of));
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
   for (const f of A) {
     const p = f.properties;
-    if ((p.rank ?? 9) > maxRank || !p.label || !visible(p.label) || (S.sel && S.sel.feats.includes(f))) continue;
+    if ((p.rank ?? 9) > maxRank || !p.label || !visible(p.label) || split.has(p.name) || (S.sel && S.sel.feats.includes(f))) continue;
     const water = p.mask === "water", big = p.kind === "ocean" || p.kind === "continent";
     if (!water && !land) continue;
     const size = big ? 14 : p.rank <= 1 ? 12 : 11;

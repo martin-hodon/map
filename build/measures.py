@@ -5,7 +5,7 @@ where the map's has no holes for its islands) -- for the rankings (index.html's 
     .venv/bin/python build/measures.py        # QLever -> data/measures.json
 
 data/measures.json: {"length_km": {wikidata: km}, "area_km2": {wikidata: km²}}, the rivers' (full/rivers.topo.json) and
-the areas' (full/world.topo.json `areas`, the named islands among them) by their Wikidata ids; each the item's
+the areas' (full/world.topo.json `areas`, the named islands among them, the lakes) by their Wikidata ids; each the item's
 preferred value (else its first), normalised to SI by Wikidata, rounded to three significant figures.
 """
 import os, sys, json
@@ -36,7 +36,7 @@ SELECT ?e ?v ?rank WHERE {{ VALUES ?e {{ {vals} }} ?e p:{prop} ?s . ?s psn:{prop
 
 
 def main():
-    rivers, areas = ids("full/rivers.topo.json", "rivers"), ids("full/world.topo.json", "areas") + ids("full/world.topo.json", "islands")
+    rivers, areas = ids("full/rivers.topo.json", "rivers"), ids("full/world.topo.json", "areas") + ids("full/world.topo.json", "islands") + ids("full/world.topo.json", "lakes")   # (lakes, 2026-12-04)
     got = {"length_km": fetch(rivers, "P2043", 1000), "area_km2": fetch(sorted(set(areas)), "P2046", 1e6)}
     with open(OUT, "w", encoding="utf-8") as f:
         f.write("{\n" + ",\n".join(f'"{k}": ' + json.dumps(dict(sorted(v.items())), separators=(",", ":")) for k, v in got.items()) + "\n}\n")
