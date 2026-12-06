@@ -106,7 +106,8 @@
   #update-note[hidden] { display: none; }
   #scale { position: fixed; left: 12px; bottom: 12px; pointer-events: none; color: var(--ink); font: 12px system-ui, sans-serif; background: var(--panel); padding: 3px 7px 5px; border-radius: 5px; box-shadow: 0 1px 4px #0002; }
   #scale i { display: block; height: 5px; margin-top: 2px; border: 2px solid var(--ink); border-top: 0; }   /* (the scale bar: scale.js) */
-  body.bare #scale, body.gaming #scale { display: none; }
+  #copy { position: fixed; left: 12px; bottom: 12px; pointer-events: none; color: var(--dim); font: 11px system-ui, sans-serif; background: var(--panel); padding: 2px 6px; border-radius: 5px; box-shadow: 0 1px 4px #0002; }   /* (S, XS: the small copy the view is drawn from -- scale.js showCopy) */
+  body.bare #scale, body.gaming #scale, body.bare #copy, body.gaming #copy { display: none; }
   #tip { position: fixed; pointer-events: none; background: var(--panel); padding: 4px 8px; border-radius: 5px; display: none; box-shadow: 0 1px 4px #0003; }
   #game-btn { position: fixed; top: 12px; right: 12px; border: 0; background: var(--panel); color: var(--ink); padding: 7px 12px; border-radius: 8px; box-shadow: 0 1px 6px #0003; cursor: pointer; font: 600 13px system-ui, sans-serif; }
   /* the rankings: a side view on the right (on a phone the whole screen, the map back when a row is chosen) */

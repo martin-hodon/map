@@ -72,14 +72,15 @@ class FlagError extends Error { constructor(msg, at) { super(at == null ? msg : 
 //   volute                                    a scroll: a spiral n turns (2.25) in from size wide, a line w wide (flip: the other way)
 //   ribbon "WORDS"                            a band size length,width (of the field's width, height), its ends forked, r bent as
 //                                             text; its words on it in the second colour
-const SHAPES = ["rect", "shield", "iberian", "french", "pennant", "round", "burgee"];
+const SHAPES = ["rect", "shield", "iberian", "french", "pennant", "round", "burgee", "sling", "slant"];
 const ARMS = new Set(["shield", "iberian", "french"]);    // (the shields: a coat of arms' shapes)
 const DIVISIONS = new Set(["quarterly", "up", "down", "x", "stripes", "pales", "checky", "lozengy"]);
 const BOXES = new Set(["canton", "box", "shield", "circle"]);
 const MODS_NUM = new Set(["size", "w", "n", "rot", "points", "r", "span", "t", "inner", "k", "d", "turn", "tilt", "repeat", "cross", "edge", "big", "small", "space"]);
 const MODS_PAIR = new Set(["at", "from", "to", "grid", "by"]);
-const WORDS = new Set(["text", "ribbon", "figure", "beast", "bird", "crown", "crux"]);   // (the charges that take "words"; a figure or beast its pose)
-const MODS_FLAG = new Set(["ring", "row", "arc", "flip", "flipv", "outline", "smooth", "mirror", "grain", "taper", "oval", "blunt"]);
+const WORDS = new Set(["text", "ribbon", "figure", "beast", "bird", "crown", "crux", "tree", "ship", "wreath", "eagle", "castle", "helm", "anchor", "vine", "spray"]);   // (the charges that take "words"; a figure or beast its pose)
+const OPTIONAL_WORDS = new Set(["anchor", "helm", "vine", "spray"]);                     // (these take words if given: a plain anchor)
+const MODS_FLAG = new Set(["ring", "row", "arc", "flip", "flipv", "outline", "smooth", "mirror", "grain", "taper", "oval", "blunt", "radial"]);
 
 function tokenize(s) {
   const out = [], re = /\s*(?:(#[0-9a-fA-F]{3,6}\b)|(-?\d*\.?\d+)|(@?[A-Za-z_][\w.-]*)|([|/+*(),\[\]:!{}])|"([^"]*)")/y;
@@ -108,12 +109,13 @@ function parse(text) {
   const show = (x) => x.t === "end" ? "the end" : x.t === "word" || x.t === "ref" ? `"${x.v}"` : x.t === "num" ? x.v : `"${x.t}"`;
   const num = () => { const x = next(); if (x.t !== "num") throw new FlagError(`expected a number but found ${show(x)}`, x.at); return x.v; };
 
-  let shape = "rect", ratio = 2 / 3;
+  let shape = "rect", ratio = 2 / 3, cut = 0.75;
   if (peek().t === "[") {
     next();
     if (peek().t === "num") { const h = num(); want(":"); const w = num(); ratio = h / w; }
     else { const x = next(); if (x.t !== "word" || !SHAPES.includes(x.v)) throw new FlagError(`unknown shape ${show(x)}`, x.at); shape = x.v;
-           ratio = { shield: 1.2, iberian: 1.15, french: 1.12, pennant: 1.22, round: 1, burgee: 8 / 13, rect: ratio }[shape];
+           ratio = { shield: 1.2, iberian: 1.15, french: 1.12, pennant: 1.22, round: 1, burgee: 8 / 13, slant: 1 / 2, rect: ratio }[shape];
+           if (shape === "slant" && peek().t === "num" && peek(1).t !== ":") cut = num();   // ([slant 0.73]: where the cut fly meets the foot, of the width)
            if (peek().t === "num") { const h = num(); want(":"); const w = num(); ratio = h / w; } }
     want("]");
   }
@@ -123,7 +125,7 @@ function parse(text) {
     modifiers(st); want("}"); styles[x.v] = st; }
   const body = expr();
   if (peek().t !== "end") throw new FlagError(`unexpected ${show(peek())}`, peek().at);
-  return { shape, ratio, body, styles, motif: body.k === "layer" && !body.base };
+  return { shape, ratio, cut, body, styles, motif: body.k === "layer" && !body.base };
 
   function expr() {
     const base = peek().t === "+" ? null : field(), charges = [];
@@ -164,7 +166,7 @@ function parse(text) {
     else if (x.t === "word" && CHARGES[x.v]) ch.shape = x.v;
     else throw new FlagError(`unknown charge ${show(x)}`, x.at);
     if (x.t === "word" && peek().t === "num" && (x.v === "stars" || x.v === "trigram")) ch.mods.n = next().v;   // (stars 12, trigram 101)
-    if (WORDS.has(ch.shape)) { const q = next(); if (q.t !== "str") throw new FlagError(`${ch.shape} wants its words in quotes: ${ch.shape} "…"`, q.at); ch.text = q.v; }
+    if (WORDS.has(ch.shape) && !(OPTIONAL_WORDS.has(ch.shape) && peek().t !== "str")) { const q = next(); if (q.t !== "str") throw new FlagError(`${ch.shape} wants its words in quotes: ${ch.shape} "…"`, q.at); ch.text = q.v; }
     modifiers(ch);
     if (ch.shape === "steps") {                                         // steps x,y dy dx dy …: from a corner, down, across, down…
       ch.rings = [];
@@ -245,7 +247,8 @@ function mirrored(q, closed) {
   if (!closed && onIt(q[0])) return [[...back.slice(0, -1), ...q]];
   return [q, back];
 }
-function outlineD(shape, x, y, w, h) {
+function outlineD(shape, x, y, w, h, cut = 0.75) {
+  if (shape === "slant") return polyD([[x, y], [x + w, y], [x + w * cut, y + h], [x, y + h]]);   // (the fly cut aslant: Greater Poland's)
   if (shape === "shield") return `M${f2(x)} ${f2(y)}H${f2(x + w)}V${f2(y + h * 0.5)}C${f2(x + w)} ${f2(y + h * 0.78)} ${f2(x + w * 0.62)} ${f2(y + h * 0.9)} ${f2(x + w / 2)} ${f2(y + h)}` +
                                  `C${f2(x + w * 0.38)} ${f2(y + h * 0.9)} ${f2(x)} ${f2(y + h * 0.78)} ${f2(x)} ${f2(y + h * 0.5)}Z`;
   if (shape === "iberian") { const r = Math.min(w / 2, h / 2);             // (round at the foot: Spain's, Portugal's)
@@ -254,6 +257,9 @@ function outlineD(shape, x, y, w, h) {
                                  `Q${f2(x + w * 0.54)} ${f2(y + h * 0.92)} ${f2(x + w / 2)} ${f2(y + h)}Q${f2(x + w * 0.46)} ${f2(y + h * 0.92)} ${f2(x + w * 0.36)} ${f2(y + h * 0.91)}` +
                                  `Q${f2(x)} ${f2(y + h * 0.9)} ${f2(x)} ${f2(y + h * 0.8)}Z`;
   if (shape === "round") return polyD(arc(x + w / 2, y + h / 2, w / 2, h / 2, 0, 2 * Math.PI, 48));
+  if (shape === "sling") return `M${f2(x + w / 2)} ${f2(y)}C${f2(x + w * 0.8)} ${f2(y + h * 0.12)} ${f2(x + w)} ${f2(y + h * 0.3)} ${f2(x + w)} ${f2(y + h * 0.52)}` +   // (a sling stone, pointed at both ends: Guam's seal)
+                               `C${f2(x + w)} ${f2(y + h * 0.74)} ${f2(x + w * 0.78)} ${f2(y + h * 0.9)} ${f2(x + w / 2)} ${f2(y + h)}C${f2(x + w * 0.22)} ${f2(y + h * 0.9)} ${f2(x)} ${f2(y + h * 0.74)} ${f2(x)} ${f2(y + h * 0.52)}` +
+                               `C${f2(x)} ${f2(y + h * 0.3)} ${f2(x + w * 0.2)} ${f2(y + h * 0.12)} ${f2(x + w / 2)} ${f2(y)}Z`;
   if (shape === "burgee") return polyD([[x, y], [x + w, y + h * 3 / 16], [x + w * 10 / 13, y + h / 2], [x + w, y + h * 13 / 16], [x, y + h]]);   // (swallow-tailed: Ohio's)
   if (shape === "pennant") return polyD([[x, y], [x + w, y + h * 0.45], [x + w * 0.38, y + h * 0.45], [x + w, y + h], [x, y + h]]);
   return rectD(x, y, w, h);
@@ -285,7 +291,7 @@ const CHARGES = {
   // shapes at a place (at: their middle) of a size
   disc: { size: 0.5 }, pie: { size: 0.5, span: 45 }, ring: { size: 0.5 }, star: { size: 0.3 }, stars: { size: 0.12 }, crescent: { size: 0.5 }, plus: { size: 0.6 },
   square: { size: 0.5 }, diamond: { size: [0.86, 0.8] }, sun: { size: 0.5 }, wheel: { size: 0.5 }, taegeuk: { size: 0.5 },
-  triangle: { size: 0.5 }, poly: {}, line: { w: 0.02 }, quills: { w: 0.03 }, branch: { size: 0.08, w: 0.012 }, steps: {}, text: { size: 0.1 }, ribbon: { size: [0.6, 0.08] }, script: { size: [0.55, 0.22] }, triskele: { size: 0.7 }, trigram: { size: 0.25 }, figure: { size: 0.8 }, beast: { size: 0.6 }, bird: { size: 0.6 }, crown: { size: 0.3 }, crux: { size: 0.6667 }, strings: { w: 0.01 }, arch: { size: [0.8, 0.4] }, volute: { size: 0.1, w: 0.008 },
+  triangle: { size: 0.5 }, poly: {}, line: { w: 0.02 }, quills: { w: 0.03 }, branch: { size: 0.08, w: 0.012 }, steps: {}, text: { size: 0.1 }, ribbon: { size: [0.6, 0.08] }, script: { size: [0.55, 0.22] }, triskele: { size: 0.7 }, trigram: { size: 0.25 }, figure: { size: 0.8 }, beast: { size: 0.6 }, bird: { size: 0.6 }, crown: { size: 0.3 }, tree: { size: 0.6 }, ship: { size: 0.6 }, wreath: { size: 0.6 }, eagle: { size: 0.6 }, castle: { size: 0.6 }, helm: { size: 0.6 }, anchor: { size: 0.3 }, vine: { size: 0.3 }, spray: { size: 0.15 }, crux: { size: 0.6667 }, strings: { w: 0.01 }, arch: { size: [0.8, 0.4] }, volute: { size: 0.1, w: 0.008 },
   // a field within the field: canton (from the top left: size its width and height), box, shield, circle (at their middle)
   canton: { size: [0.5, 0.5] }, box: { size: [0.5, 0.5] }, shield: { size: 0.5 }, circle: { size: 0.5 }, ref: { size: 0.5 },
 };
@@ -293,7 +299,7 @@ const CHARGES = {
 function compile(def, lib, x, y, w, h) {
   const out = [], seen = [];
   let given = { colors: [], points: null, styles: def.styles || {} };   // (what a motif's charges take when they say none; the flag's star styles)
-  const R0 = { x, y, w, h, outline: outlineD(def.shape, x, y, w, h) };
+  const R0 = { x, y, w, h, outline: outlineD(def.shape, x, y, w, h, def.cut) };
   out.push({ clip: R0.outline, ops: node(def.body, R0) });
   return out;
 
@@ -507,7 +513,7 @@ function compile(def, lib, x, y, w, h) {
         band.push(bend(L / 2 + fork, Wd / 2), bend(L / 2 + fork * 0.3, 0), bend(L / 2 + fork, -Wd / 2));
         for (let i = n; i >= 0; i--) band.push(bend(-L / 2 + L * i / n, -Wd / 2));
         band.push(bend(-L / 2 - fork, -Wd / 2), bend(-L / 2 - fork * 0.3, 0), bend(-L / 2 - fork, Wd / 2));
-        const o = [fillP([band])], H = Wd * 0.56;
+        const o = [...(m.edge ? [{ stroke: ch.colors[2] || c1, width: 2 * m.edge * R.h, d: fillP([band]).d, join: "round" }] : []), fillP([band])], H = Wd * 0.56;   // (edge: a rim in the third colour, under it)
         if (ch.text) o.push({ stroke: c1, width: m.w != null ? lw : H * 0.13, d: words(ch.text, H, rr, cx, cy, place, L * 0.94), join: "round", cap: "round" });
         return o;
       }
@@ -553,7 +559,9 @@ function compile(def, lib, x, y, w, h) {
       case "stars": {
         const n = Math.max(1, Math.round(m.n || 5)), pts = starPlaces(n, m, R, cx, cy, sh);
         const S = star(points, m.inner, m.cross), k = 1 + (m.edge || 0) / (Array.isArray(size) ? size[1] : size);
-        return [...(m.edge ? [fillP(pts.map(([px, py]) => place(S.map(([u, v]) => [u * k, v * k]), px, py)), c1)] : []), fillP(pts.map(([px, py]) => place(S, px, py)))];
+        // (radial: each turned to point away from the ring's middle -- the Cook Islands')
+        const turn = (Q, px, py) => { if (!m.radial) return Q; const a = Math.atan2(py - cy, px - cx) + Math.PI / 2, c = Math.cos(a), s = Math.sin(a); return Q.map(([u, v]) => [u * c - v * s, u * s + v * c]); };
+        return [...(m.edge ? [fillP(pts.map(([px, py]) => place(turn(S.map(([u, v]) => [u * k, v * k]), px, py), px, py)), c1)] : []), fillP(pts.map(([px, py]) => place(turn(S, px, py), px, py)))];
       }
       case "crescent": {
         // a disc less a smaller one (k: its size, of the first) moved toward the fly by d (of the size); rot turns it
@@ -607,6 +615,15 @@ function compile(def, lib, x, y, w, h) {
         return o;
       }
       case "crown": return crown(ch.text, place, c0, ch.colors[1] || "#a8232e", ch.colors[2] || "#ffffff", ch.colors[3]);
+      case "wreath": return wreath(ch.text, place, c0, ch.colors[1] || darker(c0, 0.75), ch.colors[2] || darker(c0, 0.5), ch.colors[3] || "#c8102e");
+      case "ship": return ship(ch.text, place, c0, ch.colors[1] || "#f2c230", ch.colors[2] || "#ffffff", ch.colors[3] || "#1a1a1a", ch.colors[4] || "#d21f2f");
+      case "helm": return helm(ch.text, place, c0, ch.colors[1] || "#c8102e", ch.colors[2] || "#ffffff");
+      case "anchor": return anchor(ch.text, place, c0);
+      case "vine": return vine(ch.text, place, c0, ch.colors[1] || "#8e1f8e", ch.colors[2] || "#7a2a1a", ch.colors[3]);
+      case "spray": return spray(ch.text, place, c0, ch.colors[1] || "#f2c230", ch.colors[2]);
+      case "castle": return castle(ch.text, place, c0, ch.colors[1] || "#1a1a1a", ch.colors[2]);
+      case "eagle": return eagle(ch.text, place, c0, ch.colors[1] || "#f2c230", ch.colors[2], ch.colors[3] || "#3a7d2c", ch.colors[4] || ch.colors[1] || "#f2c230", ch.colors[5] || "#c8102e");
+      case "tree": return tree(ch.text, place, c0, ch.colors[1] || "#7a4a22", ch.colors[2] || "#f08a1c", ch.colors[3]);
       case "figure": return figure(ch.text, place, c0, ch.colors[1] || c0, ch.colors[2] || c0, ch.colors[3]);
       case "taegeuk": {                                             // the first colour above, the second below, an S between
         const top = [...arc(0, 0, 0.5, 0.5, Math.PI, 2 * Math.PI, 40), ...arc(0.25, 0, 0.25, 0.25, 0, Math.PI, 20), ...arc(-0.25, 0, 0.25, 0.25, 0, -Math.PI, 20)];
@@ -826,11 +843,436 @@ function crown(pose, place, metal, capc, lining, lineCol) {
   return o.map((q) => q.w === 0 ? { fill: q.col, d: polyD(fit(q.pts)) }
     : { stroke: q.col, width: q.w * k * place.h, d: q.ring ? polyD(fit(q.pts)) : lineD(fit(q.pts)), join: "round", cap: q.ring ? undefined : "round" });
 }
+// ---- shared by the drawing engines (tree, ...): a pose's words -- a word alone (true) or a word and its number --,
+// and the parts gathered in the engine's own units ({pts, col, w}: w 0 filled, else a line that wide; ring: closed)
+// fitted to the charge's box, the larger of their width and height filling it, centred
+function poseWords(pose) {
+  const P = {}, toks = String(pose || "").trim().split(/\s+/);
+  for (let i = 0; i < toks.length; i++) { const t = toks[i]; if (!t) continue; if (/^-?[\d.]+$/.test(toks[i + 1] ?? "")) P[t] = +toks[++i]; else P[t] = true; }
+  return P;
+}
+function fitArt(o, place) {
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const q of o) for (const [x, y] of q.pts) { x0 = Math.min(x0, x - q.w / 2); x1 = Math.max(x1, x + q.w / 2); y0 = Math.min(y0, y - q.w / 2); y1 = Math.max(y1, y + q.w / 2); }
+  const k = 1 / Math.max(x1 - x0, y1 - y0), mx = (x0 + x1) / 2, my = (y0 + y1) / 2, fit = (pts) => place(pts.map(([x, y]) => [(x - mx) * k, (y - my) * k]));
+  return o.map((q) => q.w === 0 ? { fill: q.col, d: polyD(fit(q.pts)) }
+    : { stroke: q.col, width: q.w * k * place.h, d: q.ring ? polyD(fit(q.pts)) : lineD(fit(q.pts)), join: "round", cap: q.ring ? undefined : "round" });
+}
+// a band along a path of points, w0 wide at its start to w1 at its end (a trunk, a limb, a neck): its outline
+function band(path, w0, w1) {
+  const L = [], R = [], n = path.length;
+  for (let i = 0; i < n; i++) { const a = path[Math.max(0, i - 1)], b = path[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1;
+    const w = (w0 + (w1 - w0) * i / (n - 1)) / 2, nx = -dy / d * w, ny = dx / d * w; L.push([path[i][0] + nx, path[i][1] + ny]); R.push([path[i][0] - nx, path[i][1] - ny]); }
+  return [...L, ...R.reverse()];
+}
+// a quadratic curve a -> b bowed through m, n + 1 points
+const quad = (a, m, b, n = 16) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [u * u * a[0] + 2 * u * t * m[0] + t * t * b[0], u * u * a[1] + 2 * u * t * m[1] + t * t * b[1]]; });
+// a leaf or frond along a spine (points): leaflets cut into both edges, teeth of them a side, w its widest (at
+// `belly` of its length); the teeth swept toward the tip. teeth 0: a smooth leaf.
+function frond(spine, w, teeth, belly = 0.45, inner = 0.3) {
+  const n = spine.length - 1, at = (t) => { const f = t * n, i = Math.min(n - 1, Math.floor(f)), r = f - i, a = spine[i], b = spine[i + 1];
+    return [a[0] + (b[0] - a[0]) * r, a[1] + (b[1] - a[1]) * r, b[0] - a[0], b[1] - a[1]]; };
+  const prof = (t) => w * (t < belly ? Math.sin(Math.PI / 2 * t / belly) : Math.cos(Math.PI / 2 * (t - belly) / (1 - belly))) ** 0.8;
+  const side = (s) => { const out = [], m = teeth ? teeth * 2 : 24;
+    for (let j = 0; j <= m; j++) { let t = j / m; const tooth = teeth && j % 2 === 1, k = teeth ? (tooth ? 1 : inner) : 1;
+      if (tooth) t = Math.min(1, t + 0.5 / m);
+      const [x, y, dx, dy] = at(t), d = Math.hypot(dx, dy) || 1, r = prof(t) * k / 2; out.push([x - dy / d * r * s, y + dx / d * r * s]); }
+    return out; };
+  return [...side(1), ...side(-1).reverse()];
+}
+// ---- A TREE of its parts (tree "words": size its height or width, the larger): a trunk, then its leaves. palm: fronds
+// fanned from the top, each a drooping spine with leaflets (n fronds, droop, long: their length, rings on the trunk,
+// fans n: fan leaves instead, n segments spread from a stalk's end -- a palmetto's; fw their width,
+// nuts under the crown); pine: tiers of level branches with needles, short at the top (n tiers: Norfolk Island's);
+// broad: a crown of round clumps, shaded (n clumps, clump their size, lobes n: each clump lobed, an oak's; boughs n, fruit n: round fruits among them; roots n: the foot flared); cedar: flat layers, tier on
+// tier (Lebanon's). line (n: its width): every part edged in the trunk's colour, darkened. trunk: its height (a share), wide: its width, lean: degrees to the fly (- to the hoist), bend: its
+// bow; ground: a mound under it. Colours: leaves, trunk, fruit, the leaves' shade.
+function tree(pose, place, leaf, wood, fruit, shade) {
+  const P = poseWords(pose), o = [], pen = (pts, w, col) => o.push({ pts, col, w });
+  const fill = (pts, col) => { o.push({ pts, col, w: 0 }); if (P.line) o.push({ pts, col: darker(wood, 0.6), w: 0.007 * P.line, ring: true }); };
+  const kind = P.palm ? "palm" : P.pine ? "pine" : P.cedar ? "cedar" : "broad", sh = shade || darker(leaf, 0.72), dw = darker(wood, 0.6);
+  const th = P.trunk ?? { palm: 0.66, pine: 0.98, cedar: 0.3, broad: 0.42 }[kind], lean = (P.lean ?? 0) * Math.PI / 180;
+  const top = [Math.sin(lean) * th, -Math.cos(lean) * th], mid = [top[0] / 2 + (P.bend ?? 0) * th, top[1] / 2];
+  const stem = quad([0, 0], mid, top, 20), w0 = P.wide ?? { palm: 0.06, pine: 0.04, cedar: 0.08, broad: 0.09 }[kind];
+  if (P.ground) fill(arc(0, 0.01, 0.3 * P.ground, 0.06 * P.ground, Math.PI, 2 * Math.PI, 24), sh);
+  if (P.roots) for (const sx of [-1, 1]) fill([[sx * w0 * 0.3, -0.12], [sx * w0 * (0.5 + P.roots), 0.005], [sx * w0 * 0.1, -0.01]], wood);   // (roots: the foot flared)
+  fill(band(stem, w0, w0 * (kind === "palm" ? 0.65 : kind === "broad" ? 0.55 : 0.2)), wood);
+  if (P.rings) for (let i = 1; i <= P.rings; i++) { const j = Math.round(20 * i / (P.rings + 1)), [x, y] = stem[j], w = (w0 - w0 * 0.35 * j / 20) / 2;
+    pen(quad([x - w, y - w * 0.2], [x, y + w * 0.5], [x + w, y - w * 0.2], 6), w0 * 0.12, dw); }
+  const n = Math.max(1, Math.round(P.n ?? { palm: 9, pine: 7, cedar: 4, broad: 9 }[kind]));
+  if (kind === "palm") {                                            // (the fronds, the far ones -- hanging -- first, in the shade)
+    const L = P.long ?? 0.5, drop = (P.drop ?? 35) * Math.PI / 180, droop = P.droop ?? 0.45, teeth = Math.round(P.teeth ?? 9);
+    const fr = Array.from({ length: n }, (_, i) => -Math.PI / 2 + (n === 1 ? 0 : -1 + 2 * i / (n - 1)) * (Math.PI / 2 + drop));
+    fr.sort((a, b) => Math.abs(Math.cos(b)) - Math.abs(Math.cos(a)));
+    for (const a of fr) { const tip = [top[0] + Math.cos(a) * L, top[1] + Math.sin(a) * L], h = Math.abs(Math.cos(a));
+      const sp = quad(top, [top[0] + Math.cos(a) * L * 0.55, top[1] + Math.sin(a) * L * 0.55 - L * 0.12], [tip[0], tip[1] + droop * L * h], 14);
+      if (!P.fans) { fill(frond(sp, L * (P.fw ?? 0.34), teeth, 0.4, 0.25), h > 0.85 ? sh : leaf); continue; }
+      const k = Math.round(P.fans === true ? 9 : P.fans), end = sp[Math.round(P.stalk ?? 6)], ga = Math.atan2(sp[8][1] - sp[4][1], sp[8][0] - sp[4][0]);   // (a fan leaf: a stalk, segments spread from its end)
+      pen(sp.slice(0, Math.round(P.stalk ?? 6) + 1), L * 0.05, h > 0.85 ? sh : leaf);
+      for (let j = 0; j < k; j++) { const b = ga + (j / (k - 1) - 0.5) * 1.9, sl = L * 0.6 * (0.75 + 0.25 * Math.sin(Math.PI * j / (k - 1))), sg = sl * (P.fw ?? 0.1);
+        const tip = [end[0] + Math.cos(b) * sl, end[1] + Math.sin(b) * sl + droop * sl * 0.4 * h], nx = -Math.sin(b) * sg, ny = Math.cos(b) * sg;
+        fill([end, [end[0] + Math.cos(b) * sl * 0.5 + nx, end[1] + Math.sin(b) * sl * 0.5 + ny], [tip[0] + nx * 0.4, tip[1] + ny * 0.4], [tip[0] - Math.cos(b) * sl * 0.12, tip[1] - Math.sin(b) * sl * 0.12],
+          [tip[0] - nx * 0.4, tip[1] - ny * 0.4], [end[0] + Math.cos(b) * sl * 0.5 - nx, end[1] + Math.sin(b) * sl * 0.5 - ny]], h > 0.85 ? sh : leaf); } }
+    if (P.nuts) for (const dx of [-0.035, 0.035, 0]) fill(arc(top[0] + dx, top[1] + 0.045 + (dx ? 0 : 0.03), 0.032, 0.035, 0, 2 * Math.PI, 16), fruit);
+  } else if (kind === "pine") {                                     // (branches each side, tier on tier, the lower longer; needles cut in)
+    const W = P.span ?? 0.42, b0 = P.base ?? 0.12;
+    for (let i = 0; i < n; i++) { const t = i / (n - 1 || 1), [x, y] = stem[Math.round(20 * (b0 + (1 - b0) * (1 - t)) * 0.999)], L = W * (0.25 + 0.75 * t);
+      for (const s of [-1, 1]) { const sp = quad([x, y], [x + s * L * 0.5, y - L * 0.08], [x + s * L, y + L * 0.12 * (P.droop ?? 1)], 10);
+        fill(frond(sp, (P.fw ?? 0.16) * (0.5 + 0.5 * L / W) * W, Math.round(P.teeth ?? 7), 0.55, 0.45), i % 2 ? sh : leaf); } }
+    fill(frond(quad(top, [top[0], top[1] - 0.04], [top[0], top[1] - 0.09], 6), 0.05, 3), leaf);
+  } else if (kind === "cedar") {                                    // (flat layers, wide below, a little lift at their ends)
+    const W = P.span ?? 0.5, H = P.high ?? 0.62;
+    for (let i = 0; i < n; i++) { const t = i / (n - 1 || 1), y = top[1] - t * H, half = W * (1 - 0.7 * t), d = 0.06 + 0.04 * (1 - t);
+      fill([[0, y - d * 1.3], ...quad([0, y - d * 1.3], [half * 0.6, y - d * 0.9], [half, y - d * 1.5], 10).slice(1), ...quad([half, y - d * 1.5], [half * 0.5, y + d * 0.4], [0, y + d * 0.1], 10).slice(1),
+        ...quad([0, y + d * 0.1], [-half * 0.5, y + d * 0.4], [-half, y - d * 1.5], 10).slice(1), ...quad([-half, y - d * 1.5], [-half * 0.6, y - d * 0.9], [0, y - d * 1.3], 10).slice(1)], leaf); }
+  } else {                                                          // (round clumps filling an oval crown, a golden-angle spiral
+    const rx = P.span ?? 0.4, ry = P.high ?? 0.3, cy = top[1] - ry * 0.7, f = stem[14], cs = [];   //  of them -- each first in the shade,
+    const r = (P.clump ?? 0.42) * Math.min(rx, ry) * Math.sqrt(9 / n);                     //  a little lower right, then lit --; boughs under them)
+    for (let i = 0; i < n; i++) { const a = i * 2.39996 + 0.6, d = Math.sqrt((i + 0.5) / n); cs.push([Math.cos(a) * (rx - r) * d, cy + Math.sin(a) * (ry - r) * d, r * (1.1 - 0.2 * d)]); }
+    const nb = Math.round(P.boughs ?? 2);
+    for (let j = 0; j < nb; j++) { const a = -Math.PI / 2 + (nb === 1 ? 0 : -1 + 2 * j / (nb - 1)) * 1.0, t = [Math.cos(a) * rx * 0.62, cy + Math.sin(a) * ry * 0.55];
+      fill(band(quad(f, [f[0] + (t[0] - f[0]) * 0.25, f[1] + (t[1] - f[1]) * 0.6], t, 10), w0 * 0.5, w0 * 0.12), wood); }
+    cs.sort((p, q) => q[1] - p[1]);
+    const lobe = Math.round(P.lobes ?? 0), clump = (x, y, rr) => Array.from({ length: 36 }, (_, i) => { const a = i * Math.PI / 18, k = 1 + (lobe ? 0.16 * Math.cos(lobe * a) : 0);
+      return [x + Math.cos(a) * rr * k, y + Math.sin(a) * rr * k]; });
+    for (const [x, y, rr] of cs) fill(clump(x + rr * 0.12, y + rr * 0.14, rr), sh);
+    for (const [x, y, rr] of cs) fill(clump(x - rr * 0.06, y - rr * 0.08, rr * 0.86), leaf);
+    if (P.fruit) for (let i = 0; i < P.fruit; i++) { const a = i * 2.39996, d = Math.sqrt((i + 0.5) / P.fruit);
+      fill(arc(Math.cos(a) * rx * 0.78 * d, cy + Math.sin(a) * ry * 0.72 * d, 0.028, 0.028, 0, 2 * Math.PI, 12), fruit); }
+  }
+  return fitArt(o, place);
+}
+// ---- A WREATH of its parts (wreath "words": size across): two branches up from its foot round a circle, leaves in
+// pairs along them, smaller to the tips. laurel, olive (narrow), oak (lobed), palm (long, leaflets cut in) -- two kinds:
+// the left branch's, then the right's; n leaves a branch, span (degrees up from the foot, 150), open (the gap at the
+// foot, degrees), leaf (its length), wide (its width, of its length), stem (the stem drawn), veins (each leaf's mid-
+// rib), berries n, tie (a ribbon bow at the foot), sprays (n leaves on a twig, the twigs n along the branch: Russia's).
+// Colours: leaves, their shaded half, stem and veins, tie and berries.
+function wreath(pose, place, leaf, shade, stemc, tiec) {
+  const P = poseWords(pose), kinds = String(pose || "").split(/\s+/).filter((t) => ["laurel", "olive", "oak", "palm"].includes(t));
+  const o = [], fill = (pts, col) => o.push({ pts, col, w: 0 }), pen = (pts, w, col) => o.push({ pts, col, w });
+  const n = Math.max(1, Math.round(P.n ?? 9)), span = (P.span ?? 150) * Math.PI / 180, gap = (P.open ?? 20) * Math.PI / 180, R = 0.4;
+  const oneLeaf = (kind, x, y, a, L) => {                           // (from its stalk at x,y, pointing a; the far half shaded)
+    const W = L * (P.wide ?? { laurel: 0.36, olive: 0.24, oak: 0.5, palm: 0.2 }[kind]), c = Math.cos(a), s = Math.sin(a), m = 14;
+    const lobes = kind === "oak" ? 3 : 0, side = (sg) => Array.from({ length: m + 1 }, (_, i) => { const t = i / m;
+      let w = W / 2 * Math.sin(Math.PI * Math.min(1, t * 1.08)) ** 0.8; if (lobes) w *= 0.75 + 0.25 * Math.abs(Math.cos(t * Math.PI * lobes));
+      if (kind === "palm" && i % 2) w *= 0.4; return [x + c * L * t - s * w * sg, y + s * L * t + c * w * sg]; });
+    const a1 = side(1), a2 = side(-1);
+    fill([...a1, ...a2.slice().reverse()], leaf); fill([...a2, [x + c * L, y + s * L]], shade);
+    if (P.veins) pen([[x, y], [x + c * L * 0.9, y + s * L * 0.9]], L * 0.04, stemc);
+  };
+  for (const sg of [-1, 1]) {                                        // (the left branch, then the right: up from the foot)
+    const kind = (sg < 0 ? kinds[0] : kinds[1] ?? kinds[0]) ?? "laurel", L0 = P.leaf ?? 0.17;
+    const ang = (t) => Math.PI / 2 - sg * (gap / 2 + (span - gap / 2) * t);   // (the angle round the circle at t from foot to tip)
+    const at = (t) => [R * Math.cos(ang(t)), R * Math.sin(ang(t))];
+    if (P.stem) pen(Array.from({ length: 25 }, (_, i) => at(i / 24 * 0.97)), 0.012, stemc);
+    if (P.sprays) {                                                  // (twigs off the branch, leaves along each)
+      const k = Math.round(P.sprays);
+      for (let i = 0; i < n; i++) { const t = (i + 0.3) / n, [x, y] = at(t), tan = ang(t) - sg * Math.PI / 2, sc = 1 - 0.35 * t;
+        for (let j = 0; j < k; j++) { const u = j / k, px = x + Math.cos(tan) * L0 * 0.9 * u * sc, py = y + Math.sin(tan) * L0 * 0.9 * u * sc;
+          for (const side of [-1, 1]) oneLeaf(kind, px, py, tan + side * 0.75, L0 * 0.55 * sc * (1 - 0.3 * u)); }
+        oneLeaf(kind, x + Math.cos(tan) * L0 * 0.9 * sc, y + Math.sin(tan) * L0 * 0.9 * sc, tan, L0 * 0.5 * sc); }
+    } else for (let i = 0; i < n; i++) {                              // (a pair at each step: one out, one in, along the branch)
+      const t = (i + 0.5) / n, [x, y] = at(t), tan = ang(t) - sg * Math.PI / 2, L = L0 * (1 - 0.4 * t);
+      oneLeaf(kind, x, y, tan - sg * 0.55, L); oneLeaf(kind, x, y, tan + sg * 0.45, L * 0.92); }
+    if (P.tip ?? true) { const [x, y] = at(1), tan = ang(1) - sg * Math.PI / 2; oneLeaf(kind, x, y, tan, L0 * 0.55); }
+    if (P.berries) for (let i = 0; i < P.berries; i++) { const t = (i + 0.8) / (P.berries + 0.5), [x, y] = at(t), r = R + 0.035 * (i % 2 ? 1 : -1);
+      fill(arc(r * Math.cos(ang(t)), r * Math.sin(ang(t)), 0.016, 0.016, 0, 2 * Math.PI, 10), tiec); }
+  }
+  if (P.tie) { const y = R + 0.02;                                    // (a bow: two loops and two ends)
+    for (const sg of [-1, 1]) { fill([[0, y], [sg * 0.09, y - 0.05], [sg * 0.11, y + 0.03]], tiec); fill([[sg * 0.01, y + 0.01], [sg * 0.08, y + 0.14], [sg * 0.05, y + 0.15], [sg * 0.0, y + 0.03]], tiec); }
+    fill(arc(0, y, 0.025, 0.025, 0, 2 * Math.PI, 10), tiec); }
+  return fitArt(o, place);
+}
+// ---- A HELM above arms (helm "words": size its width or height, the larger): a helmet seen from the front, a torse
+// (the twisted wreath) on it, mantling (the cloth cut in leafy scrolls) flowing out and down both sides -- room left
+// between for the shield, which goes under it. barred (the visor's bars, else slits), n scrolls a side (4), long (the
+// mantling's length, 1), tassels (at its ends), torse 0, mantling 0. Colours: the helmet, the mantling, its lining (the
+// torse twists the two).
+function helm(pose, place, steel, cloth, lining) {
+  const P = poseWords(pose), o = [], fill = (pts, col) => o.push({ pts, col, w: 0 }), pen = (pts, w, col) => o.push({ pts, col, w });
+  const dark = darker(steel, 0.65), n = Math.max(1, Math.round(P.n ?? 4)), L = P.long ?? 1;
+  if (P.mantling !== 0) for (const sg of [-1, 1]) {                 // (a broad stem out from the helmet and down; leaves off it)
+    const at = (t) => t < 0.25 ? [sg * (0.08 + 0.26 * Math.sin(t / 0.25 * Math.PI / 2)), -0.12 + 0.1 * (1 - Math.cos(t / 0.25 * Math.PI / 2))]
+      : [sg * (0.34 + 0.05 * Math.sin((t - 0.25) / 0.75 * Math.PI * 2)), -0.02 + 0.92 * L * (t - 0.25) / 0.75];
+    const stem = Array.from({ length: 31 }, (_, i) => at(i / 30));
+    fill(band(stem, 0.16, 0.07), cloth); fill(band(stem.slice(2), 0.05, 0.02), lining);
+    const leaf = (t, ang, len, col, inner) => {                       // (a leaf off the stem at t: out at ang, curling back at its tip)
+      const [x, y] = at(t), path = Array.from({ length: 12 }, (_, k) => { const u = k / 11, a = ang + (P.droop ? -1.3 : ang > 1 ? -1.1 : 1.1) * u * u;
+        return [x + sg * Math.cos(a) * len * u, y - Math.sin(a) * len * u + 0.04 * u * u]; });
+      fill(band(path, 0.17 * len / 0.2, 0.03), col); fill(band(path.slice(3), 0.05 * len / 0.2, 0.01), inner);
+      const [ex, ey] = path[11];                                        // (the tip cut in three points)
+      for (const d of [-0.5, 0, 0.5]) fill([[ex, ey], [ex + sg * Math.cos(ang - d) * 0.05, ey - Math.sin(ang - d) * 0.07], [ex + 0.012, ey + 0.012]], col);
+    };
+    leaf(0.1, 1.1, 0.28, cloth, lining);                              // (one up beside the helmet)
+    for (let i = 0; i < n; i++) { const t = 0.28 + 0.7 * i / n, out = i % 2 === 0;
+      leaf(t, out ? 0.25 : 0.85, 0.3 * (1 - 0.3 * i / n), out ? lining : cloth, out ? cloth : lining); }
+    if (P.tassels) { const [x, y] = at(1); fill([[x - 0.035, y + 0.11], [x, y], [x + 0.035, y + 0.11]], lining); }
+  }
+  const h0 = o.length;                                              // (the helmet, its visor and torse: scaled down onto the shield)
+  const dome = [...arc(0, -0.02, 0.11, 0.12, Math.PI, 2 * Math.PI, 16), [0.1, 0.08], [0.15, 0.15], [-0.15, 0.15], [-0.1, 0.08]];
+  fill(dome, steel); fill([[0, -0.14], ...arc(0, -0.02, 0.11, 0.12, 1.5 * Math.PI, 2 * Math.PI, 8), [0.1, 0.08], [0.15, 0.15], [0, 0.15]], darker(steel, 0.85));
+  if (P.barred) for (let k = -2; k <= 2; k++) pen([[k * 0.03, -0.01], [k * 0.03, 0.07]], 0.012, dark);
+  else for (let k = 0; k < 3; k++) pen([[-0.08, -0.01 + k * 0.03], [0.08, -0.01 + k * 0.03]], 0.012, dark);
+  if (P.torse !== 0) for (let k = 0; k < 6; k++) { const x = -0.15 + k * 0.05;   // (six twists, slanted, the two colours in turn)
+    fill([[x, -0.11], [x + 0.05, -0.11], [x + 0.065, -0.16], [x + 0.015, -0.16]], k % 2 ? cloth : lining); }
+  for (const q of o.slice(h0)) { q.pts = q.pts.map(([x, y]) => [x * 1.35, (y - 0.15) * 1.35 + 0.25]); q.w *= 1.35; }
+  return fitArt(o, place);
+}
+// ---- AN ANCHOR (anchor "words": size its height): a shank, a ring at its head, a stock across it, two arms curving up
+// from its foot to flukes. stock 0, ring 0, w (the line's width, .07), wide (the arms' span, of the height: .7).
+function anchor(pose, place, c) {
+  const P = poseWords(pose), o = [], w = P.w ?? 0.07, R = (P.wide ?? 0.7) / 2;
+  o.push({ pts: [[0, -0.38], [0, 0.48]], col: c, w });
+  if (P.ring !== 0) o.push({ pts: arc(0, -0.44, 0.06, 0.06, 0, 2 * Math.PI, 16), col: c, w: w * 0.6, ring: true });
+  if (P.stock !== 0) o.push({ pts: [[-R * 0.75, -0.28], [R * 0.75, -0.28]], col: c, w });
+  const arm = arc(0, 0.5 - R, R, R, 0.1 * Math.PI, 0.9 * Math.PI, 20);  // (the arms: the lower part of a circle)
+  o.push({ pts: arm, col: c, w });
+  for (const p of [arm[0], arm[arm.length - 1]]) { const sg = Math.sign(p[0]);   // (each fluke: a barb up and out from the arm's end)
+    o.push({ pts: [[p[0] - sg * 0.02, p[1] + 0.03], [p[0] + sg * 0.07, p[1] - 0.13], [p[0] + sg * 0.1, p[1] + 0.06]], col: c, w: 0 }); }
+  return fitArt(o, place);
+}
+// a vine's or an oak's lobed leaf at x,y on its stalk, pointing a, L long: lobes 5 (a vine's, palmate) or 3
+function lobedLeaf(x, y, a, L, lobes = 5) {
+  const pts = [], m = lobes * 2, c = Math.cos(a), s = Math.sin(a), cx = x + c * L * 0.5, cy = y + s * L * 0.5;
+  for (let i = 0; i <= m * 3; i++) { const t = i / (m * 3), ang = a + Math.PI + (t - 0.5) * 2 * Math.PI * 0.92;
+    const lobe = Math.abs(Math.cos(t * Math.PI * lobes)), r = L * 0.5 * (0.6 + 0.4 * lobe ** 2);
+    pts.push([cx + Math.cos(ang + Math.PI) * r, cy + Math.sin(ang + Math.PI) * r]); }
+  return [[x, y], ...pts];
+}
+// ---- A VINE on its pole (vine "words": size its height): the pole, the vine twisting up round it, bunches of grapes
+// hanging off it to either side, its leaves between, the ground at its foot. n bunches (4), turns (of the vine, 1.5),
+// ground 0, pole 0. Colours: leaves, grapes, the wood, the ground (the leaves').
+function vine(pose, place, leaf, grape, wood, ground) {
+  const P = poseWords(pose), o = [], fill = (pts, col) => o.push({ pts, col, w: 0 }), pen = (pts, w, col) => o.push({ pts, col, w });
+  const n = Math.max(1, Math.round(P.n ?? 4)), turns = P.turns ?? 1.5, A = 0.1;
+  const at = (t) => [A * Math.sin(t * turns * 2 * Math.PI) * (0.4 + 0.6 * t), 0.44 - t * 0.86];   // (t 0 the foot, 1 the top)
+  if (P.ground !== 0) fill([[-0.26, 0.47], [-0.1, 0.43], [0.1, 0.43], [0.26, 0.47], [0.1, 0.49], [-0.1, 0.49]], ground || leaf);
+  if (P.pole !== 0) pen([[0, 0.46], [0, -0.42]], 0.035, wood);
+  for (let i = 0; i < n; i++) {                                     // (a bunch to one side, a leaf to the other, up the vine)
+    const t = 0.3 + 0.62 * i / Math.max(1, n - 1), [x, y] = at(t), s = i % 2 ? 1 : -1, bx = s * 0.26, by = y + 0.03;
+    pen([[x, y], [bx * 0.7, y - 0.03], [bx, by - 0.05]], 0.012, wood);
+    for (let r = 0; r < 4; r++) for (let k = 0; k <= 3 - r; k++)   // (the grapes: rows of 4, 3, 2, 1 down to a point)
+      fill(arc(bx + (k - (3 - r) / 2) * 0.052, by - 0.045 + r * 0.045, 0.03, 0.03, 0, 2 * Math.PI, 10), grape);
+    fill(lobedLeaf(x, y, s > 0 ? Math.PI * 1.1 : -Math.PI * 0.1, 0.25), leaf);
+  }
+  pen(Array.from({ length: 40 }, (_, i) => at(i / 39)), 0.028, darker(wood, 0.8));
+  const [tx, ty] = at(1); fill(lobedLeaf(tx, ty, -Math.PI / 2 - 0.7, 0.19), leaf); fill(lobedLeaf(tx, ty, -Math.PI / 2 + 0.7, 0.18), leaf);
+  return fitArt(o, place);
+}
+// ---- A SPRAY of leaves and fruit (spray "words": size across): n leaves fanned up and out from a point, k fruits on
+// them. n (5), k (3), span (degrees, 160), lobes (3 an oak's, 5 a vine's). Colours: the leaves, the fruit, its rim.
+function spray(pose, place, leaf, fruit, rim) {
+  const P = poseWords(pose), o = [], n = Math.max(1, Math.round(P.n ?? 5)), k = Math.round(P.k ?? 3), span = (P.span ?? 160) * Math.PI / 180;
+  for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (n > 1 ? (i / (n - 1) - 0.5) * span : 0);
+    o.push({ pts: lobedLeaf(0, 0, a, 0.45 * (1 - 0.2 * Math.abs(i / Math.max(1, n - 1) - 0.5)), P.lobes ?? 5), col: leaf, w: 0 }); }
+  for (let j = 0; j < k; j++) { const x = (j - (k - 1) / 2) * 0.16, y = -0.05 - (j % 2 ? 0.08 : 0);
+    if (rim) o.push({ pts: arc(x, y, 0.1, 0.1, 0, 2 * Math.PI, 20), col: rim, w: 0 });
+    o.push({ pts: arc(x, y, rim ? 0.085 : 0.1, rim ? 0.085 : 0.1, 0, 2 * Math.PI, 20), col: fruit, w: 0 }); }
+  return fitArt(o, place);
+}
+// ---- A SHIP of its parts (ship "words": size its length or height, the larger; bow to the fly, flip to the hoist): a
+// hull -- galley (low, its ends raised: a lymphad), carrack (high, round, a castle at the stern), canoe (long, thin,
+// its ends curled up) --, masts n with square sails (sails n a mast, stacked; furl: the top one furled; tilt: the yard's
+// slope, degrees; yards n: bare yards, the sails furled; gilt: masts and yards in the trim colour), castles (a deck house at each end, fans n along it), oars n, ports n (round ports along the hull),
+// bands n (stripes along it), pennant (a long streamer from the main mast), flags (small flags at the ends), rig
+// (stays from the mastheads to the ends), sprit (a bowsprit), ensign (a flag at the stern, white, a cross in the flag colour). Colours: hull, trim (bands, fans), sails, lines, flags.
+function ship(pose, place, hullc, trim, sailc, ink, flagc) {
+  const P = poseWords(pose), o = [], fill = (pts, col) => o.push({ pts, col, w: 0 }), pen = (pts, w, col) => o.push({ pts, col, w });
+  const edged = (pts, col, w = 0.008) => { fill(pts, col); o.push({ pts, col: ink, w, ring: true }); };
+  const kind = P.carrack ? "carrack" : P.canoe ? "canoe" : "galley";
+  const T = P.deck ?? { galley: 0.1, carrack: 0.14, canoe: 0.04 }[kind], D = P.depth ?? { galley: 0.1, carrack: 0.14, canoe: 0.05 }[kind];
+  const R = P.rise ?? { galley: 0.1, carrack: 0.08, canoe: 0.16 }[kind], half = 0.5;
+  const topY = (x) => -T - R * (Math.abs(x) / half) ** (kind === "canoe" ? 3 : 4), botY = (x) => D * (1 - (Math.abs(x) / half) ** (kind === "canoe" ? 1.6 : 2.4));
+  const xs = Array.from({ length: 41 }, (_, i) => -half + i / 40);
+  const hull = [...xs.map((x) => [x, topY(x)]), ...xs.slice().reverse().map((x) => [x * (kind === "canoe" ? 1 : 0.94), botY(x)])];
+  // (the masts, their sails and yards -- behind the castles' rails, before the hull)
+  const nm = Math.max(0, Math.round(P.masts ?? 1)), H = P.mast ?? 0.62, tilt = (P.tilt ?? 0) * Math.PI / 180, spar = P.gilt ? trim : ink;
+  const mx = nm === 1 ? [P.mx ?? 0] : Array.from({ length: nm }, (_, i) => -0.25 + 0.5 * i / (nm - 1));
+  const tops = [];
+  for (const [i, x] of mx.entries()) { const h = H * (nm > 2 && i !== Math.floor(nm / 2) ? 0.82 : 1), y0 = topY(x), y1 = y0 - h; tops.push([x, y1]);
+    pen([[x, y0], [x, y1]], 0.018, spar);
+    if (P.rig) for (const e of [-0.46, 0.46]) pen([[x, y1 + 0.02], [e, topY(e)]], 0.005, ink);
+    const ns = Math.max(0, Math.round(P.sails ?? 1)), W = (P.wide ?? (nm > 1 ? 0.2 : 0.46)) * (nm > 2 && i !== Math.floor(nm / 2) ? 0.85 : 1);
+    for (let k = 0; k < ns; k++) {                                   // (sail k from the top: each lower one wider and taller)
+      const sh = (h * 0.8) / ns, yt = y1 + 0.05 + k * sh, yb = yt + sh * 0.92, w = W * (0.75 + 0.25 * (k + 1) / ns), c = Math.cos(tilt), sn = Math.sin(tilt);
+      const yard = (u) => [x + u * c, yt + u * sn];
+      if (P.furl && k === 0 && ns > 1) { pen([yard(-w / 2), yard(w / 2)], 0.03, sailc); pen([yard(-w / 2), yard(w / 2)], 0.012, ink); continue; }
+      const belly = P.billow ?? 0.25, l = yard(-w / 2), r = yard(w / 2), bl = [x - w * 0.47, yb], br = [x + w * 0.47, yb];
+      const sail = [...quad(l, [l[0] - w * belly * 0.4, (l[1] + bl[1]) / 2], bl, 10), ...quad(bl, [x, yb + sh * belly * 0.5], br, 10).slice(1), ...quad(br, [r[0] + w * belly * 0.6, (r[1] + br[1]) / 2], r, 10).slice(1)];
+      edged(sail, sailc); pen([yard(-w / 2 - 0.02), yard(w / 2 + 0.02)], 0.016, ink); }
+    if (P.yards) { const ny = Math.round(P.yards); for (let k = 0; k < ny; k++) {   // (bare yards, the sails furled: shorter up the mast)
+      const yy = y1 + 0.04 + (h * 0.62) * k / Math.max(1, ny - 1), w = (P.wide ?? 0.2) * (0.6 + 0.4 * k / Math.max(1, ny - 1));
+      pen([[x - w / 2, yy + 0.008], [x + w / 2, yy + 0.008]], 0.006, darker(spar, 0.25)); pen([[x - w / 2, yy], [x + w / 2, yy]], 0.014, spar); } }
+    pen([[x - 0.015, y1], [x + 0.015, y1]], 0.02, spar);
+  }
+  if (P.ensign) { const x = -0.47, y = topY(x) - (kind === "carrack" ? 0.1 : 0.02);   // (a flag at the stern: white, a cross of the flag colour)
+    pen([[x, y], [x - 0.02, y - 0.16]], 0.01, darker(hullc, 0.5)); const f = [[x - 0.02, y - 0.16], [x - 0.15, y - 0.16], [x - 0.15, y - 0.08], [x - 0.02, y - 0.08]];
+    fill(f, "#ffffff"); fill([[x - 0.075, y - 0.16], [x - 0.095, y - 0.16], [x - 0.095, y - 0.08], [x - 0.075, y - 0.08]], flagc); fill([[x - 0.02, y - 0.13], [x - 0.15, y - 0.13], [x - 0.15, y - 0.11], [x - 0.02, y - 0.11]], flagc); }
+  if (P.pennant && tops.length) { const [x, y] = tops[Math.floor(tops.length / 2)], L = P.pennant === true ? 0.4 : P.pennant;   // (a streamer, waving to the stern)
+    const up = Array.from({ length: 17 }, (_, i) => { const t = i / 16; return [x - L * t, y + 0.01 - 0.03 * Math.sin(t * Math.PI * 2.2) + t * 0.0]; });
+    fill([...up.map(([u, v], i) => [u, v - 0.012 * (1 - i / 16)]), ...up.slice().reverse().map(([u, v], i) => [u, v + 0.012 * (i / 16)])], flagc); }
+  if (P.sprit) pen([[0.44, topY(0.44)], [0.62, topY(0.44) - 0.12]], 0.014, ink);
+  if (P.oars) { const n = Math.round(P.oars); for (let i = 0; i < n; i++) { const x = -0.12 + 0.3 * (n === 1 ? 0.5 : i / (n - 1));
+    pen([[x, topY(x) + 0.02], [x + 0.05, D + 0.12]], 0.016, ink); pen([[x + 0.04, D + 0.07], [x + 0.055, D + 0.14]], 0.03, ink); } }
+  edged(hull, hullc);
+  if (P.bands) { const n = Math.round(P.bands);                       // (stripes along the hull, between its top and its keel)
+    for (let i = 1; i <= n; i++) { const f = i / (n + 1), pts = xs.slice(2, -2).map((x) => [x * (1 - 0.06 * f), topY(x) + (botY(x) - topY(x)) * f * 0.9]); pen(pts, 0.012, trim); } }
+  if (P.ports) { const n = Math.round(P.ports); for (let i = 0; i < n; i++) { const x = -0.3 + 0.6 * (n === 1 ? 0.5 : i / (n - 1)); fill(arc(x, topY(x) + (botY(x) - topY(x)) * 0.3, 0.018, 0.018, 0, 2 * Math.PI, 12), ink); } }
+  if (P.castles || kind === "carrack") for (const s of P.castles ? [-1, 1] : [-1]) {   // (a deck house at each end: its box, a rail, fans along it)
+    const x0 = s * 0.47, x1 = s * (kind === "carrack" ? 0.22 : 0.26), y0 = Math.min(topY(x0), topY(x1)) + 0.02, h = P.castle ?? 0.1;
+    const box = [[x0, y0], [x1, y0], [x1, y0 - h], [x0 + s * 0.03, y0 - h]]; edged(box, hullc);
+    pen([[x0 + s * 0.04, y0 - h - 0.012], [x1 - s * 0.01, y0 - h - 0.012]], 0.014, ink);
+    const nf = Math.round(P.fans ?? 3); for (let i = 0; i < nf; i++) { const u = x1 + (x0 - x1) * (i + 0.5) / nf;
+      fill(arc(u, y0 - h * 0.3, 0.035, 0.04, Math.PI, 2 * Math.PI, 10), trim); }
+    pen([[x1, y0 - h * 0.62], [x0 + s * 0.02, y0 - h * 0.62]], 0.008, trim);
+    if (P.flags) { const fx = (x0 + x1) / 2 + s * 0.02, fy = y0 - h; pen([[fx, fy], [fx, fy - 0.16]], 0.012, ink);
+      fill([[fx, fy - 0.16], [fx - s * 0.0 - 0.09, fy - 0.15], [fx - 0.09, fy - 0.11], [fx, fy - 0.115]], flagc); }
+  }
+  if (P.flip) for (const q of o) q.pts = q.pts.map(([x, y]) => [-x, y]);
+  return fitArt(o, place);
+}
+// ---- A CASTLE of its parts (castle "words": size its width or height, the larger): n towers in a row on a wall,
+// each crenellated (merlons n a tower), its top corbelled out a little (flat: not). tall: each tower's height, high:
+// the middle one's height over the rest's (step: each tower nearer the middle that much higher), wide: a tower's
+// width, keep: the middle one's width over the rest's; wall: the curtain wall's height (0: none), its merlons;
+// base n: a plinth under it all; raised: the towers on the wall, behind its top (span: their row's width; flare n:
+// the wall's foot spread out), shut: the gate shut, its doors drawn; gatew, gateh: its width, height. turret: a smaller tower on the middle one (turrets:
+// on each), dome: the middle one domed (cross: a cross on it). gate: an arched gate in the wall's middle (gates: one
+// in each tower), windows: an arched window in each tower (slits: narrow ones), bricks: masonry drawn in, line: every
+// part edged. Colours: the stone, the openings, the lines.
+function castle(pose, place, stone, ink, lineCol) {
+  const P = poseWords(pose), o = [], lc = lineCol || darker(stone, 0.55), lw = P.line ? 0.006 * (P.line === true ? 1 : P.line) : 0;
+  const fill = (pts, col) => { o.push({ pts, col, w: 0 }); if (lw && col === stone) o.push({ pts, col: lc, w: lw, ring: true }); };
+  const rect = (x0, y0, x1, y1, col) => fill([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], col);
+  const archD = (cx, y, w, h) => [[cx - w / 2, y], ...arc(cx, y - h + w / 2, w / 2, w / 2, Math.PI, 2 * Math.PI, 10), [cx + w / 2, y]];
+  const n = Math.max(1, Math.round(P.n ?? 3)), mid = (n - 1) / 2, tw = P.wide ?? Math.min(0.26, 0.8 / n), T = P.tall ?? 0.62;
+  const sp = P.span ?? 1, xs = Array.from({ length: n }, (_, i) => n === 1 ? 0 : (-0.5 + tw / 2 + (1 - tw) * i / (n - 1)) * sp);
+  const hs = xs.map((_, i) => { const k = mid ? 1 - Math.abs(i - mid) / mid : 1; return T + (P.step ?? 0) * k * mid + (i === Math.round(mid) && n % 2 ? (P.high ?? 0) : 0); });
+  const crown = (x0, x1, y, m, col) => {                            // (a crenellated top: merlons on a corbelled band)
+    const cap = P.flat ? 0 : (x1 - x0) * 0.08, a = x0 - cap, b = x1 + cap, ch = 0.05, mw = (b - a) / (2 * m - 1);
+    rect(a, y, b, y - ch, col);
+    for (let j = 0; j < m; j++) rect(a + 2 * j * mw, y - ch + 0.002, a + (2 * j + 1) * mw, y - ch - 0.055, col);
+    return y - ch - 0.055; };
+  const wh = P.wall ?? 0.4, wm = Math.round(P.merlons ?? 3);
+  const up = P.raised ? -wh : 0;                                    // (raised: the towers stand on the wall, behind its top)
+  if (wh > 0 && n > 1 && !P.raised) for (let i = 0; i < n - 1; i++) { const a = xs[i] + tw / 2, b = xs[i + 1] - tw / 2; if (b <= a) continue;
+    rect(a, 0, b, -wh, stone); crown(a + 0.01, b - 0.01, -wh, Math.max(1, Math.round(wm * (b - a) / tw)), stone); }
+  if (wh > 0 && n === 1 && !P.raised) { rect(-0.5, 0, 0.5, -wh, stone); }
+  const tops = [], holes = [];
+  for (let i = 0; i < n; i++) { const isMid = i === Math.round(mid) && n % 2, w = isMid ? tw * (P.keep ?? 1) : tw, x0 = xs[i] - w / 2, x1 = xs[i] + w / 2, h = hs[i];
+    rect(x0, up + 0.02, x1, up - h, stone); let top = up - h;
+    if (P.dome && isMid) { fill(arc(xs[i], up - h, tw / 2 + 0.01, tw * 0.55, Math.PI, 2 * Math.PI, 16), stone); top = up - h - tw * 0.55;
+      if (P.cross) { rect(xs[i] - 0.008, top, xs[i] + 0.008, top - 0.09, stone); rect(xs[i] - 0.03, top - 0.05, xs[i] + 0.03, top - 0.066, stone); } }
+    else top = crown(x0, x1, up - h, Math.round(P.m ?? 3), stone);
+    if (P.turrets || (P.turret && isMid)) { const t0 = xs[i] - tw * 0.3, t1 = xs[i] + tw * 0.3, th = h * 0.35;
+      rect(t0, top + 0.06, t1, top - th, stone); crown(t0, t1, top - th, 3, stone);
+      if (P.windows || P.slits) holes.push(archD(xs[i], top - th * 0.25, tw * 0.16, th * 0.5)); }
+    tops.push(top);
+    if (P.windows) holes.push(archD(xs[i], up - h * 0.45, w * 0.34, h * 0.28));
+    if (P.slits) holes.push(archD(xs[i], up - h * 0.45, tw * 0.14, h * 0.3));
+    if (P.gates) holes.push(archD(xs[i], 0, w * 0.5, Math.min(h * 0.35, 0.2))); }
+  if (P.raised) {                                                   // (the wall in front, its foot flared out: flare n)
+    const f = (P.flare ?? 0) * 0.12, side = (sx) => quad([sx * 0.5, -wh], [sx * 0.5, -wh * 0.2], [sx * (0.5 + f), 0], 8);
+    fill([...side(-1).reverse(), ...side(1)], stone); crown(-0.5, 0.5, -wh, Math.round(P.merlons ?? 7), stone); }
+  if (P.base) rect(-0.5 - 0.03, 0, 0.5 + 0.03, 0.05 * P.base, stone);
+  if (P.gate) { const gw = P.gatew ?? Math.min(0.2 * (P.keep ?? 1), (n > 1 ? xs[Math.ceil(mid)] - xs[Math.floor(mid)] || tw : tw) * 0.6 * (P.keep ?? 1)); const g = archD(0, 0, gw, (P.gateh ?? Math.min(wh || T, T) * 0.6));
+    if (P.shut) { o.push({ pts: g, col: stone, w: 0 }, { pts: g, col: lc, w: 0.012, ring: true }, { pts: [[0, 0], [0, -(P.gateh ?? Math.min(wh || T, T) * 0.6)]], col: lc, w: 0.008 }); } else holes.push(g); }
+  if (P.bricks) {                                                   // (masonry: courses across, joints staggered)
+    const rows = Math.round(P.bricks === true ? 8 : P.bricks), bw = lw || 0.005;
+    for (let i = 0; i < n; i++) { const x0 = xs[i] - tw / 2, x1 = xs[i] + tw / 2, h = hs[i], dy = h / rows;
+      for (let r = 1; r < rows; r++) o.push({ pts: [[x0, -r * dy], [x1, -r * dy]], col: lc, w: bw });
+      for (let r = 0; r < rows; r++) for (let k = (r % 2 ? 0.25 : 0.5); k < 1; k += 0.5) o.push({ pts: [[x0 + (x1 - x0) * k, -r * dy], [x0 + (x1 - x0) * k, -(r + 1) * dy]], col: lc, w: bw }); }
+    if (wh > 0 && n > 1) for (let i = 0; i < n - 1; i++) { const a = xs[i] + tw / 2, b = xs[i + 1] - tw / 2, rr = Math.max(2, Math.round(rows * wh / T)), dy = wh / rr;
+      for (let r = 1; r < rr; r++) o.push({ pts: [[a, -r * dy], [b, -r * dy]], col: lc, w: bw }); } }
+  for (const h of holes) o.push({ pts: h, col: ink, w: 0 });
+  return fitArt(o, place);
+}
+// ---- AN EAGLE as on arms (eagle "words": size its span or height, the larger): displayed -- the body upright, the
+// wings spread each side, the head turned to the hoist (fly: to the fly). Wings: up (raised, the tips over the head, the
+// default), out (half raised, a seal's eagle), down (lowered); lift n: degrees. feathers n: the long quills a wing,
+// rows n: rows of short feathers along each wing, tail n: its feathers, fan: their spread in degrees. heads 2: a
+// two-headed eagle; crown: a crown over the head (crowns: over each), tongue: red tongues out; bald: the head in the
+// third colour. In its claws: olive (a branch, to the hoist), sword, sceptre, club (a war club); arrows n (to the fly),
+// orb, whisk; swap: hands changed. shield: a plain shield on the breast, us: the United States' shield; plain: no
+// edges drawn. Colours: body and wings, beak and feet (gold), the head, the olive's leaves, what it holds, the tongue.
+function eagle(pose, place, body, gilt, headc, leafc, gear, tonguec) {
+  const P = poseWords(pose), o = [], line = darker(body, 0.55), lw = P.plain ? 0 : 0.008;
+  const fill = (pts, col, edge = lw) => { o.push({ pts, col, w: 0 }); if (edge) o.push({ pts, col: col === body ? line : darker(col, 0.6), w: edge, ring: true }); };
+  const pen = (pts, w, col) => o.push({ pts, col, w });
+  const ell = (x, y, rx, ry, col, edge) => fill(arc(x, y, rx, ry, 0, 2 * Math.PI, 24), col, edge);
+  const quill = (a, ang, len, w) => {                                 // (a long feather from a, its end rounded)
+    const b = [a[0] + Math.cos(ang) * len, a[1] + Math.sin(ang) * len], m = [(a[0] + b[0]) / 2 + Math.cos(ang + 1.57) * len * 0.06, (a[1] + b[1]) / 2 + Math.sin(ang + 1.57) * len * 0.06];
+    const s = band(quad(a, m, b, 8), w, w * 0.8), tip = arc(b[0], b[1], w * 0.4, w * 0.4, ang - Math.PI / 2, ang + Math.PI / 2, 8);
+    return [...s.slice(0, 9), ...tip, ...s.slice(9)]; };
+  const d = P.fly ? 1 : -1, heads = P.heads === 2 ? [-1, 1] : [d], hc = P.bald ? (headc || "#ffffff") : body;
+  const lift = (P.lift ?? (P.down ? -20 : P.out ? 36 : 58)) * Math.PI / 180, nf = Math.round(P.feathers ?? 8), rows = Math.round(P.rows ?? 2);
+  // the tail, fanned under the body
+  const nt = Math.round(P.tail ?? 7), fan = (P.fan ?? 64) * Math.PI / 180;
+  for (let i = 0; i < nt; i++) { const a = Math.PI / 2 + (nt === 1 ? 0 : (i / (nt - 1) - 0.5) * fan); fill(quill([0, 0.14], a, 0.26, 0.07), body); }
+  // the wings: a backing, the long quills hung from the arm (fanned from down by the body to along the arm at the
+  // tip), then rows of short feathers over the arm
+  for (const s of [-1, 1]) {
+    const S = [s * 0.09, -0.06], R = 0.42, Wr = [S[0] + s * Math.cos(lift) * R, S[1] - Math.sin(lift) * R], M = [S[0] + s * R * 0.5, S[1] - Math.sin(lift) * R * 0.3 - 0.08];
+    const arm = quad(S, M, Wr, 12), at = (t) => arm[Math.round(t * 12)], qs = [];
+    for (let i = 0; i < nf; i++) { const u = i / Math.max(1, nf - 1), base = at(0.22 + 0.78 * u), dirA = -Math.PI / 2 - 0.35 + (lift + Math.PI / 2 + 0.05) * u ** 1.1;
+      qs.push([base, s > 0 ? -dirA : Math.PI + dirA, 0.2 + 0.12 * u]); }
+    fill([S, ...arm, ...qs.slice().reverse().map(([b, a, l]) => [b[0] + Math.cos(a) * l * 0.9, b[1] + Math.sin(a) * l * 0.9]), [s * 0.08, 0.1]], body, 0);
+    for (let i = nf - 1; i >= 0; i--) fill(quill(...qs[i], 0.075), body);   // (the outer quills first, the inner over them)
+    fill(band(arm, 0.12, 0.07), body);
+    for (let r = rows - 1; r >= 0; r--) for (let j = 6; j >= 0; j--) { const t = 0.08 + 0.12 * j - 0.04 * r; if (t > 0.92 - 0.12 * r) continue;
+      const [x, y] = at(Math.max(0, t)); fill(arc(x + s * 0.01 * r, y + 0.035 + r * 0.05, 0.045, 0.05, 0, Math.PI, 10), body); }
+  }
+  // legs: feathered thighs, gold shanks, talons; then what the claws hold
+  const holdL = P.swap ? 1 : -1, feet = {};
+  for (const s of [-1, 1]) { const k = [s * 0.15, 0.27], f = [s * 0.19, 0.31];
+    ell(s * 0.09, 0.16, 0.07, 0.085, body); pen([[s * 0.11, 0.21], k], 0.035, gilt);
+    for (const a of [-0.6, 0, 0.6, 2.6]) { const t = [f[0] + s * Math.cos(a) * 0.06, f[1] + Math.sin(a) * 0.04 + 0.01]; pen(quad(k, [(k[0] + t[0]) / 2, (k[1] + t[1]) / 2 - 0.015], t, 4), 0.02, gilt); }
+    feet[s] = f; }
+  const L = feet[holdL], Rf = feet[-holdL], sL = holdL, sR = -holdL;
+  if (P.olive) { const tip = [L[0] + sL * 0.26, L[1] - 0.12], st = quad([L[0] - sL * 0.03, L[1] - 0.04], [L[0] + sL * 0.12, L[1] + 0.02], tip, 12);
+    pen(st, 0.016, darker(leafc, 0.7));
+    for (let i = 2; i <= 12; i++) { const [x, y] = st[i], up = i % 2 ? -1 : 1, a = Math.atan2(tip[1] - L[1], tip[0] - L[0]) + up * 1.0;
+      fill(quill([x, y], a, 0.085, 0.035), leafc, lw / 2); }
+    for (const i of [5, 9]) ell(st[i][0], st[i][1] + 0.02, 0.012, 0.014, darker(leafc, 0.6), 0); }
+  if (P.sword) { const a = [L[0] - sL * 0.02, L[1] + 0.03], b = [L[0] + sL * 0.06, L[1] - 0.36]; fill(band([a, b], 0.03, 0.012), "#d8d8d8");
+    pen([[L[0] - sL * 0.05, L[1] - 0.02], [L[0] + sL * 0.05, L[1] - 0.005]], 0.018, gear); }
+  if (P.sceptre) { pen([[L[0] - sL * 0.02, L[1] + 0.1], [L[0] + sL * 0.05, L[1] - 0.3]], 0.018, gear); ell(L[0] + sL * 0.052, L[1] - 0.31, 0.022, 0.022, gear); }
+  if (P.club) fill(band([[L[0] - sL * 0.03, L[1] + 0.06], [L[0] + sL * 0.06, L[1] - 0.1], [L[0] + sL * 0.13, L[1] - 0.28]], 0.025, 0.07), gear);
+  if (P.arrows) { const n = Math.round(P.arrows === true ? 3 : P.arrows);
+    for (let i = 0; i < n; i++) { const a = -Math.PI * (0.3 + (i - (n - 1) / 2) * 0.035), dx = Math.cos(a) * sR, dy = Math.sin(a), off = (i - (n - 1) / 2) * 0.035;
+      const c = [Rf[0] - dy * off * sR, Rf[1] + dx * off * sR], b0 = [c[0] - dx * 0.14, c[1] - dy * 0.14], b1 = [c[0] + dx * 0.26, c[1] + dy * 0.26]; pen([b0, b1], 0.018, gear);
+      fill([[b1[0] + dx * 0.08, b1[1] + dy * 0.08], [b1[0] - dy * 0.035, b1[1] + dx * 0.035], [b1[0] + dy * 0.035, b1[1] - dx * 0.035]], gear, 0);
+      for (const q of [-1, 1]) pen([[b0[0] + dx * 0.04, b0[1] + dy * 0.04], [b0[0] - q * dy * 0.04 - dx * 0.02, b0[1] + q * dx * 0.04 - dy * 0.02]], 0.014, gear); } }
+  if (P.orb) { ell(Rf[0] + sR * 0.03, Rf[1] + 0.02, 0.045, 0.045, gear); pen([[Rf[0] + sR * 0.03, Rf[1] - 0.025], [Rf[0] + sR * 0.03, Rf[1] - 0.08]], 0.012, gear); pen([[Rf[0] + sR * 0.005, Rf[1] - 0.06], [Rf[0] + sR * 0.055, Rf[1] - 0.06]], 0.012, gear); }
+  if (P.whisk) { const top = [Rf[0] + sR * 0.06, Rf[1] - 0.2]; pen([[Rf[0] - sR * 0.01, Rf[1] + 0.06], top], 0.016, gear);
+    for (let i = -2; i <= 2; i++) pen(quad(top, [top[0] + sR * 0.04 + i * 0.012, top[1] - 0.04], [top[0] + sR * 0.1 + i * 0.02, top[1] + 0.04], 5), 0.008, gear); }
+  // body, breast shield, necks, heads
+  fill([[-0.1, -0.1], [0.1, -0.1], [0.12, 0.05], [0.07, 0.2], [-0.07, 0.2], [-0.12, 0.05]], body);
+  if (P.shield || P.us) { const x0 = -0.135, x1 = 0.135, y0 = -0.13, yc = -0.04, bot = (x) => 0.12 + 0.11 * Math.cos(x / x1 * Math.PI / 2) ** 0.7;
+    const outline = [[x0, y0], [x1, y0], ...Array.from({ length: 13 }, (_, i) => { const x = x1 - (x1 - x0) * i / 12; return [x, bot(x)]; })];
+    fill(outline, P.us ? "#ffffff" : "#ffffff", lw);
+    if (P.us) { fill([[x0, y0], [x1, y0], [x1, yc], [x0, yc]], "#1f3a93", 0);
+      for (let i = 0; i < 6; i++) { const a = x0 + (x1 - x0) * (2 * i + 1) / 13, b = x0 + (x1 - x0) * (2 * i + 2) / 13; fill([[a, yc], [b, yc], [b, bot(b)], [a, bot(a)]], "#c8102e", 0); }
+      o.push({ pts: outline, col: darker(gilt, 0.7), w: 0.008, ring: true }); } }
+  for (const h of heads) { const hx = h * (heads.length > 1 ? 0.11 : 0.04), hy = -0.27;
+    fill(band(quad([h * 0.02, -0.08], [h * 0.02, -0.18], [hx, hy], 6), 0.14, 0.1), P.bald ? hc : body);
+    ell(hx, hy, 0.07, 0.06, hc);
+    fill([[hx + h * 0.04, hy - 0.025], [hx + h * 0.1, hy - 0.018], [hx + h * 0.125, hy + 0.01], [hx + h * 0.11, hy + 0.035], [hx + h * 0.1, hy + 0.012], [hx + h * 0.045, hy + 0.02]], gilt);
+    if (P.tongue) pen(quad([hx + h * 0.1, hy + 0.015], [hx + h * 0.14, hy + 0.02], [hx + h * 0.16, hy - 0.005], 5), 0.012, tonguec);
+    ell(hx + h * 0.02, hy - 0.012, 0.011, 0.011, "#1a1a1a", 0);
+    if (P.crowns || (P.crown && heads.length === 1)) { const cy = hy - 0.065;
+      fill([[hx - 0.05, cy + 0.02], [hx + 0.05, cy + 0.02], [hx + 0.055, cy - 0.03], [hx + 0.025, cy - 0.005], [hx, cy - 0.045], [hx - 0.025, cy - 0.005], [hx - 0.055, cy - 0.03]], gilt); } }
+  if (P.crown && heads.length > 1) { const cy = -0.34;                // (one crown over both heads)
+    fill([[-0.08, cy + 0.04], [0.08, cy + 0.04], [0.09, cy - 0.03], [0.045, cy], [0, cy - 0.06], [-0.045, cy], [-0.09, cy - 0.03]], gilt); }
+  return fitArt(o, place);
+}
 // ---- A FIGURE of its parts (figure "pose": a person size high, at its middle): a head, a body, two arms of two parts
 // each ending in a hand, two legs -- strokes and discs, not a traced outline. Colours: its clothes, its skin, its legs
 // (trousers, boots), its hair or hat. The pose, words and numbers: la / ra the left / right upper arm's angle out from
 // hanging (degrees; 90 straight out, 180 straight up), le / re the forearm's bend on from that (so la 30 le 60 holds the
 // forearm level); ll / rl a leg's angle out; robe (a gown to the feet: no legs), skirt (to the knees), coat (to mid-shin);
+// gown (a woman's: fitted, the skirt flaring; over: an overdress to the thigh, the skirt in the legs colour), bare (arms)
 // hat, cap, helmet, hair, long (long hair); kneel (the right leg's knee down); left / right sets it facing (a nose
 // shown); cape (a cloak behind, in the hair colour; with a robe in the legs colour). The left is the viewer's left.
 function figure(pose, place, cloth, skin, legs, hair) {
@@ -850,16 +1292,20 @@ function figure(pose, place, cloth, skin, legs, hair) {
   if (P.long) fill([[-0.05, HY - 0.02], [0.05, HY - 0.02], [0.062, SH + 0.05], [-0.062, SH + 0.05]], hc);   // (long hair, behind)
   if (P.cape) fill([[-0.1, SH], [0.1, SH], [0.2, 0.42], [-0.2, 0.42]], P.robe ? legs : hair || legs);   // (a robe hides the legs: its cape in their colour)
   // (the legs: under a robe none; a kneeling right leg folds back)
-  if (!P.robe) {
+  if (!P.robe && !P.gown) {
     const Ll = limb(-0.045, HIP, -1, ll, -ll * 0.6, LEG * 0.5, LEG * 0.5);
     const Rl = P.kneel ? [[0.045, HIP], [0.08, HIP + 0.22], [0.2, HIP + 0.24]] : limb(0.045, HIP, 1, rl, -rl * 0.6, LEG * 0.5, LEG * 0.5);
     for (const L of [Ll, Rl]) { stroke(L, 0.075, legs); const f = L[2]; disc(f[0] + (P.left ? -0.02 : P.right ? 0.02 : 0), f[1] + 0.005, 0.04, 0.02, legs); }
   }
   // (the body: shoulders to hips, or a gown flaring to the feet)
   const hem = P.robe ? 0.48 : P.coat ? 0.34 : P.skirt ? 0.24 : HIP + 0.03, flare = P.robe ? 0.17 : P.coat ? 0.13 : P.skirt ? 0.14 : 0.085;
-  fill([[-0.075, SH - 0.015], [0.075, SH - 0.015], [0.1, SH + 0.02], [0.09, HIP - 0.08], [flare, hem], [-flare, hem], [-0.09, HIP - 0.08], [-0.1, SH + 0.02]], cloth);
-  // (the arms, sleeves to the wrist, a hand at the end)
-  for (const [s, a, e] of [[-1, la, le], [1, ra, re]]) { const A = limb(s * 0.085, SH + 0.025, s, a, e, ARM1, ARM2); stroke(A, 0.06, cloth); disc(A[2][0], A[2][1], 0.03, 0.03, skin); }
+  if (P.gown) {                                                      // (a woman's gown: a bodice, the waist in, the skirt flaring in folds)
+    const W = -0.13, skirt = Array.from({ length: 9 }, (_, i) => [-0.16 + 0.04 * i, 0.48 + (i % 2 ? -0.012 : 0)]);
+    fill([[-0.07, SH - 0.015], [0.07, SH - 0.015], [0.085, SH + 0.03], [0.055, W], [0.16, 0.48], ...skirt.reverse(), [-0.16, 0.48], [-0.055, W], [-0.085, SH + 0.03]], P.over ? legs : cloth);
+    if (P.over) fill([[-0.07, SH - 0.015], [0.07, SH - 0.015], [0.085, SH + 0.03], [0.058, W], [0.12, 0.1], [0.03, 0.16], [-0.05, 0.12], [-0.12, 0.08], [-0.058, W], [-0.085, SH + 0.03]], cloth);
+  } else fill([[-0.075, SH - 0.015], [0.075, SH - 0.015], [0.1, SH + 0.02], [0.09, HIP - 0.08], [flare, hem], [-flare, hem], [-0.09, HIP - 0.08], [-0.1, SH + 0.02]], cloth);
+  // (the arms, sleeves to the wrist -- bare: no sleeves --, a hand at the end)
+  for (const [s, a, e] of [[-1, la, le], [1, ra, re]]) { const A = limb(s * 0.085, SH + 0.025, s, a, e, ARM1, ARM2); stroke(A, P.bare ? 0.045 : 0.06, P.bare ? skin : cloth); disc(A[2][0], A[2][1], 0.03, 0.03, skin); }
   // (the head on its neck; hair or a hat over it)
   fill([[-0.022, SH - 0.02], [0.022, SH - 0.02], [0.02, HY + 0.04], [-0.02, HY + 0.04]], skin);
   disc(0, HY, 0.058, 0.068, skin);
@@ -1075,7 +1521,7 @@ function toCanvas(ctx, ops) {
 const UNIT = 100;                                                   // (a flag is drawn 100 units high; svg scales it)
 function frame(def, opts) {                                         // (its outline: a thin line round a flag, so white shows on white)
   if (opts.outline === false || def.motif) return [];
-  return [{ stroke: opts.outline || "#00000040", width: UNIT * 0.012, d: outlineD(def.shape, 0, 0, UNIT / def.ratio, UNIT) }];
+  return [{ stroke: opts.outline || "#00000040", width: UNIT * 0.012, d: outlineD(def.shape, 0, 0, UNIT / def.ratio, UNIT, def.cut) }];
 }
 
 // ---- a library: the definitions file -----------------------------------------------------------------------------

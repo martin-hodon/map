@@ -28,3 +28,13 @@ export function drawScale() {
   if (key === last) return;
   last = key; box.hidden = false; lab.textContent = text(km); bar.style.width = px + "px";
 }
+
+// which copy of the lines the view is drawn from (js/geom.js COPIES): nothing for the full one, S or XS for the small
+// copies (build/small.py) -- a small tag, bottom left, beside the scale bar when that shows
+let tag, lastLv = -1;
+export function showCopy(lv) {
+  if (!tag) { tag = document.createElement("div"); tag.id = "copy"; tag.setAttribute("aria-hidden", "true"); document.body.append(tag); }
+  const left = box && !box.hidden ? box.offsetLeft + box.offsetWidth + 6 : 12;
+  if (lv === lastLv && tag.style.left === left + "px") return;
+  lastLv = lv; tag.hidden = !lv; tag.textContent = ["", "S", "XS"][lv] || ""; tag.style.left = left + "px";
+}

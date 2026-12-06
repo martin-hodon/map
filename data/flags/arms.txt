@@ -46,8 +46,8 @@ DE-MV-arms Mecklenburg-Vorpommern: [shield] quarterly(gold + @bull-head size 0.8
 DE-NI-arms Lower Saxony: [shield] red + white @horse size 0.8
 DE-NW-arms North Rhine-Westphalia: [shield] green | red + white @rhine size 0.436,0.733 at 0.262,0.417 + white @horse size 0.55 at 0.74,0.42 rot -20
     + white poly 0.2,1 0.3,0.9 0.4,0.83 0.5,0.77 0.6,0.83 0.7,0.9 0.8,1 + @rose size 0.13 at 0.5,0.89
-DE-RP-arms Rhineland-Palatinate: [shield] ((white + red plus size 0.7 t 0.25) | (red + white wheel size 0.6 n 6)) / (black + gold @lion size 0.9)
-DE-SL-arms Saarland: [shield] quarterly(blue + white @lion size 0.8, white + red plus size 0.7 t 0.25, gold + red bend w 0.3, blue + white @lion size 0.8)
+DE-RP-arms Rhineland-Palatinate: [iberian] white | red + black poly .5,0! .465,.25 .36,.5 .18,.65 0,.72! 0,1! .5,1 smooth mirror + red plus size 0.4 t 0.25 at 0.21,0.3 + white wheel size 0.34 n 6 at 0.77,0.3 + gold @lion size 0.52 at 0.5,0.68
+DE-SL-arms Saarland: [shield] quarterly(blue + white @lion size 0.8, white + red plus size 0.7 t 0.25, gold + red poly 0,0 0.12,0 1,0.58 1,0.9 0,0.24 + white @eagle size 0.2 at 0.2,0.24 + white @eagle size 0.2 at 0.5,0.43 + white @eagle size 0.2 at 0.8,0.62, black + gold @lion size 0.8)
 DE-SN-arms Saxony: [shield] @saxony
 DE-ST-arms Saxony-Anhalt: [shield] white + box(@saxony) size 1,0.55 at 0.5,0.275 + box(white + @prussian-eagle size 0.88) size 0.3,0.28 at 0.85,0.14
     + black @anhalt-bear size 0.15 at 0.5,0.64 + red poly mirror .5,.752 .534,.752 .534,.722 .599,.722 .599,.752 .665,.752 .665,.722 .73,.722 .73,.752 .796,.752 .796,.722 .861,.722 .861,.752 1,.752 1,1 .5,1 + white square size 0.08,0.17 at 0.5,0.915 + white disc size 0.08,0.067 at 0.5,0.83

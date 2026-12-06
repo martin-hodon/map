@@ -18,7 +18,7 @@ import { SHAPES, whereGeom, outline, keepGameBase, gameLabels, drawGame } from "
 import { drawPlates, plateLabels } from "./plates.js";
 import { cityShown, clipOut, cityAreas, cityLines, cityStations, cityNames } from "./city.js";
 import { redraw } from "./data.js";
-import { drawScale } from "./scale.js";
+import { drawScale, showCopy } from "./scale.js";
 import { drawSlices, drawZoneUnits, zoneLabels, Z as ZN } from "./zones.js";
 import { drawParks, parkNames, PARK_ZOOM } from "./parks.js";
 
@@ -439,6 +439,7 @@ function composeNow(F) {
   const detail = { ms, zoom: S.zoom, fast: F.fast, lv: F.lv, names: !F.fast || !!S.drag, wait: F.tAll ? F.tAll - F.t0 : t1 - F.t0, main: tm, images: ti, ops: t2 - t1, after: performance.now() - t2,
                    chunks: F.chunks?.map((c) => ({ cost: c.cost, ops: c.ops.length, ms: Math.round(c.ms), paint: Math.round(c.paint) })),
                    fallback: F.seq ? F.ops.filter((o) => o.main && !o.cost && (o.feats || o.arcs)).length : 0 };
+  if (!F.fast) showCopy(F.lv);
   if (!F.fast && S.src) $("hint").textContent = `drawn in ${Math.round(ms)} ms (${["full", "small", "xsmall"][F.lv]}${painter ? `, ${painter.n} painters` : ""}) · ${HOW}`;
   canvas.dispatchEvent(new CustomEvent("drawn", { detail }));   // (a frame on the canvas: for whoever measures)
 }
