@@ -1,89 +1,102 @@
 # COATS OF ARMS: CODE-arms, a country's or a state's, by continent. Motifs: components.txt.
 
 # ---- coats of arms: Europe -------------------------------------------------------------------------------------------
-AD-arms Andorra: [french] quarterly(red + gold @mitre size 0.62 at 0.42,0.5 + gold @crozier size 0.66 at 0.66,0.5, pales(7, gold, red), pales(9, gold, red), gold + red @cow size 0.42 at 0.5,0.27 + red @cow size 0.42 at 0.5,0.73)
-AT-arms Austria: [1:1] + black @eagle-at size 1 + shield(red / white / red) size 0.2 at 0.5,0.47
+AD-arms Andorra: [french] quarterly(gules + gold @mitre size 0.62 at 0.42,0.5 + gold @crozier size 0.66 at 0.66,0.5, pales(7, gold, gules), pales(9, gold, gules), gold + gules @cow size 0.42 at 0.5,0.27 + gules @cow size 0.42 at 0.5,0.73)
+AT-arms Austria: [1:1] + black @eagle-at size 1 + shield(cherry / white / cherry) size 0.2 at 0.5,0.47
+AX-arms Åland, a gold stag on blue: [iberian 1.03:1] es-waves-blue + @ax-stag size 1
 BE-arms Belgium: [shield] black + gold @lion size 0.85
 CH-arms Switzerland: [shield 1.1:1] red + white plus size 0.55 t 0.32
 CZ-arms Czechia: [french 1.1:1] quarterly(@bohemia, @moravia, @silesia, @bohemia)
-DE-arms Germany: [shield] gold + black @eagle size 0.88
-DK-arms Denmark: [iberian 1.25:1] gold + blue @lion size 0.3 at 0.5,0.2 + blue @lion size 0.3 at 0.5,0.5 + blue @lion size 0.3 at 0.5,0.8
-EE-arms Estonia: [iberian 1.15:1] gold + blue @lion size 0.3 at 0.5,0.2 + blue @lion size 0.3 at 0.5,0.5 + blue @lion size 0.3 at 0.5,0.8
-ES-arms Spain: [iberian 1.28:1] quarterly(@castile, @leon, @aragon, @navarre) + shield(@granada) size 0.24,0.2 at 0.5,0.9 + shield(@bourbon) size 0.3
-FI-arms Finland: [shield] red + gold @lion size 0.85
-GB-arms United Kingdom: [shield] quarterly(@england, @scotland, @ireland, @england)
-GR-arms Greece: [shield 1.1:1] blue + white plus size 0.75 t 0.2
+DE-arms Germany: [shield] yellow + black @eagle size 0.88
+DK-arms Denmark, three crowned lions passant guardant among nine hearts: [iberian 1.2:1] antique-gold + @dk-heart size 0.0636 at 0.4708,0.6378 + @dk-heart size 0.0636 at 0.4812,0.9388 + @dk-heart size 0.0636 at 0.4723,0.3216 + @dk-heart size 0.0636 at 0.9198,0.177 + @dk-heart size 0.0636 at 0.9198,0.4817
+    + @dk-heart size 0.0636 at 0.9024,0.6999 + @dk-heart size 0.0636 at 0.0983,0.6999 + @dk-heart size 0.0636 at 0.0792,0.4817 + @dk-heart size 0.0636 at 0.0792,0.177
+    + @dk-lion size 0.6983,0.2796 at 0.4977,0.1603 + @dk-lion size 0.7012,0.2718 at 0.4957,0.4781 + @dk-lion size 0.6983,0.2414 at 0.4942,0.7796
+EE-arms Estonia, three lions passant guardant: [iberian 1.11:1] mustard + @ee-lion size .617,.2518 at .5051,.1994 + @ee-lion size .617,.2518 at .5051,.4638 + @ee-lion size .617,.2518 at .5051,.7283
+ES-arms Spain: [iberian 0.25 1.214:1] {gold olive-gold} {gules cardinal} {white silver} (@castile | @leon)*265 / (white + @es-aragon size 0.5,0.907 at 0.25,0.4533 + @es-navarre size 0.5,0.907 at 0.75,0.4533)*300 + @pomegranate size 0.14 at 0.5,0.925 + circle(@bourbon) size 0.324,0.308 at 0.5,0.467
+FI-arms Finland: [shield 1.25:1] cherry + @fi-rose size .0697 at .3560,.0754 + @fi-rose size .0697 at .1090,.0754 + @fi-rose size .0697 at .8911,.0754 + @fi-rose size .0697 at .7911,.2675 + @fi-rose size .0697 at .1090,.3258
+    + @fi-rose size .0697 at .1090,.5816 + @fi-rose size .0697 at .3560,.5816 + @fi-rose size .0697 at .8911,.5816 + @fi-rose size .0697 at .4998,.7798 + @fi-lion size 1
+FO-arms Faroe Islands, a ram: [shield 1.17:1] krasnodar-blue + @fo-ram size 1
+GB-arms United Kingdom: [shield] quarterly(@england, @scotland, @ireland, @england-base)
+GR-arms Greece: [shield 1.1:1] sapphire + white plus size 0.75 t 0.2
 HR-arms Croatia: [1.36:1] + @hr-chief size 0.28 at 0.5,0.165 + white shield(checky(5, 5, red, white)) size 0.73 at 0.5,0.66 + red shield(white) size 0.73 at 0.5,0.66 outline w 0.012
 HU-arms Hungary: [2.13:1] + @hu-shield size 1,0.615 at 0.5,0.6925 + @hu-crown size 1,0.39 at 0.5,0.195
 IE-arms Ireland: [shield] @ireland
-LI-arms Liechtenstein, the princely hat, of the crown engine: [0.8:1] + #ffd83d #000000 crown "hat hatched lozenge banded line" size 1
-LU-arms Luxembourg: [shield] stripes(10, white, lightblue) + red @lion size 0.82
-MD-arms Moldova: [1.26:1] + #b07e5b @md-eagle + black @md-eagle outline w 0.01 + black @md-feathers + yellow line 0.33,0.0 0.33,0.17 w 0.016 + yellow line 0.305,0.035 0.355,0.035 w 0.014 + yellow poly .4,.045 .335,.085 .37,.11 .41,.09 + black disc size 0.022 at 0.45,0.06 + mediumgreen branch from 0.2,0.82 to 0.05,0.56 span -30 n 4 size 0.07 w 0.012 + yellow line 0.8,0.82 0.95,0.55 w 0.016 + yellow disc size 0.04 at 0.95,0.55 + yellow line 0.2,0.82 0.27,0.76 / 0.8,0.82 0.73,0.76 w 0.03 + shield(red / blue + yellow @aurochs size 0.62 at 0.5,0.46 + yellow star points 8 size 0.12 at 0.5,0.3 + yellow stars 5 ring r 0.035 points 20 inner 0.9 size 0.05 at 0.22,0.62 + yellow crescent size 0.15 at 0.78,0.62 rot 180) size 0.5 at 0.5,0.53
-NL-arms Netherlands: [shield] blue + gold @lion size 0.85
-NO-arms Norway: [shield] red + gold @lion size 0.85
-PL-arms Poland: [shield] red + @polish-eagle size 0.85
-PT-arms Portugal: [iberian 1.15:1] red + @pt-quinas size 0.58,0.655 at 0.5,0.507 + yellow @castle size 0.18 at 0.115,0.1 + yellow @castle size 0.18 at 0.5,0.1 + yellow @castle size 0.18 at 0.885,0.1 + yellow @castle size 0.18 at 0.115,0.44 + yellow @castle size 0.18 at 0.885,0.44 + yellow @castle size 0.18 at 0.2,0.815 rot -40 + yellow @castle size 0.18 at 0.8,0.815 rot 40
-RO-arms Romania: [french 1.448:1] cobalt + @ro-eagle size 0.88 at 0.5,0.5
-RS-arms Serbia: [1.984:1] + white @rs-shield size 1,0.672 at 0.5,0.664 + @rs-shield size 0.99,0.666 at 0.5,0.664 + #edb92e crown "arches 5 high 0.8 pearls orb jewels leaves line n 7" size 0.874,0.328 at 0.5,0.164
-RU-arms Russia: [french 1.15:1] red + gold @eagle-ru size 0.88 + shield(red + white @horse size 0.8) size 0.22 at 0.5,0.52
-SE-arms Sweden: [iberian 1.25:1] blue + gold @crown size 0.3 at 0.3,0.25 + gold @crown size 0.3 at 0.7,0.25 + gold @crown size 0.3 at 0.5,0.62
+IS-arms Iceland, the shield and its four guardian spirits on a basalt slab: [1.0762:1] + @iceland-arms size 1
+LI-arms Liechtenstein, the princely hat, of the crown engine: [0.8:1] + yellow black crown "hat hatched lozenge banded line" size 1
+LT-arms Lithuania, the Vytis: [iberian 1.14:1] vermilion + @lt-vytis size 1
+LV-arms Latvia (the shield of the arms): [iberian 1.1383:1] + @lv-shield size 1
+LU-arms Luxembourg: [shield] stripes(10, white, ulyanovsk-blue) + gules @lion size 0.82
+MD-arms Moldova: [1.26:1] + moldova-brown @md-eagle + black @md-eagle outline w 0.01 + black @md-feathers + yellow line 0.33,0.0 0.33,0.17 w 0.016 + yellow line 0.305,0.035 0.355,0.035 w 0.014 + yellow poly .4,.045 .335,.085 .37,.11 .41,.09 + black disc size 0.022 at 0.45,0.06 + sea-green branch from 0.2,0.82 to 0.05,0.56 span -30 n 4 size 0.07 w 0.012 + yellow line 0.8,0.82 0.95,0.55 w 0.016 + yellow disc size 0.04 at 0.95,0.55 + yellow line 0.2,0.82 0.27,0.76 / 0.8,0.82 0.73,0.76 w 0.03 + shield(brick / veneto-blue-2 + yellow @aurochs size 0.62 at 0.5,0.46 + yellow star points 8 size 0.12 at 0.5,0.3 + yellow stars 5 ring r 0.035 points 20 inner 0.9 size 0.05 at 0.22,0.62 + yellow crescent size 0.15 at 0.78,0.62 rot 180) size 0.5 at 0.5,0.53
+NL-arms Netherlands: [shield] sapphire + gold @lion size 0.85
+NO-arms Norway: [shield 1.156:1] dark-red + @no-lion size 1
+PL-arms Poland: [shield] poland-red + @polish-eagle size 0.85
+PT-arms Portugal: [iberian 1.15:1] vermilion + @pt-quinas size 0.58,0.655 at 0.5,0.507 + yellow @castle size 0.18 at 0.115,0.1 + yellow @castle size 0.18 at 0.5,0.1 + yellow @castle size 0.18 at 0.885,0.1 + yellow @castle size 0.18 at 0.115,0.44 + yellow @castle size 0.18 at 0.885,0.44 + yellow @castle size 0.18 at 0.2,0.815 rot -40 + yellow @castle size 0.18 at 0.8,0.815 rot 40
+RO-arms Romania: [french 1.448:1] lapis + @ro-eagle size 0.88 at 0.5,0.5
+RS-arms Serbia: [1.984:1] + white @rs-shield size 1,0.672 at 0.5,0.664 + @rs-shield size 0.99,0.666 at 0.5,0.664 + or crown "arches 5 high 0.8 pearls orb jewels leaves line n 7" size 0.874,0.328 at 0.5,0.164
+RU-arms Russia: [french 1.15:1] mid-red + prussian-gold @eagle-ru size 0.88 + shield(mid-red + white @horse size 0.8) size 0.22 at 0.5,0.52
+SE-arms Sweden, three open crowns: [shield 1.2:1] sapphire + @se-crown size 0.24 at 0.29,0.26 + @se-crown size 0.24 at 0.71,0.26 + @se-crown size 0.24 at 0.5,0.62
 SI-arms Slovenia: [shield] blue + white poly -0.05,1.1 -0.05,0.76 0.3,0.52 0.4,0.62 0.5,0.37 0.6,0.62 0.7,0.52 1.05,0.76 1.05,1.1 + blue line smooth w 0.04 0.02,0.8 0.14,0.765 0.26,0.8 0.38,0.765 0.5,0.8 0.62,0.765 0.74,0.8 0.86,0.765 0.98,0.8 + blue line smooth w 0.04 0.08,0.9 0.2,0.865 0.32,0.9 0.44,0.865 0.56,0.9 0.68,0.865 0.8,0.9 0.92,0.865 + gold star size 0.13 points 6 at 0.3,0.14 + gold star size 0.13 points 6 at 0.7,0.14 + gold star size 0.13 points 6 at 0.5,0.25
     + red border w 0.05
-SK-arms Slovakia: [shield] red + white poly mirror smooth .5,.039 .572,.036! .544,.191! .662,.184 .751,.167! .751,.287! .662,.269 .544,.263! .544,.371! .695,.366 .805,.347! .805,.467! .7,.449 .544,.444! .544,.616! .5,.616 + blue poly mirror .5,.598 .543,.604 .587,.626 .622,.658 .659,.711 .691,.68 .737,.661 .784,.657 .826,.669 .883,.713 1.05,.9 1.05,1.1 .5,1.1
-SM-arms San Marino: [1.05:1] + green branch from 0.36,0.86 to 0.12,0.25 span -40 n 8 size 0.09 k 0.36 rot 40 w 0.012 + green branch from 0.64,0.86 to 0.88,0.25 span 40 n 6 size 0.12 k 0.55 rot 50 w 0.012 + gold poly mirror smooth .5,.27! .6,.2 .72,.23 .77,.34 .74,.5 .7,.66 .6,.76 .5,.85! + azure poly mirror smooth .5,.3! .58,.27 .66,.31 .68,.42 .66,.58 .6,.68 .5,.74! + darkgold poly mirror smooth .5,.27! .6,.2 .72,.23 .77,.34 .74,.5 .7,.66 .6,.76 .5,.85! outline w 0.008 + green poly smooth .34,.6! .38,.52 .44,.54 .5,.47 .56,.54 .62,.52 .66,.6! .62,.68 .5,.74 .38,.68 + silver @tower size 0.12 at 0.41,0.47 + silver @tower size 0.13 at 0.5,0.41 + silver @tower size 0.12 at 0.59,0.47 + white line smooth .41,.41 .4,.36 .42,.33 / .5,.35 .49,.29 .51,.26 / .59,.41 .58,.36 .6,.33 w 0.014 + @royal-crown size 0.2 at 0.5,0.12 + white black ribbon "LIBERTAS" size 0.46,0.075 at 0.5,0.9 r -0.8
+# SK-arms in the official drawing's units (the shield 240 wide, 300 high): the double cross of three flared bars on a shaft flared at its top; the hills three discs
+SK-arms Slovakia: [shield 1.25:1] {unit 300} vermilion
+    + white bar from 120,185 to 120,57 w 21 + white bar from 120,57 to 120,11 w 21,34.5
+    + white bar from 120,68 to 60,68 w 22,36 mirror + white bar from 120,122 to 47,122 w 22,36 mirror
+    + cobalt disc size 77 at 120,217.5 + cobalt disc size 63 at 54,228.6 + cobalt disc size 63 at 186,228.6 + cobalt bar from 0,265 to 240,265 w 72
+SM-arms San Marino: [1.05:1] + vert branch from 0.36,0.86 to 0.12,0.25 span -40 n 8 size 0.09 k 0.36 rot 40 w 0.012 + vert branch from 0.64,0.86 to 0.88,0.25 span 40 n 6 size 0.12 k 0.55 rot 50 w 0.012 + gold poly mirror smooth .5,.27! .6,.2 .72,.23 .77,.34 .74,.5 .7,.66 .6,.76 .5,.85! + ocean poly mirror smooth .5,.3! .58,.27 .66,.31 .68,.42 .66,.58 .6,.68 .5,.74! + caramel poly mirror smooth .5,.27! .6,.2 .72,.23 .77,.34 .74,.5 .7,.66 .6,.76 .5,.85! outline w 0.008 + vert poly smooth .34,.6! .38,.52 .44,.54 .5,.47 .56,.54 .62,.52 .66,.6! .62,.68 .5,.74 .38,.68 + silver @tower size 0.12 at 0.41,0.47 + silver @tower size 0.13 at 0.5,0.41 + silver @tower size 0.12 at 0.59,0.47 + white line smooth .41,.41 .4,.36 .42,.33 / .5,.35 .49,.29 .51,.26 / .59,.41 .58,.36 .6,.33 w 0.014 + @royal-crown size 0.2 at 0.5,0.12 + white black ribbon "LIBERTAS" size 0.46,0.075 at 0.5,0.9 r -0.8
 
 
 # ---- coats of arms: Europe: states, by country -----------------------------------------------------------------------
 # -- Germany (DE)
-DE-BW-arms Baden-Württemberg: [shield] gold + black @leopard size 0.21 at 0.5,0.2 + black @leopard size 0.21 at 0.5,0.47 + black @leopard size 0.21 at 0.5,0.74
-DE-BY-arms Bavaria: [shield] lozengy(3.5, 1.4, white, cerulean, 39)
+DE-BW-arms Baden-Württemberg: [shield] yellow + black @leopard size 0.21 at 0.5,0.2 + black @leopard size 0.21 at 0.5,0.47 + black @leopard size 0.21 at 0.5,0.74
+DE-BY-arms Bavaria: [shield] lozengy(3.5, 1.4, white, galicia-blue, 39)
 DE-BE-arms Berlin: [shield] white + black @bear size 0.8
-DE-BB-arms Brandenburg: [shield] white + red @eagle size 0.85
-DE-HB-arms Bremen: [shield] red + white @key size 0.7 at 0.5,0.5
-DE-HH-arms Hamburg: [shield] #da121a + @hh-castle size 0.95 at 0.5,0.47
-DE-HE-arms Hesse: [shield] blue + @barry-lion size 0.82 at 0.5,0.52
-DE-MV-arms Mecklenburg-Vorpommern: [shield] quarterly(gold + @bull-head size 0.8, white + red @griffin size 0.8, white + red @eagle size 0.8, gold + @bull-head size 0.8)
-DE-NI-arms Lower Saxony: [shield] red + white @horse size 0.8
-DE-NW-arms North Rhine-Westphalia: [shield] green | red + white @rhine size 0.436,0.733 at 0.262,0.417 + white @horse size 0.55 at 0.74,0.42 rot -20
+DE-BB-arms Brandenburg: [shield] white + gules @eagle size 0.85
+DE-HB-arms Bremen: [shield] dark-red + white @key size 0.7 at 0.5,0.5
+DE-HH-arms Hamburg: [shield] dark-red + @hh-castle size 0.95 at 0.5,0.47
+DE-HE-arms Hesse: [shield] sapphire + @barry-lion size 0.82 at 0.5,0.52
+DE-MV-arms Mecklenburg-Vorpommern: [shield] quarterly(sunflower + @bull-head size 0.8, white + vermilion @griffin size 0.8, white + vermilion @eagle size 0.8, sunflower + @bull-head size 0.8)
+DE-NI-arms Lower Saxony: [shield] bright-red + white @horse size 0.8
+DE-NW-arms North Rhine-Westphalia: [shield] vert | cardinal + white @rhine size 0.436,0.733 at 0.262,0.417 + white @horse size 0.55 at 0.74,0.42 rot -20
     + white poly 0.2,1 0.3,0.9 0.4,0.83 0.5,0.77 0.6,0.83 0.7,0.9 0.8,1 + @rose size 0.13 at 0.5,0.89
-DE-RP-arms Rhineland-Palatinate: [iberian] white | red + black poly .5,0! .465,.25 .36,.5 .18,.65 0,.72! 0,1! .5,1 smooth mirror + red plus size 0.4 t 0.25 at 0.21,0.3 + white wheel size 0.34 n 6 at 0.77,0.3 + gold @lion size 0.52 at 0.5,0.68
-DE-SL-arms Saarland: [shield] quarterly(blue + white @lion size 0.8, white + red plus size 0.7 t 0.25, gold + red poly 0,0 0.12,0 1,0.58 1,0.9 0,0.24 + white @eagle size 0.2 at 0.2,0.24 + white @eagle size 0.2 at 0.5,0.43 + white @eagle size 0.2 at 0.8,0.62, black + gold @lion size 0.8)
+DE-RP-arms Rhineland-Palatinate: [iberian] white | dark-red + black poly .5,0! .465,.25 .36,.5 .18,.65 0,.72! 0,1! .5,1 smooth mirror + dark-red plus size 0.4 t 0.25 at 0.21,0.3 + white wheel size 0.34 n 6 at 0.77,0.3 + sunflower @lion size 0.52 at 0.5,0.68
+DE-SL-arms Saarland: [shield] quarterly(steel-blue + white @lion size 0.8, white + vermilion plus size 0.7 t 0.25, yellow + vermilion poly 0,0 0.12,0 1,0.58 1,0.9 0,0.24 + white @eagle size 0.2 at 0.2,0.24 + white @eagle size 0.2 at 0.5,0.43 + white @eagle size 0.2 at 0.8,0.62, black + yellow @lion size 0.8)
 DE-SN-arms Saxony: [shield] @saxony
 DE-ST-arms Saxony-Anhalt: [shield] white + box(@saxony) size 1,0.55 at 0.5,0.275 + box(white + @prussian-eagle size 0.88) size 0.3,0.28 at 0.85,0.14
-    + black @anhalt-bear size 0.15 at 0.5,0.64 + red poly mirror .5,.752 .534,.752 .534,.722 .599,.722 .599,.752 .665,.752 .665,.722 .73,.722 .73,.752 .796,.752 .796,.722 .861,.722 .861,.752 1,.752 1,1 .5,1 + white square size 0.08,0.17 at 0.5,0.915 + white disc size 0.08,0.067 at 0.5,0.83
-DE-SH-arms Schleswig-Holstein: [shield] (gold + blue @leopard size 0.15 at 0.5,0.3 flip + blue @leopard size 0.15 at 0.5,0.65 flip) | (red + white @nettle size 0.79 at 0.45,0.475)
-DE-TH-arms Thuringia: [shield] blue + @barry-lion size 0.72 at 0.47,0.57 + gold @crown size 0.1 at 0.46,0.25 + white star size 0.12 points 6 at 0.265,0.094
+    + black @anhalt-bear size 0.15 at 0.5,0.64 + gules poly mirror .5,.752 .534,.752 .534,.722 .599,.722 .599,.752 .665,.752 .665,.722 .73,.722 .73,.752 .796,.752 .796,.722 .861,.722 .861,.752 1,.752 1,1 .5,1 + white square size 0.08,0.17 at 0.5,0.915 + white disc size 0.08,0.067 at 0.5,0.83
+DE-SH-arms Schleswig-Holstein: [shield] (sunflower + royal-blue @leopard size 0.15 at 0.5,0.3 flip + royal-blue @leopard size 0.15 at 0.5,0.65 flip) | (gules + white @nettle size 0.79 at 0.45,0.475)
+DE-TH-arms Thuringia: [shield] galicia-blue + @barry-lion size 0.72 at 0.47,0.57 + gold @crown size 0.1 at 0.46,0.25 + white star size 0.12 points 6 at 0.265,0.094
     + white star size 0.12 points 6 at 0.746,0.098 + white star size 0.12 points 6 at 0.885,0.276 + white star size 0.12 points 6 at 0.106,0.397
     + white star size 0.12 points 6 at 0.737,0.449 + white star size 0.12 points 6 at 0.879,0.635 + white star size 0.12 points 6 at 0.148,0.695 + white star size 0.12 points 6 at 0.487,0.894
 # -- Spain (ES)
 ES-AN-arms Andalusia (arms): [1.762:1] + @es-an-arch size 1 + @ionic-column size .256,.5014 at .1312,.5141 + @ionic-column size .256,.5014 at .8736,.5141 + @es-an-base size 1 + @es-an-figures size 1
 # -- France (FR)
-FR-ARA-arms Auvergne-Rhône-Alpes: [french] quarterly(gold + @gonfanon size 0.8, red + white cross w 0.22, red + white @lion size 0.85, gold + @dolphin size 0.8)
+FR-ARA-arms Auvergne-Rhône-Alpes: [french] quarterly(gold + @gonfanon size 0.8, gules + white cross w 0.22, gules + white @lion size 0.85, gold + @dolphin size 0.8)
 FR-BFC-arms Bourgogne-Franche-Comté: [french] quarterly(@burgundy-modern, @franche-comte, @franche-comte, @burgundy-ancient)
 FR-BRE-arms Brittany: [french] @ermine
-FR-CVL-arms Centre-Val de Loire: [french] checky(8, 6, white, red) + shield(blue + white @label size 0.8,0.13 at 0.5,0.11 + gold @fleur size 0.27 at 0.3,0.38 + gold @fleur size 0.27 at 0.7,0.38
+FR-CVL-arms Centre-Val de Loire: [french] checky(8, 6, white, gules) + shield(sapphire + white @label size 0.8,0.13 at 0.5,0.11 + gold @fleur size 0.27 at 0.3,0.38 + gold @fleur size 0.27 at 0.7,0.38
     + gold @fleur size 0.27 at 0.5,0.7) size 0.76,0.84 at 0.5,0.48
 FR-IDF-arms Île-de-France: [french] @france-modern
-FR-NAQ-arms Nouvelle-Aquitaine: [french] white + cyan @naq-waves size 0.22,1 at 0.21,0.5 + cherry @lion size 0.65 at 0.62,0.45
-FR-NOR-arms Normandy: [french] red + gold @leopard size 0.26 at 0.5,0.28 + gold @leopard size 0.26 at 0.5,0.62
-FR-OCC-arms Occitania: [french] red + box(pales(9, gold, red)) size 0.5,0.55 at 0.75,0.725 + red @occitan-cross size 0.75 at 0.5,0.4 + gold @occitan-cross size 0.7 at 0.5,0.4
-FR-PDL-arms Pays de la Loire: [french] (@france-ancient | @ermine) + red @vendee-heart size 0.4 at 0.5,0.5 + canton(red + white @lion size 0.8) size 0.16,0.13
-FR-PAC-arms Provence-Alpes-Côte d'Azur: [french] pales(7, gold, red) | ((gold + @dolphin size 0.75) / (white + @nice size 0.85))
+FR-NAQ-arms Nouvelle-Aquitaine: [french] white + aqua @naq-waves size 0.22,1 at 0.21,0.5 + brick @lion size 0.65 at 0.62,0.45
+FR-NOR-arms Normandy: [french] gules + gold @leopard size 0.26 at 0.5,0.28 + gold @leopard size 0.26 at 0.5,0.62
+FR-OCC-arms Occitania: [french] gules + box(pales(9, gold, gules)) size 0.5,0.55 at 0.75,0.725 + gules @occitan-cross size 0.75 at 0.5,0.4 + gold @occitan-cross size 0.7 at 0.5,0.4
+FR-PDL-arms Pays de la Loire: [french] (@france-ancient | @ermine) + gules @vendee-heart size 0.4 at 0.5,0.5 + canton(gules + white @lion size 0.8) size 0.16,0.13
+FR-PAC-arms Provence-Alpes-Côte d'Azur: [french] pales(7, gold, gules) | ((gold + @dolphin size 0.75) / (white + @nice size 0.85))
 FR-20R-arms Corsica: [french] white + black @moor-head size 0.72 at 0.5,0.46
 
 
 # ---- coats of arms: the Americas -------------------------------------------------------------------------------------
-AR-arms Argentina: [1.3:1] + mediumgreen branch from 0.48,0.97 to 0.12,0.25 span -70 n 9 size 0.07 k 0.4 w 0.014 + mediumgreen branch from 0.52,0.97 to 0.88,0.25 span 70 n 9 size 0.07 k 0.4 w 0.014 + @sol-de-mayo size 0.3 at 0.5,0.17 + circle(sky / white) size 0.6,0.56 at 0.5,0.56 + #7b4a2a line 0.5,0.32 0.5,0.78 w 0.012 + red poly smooth .47,.4! .45,.34 .48,.29 .55,.28 .57,.33 .53,.4! + #f5c9a0 poly smooth .25,.66! .4,.6 .5,.58 .6,.6 .75,.66! .75,.72! .6,.68 .5,.67 .4,.68 .25,.72! + sky line smooth 0.4,0.95 0.5,0.9 0.6,0.95 w 0.03
-BM-arms Bermuda: [shield] white + moss poly 0,.78 .2,.72 .4,.78 .6,.72 .8,.78 1,.72 1,1 0,1 + crimson @lion size 0.86 at 0.46,0.48 + @bm-wreck size 0.44 at 0.56,0.62 + black border w 0.012
-BO-arms Bolivia: [1:1.2] + red poly .5,.62 .04,.3 .1,.26 / .5,.62 .96,.3 .9,.26 + lemon poly .5,.64 .03,.42 .07,.36 / .5,.64 .97,.42 .93,.36 + mediumgreen poly .5,.66 .04,.54 .06,.48 / .5,.66 .96,.54 .94,.48 + #8d8d8d line 0.18,0.8 0.38,0.68 / 0.82,0.8 0.62,0.68 w 0.04 + mediumgreen branch from 0.42,0.94 to 0.14,0.66 span -40 n 5 size 0.06 w 0.012 + mediumgreen branch from 0.58,0.94 to 0.86,0.66 span 40 n 5 size 0.06 w 0.012 + circle(cornflower + chestnut poly 0,.85 .5,.3 1,.85 + white poly .42,.42 .5,.3 .58,.42 .54,.4 .5,.43 .46,.4 + gold sun n 14 size 0.22 at 0.75,0.22 + moss box(moss) size 1,0.24 at 0.5,0.92 + green @palm size 0.35 at 0.18,0.68) size 0.62,0.56 at 0.5,0.55 + royalblue ring size 0.64,0.58 at 0.5,0.55 w 0.06 + gold @bo-stars size 0.71,0.64 at 0.5,0.55 flipv + black @bird size 0.25 at 0.5,0.17
-DO-arms Dominican Republic: [1.03:1] + mediumgreen branch from 0.3,0.86 to 0.1,0.22 span -50 n 7 size 0.08 k 0.45 rot 35 w 0.016 + mediumgreen branch from 0.7,0.86 to 0.88,0.2 span 50 n 10 size 0.15 k 0.14 rot 55 w 0.014 + darkblue yellow ribbon "DIOS PATRIA LIBERTAD" size 0.84,0.085 at 0.5,0.12 r 0.62 + cherry yellow ribbon "REPÚBLICA DOMINICANA" size 0.84,0.085 at 0.5,0.88 r -0.62 + shield(quarterly(darkblue, cherry, cherry, darkblue) + white cross w 0.16 + cherry poly .22,.18 .44,.4 .38,.46 .16,.24 + darkblue poly .78,.18 .56,.4 .62,.46 .84,.24 + darkblue poly .14,.42 .4,.5 .38,.56 .12,.5 + cherry poly .86,.42 .6,.5 .62,.56 .88,.5 + yellow line 0.5,0.12 0.5,0.42 / 0.42,0.22 0.58,0.22 w 0.045 + white poly .33,.48 .5,.53 .67,.48 .67,.68 .5,.73 .33,.68 + black poly .33,.48 .5,.53 .67,.48 .67,.68 .5,.73 .33,.68 outline w 0.012 + black line 0.5,0.53 0.5,0.73 w 0.012) size 0.62 at 0.5,0.5
-US-arms United States, the Great Seal's arms: [1.1:1] + #e8c98c disc size 0.24 at 0.5,0.12 + white stars 13 size 0.04 ring r 0.065 at 0.5,0.12 + #7b4a2a @eagle size 0.76 at 0.5,0.59 + mediumgreen branch from 0.27,0.8 to 0.06,0.66 span -30 n 4 size 0.06 w 0.012 + grey line 0.73,0.8 0.95,0.64 / 0.73,0.82 0.96,0.7 / 0.72,0.84 0.94,0.76 w 0.012 + shield((darkblue) / pales(13, white, cardinal)*2.4) size 0.4 at 0.5,0.58
+AR-arms Argentina: [1.3:1] + fk-grass-dark-green branch from 0.48,0.97 to 0.12,0.25 span -70 n 9 size 0.07 k 0.4 w 0.014 + fk-grass-dark-green branch from 0.52,0.97 to 0.88,0.25 span 70 n 9 size 0.07 k 0.4 w 0.014 + @sol-de-mayo size 0.3 at 0.5,0.17 + circle(celeste / white) size 0.6,0.56 at 0.5,0.56 + brown line 0.5,0.32 0.5,0.78 w 0.012 + gules poly smooth .47,.4! .45,.34 .48,.29 .55,.28 .57,.33 .53,.4! + flesh poly smooth .25,.66! .4,.6 .5,.58 .6,.6 .75,.66! .75,.72! .6,.68 .5,.67 .4,.68 .25,.72! + celeste line smooth 0.4,0.95 0.5,0.9 0.6,0.95 w 0.03
+BM-arms Bermuda: [shield] white + rio-janeiro-green poly 0,.78 .2,.72 .4,.78 .6,.72 .8,.78 1,.72 1,1 0,1 + cherry @lion size 0.86 at 0.46,0.48 + @bm-wreck size 0.44 at 0.56,0.62 + black border w 0.012
+BO-arms Bolivia: [1:1.2] + gules poly .5,.62 .04,.3 .1,.26 / .5,.62 .96,.3 .9,.26 + canary poly .5,.64 .03,.42 .07,.36 / .5,.64 .97,.42 .93,.36 + sea-green poly .5,.66 .04,.54 .06,.48 / .5,.66 .96,.54 .94,.48 + grey line 0.18,0.8 0.38,0.68 / 0.82,0.8 0.62,0.68 w 0.04 + sea-green branch from 0.42,0.94 to 0.14,0.66 span -40 n 5 size 0.06 w 0.012 + sea-green branch from 0.58,0.94 to 0.86,0.66 span 40 n 5 size 0.06 w 0.012 + circle(light-blue + sienna poly 0,.85 .5,.3 1,.85 + white poly .42,.42 .5,.3 .58,.42 .54,.4 .5,.43 .46,.4 + gold sun n 14 size 0.22 at 0.75,0.22 + rio-janeiro-green box(rio-janeiro-green) size 1,0.24 at 0.5,0.92 + vert @palm size 0.35 at 0.18,0.68) size 0.62,0.56 at 0.5,0.55 + royal-blue ring size 0.64,0.58 at 0.5,0.55 w 0.06 + gold @bo-stars size 0.71,0.64 at 0.5,0.55 flipv + black @bird size 0.25 at 0.5,0.17
+GL-arms Greenland, a polar bear rampant: [iberian 1.43:1] sweden-blue + @gl-bear size 1
+DO-arms Dominican Republic: [1.03:1] + sea-green branch from 0.3,0.86 to 0.1,0.22 span -50 n 7 size 0.08 k 0.45 rot 35 w 0.016 + sea-green branch from 0.7,0.86 to 0.88,0.2 span 50 n 10 size 0.15 k 0.14 rot 55 w 0.014 + navy yellow ribbon "DIOS PATRIA LIBERTAD" size 0.84,0.085 at 0.5,0.12 r 0.62 + brick yellow ribbon "REPÚBLICA DOMINICANA" size 0.84,0.085 at 0.5,0.88 r -0.62 + shield(quarterly(navy, brick, brick, navy) + white cross w 0.16 + brick poly .22,.18 .44,.4 .38,.46 .16,.24 + navy poly .78,.18 .56,.4 .62,.46 .84,.24 + navy poly .14,.42 .4,.5 .38,.56 .12,.5 + brick poly .86,.42 .6,.5 .62,.56 .88,.5 + yellow line 0.5,0.12 0.5,0.42 / 0.42,0.22 0.58,0.22 w 0.045 + white poly .33,.48 .5,.53 .67,.48 .67,.68 .5,.73 .33,.68 + black poly .33,.48 .5,.53 .67,.48 .67,.68 .5,.73 .33,.68 outline w 0.012 + black line 0.5,0.53 0.5,0.73 w 0.012) size 0.62 at 0.5,0.5
+US-arms United States, the Great Seal's arms: [1.1:1] + sand disc size 0.24 at 0.5,0.12 + white stars 13 size 0.04 ring r 0.065 at 0.5,0.12 + brown @eagle size 0.76 at 0.5,0.59 + sea-green branch from 0.27,0.8 to 0.06,0.66 span -30 n 4 size 0.06 w 0.012 + grey line 0.73,0.8 0.95,0.64 / 0.73,0.82 0.96,0.7 / 0.72,0.84 0.94,0.76 w 0.012 + shield((navy) / pales(13, white, cherry)*2.4) size 0.4 at 0.5,0.58
 
 
 # ---- coats of arms: Africa -------------------------------------------------------------------------------------------
-GQ-arms Equatorial Guinea: [1.12:1] + gold stars 6 points 6 size 0.1 arc r 0.42 span 104 at 0.5,0.52 + shield(silver + @gq-tree size 0.86 at 0.5,0.5) size 0.56 at 0.5,0.52 + white ribbon "UNIDAD PAZ JUSTICIA" size 0.86,0.1 at 0.5,0.89 r -1 + black ribbon "" size 0.86,0.1 at 0.5,0.89 r -1 outline w 0.008
-ZA-arms South Africa: [1.25:1] + gold sun n 22 size 0.32 inner 0.6 at 0.5,0.14 + orange poly smooth mirror .5,.42 .4,.36 .26,.22 .14,.04! .2,.22 .1,.17! .2,.3 .14,.3! .3,.42 .44,.5 .5,.52! + #3a2a1a disc size 0.08 at 0.5,0.24 + #3a2a1a line 0.5,0.26 0.5,0.42 w 0.03 + cherry poly mirror .5,.38 .44,.44 .42,.5 .5,.52! + gold poly mirror .5,.42 .46,.47 .5,.5! + gold branch from 0.32,0.88 to 0.16,0.52 span -30 n 5 size 0.05 k 0.5 w 0.01 + gold branch from 0.68,0.88 to 0.84,0.52 span 30 n 5 size 0.05 k 0.5 w 0.01 + #e2cf9e line smooth 0.36,0.9 0.24,0.78 0.22,0.62 w 0.035 + #e2cf9e line smooth 0.64,0.9 0.76,0.78 0.78,0.62 w 0.035 + #7b4a2a line 0.3,0.56 0.7,0.86 / 0.7,0.56 0.3,0.86 w 0.02 + shield(#c65d1f + #fae3ad @za-figure size 0.82 at 0.37,0.5 + #fae3ad @za-figure size 0.82 at 0.63,0.5 flip) size 0.34 at 0.5,0.72 + mediumgreen line smooth 0.3,0.94 0.5,0.97 0.7,0.94 w 0.035
+GQ-arms Equatorial Guinea: [1.12:1] + lemon stars 6 points 6 size 0.1 arc r 0.42 span 104 at 0.5,0.52 + shield(silver + @gq-tree size 0.86 at 0.5,0.5) size 0.56 at 0.5,0.52 + white ribbon "UNIDAD PAZ JUSTICIA" size 0.86,0.1 at 0.5,0.89 r -1 + black ribbon "" size 0.86,0.1 at 0.5,0.89 r -1 outline w 0.008
+ZA-arms South Africa: [1.25:1] + gold sun n 22 size 0.32 inner 0.6 at 0.5,0.14 + orange poly smooth mirror .5,.42 .4,.36 .26,.22 .14,.04! .2,.22 .1,.17! .2,.3 .14,.3! .3,.42 .44,.5 .5,.52! + mid-brown disc size 0.08 at 0.5,0.24 + mid-brown line 0.5,0.26 0.5,0.42 w 0.03 + brick poly mirror .5,.38 .44,.44 .42,.5 .5,.52! + gold poly mirror .5,.42 .46,.47 .5,.5! + gold branch from 0.32,0.88 to 0.16,0.52 span -30 n 5 size 0.05 k 0.5 w 0.01 + gold branch from 0.68,0.88 to 0.84,0.52 span 30 n 5 size 0.05 k 0.5 w 0.01 + south-africa-yellow line smooth 0.36,0.9 0.24,0.78 0.22,0.62 w 0.035 + south-africa-yellow line smooth 0.64,0.9 0.76,0.78 0.78,0.62 w 0.035 + brown line 0.3,0.56 0.7,0.86 / 0.7,0.56 0.3,0.86 w 0.02 + shield(cinnamon + beige @za-figure size 0.82 at 0.37,0.5 + beige @za-figure size 0.82 at 0.63,0.5 flip) size 0.34 at 0.5,0.72 + sea-green line smooth 0.3,0.94 0.5,0.97 0.7,0.94 w 0.035
 
 
 # ---- coats of arms: Oceania ------------------------------------------------------------------------------------------
-FJ-arms Fiji: [shield 1.2:1] white + crimson cross w 0.1 at 0.5,0.515 + box(crimson + yellow @leopard size 0.92 at 0.56,0.52 + #a0522d disc size 0.09,0.34 at 0.1,0.55) size 1,0.28 at 0.5,0.14 + mediumgreen line 0.15,0.455 0.15,0.29 / 0.25,0.455 0.25,0.28 / 0.35,0.455 0.35,0.29 w 0.03 + mediumgreen branch from 0.15,0.455 to 0.15,0.29 n 3 size 0.065 k 0.3 rot 45 w 0.01 + mediumgreen branch from 0.25,0.455 to 0.25,0.28 n 3 size 0.065 k 0.3 rot 45 w 0.01 + mediumgreen branch from 0.35,0.455 to 0.35,0.29 n 3 size 0.065 k 0.3 rot 45 w 0.01 + mediumgreen @palm size 0.2 at 0.75,0.37 + brown line 0.75,0.465 0.75,0.37 w 0.02 + @dove size 0.26 at 0.25,0.7 + @bananas size 0.24 at 0.75,0.69
+FJ-arms Fiji: [shield 1.2:1] white + cherry cross w 0.1 at 0.5,0.515 + box(cherry + yellow @leopard size 0.92 at 0.56,0.52 + sienna disc size 0.09,0.34 at 0.1,0.55) size 1,0.28 at 0.5,0.14 + sea-green line 0.15,0.455 0.15,0.29 / 0.25,0.455 0.25,0.28 / 0.35,0.455 0.35,0.29 w 0.03 + sea-green branch from 0.15,0.455 to 0.15,0.29 n 3 size 0.065 k 0.3 rot 45 w 0.01 + sea-green branch from 0.25,0.455 to 0.25,0.28 n 3 size 0.065 k 0.3 rot 45 w 0.01 + sea-green branch from 0.35,0.455 to 0.35,0.29 n 3 size 0.065 k 0.3 rot 45 w 0.01 + sea-green @palm size 0.2 at 0.75,0.37 + brown line 0.75,0.465 0.75,0.37 w 0.02 + @dove size 0.26 at 0.25,0.7 + @bananas size 0.24 at 0.75,0.69

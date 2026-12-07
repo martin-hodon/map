@@ -53,7 +53,11 @@ export function select(e, { fly: flyTo = true } = {}) {
   const fc = flagCode(e);
   if (fc && S.flagLib?.has(fc)) { const a = make("a", { className: "flags", href: "flags.html#" + fc, target: "_blank",
     title: `${e.name}: its flag${S.flagLib.has(fc + "-arms") ? " and coat of arms" : ""}${e.span ? ` on ${showDay(inSpan(e) ? histDay() : e.span[0])}` : ""} (simplified; all of them: flags.html)`, innerHTML: flagSvg(fc, 40) + flagSvg(fc + "-arms", 48) });
-    flagZoom(a, fc); info.append(a); }
+    flagZoom(a, fc); info.append(a);
+    const big = make("div", { className: "flaglarge" });                // (each large, alone, in a tab of its own: flags.html?view=)
+    big.append(make("a", { href: "flags.html?view=" + encodeURIComponent(fc), target: "_blank", textContent: "flag large ↗", title: "Its flag large (800 × 600, SVG), in a new tab" }));
+    if (S.flagLib.has(fc + "-arms")) big.append(" · ", make("a", { href: "flags.html?view=" + encodeURIComponent(fc + "-arms"), target: "_blank", textContent: "arms large ↗", title: "Its coat of arms large, in a new tab" }));
+    info.append(big); }
   const me = S.sel;                                                    // (a later choice made while back.json comes: not this one's box)
   const p = e.feats?.[0]?.properties ?? {};                             // (its ids first: the name is not one -- many a Battle of Smolensk)
   welleLines("place", [p.wikidata, (e.cat === "country" || e.cat === "region") && p.iso, `${e.name}|${e.cat}`].filter(Boolean)).then((w) => { if (w.total && S.sel === me) info.append(welleBox(w)); });

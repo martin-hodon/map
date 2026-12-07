@@ -490,8 +490,8 @@ Port Klang Kuala Lumpur's, Jawaharlal Nehru Mumbai's, Laem Chabang Pattaya's, Mu
 
 (A review of the whole map, with what is still to do for the flags, is in REPORT.md -- 2026-11-29.)
 
-`data/flags/` writes the flags and coats of arms as text, one a line, in seven files read in order and joined (`Flags.FILES`):
-`components.txt` the parts and motifs the others name (`@castile`), `crowns.txt` the crowns of the crown engine (`@royal-crown`;
+`data/flags/` writes the flags and coats of arms as text, one a line, in eight files read in order and joined (`Flags.FILES`):
+`colors.txt` every colour they are painted in, by name (2026-12-07, below), `components.txt` the parts and motifs the others name (`@castile`), `crowns.txt` the crowns of the crown engine (`@royal-crown`;
 flags.html shows every word of the crown language, a crown without it and with it -- `Flags.CROWN_WORDS`), `countries.txt` (and the historical flags),
 `dependencies.txt`, `states.txt`, `unions.txt` (data/unions.csv's groups; `CODE-union` where a country has the code) and
 `arms.txt` (`CODE-arms`), and `flags.js` (no dependencies) draws them
@@ -544,9 +544,15 @@ in the info panel, and plays **Name flag** with them.
 - `[2:3]` the ratio, height to width, first (2:3 if none); a shape for a coat of arms: `[shield]` (rounded to a
   point), `[iberian]` (round at the foot: Spain's, Portugal's), `[french]` (square, a point at the foot), each with a
   ratio of its own if given (`[iberian 1.28:1]`); `[pennant]`, `[round]` (`[round 5:4]` an oval), `[burgee]` (Ohio's swallow-tail, 8:13).
-- colours by name, about 60, each the usual shade on flags rather than an exact one: `red`, `scarlet`, `crimson`,
-  `cherry`, `maroon`, `saffron`, `amber`, `gold`, `ochre`, `emerald`, `kelly`, `mediumgreen`, `olive`, `navy`, `cobalt`,
-  `royalblue`, `sky`, `cerulean`… (all of them in `flags.html`), or `#rrggbb`.
+- colours by name, and only by name: `data/flags/colors.txt` has them all (2026-12-07), one a line, `name #rgb` -- one
+  hex digit a channel, 393 shades, each within ΔE2000 3 of every colour it stands for (a few near-blacks within 6), so
+  none is told from the colour it replaced by eye. `red` `blue` `green` `white` `black` are the pure ones (`#f00`...);
+  the flags' own shades have their common names (`crimson`, `navy`, `emerald`, `celeste`), the heraldic tinctures
+  `gules` `or` `vert` the arms' usual ones, and a shade only one flag or part uses, with no common name near, is named
+  after it (`colorado-blue`, `fk-ram-brown`). The colours were checked against the official flags then: each flag drawn
+  beside its Wikimedia Commons SVG (Wikidata's P41 for its ISO code), the official colour under each of ours taken where the
+  two line up, the rest looked at by eye (Saxony-Anhalt's flag was Baden-Württemberg's, Lucerne's upside down, Zurich's
+  diagonal the wrong way). The editor still takes `#rgb` / `#rrggbb` to try a shade; a definition in the files names one.
 - divisions: `quarterly(a, b, c, d)`, `up(a, b)`, `down(a, b)`, `x(a, b, c, d)`, `stripes(13, red, white)`,
   `pales(n, a, b)`, `checky(rows, cols, a, b)`, `lozengy(rows, cols, a, b)` (a fifth number turns the lozenges:
   Bavaria `lozengy(2.75, 2.2, white, cerulean, 39)`) -- each part any field, `@CODE` too.

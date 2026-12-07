@@ -2,7 +2,8 @@
 // red / gold`, Japan `white + red disc size 0.6` -- drawn to SVG or onto a canvas, the same shapes either way. A coat of
 // arms is the same language in a shield (`[shield] ...`), and a part of one can be another flag or arms (`@castile`).
 // The whole language is in flags.html (the gallery and an editor); the definitions are data/flags/*.txt (Flags.FILES:
-// components -- the parts and motifs --, crowns -- those of the crown engine --, countries, dependencies, states, unions, arms; read in that order and joined).
+// colors -- every colour by name, `name #rgb` --, components -- the parts and motifs --, crowns -- those of the crown engine --,
+// countries, dependencies, states, unions, arms; read in that order and joined).
 //
 //   const lib = Flags.library(text)                 the definitions file: `CODE: definition` a line (# a comment)
 //   lib.svg("FR", { height: 20 })                    an <svg> string;  Flags.svg("blue | white | red", ...) one alone
@@ -12,39 +13,19 @@
 (function (root) {
 "use strict";
 
-// ---- colours: a few names for the usual flag colours (and the heraldic tinctures), or #rgb / #rrggbb --------------
-const COLORS = {                                                     // (names for the flags' usual shades: near enough, not exact)
-  // reds
-  red: "#d52b1e", scarlet: "#ed1c24", brightred: "#ff0000", crimson: "#c8102e", cherry: "#ce1126",
-  cardinal: "#bf0a30", darkred: "#a51931", maroon: "#8d1b3d",
-  // oranges, yellows
-  orange: "#ff8200", saffron: "#ff9933", amber: "#ffb612", rust: "#e05206", ochre: "#c65d1f", yellow: "#fcd116",
-  lemon: "#ffef00", lightyellow: "#fcdc50", gold: "#f6b40e", darkgold: "#c09300",
-  // browns
-  brown: "#7b4a2a", chestnut: "#a0522d", copper: "#d57800", bronze: "#b07e3c", tan: "#c4a35a", sand: "#e8c98c",
-  // greens
-  green: "#009a44", emerald: "#00a651", kelly: "#1eb53a", grass: "#138808", jade: "#009e60", lightgreen: "#6aa84f",
-  lime: "#7ac143", moss: "#4a7c2c", olive: "#4e5b31", seagreen: "#2e8b57", viridian: "#00785e", teal: "#00868b",
-  mediumgreen: "#00843d", darkgreen: "#006233", deepgreen: "#006400", forest: "#00533e", pine: "#01411c",
-  // blues
-  blue: "#0055a4", royalblue: "#0038a8", cobalt: "#0047ab", azure: "#0072ce", brightblue: "#0066ff",
-  dodgerblue: "#1e90ff", steelblue: "#3d8fd6", sky: "#75aadb", lightblue: "#41b6e6", cornflower: "#6fb7e9", cerulean: "#0098d4",
-  aqua: "#00abc9", cyan: "#00bce4", navy: "#012169", darkblue: "#002868", deepblue: "#0010a0",
-  ultramarine: "#0c1c8c", midnight: "#0f204b",
-  // the rest
-  purple: "#6c2d82", violet: "#3c3b6e", pink: "#f4a6c4", white: "#ffffff", black: "#000000", grey: "#8d8d8d",
-  gray: "#8d8d8d", silver: "#c0c0c0", darkgrey: "#555555",
-  // the tinctures
-  argent: "#ffffff", or: "#f6b40e", gules: "#d52b1e", azure_: "#0072ce", vert: "#009a44", sable: "#000000", purpure: "#6c2d82",
-};
+// ---- colours: by name, from data/flags/colors.txt (Flags.FILES' first: `name #rgb`, one hex digit a channel), read by
+// library() before the definitions; or written out, #rgb / #rrggbb
+const COLORS = {};
+const COLOR_LINE = /^([a-z][a-z0-9-]*)\s+(#[0-9a-f]{3}|#[0-9a-f]{6})$/i;
 const color = (name) => /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(name) ? name : COLORS[name];
 const isColor = (name) => !!color(name);
 
 class FlagError extends Error { constructor(msg, at) { super(at == null ? msg : `${msg} (at ${at + 1})`); this.at = at; } }
 
 // ---- the language ----------------------------------------------------------------------------------------------
-//   def      := [shape] expr                  [2:3] (height:width, the default), [1:1], [shield] (iberian, french: other
-//                                             shields; any with its own h:w: [iberian 6:5]), [pennant], [round], [burgee] (Ohio's)
+//   def      := [shape] {styles} expr         [2:3] (height:width, the default), [1:1], [shield] (iberian, french: other
+//                                             shields; any with its own h:w: [iberian 6:5]; [iberian 0.25 1.214:1]: its foot a half ellipse a quarter of the height deep), [pennant], [round], [burgee] (Ohio's)
+//                                             {gold #c8b100}: a style named for a colour repaints it throughout, and in all it uses
 //   expr     := field ('+' charge)*           charges drawn over the field, in order
 //             | ('+' charge)+                a motif: charges alone, no field (a constellation), used as + @name
 //   field    := cols ('/' cols)*              bands top to bottom
@@ -54,11 +35,19 @@ class FlagError extends Error { constructor(msg, at) { super(at == null ? msg : 
 //   charge   := [colour [colour]] shape {modifier}    or   canton|box|shield|circle '(' expr ')' {modifier}   or  @name {modifier}
 //   modifier := at x,y | size s | size w,h | w s | n k | rot deg | points k | r s | span deg | t s | from x,y | to x,y
 //             | ring | row | arc | grid r,c | flip | flipv | outline (a shape as lines, w wide: a star as its line star)
+//             | repeat n by dx,dy (n copies, each shifted by dx,dy: a poly's in its box, any other charge's at)
+//             | aim x,y (the charge turned to face that point: a star's top point, a crescent's opening; rot adds to it)
+//             | out d (its middle d from `at` toward the aim) | back d (its middle d short of the aim point)
+//             | hole s (a crescent's inner disc, s wide; with aim, out / back place the hole's middle, not the crescent's)
+//   {unit U} after the [shape]: its numbers in a drawing's own units, the field U high (a construction sheet's: Pakistan
+//             {unit 20}) -- at x,y from its part's top left corner, size, w, aim, out, back, hole in them too
 //             | smooth (a poly's or line's points joined by a curve through them; x,y! a corner in it)
 //             | mirror (the charge again, mirrored about its middle: for a poly or line give one side, and an outline
 //                       that starts and ends on the middle, x = 0.5, is joined to its mirror image as one)
 //   poly x,y x,y … [/ x,y x,y …]               outlines, filled even-odd (a / starts the next: a hole, or another piece)
 //   line x,y x,y … [/ x,y x,y …]               lines w wide, with round ends: a stroke of a pen
+//   bar from x,y to x,y w a,b                 a bar a wide at its start, b at its end, its edges bowing out to the wide end
+//                                             (the flared arms of Slovakia's cross; w a: straight)
 //   steps x,y dy dx dy dx … [/ …]             outlines of right angles: from x,y down dy, across dx, down… (grid gx,gy: the
 //                                             numbers in those units -- a drawing's own: Belarus's ornament, grid 200,900)
 //   text "WORDS"                              letters (A-Z, 0-9, accents) drawn as strokes, size their height, w the pen's width;
@@ -76,8 +65,8 @@ const SHAPES = ["rect", "shield", "iberian", "french", "pennant", "round", "burg
 const ARMS = new Set(["shield", "iberian", "french"]);    // (the shields: a coat of arms' shapes)
 const DIVISIONS = new Set(["quarterly", "up", "down", "x", "stripes", "pales", "checky", "lozengy"]);
 const BOXES = new Set(["canton", "box", "shield", "circle"]);
-const MODS_NUM = new Set(["size", "w", "n", "rot", "points", "r", "span", "t", "inner", "k", "d", "turn", "tilt", "repeat", "cross", "edge", "big", "small", "space"]);
-const MODS_PAIR = new Set(["at", "from", "to", "grid", "by"]);
+const MODS_NUM = new Set(["size", "w", "n", "rot", "points", "r", "span", "t", "inner", "k", "d", "turn", "tilt", "repeat", "cross", "edge", "big", "small", "space", "out", "back", "hole"]);
+const MODS_PAIR = new Set(["at", "from", "to", "grid", "by", "aim"]);
 const WORDS = new Set(["text", "ribbon", "figure", "beast", "bird", "crown", "crux", "tree", "ship", "wreath", "eagle", "castle", "helm", "anchor", "vine", "spray"]);   // (the charges that take "words"; a figure or beast its pose)
 const OPTIONAL_WORDS = new Set(["anchor", "helm", "vine", "spray"]);                     // (these take words if given: a plain anchor)
 const MODS_FLAG = new Set(["ring", "row", "arc", "flip", "flipv", "outline", "smooth", "mirror", "grain", "taper", "oval", "blunt", "radial"]);
@@ -115,17 +104,19 @@ function parse(text) {
     if (peek().t === "num") { const h = num(); want(":"); const w = num(); ratio = h / w; }
     else { const x = next(); if (x.t !== "word" || !SHAPES.includes(x.v)) throw new FlagError(`unknown shape ${show(x)}`, x.at); shape = x.v;
            ratio = { shield: 1.2, iberian: 1.15, french: 1.12, pennant: 1.22, round: 1, burgee: 8 / 13, slant: 1 / 2, rect: ratio }[shape];
-           if (shape === "slant" && peek().t === "num" && peek(1).t !== ":") cut = num();   // ([slant 0.73]: where the cut fly meets the foot, of the width)
+           if (shape === "iberian") cut = 0;
+           if ((shape === "slant" || shape === "iberian") && peek().t === "num" && peek(1).t !== ":") cut = num();   // ([slant 0.73]: where the cut fly meets the foot, of the width; [iberian 0.25]: the foot a half ellipse that deep, of the height)
            if (peek().t === "num") { const h = num(); want(":"); const w = num(); ratio = h / w; } }
     want("]");
   }
-  const styles = {};                                                  // ({star points 7}: how every star of it is drawn; {name …}: style name)
+  const styles = {}; let unit = 0;                                    // ({star points 7}: how every star of it is drawn; {name …}: style name)
   while (peek().t === "{") { next(); const x = next(); if (x.t !== "word") throw new FlagError(`a style wants a name: {star …}`, x.at);
-    const st = { colors: [], mods: {}, at: x.at }; while (peek().t === "word" && isColor(peek().v)) st.colors.push(color(next().v));
+    if (x.v === "unit") { unit = num(); if (!(unit > 0)) throw new FlagError("{unit U} wants a number above 0", x.at); want("}"); continue; }   // ({unit 20}: the field 20 high)
+    const st = { colors: [], mods: {}, at: x.at, from: isColor(x.v) ? color(x.v) : null }; while (peek().t === "word" && isColor(peek().v)) st.colors.push(color(next().v));
     modifiers(st); want("}"); styles[x.v] = st; }
   const body = expr();
   if (peek().t !== "end") throw new FlagError(`unexpected ${show(peek())}`, peek().at);
-  return { shape, ratio, cut, body, styles, motif: body.k === "layer" && !body.base };
+  return { shape, ratio, cut, body, styles, unit, motif: body.k === "layer" && !body.base };
 
   function expr() {
     const base = peek().t === "+" ? null : field(), charges = [];
@@ -247,11 +238,11 @@ function mirrored(q, closed) {
   if (!closed && onIt(q[0])) return [[...back.slice(0, -1), ...q]];
   return [q, back];
 }
-function outlineD(shape, x, y, w, h, cut = 0.75) {
-  if (shape === "slant") return polyD([[x, y], [x + w, y], [x + w * cut, y + h], [x, y + h]]);   // (the fly cut aslant: Greater Poland's)
+function outlineD(shape, x, y, w, h, cut) {
+  if (shape === "slant") return polyD([[x, y], [x + w, y], [x + w * (cut ?? 0.75), y + h], [x, y + h]]);   // (the fly cut aslant: Greater Poland's)
   if (shape === "shield") return `M${f2(x)} ${f2(y)}H${f2(x + w)}V${f2(y + h * 0.5)}C${f2(x + w)} ${f2(y + h * 0.78)} ${f2(x + w * 0.62)} ${f2(y + h * 0.9)} ${f2(x + w / 2)} ${f2(y + h)}` +
                                  `C${f2(x + w * 0.38)} ${f2(y + h * 0.9)} ${f2(x)} ${f2(y + h * 0.78)} ${f2(x)} ${f2(y + h * 0.5)}Z`;
-  if (shape === "iberian") { const r = Math.min(w / 2, h / 2);             // (round at the foot: Spain's, Portugal's)
+  if (shape === "iberian") { const r = cut > 0 && cut < 1 ? h * cut : Math.min(w / 2, h / 2);   // (round at the foot: Spain's, Portugal's; cut: a flatter foot, that deep)
     return polyD([[x, y], [x + w, y], ...arc(x + w / 2, y + h - r, w / 2, r, 0, Math.PI, 32), [x, y]]); }
   if (shape === "french") return `M${f2(x)} ${f2(y)}H${f2(x + w)}V${f2(y + h * 0.8)}Q${f2(x + w)} ${f2(y + h * 0.9)} ${f2(x + w * 0.64)} ${f2(y + h * 0.91)}` +   // (square, a point at the foot)
                                  `Q${f2(x + w * 0.54)} ${f2(y + h * 0.92)} ${f2(x + w / 2)} ${f2(y + h)}Q${f2(x + w * 0.46)} ${f2(y + h * 0.92)} ${f2(x + w * 0.36)} ${f2(y + h * 0.91)}` +
@@ -271,6 +262,7 @@ const longLine = (a, b, k = 3) => { const dx = b[0] - a[0], dy = b[1] - a[1]; re
 // the charges: each a default size and place (fractions of the field; size of its height), and how it is drawn
 const CHARGES = {
   // lines across the field (w: their width, of the field's height)
+  bar:     { w: 0.1 },                                                 // (from x,y to x,y; w a,b: wide a at the start, b at the end)
   cross:   { w: 0.2, line: (R, c, m) => [longLine([R.x, c[1]], [R.x + R.w, c[1]], 0.1), longLine([c[0], R.y], [c[0], R.y + R.h], 0.1)] },
   nordic:  { w: 0.2, at: [0.37, 0.5], line: (R, c) => CHARGES.cross.line(R, c) },
   saltire: { w: 0.2, line: (R) => [longLine([R.x, R.y], [R.x + R.w, R.y + R.h], 0.1), longLine([R.x + R.w, R.y], [R.x, R.y + R.h], 0.1)] },
@@ -296,11 +288,18 @@ const CHARGES = {
   canton: { size: [0.5, 0.5] }, box: { size: [0.5, 0.5] }, shield: { size: 0.5 }, circle: { size: 0.5 }, ref: { size: 0.5 },
 };
 
+// {gold #c8b100}: a style named for a colour repaints that colour, in the definition and all it uses (Spain's arms: their own darker gold)
+function recolor(ops, styles) {
+  const map = {}; for (const k in styles || {}) if (styles[k].from && styles[k].colors[0]) map[styles[k].from] = styles[k].colors[0];   // (from: the named colour, read with the definition)
+  if (!Object.keys(map).length) return ops;
+  const walk = (list) => list.map((o) => o.ops ? { ...o, ops: walk(o.ops) } : { ...o, ...(o.fill && map[o.fill] ? { fill: map[o.fill] } : {}), ...(o.stroke && map[o.stroke] ? { stroke: map[o.stroke] } : {}) });
+  return walk(ops);
+}
 function compile(def, lib, x, y, w, h) {
   const out = [], seen = [];
-  let given = { colors: [], points: null, styles: def.styles || {} };   // (what a motif's charges take when they say none; the flag's star styles)
+  let given = { colors: [], points: null, styles: def.styles || {}, unit: def.unit ? h / def.unit : 0 };   // (what a motif's charges take when they say none; the flag's star styles)
   const R0 = { x, y, w, h, outline: outlineD(def.shape, x, y, w, h, def.cut) };
-  out.push({ clip: R0.outline, ops: node(def.body, R0) });
+  out.push({ clip: R0.outline, ops: recolor(node(def.body, R0), def.styles) });
   return out;
 
   function resolve(name, at) {
@@ -311,7 +310,8 @@ function compile(def, lib, x, y, w, h) {
   }
   function node(n, R) {
     if (n.k === "color") return [{ fill: n.c, d: rectD(R.x, R.y, R.w, R.h) }];
-    if (n.k === "ref") { const d = resolve(n.name, n.at); seen.push(n.name); const o = node(d.body, R); seen.pop(); return o; }
+    if (n.k === "ref") { const d = resolve(n.name, n.at); seen.push(n.name); const was = given; given = { ...given, unit: d.unit ? R.h / d.unit : 0 };
+      try { return recolor(node(d.body, R), d.styles); } finally { given = was; seen.pop(); } }   // (another definition: its own units, if any)
     if (n.k === "split") return split(n.dir, n.parts, R);
     if (n.k === "div") return division(n, R);
     if (n.k === "layer") {
@@ -379,15 +379,47 @@ function compile(def, lib, x, y, w, h) {
     }
     throw new FlagError(`unknown division ${n.name}`, n.at);
   }
-  function sub(R, x, y, w, h, shape = "rect") { return { x, y, w, h, outline: outlineD(shape, x, y, w, h) }; }
+  function sub(R, x, y, w, h, shape = "rect", cut) { return { x, y, w, h, outline: outlineD(shape, x, y, w, h, cut) }; }
 
   function charge(ch, R) {                                       // (outline: the shape's fills drawn as lines instead)
+    ch = construct(ch, R);
+    if (ch.mods.repeat > 1 && !ch.rings && ch.mods.by) {               // (any charge n times, each shifted by dx,dy of the box: a chain's links)
+      const { repeat, by, ...rest } = ch.mods, at = rest.at || (CHARGES[ch.shape] || {}).at || [0.5, 0.5], o = [];
+      for (let i = 0; i < Math.round(repeat); i++) o.push(...charge({ ...ch, mods: { ...rest, at: [at[0] + by[0] * i, at[1] + by[1] * i] } }, R));
+      return o;
+    }
     const o = shapeOps(ch, R), m = ch.mods;
     if (m.mirror && !ch.rings) o.push({ turn: true, rot: 0, sx: -1, sy: 1, cx: R.x + (m.at ? m.at[0] : 0.5) * R.w, cy: R.y, ops: o.slice() });
     if (!m.outline) return o;
     const w = (m.w ?? 0.03) * R.h;
     const lined = (l) => l.map((q) => q.ops ? { ...q, ops: lined(q.ops) } : q.fill ? { stroke: q.fill, width: w, d: q.d, join: "miter" } : q);
     return lined(o);
+  }
+  // a charge given in a drawing's units ({unit U}) or by aim / out / back / hole: the same in the field's shares
+  function construct(ch, R) {
+    const m = ch.mods, u = given.unit;
+    if (m.built || (!u && !m.aim && m.hole == null)) return ch;   // (built: done once already -- a repeated charge's copies)
+    const n = { ...m }, D = CHARGES[ch.shape] || {};
+    const pt = (q) => u ? [R.x + q[0] * u, R.y + q[1] * u] : [R.x + q[0] * R.w, R.y + q[1] * R.h];
+    const len = (v) => v * (u || R.h);
+    if (u && m.size != null) n.size = Array.isArray(m.size) ? [m.size[0] * u / R.w, m.size[1] * u / R.h] : m.size * u / R.h;
+    if (u && m.w != null) n.w = Array.isArray(m.w) ? m.w.map((v) => v * u / R.h) : m.w * u / R.h;
+    for (const k of ["from", "to"]) if (u && m[k]) n[k] = [m[k][0] * u / R.w, m[k][1] * u / R.h];
+    if (u && m.by && !ch.rings) n.by = [m.by[0] * u / R.w, m.by[1] * u / R.h];
+    const A = m.at ? pt(m.at) : [R.x + (D.at || [0.5, 0.5])[0] * R.w, R.y + (D.at || [0.5, 0.5])[1] * R.h];
+    const S = (Array.isArray(n.size) ? n.size[1] : n.size ?? (Array.isArray(D.size) ? D.size[1] : D.size ?? 0.5)) * R.h;   // (its size, in the field's units)
+    let C = A;
+    if (m.aim) {
+      const P = pt(m.aim), th = Math.atan2(P[1] - A[1], P[0] - A[0]), e = [Math.cos(th), Math.sin(th)];
+      const moved = m.out != null ? [A[0] + e[0] * len(m.out), A[1] + e[1] * len(m.out)] : m.back != null ? [P[0] - e[0] * len(m.back), P[1] - e[1] * len(m.back)] : null;
+      if (ch.shape === "crescent") { if (moved) n.d = Math.hypot(moved[0] - A[0], moved[1] - A[1]) / S; }
+      else if (moved) C = moved;
+      n.rot = th * 180 / Math.PI + (STARRY.has(ch.shape) ? 90 : 0) + (m.rot || 0);   // (a star's top point, a crescent's opening, toward it)
+    }
+    if (m.hole != null) n.k = len(m.hole) / S;
+    if (m.at || m.aim) n.at = [(C[0] - R.x) / R.w, (C[1] - R.y) / R.h];
+    delete n.aim; delete n.out; delete n.back; delete n.hole; n.built = true;
+    return { ...ch, mods: n };
   }
   function shapeOps(ch, R) {
     if (STARRY.has(ch.shape)) { const st = given.styles[ch.mods.style || "star"];   // (a star takes its flag's style: its own words first)
@@ -416,7 +448,7 @@ function compile(def, lib, x, y, w, h) {
         const d = resolve(ch.sub.name, ch.sub.at);
         if (!d.motif) break;
         const z = m.size ?? 1, [w, h] = Array.isArray(z) ? [z[0] * R.w, z[1] * R.h] : [z * R.h / d.ratio, z * R.h];
-        const was = given; given = { colors: ch.colors.length ? ch.colors : given.colors, points: m.points || given.points, styles: { ...(d.styles || {}), ...given.styles } };
+        const was = given; given = { colors: ch.colors.length ? ch.colors : given.colors, points: m.points || given.points, styles: { ...(d.styles || {}), ...given.styles }, unit: d.unit ? h / d.unit : 0 };
         try { const o = node(ch.sub, sub(R, cx - w / 2, cy - h / 2, w, h));
           return m.rot || m.flip || m.flipv ? [{ turn: true, rot: m.rot || 0, sx: m.flip ? -1 : 1, sy: m.flipv ? -1 : 1, cx, cy, ops: o }] : o; } finally { given = was; }
       }
@@ -424,10 +456,10 @@ function compile(def, lib, x, y, w, h) {
     switch (ch.shape) {
       case "box": case "shield": case "circle": case "ref": {
         let shape = ch.shape === "box" ? "rect" : ch.shape === "circle" ? "round" : ch.shape, w = sw, h = sh;
-        if (ch.shape === "ref") { const d = resolve(ch.sub.name, ch.sub.at); shape = d.shape; if (!Array.isArray(size)) w = sh / d.ratio; }
+        let cut; if (ch.shape === "ref") { const d = resolve(ch.sub.name, ch.sub.at); shape = d.shape; cut = d.cut; if (!Array.isArray(size)) w = sh / d.ratio; }
         else if (ch.shape === "shield" && !Array.isArray(size)) w = sh / 1.2;
-        const S = sub(R, cx - w / 2, cy - h / 2, w, h, shape);
-        const o = [{ clip: S.outline, ops: node(ch.sub, S) }];      // (a shield or arms gets a fine line round it)
+        const S = sub(R, cx - w / 2, cy - h / 2, w, h, shape, cut);
+        const o = [{ clip: S.outline, ops: node(ch.sub, S) }];   // (a definition's units go with it: node's ref)      // (a shield or arms gets a fine line round it)
         if (ARMS.has(shape)) o.push({ stroke: "#00000033", width: Math.max(0.3, h * 0.012), d: S.outline });
         return o;
       }
@@ -436,6 +468,15 @@ function compile(def, lib, x, y, w, h) {
       case "pie": {                                                 // a disc less a slice span degrees wide, its middle toward the fly (rot turns it)
         const g = (m.span ?? D.span) * Math.PI / 360;
         return [fillP([place([[0, 0], ...arc(0, 0, 0.5, 0.5, g, 2 * Math.PI - g, 64)])])];
+      }
+      case "bar": {                                                 // a bar from one point to the other, w at the first, w2 at the second (w a,b), its edges bowed out toward the wider end
+        const [a, b] = (Array.isArray(m.w) ? m.w : [m.w ?? D.w, m.w ?? D.w]).map((v) => v * R.h / 2);
+        const P = [R.x + (m.from || [0, 0.5])[0] * R.w, R.y + (m.from || [0, 0.5])[1] * R.h], Q = [R.x + (m.to || [1, 0.5])[0] * R.w, R.y + (m.to || [1, 0.5])[1] * R.h];
+        const L = Math.hypot(Q[0] - P[0], Q[1] - P[1]) || 1, e = [(Q[0] - P[0]) / L, (Q[1] - P[1]) / L], nn = [-e[1], e[0]], N = 24, left = [], right = [];
+        const half = (t) => a < b ? a + (b - a) * t * t : b + (a - b) * (1 - t) * (1 - t);   // (flat where it is narrow, flaring to the wide end)
+        for (let i = 0; i <= N; i++) { const t = i / N, h = half(t), x = P[0] + e[0] * L * t, y = P[1] + e[1] * L * t;
+          left.push([x + nn[0] * h, y + nn[1] * h]); right.push([x - nn[0] * h, y - nn[1] * h]); }
+        return [fillP([[...left, ...right.reverse()]])];
       }
       case "ring": return [{ stroke: c0, width: m.w != null ? lw : sh * 0.12, d: polyD(place(arc(0, 0, 0.5, 0.5, 0, 2 * Math.PI, 64))) }];   // (size w,h an ellipse; rot turns it)
       case "arch": {                                                // (a round arch's band: size its outer width, height; t its thickness, of the half-width)
@@ -1537,7 +1578,12 @@ function library(text = "") {
     if (/^\s/.test(s) && rows.length) rows[rows.length - 1].text += " " + s.trim();
     else rows.push({ text: s, line: i + 1 });
   });
+  const colours = new Set();                                      // (the colour lines first: the definitions name them)
+  for (const r of rows) { const c = COLOR_LINE.exec(r.text.trim()); if (!c) continue; r.colour = true;
+    if (colours.has(c[1])) errors.push({ line: r.line, code: c[1], msg: "a colour named twice (the last counts)" });
+    colours.add(c[1]); COLORS[c[1].toLowerCase()] = c[2].toLowerCase(); }
   for (const r of rows) {
+    if (r.colour) continue;
     const m = /^\s*([\w.-]+)(?:\s+([^:]*?))?\s*:\s*(.*)$/.exec(r.text);
     if (!m) { errors.push({ line: r.line, msg: "not `CODE Name: definition`" }); continue; }
     if (defs.has(m[1]) || src.has(m[1])) errors.push({ line: r.line, code: m[1], msg: "defined twice (the last counts)" });
@@ -1586,7 +1632,7 @@ function library(text = "") {
 // one definition alone (it may name others of `lib`)
 const Flags = {
   COLORS, FlagError, parse, library, isArms: (shape) => ARMS.has(shape),
-  FILES: ["components", "crowns", "countries", "dependencies", "states", "unions", "arms"],
+  FILES: ["colors", "components", "crowns", "countries", "dependencies", "states", "unions", "arms"],
   CROWN_WORDS,                                                     // (the crown language: [word, sample, what it does])   // (data/flags/NAME.txt, joined in this order)
   charges: Object.keys(CHARGES), divisions: [...DIVISIONS],
   svg: (text, opts = {}, lib = library()) => lib.render(parse(text), opts),

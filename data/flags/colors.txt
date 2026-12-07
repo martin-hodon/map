@@ -1,0 +1,441 @@
+# data/flags/colors.txt -- EVERY COLOUR the flags and arms are painted in, by name (data/flags/*.txt name no other):
+#   name #rgb      one hex digit a channel (#c00 = #cc0000): a few hundred shades, none told from its neighbour by eye
+# red, blue, green, white and black are the pure ones; the flags' own reds, blues and greens have names of their own
+# (crimson, navy, emerald ...), and a shade only one flag or part uses, with no common name, is named after it
+# (colorado-blue). Checked against the official flags (Wikimedia Commons, by Wikidata's P41), 2026-12-07.
+
+# white
+white                    #fff   # 708 uses
+pale-white               #eee   # 6 uses
+smoke                    #ddd   # 7 uses
+
+# creams
+veneto-cream             #ffc   # IT-34
+cream                    #fec   # fo-ram-1, fo-ram-3, iceland-arms-4, iceland-arms-6
+fk-cream                 #feb   # fk-arms
+ivory                    #eed   # me-arms
+beige                    #eda   # ZA-arms, es-an-figures
+
+# silver
+cm-silver                #edd   # cm-flag-1
+light-grey               #ccc   # 7 uses
+silver                   #bbb   # 23 uses
+light-silver             #aaa   # 5 uses
+pitcairn-silver          #999   # PN
+
+# grey
+grey                     #888   # 9 uses
+muted-grey               #777   # SH, fo-ram-1, fo-ram-3, va-seal
+mid-grey                 #666   # PN, iceland-arms-7
+dark-grey                #555   # US-KY, friuli-castle, gs-arms
+
+# charcoal
+deep-charcoal            #333   # 6 uses
+dark-charcoal            #233   # br-rs-arms-5, br-rs-arms-6
+charcoal                 #222   # 24 uses
+
+# black
+deep-black               #111   # fk-ram-2, friuli-eagle, penang-palm
+ks-seal-black            #100   # ks-seal
+black                    #000   # 269 uses
+
+# reds
+virgin-figure-red        #fcb   # virgin-figure
+bhutan-red               #f62   # BT, IN, PN
+new-jersey-red           #d63   # US-NJ
+madagascar-red           #f33   # MG
+virgin-lamp-red          #f31   # RU-ROS, RU-SA, virgin-lamp
+obwalden-red             #e44   # CH-NE, CH-OW, CH-SZ, appenzell-bear
+niger-red                #d51   # NE
+red                      #f00   # 19 uses
+geneva-red               #e34   # 14 uses
+berlin-red               #d43   # DE-BE, US-VA, ZA
+sint-maarten-red         #d42   # sint-maarten-flag-1
+vermilion                #e12   # 34 uses
+scarlet                  #e00   # 12 uses
+prince-edward-red        #c44   # BR-PE, CA-PE, IT-34, ve-strip
+poland-red               #d24   # NP, PL
+mongolia-red             #d23   # 10 uses
+bright-red               #d10   # 31 uses
+dark-red                 #d02   # 45 uses
+crimson                  #c33   # 8 uses
+armenia-red              #d01   # 10 uses
+gules                    #c32   # 218 uses
+me-red                   #b42   # me-arms
+cherry                   #c13   # 98 uses
+brick                    #c12   # 75 uses
+mid-red                  #c00   # 18 uses
+rioja-red                #b22   # AR-F
+fuchsia                  #b14   # wv-arms
+br-rj-red                #944   # br-rj-arms-3, br-rj-arms-4
+california-red           #b13   # 8 uses
+de-arms-red              #a33   # AR-E, US-DE, VE-G, de-arms
+chestnut                 #943   # fo-ram-1, fo-ram-3
+cardinal                 #b02   # 7 uses
+kenya-red                #b00   # AE-AJ, BR-SP, KE, TO
+chuvashia-red            #a20   # RU-CU
+prince-edward-red-2      #843   # CA-PE
+salta-red                #934   # AR-A
+md-red                   #a13   # 17 uses
+carmine                  #a11   # 5 uses
+qld-badge-red            #a02   # NL, US-AL, qld-badge-2
+deep-red                 #923   # AR-X, ES-MC
+ruby                     #922   # fk-arms, me-arms, mitre, orange-tree
+sol-mayo-red             #831   # sol-de-mayo
+keeling-red              #820   # keeling-palm
+claret                   #813   # LK, QA, US-OK, h780.1948-02-04
+
+# maroons
+maroon                   #632   # bz-arms, ks-seal
+mahogany                 #721   # US-CT
+ec-maroon                #433   # ec-arms
+new-jersey-maroon        #512   # US-NJ
+ms-maroon                #510   # ms-arms
+
+# pinks
+jujuy-pink               #fac   # AR-Y
+espirito-pink            #e9b   # BR-ES
+turks-caicos-pink        #e9a   # TC
+
+# magentas
+krasnodar-magenta        #e08   # RU-KDA
+leon-magenta             #c49   # leon
+yt-flower-magenta        #c37   # yt-flower
+yt-spray-magenta         #b36   # yt-spray
+murrey                   #825   # yt-flower
+gulf-cooperation-magenta #713   # GCC
+
+# oranges
+akwa-ibom-orange         #e83   # NG-AK
+amber                    #fa0   # 5 uses
+turks-caicos-orange      #ea6   # TC
+tangerine                #f93   # AR-V, NG-AK, RU-SPE
+saffron                  #f90   # 6 uses
+coral                    #f84   # IE
+orange                   #f80   # 12 uses
+fawn                     #d95   # ve-lion, ve-lion-3
+id-seal-orange           #d93   # id-seal
+light-orange             #d92   # US-MS, eagle-ru, ms-magnolia, ve-ground
+bright-orange            #d90   # CA-SK, ks-flower
+american-orange          #c95   # AS
+mid-orange               #d85   # fk-mast, fk-ship
+fk-ship-orange           #d80   # fk-ship
+pumpkin                  #e71   # LK, es-an-figures
+dark-gold                #c80   # lv-shield-2, lv-shield-3
+fl-seal-orange           #b84   # fl-seal
+bronze                   #d70   # MH
+kansas-orange            #b83   # US-KS
+fk-ship-orange-2         #e60   # fk-ship
+ochre                    #c72   # 7 uses
+
+# browns
+pale-brown               #fdc   # ms-woman, ms-woman-2
+peach                    #fca   # sic-head, sic-leg, va-seal
+flesh                    #eca   # 9 uses
+new-jersey-brown         #eb8   # US-NJ
+light-brown              #dba   # CA-PE, fk-ram, fk-ram-2, sh-rocks
+fk-ram-brown-3           #da8   # fk-ram
+muted-brown              #ca9   # VE-Z, sint-maarten-flag-1
+khaki                    #ba9   # il-seal
+va-seal-brown            #b97   # va-seal
+sh-plover-brown          #a98   # sh-plover
+california-brown         #b85   # US-CA
+sh-rocks-brown-2         #a87   # sh-rocks
+fk-ram-brown             #b74   # fk-ram
+ve-ground-brown          #b70   # ve-ground
+moldova-brown            #a75   # MD-arms
+fk-ship-brown            #c61   # fk-ship
+copper                   #a73   # 5 uses
+sh-rocks-brown           #976   # sh-rocks
+cinnamon                 #c51   # 7 uses
+fk-ram-brown-2           #a63   # fk-ram
+ks-seal-brown-2          #964   # ks-seal
+ks-seal-dark-brown       #864   # de-arms, ks-seal, wv-arms
+sienna                   #953   # 11 uses
+turks-caicos-brown       #952   # TC
+virgin-figure-brown      #950   # virgin-figure
+rust                     #a41   # ms-arms
+dark-brown               #853   # fk-ram, ks-seal, me-arms, ve-lion
+la-arms-brown            #753   # la-arms
+umber                    #654   # US-VA, ks-seal
+id-seal-brown            #842   # id-seal
+uy-sol-brown             #840   # uy-ray, uy-sol
+brown                    #742   # 26 uses
+new-york-brown           #741   # US-NY
+deep-brown               #642   # 9 uses
+gu-seal-brown            #631   # US-NY, gu-seal, ks-flower
+ve-ground-brown-2        #630   # ve-ground
+ks-seal-brown            #532   # ia-arms, il-seal, ks-seal, mb-arms
+wv-brown                 #531   # PN, wv-arms
+me-brown                 #432   # de-arms, me-arms
+chocolate                #520   # fk-mast, fk-ship
+ks-flower-brown          #420   # ks-flower, sk-petal
+mid-brown                #321   # 6 uses
+mb-brown                 #210   # mb-arms
+
+# golds
+or                       #eb3   # 18 uses
+lesser-poland-gold       #eb0   # PL-12, RU-KLU, RU-YAR
+la-arms-gold             #db6   # ax-stag, la-arms
+prussian-gold            #db2   # RW, de-arms, prussian-eagle, se-crown
+fl-seal-gold             #cb8   # fl-seal
+bright-gold              #cb2   # ES-GA, br-rj-arms-5, cm-flag-1, galicia-flag-1
+mustard                  #ea1   # 5 uses
+honey                    #da5   # 5 uses
+goldenrod                #da2   # US-NY, es-an-arch, es-an-base, fk-ship
+tan                      #ca7   # US-DE
+mid-gold                 #ca6   # 10 uses
+gcc-script-gold          #ca5   # XK, gcc-script, gcc-script-2
+nj-plough-gold           #ca3   # US-NJ, nj-plough
+wv-gold                  #ba7   # br-rs-arms-3, wv-arms
+light-gold               #ba3   # GCC, gcc-script, gcc-script-2
+fo-ram-gold              #c94   # fo-ram-1, fo-ram-3
+new-york-gold            #c92   # CA-AB, US-NY
+caramel                  #c90   # 10 uses
+antique-gold             #b96   # DK-arms, de-arms, dk-lion
+ve-ground-gold           #b90   # US-NJ, ve-ground
+bel-gold                 #b81   # VI, bel-arms
+sa-badge-gold            #984   # sa-badge-2
+la-arms-gold-2           #974   # la-arms
+
+# yellows
+lemon                    #ff0   # 8 uses
+mid-yellow               #fe8   # bz-arms, ky-shield
+canary                   #fe0   # 30 uses
+fk-ram-yellow            #ee0   # DE-MV, fk-ram-2
+buff                     #fd8   # 5 uses
+maize                    #fd5   # 5 uses
+sunflower                #fd0   # 64 uses
+straw                    #ed6   # CA-PE
+bright-yellow            #ed4   # BR-RJ, br-rj-arms-4, br-rj-arms-5
+pomegranate-yellow       #fc7   # pomegranate
+yellow                   #fc1   # 170 uses
+sand                     #ec8   # 5 uses
+qld-badge-yellow         #ec6   # de-arms, gu-seal, qld-badge
+pale-yellow              #ec5   # 11 uses
+light-yellow             #ec0   # 8 uses
+south-africa-yellow      #dc9   # ZA-arms
+santiago-yellow          #fb4   # AR-G
+br-rn-yellow             #cc6   # br-rn-arms-3, br-rn-arms-4
+gold                     #fb1   # 230 uses
+
+# olives
+olive-gold               #970   # ES-arms, es-pillars
+olive                    #873   # qld-badge, qld-badge-2
+id-seal-olive            #763   # id-seal
+california-olive         #542   # US-CA
+de-arms-olive            #332   # de-arms
+veneto-olive             #331   # IT-34
+
+# greens
+dire-dawa-green          #9c6   # ET-DD
+green                    #0f0
+chartreuse               #ac4   # BR-SC
+fk-grass-green-2         #9b3   # fk-grass
+br-rj-green-2            #8b7   # br-rj-arms-5
+lime                     #8b5   # ks-seal
+jewish-autonomous-green  #7b4   # RU-YEV
+pewter                   #9a9   # ug-crane
+uzbekistan-green         #5b0   # ES-RI, UZ
+apple                    #2b4   # 9 uses
+id-seal-green            #6a6   # id-seal
+il-seal-green            #6a5   # 5 uses
+calden-green             #6a2   # calden
+kelly                    #4a2   # BI, ER
+br-rj-green              #0a6   # BR-MS, br-rj-arms-4
+jade                     #0a5   # 10 uses
+wales-green              #0a3   # BR-GO, ES-EX, GB-WLS, GCC
+grass                    #1a2   # CX, DJ, MM, NE
+fl-seal-green            #896   # fl-seal
+id-seal-green-2          #696   # id-seal
+wv-green                 #694   # wv-arms
+me-green                 #594   # CA-AB, me-arms
+azerbaijan-green         #593   # AZ, BR-PI
+stone                    #887   # mb-arms
+bulgaria-green           #097   # BG
+shamrock                 #296   # GA, GN, GY, IE
+equatorial-green         #490   # GQ
+leaf                     #393   # 6 uses
+south-sudan-green        #095   # MERCOSUR, SS
+vert                     #094   # 116 uses
+emerald                  #093   # 5 uses
+sakha-green              #090   # RU-SA, RU-TOM
+de-arms-green            #583   # de-arms
+prince-edward-green      #387   # CA-PE
+new-york-green-2         #483   # US-NY
+michigan-green           #385   # US-MI, US-PA, h711.1916
+ks-flower-green          #382   # ks-flower
+ceara-green              #284   # BR-CE, BR-PR
+nigeria-green            #085   # 7 uses
+sea-green                #084   # 41 uses
+nueva-esparta-green      #083   # 6 uses
+bright-green             #182   # 5 uses
+ms-woman-green           #082   # ms-woman
+forest                   #080   # 12 uses
+muted-green              #576   # br-rs-arms-4, br-rs-arms-5
+new-york-green           #574   # US-NY
+de-arms-green-3          #573   # de-arms
+mid-green                #475   # 5 uses
+rio-janeiro-green        #472   # 8 uses
+macau-green              #176   # MO
+zambia-green             #275   # ZM
+mozambique-green         #076   # MZ
+fern                     #373   # 7 uses
+viridian                 #075   # AR-B, CM, GD, wv-arms
+jamaica-green            #074   # 5 uses
+laurel                   #073   # 17 uses
+fk-grass-dark-green      #070   # CA-YT, RU-BA, fk-grass
+il-seal-dark-green       #665   # il-seal, me-arms
+de-arms-green-2          #563   # de-arms
+fk-grass-green           #361   # RU-AD, fk-grass
+bottle                   #164   # 6 uses
+dark-green               #063   # 23 uses
+saskatchewan-green       #162   # CA-SK, DE-SN
+gq-tree-green            #060   # KE, ZW, gq-tree, ht-arms
+virginia-green           #454   # US-VA
+penang-palm-green        #453   # penang-palm-2
+moss                     #452   # AR-K, ET-OR, cy-emblem, mx-arms
+hunter                   #253   # SB, id-seal, me-arms
+oromia-green             #054   # ET-OR
+saudi-arabia-green       #053   # SA
+spruce                   #052   # BR-PR
+calden-green-2           #342   # calden
+fk-grass-green-3         #241   # fk-grass
+ky-turtle-green          #043   # ky-shield, ky-turtle
+cocos-green              #142   # cocos-flag-1, keeling-palm
+deep-green               #042   # 5 uses
+pine                     #041   # PK-KP, PK-PB, ky-shield
+gilgit-baltistan-green   #030   # PK-GB
+
+# teals
+teal                     #699   # US-DE, de-arms
+mx-teal                  #088   # mx-arms
+teal-blue                #078   # BS
+sri-lanka-teal           #055   # LK
+
+# cyans
+minnesota-cyan           #4ce   # US-MN
+aqua                     #0bd   # FR-NAQ-arms, HN, h6801
+sakhalin-cyan            #4ab   # RU-SAK
+cyan                     #0ac   # RU-KYA, mx-arms
+prince-edward-cyan       #3aa   # CA-PE
+kazakhstan-cyan          #0ab   # KZ
+
+# blues
+guarico-blue             #00c   # VE-J
+novgorod-blue            #06b   # RU-NGR
+komi-blue                #328   # RU-KO
+astrakhan-blue           #18b   # RU-AST
+pale-blue                #eef   # 5 uses
+collective-blue          #def   # CSTO
+new-york-blue-3          #dde   # US-NY
+collective-blue-3        #bce   # CSTO
+nj-plough-blue           #bcd   # nj-plough
+anguilla-blue            #9cf   # AI
+sky                      #9ce   # 5 uses
+gu-seal-blue             #8ce   # gu-seal
+saint-lucia-blue         #6cf   # AR-Z, CARICOM, LC, RU-SAM
+friuli-castle-blue       #bbc   # friuli-castle
+catamarca-blue           #8bf   # AR-K
+san-juan-blue            #9bd   # AR-J
+saint-helena-blue        #9bc   # SH
+baby-blue                #8bd   # CA-AB, US-NY, id-seal, sint-maarten-flag-2
+light-blue               #7be   # 15 uses
+san-marino-blue          #5be   # FJ, SM
+ulyanovsk-blue           #3be   # 8 uses
+azerbaijan-blue          #0be   # AZ
+ks-seal-light-blue       #aab   # CSTO, fl-seal, ks-seal
+new-jersey-blue-2        #9ac   # US-NJ
+muted-blue               #9ab   # de-arms, id-seal, me-arms, wv-arms
+celeste                  #7ad   # 26 uses
+podkarpackie-blue        #4af   # PL-18, RU-VLA
+karelia-blue             #0af   # OPEC, RU-KR
+gulf-cooperation-blue    #5ad   # BW, GCC, RU-TY
+chubut-blue              #5ac   # AR-U
+rio-janeiro-blue         #0ae   # 6 uses
+ms-blue                  #0ad   # TZ, ms-arms
+id-seal-blue             #99a   # id-seal
+new-jersey-blue-3        #69d   # US-NJ
+irkutsk-blue             #09f   # 6 uses
+buenos-aires-blue        #49d   # AR-B
+guatemala-blue           #59c   # GT
+mid-blue                 #09d   # 19 uses
+galicia-blue             #09c   # galicia-flag-1
+ks-seal-muted-blue       #889   # CA-AB, id-seal, ks-seal
+azure                    #18f   # 7 uses
+cornflower               #58c   # va-seal
+new-jersey-blue          #38d   # 9 uses
+pl-blue                  #18d   # 8 uses
+pskov-blue               #18c   # RU-PSK
+mow-george-blue          #08c   # RU-AMU, RU-KC, RU-ORL, mow-george-3
+fk-blue                  #27f   # RU-BA, fk-arms
+uzbekistan-blue          #08a   # UZ
+dr-congo-blue            #07f   # CD
+collective-blue-2        #779   # CSTO
+slate-blue               #57b   # SH
+new-york-blue            #47b   # MY-07, US-NY
+bel-blue                 #27c   # GQ, US-OK, bel-arms
+ocean                    #07c   # 21 uses
+azure-blue               #37b   # 7 uses
+steel-blue               #07b   # 7 uses
+asturias-blue            #06f   # ES-AS, RE
+cerulean                 #07a   # US-SD
+friuli-venezia-blue      #06e   # IT-36
+eswatini-blue            #46b   # SZ
+veneto-blue              #06c   # IT-34
+lapis                    #16b   # 9 uses
+new-york-blue-2          #36a   # US-NY
+yap-blue                 #06a   # 7 uses
+puerto-rico-blue         #04f   # PR
+denim                    #35a   # 6 uses
+es-waves-blue            #05b   # 8 uses
+ks-seal-blue-2           #458   # ks-seal
+murmansk-blue            #359   # RU-MUR
+sapphire                 #05a   # 62 uses
+me-blue                  #556   # SH, me-arms
+sweden-blue              #059   # GL-arms, SE
+veneto-blue-2            #14c   # IT-34
+silesian-blue            #34b   # PL-24
+blue                     #00f   # RU-OMS, SI
+krasnodar-blue           #349   # FO-arms, RU-KDA
+cobalt                   #04a   # 23 uses
+iceland-blue             #348   # RU-MAG, iceland-arms-5, iceland-arms-6
+wv-blue                  #248   # BE-BRU, NL, SX, wv-arms
+nordic-council-blue      #048   # 10 uses
+eurasian-blue            #346   # EAEU
+southern-blue            #047   # SADC
+royal-blue               #03a   # 38 uses
+ve-corner-blue           #046   # ve-bar, ve-corner, ve-strip
+kaliningrad-blue         #239   # CARICOM, RU-KGD
+northwest-blue           #337   # CA-NT
+deep-blue                #038   # 14 uses
+indigo                   #336   # 9 uses
+mauritius-blue           #335   # MU
+prussian                 #037   # 6 uses
+massachusetts-blue       #236   # US-MA, me-arms
+ks-seal-blue             #334   # 5 uses
+haiti-blue               #029   # HT
+marine                   #036   # 10 uses
+dark-blue                #128   # 15 uses
+midnight                 #028   # 11 uses
+ultramarine              #019   # 8 uses
+guam-blue                #027   # BR-AM, GU, KM-G, US-MI
+bright-blue              #018   # 6 uses
+navy                     #026   # 74 uses
+thailand-blue            #224   # TH
+panama-blue              #025   # FR, IT-34, PA, US-UT
+santa-cruz-blue          #216   # AR-Z, BR-MT, BR-SE, RU-MO
+oxford                   #124   # 7 uses
+carabobo-blue            #215   # VE-G
+indiana-blue             #016   # US-IN
+kentucky-blue            #006   # MY, US-KY
+veneto-blue-3            #013   # IT-34
+bonaire-blue             #012   # BQ
+
+# purples
+lilac                    #dad   # TC
+plum                     #748   # US-NJ
+purpure                  #828   # US-CT
+purple                   #638   # RU-YEV, h230.1931-04-27, ni-arms, sisserou
+va-seal-purple           #525   # va-seal
+balearic-purple          #415   # ES-IB
