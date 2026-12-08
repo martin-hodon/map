@@ -3,16 +3,16 @@
 # shapes: its rows in data/world.txt ("areas 12": @areas, row 12)
 # every row: kind peninsula, mask land
 name,area_km2,countries,lon,lat,part_of,name_en,wikidata,rank,shapes
-Indian subcontinent,3183592,IN|PK|BD,79.219,22.509,,,Q60140,1,areas 844
+Indian subcontinent,3183593,IN|PK|BD,79.219,22.509,,,Q60140,1,areas 844
 Arabian Peninsula,2812374,SA|YE|OM|AE|IQ,47.31,20.167,,,Q31945,1,areas 847
-Mainland Southeast Asia,1861817,MM|TH|VN|LA|KH|CN,101.277,19.158,,,Q27617163,1,areas 846
+Mainland Southeast Asia,1861814,MM|TH|VN|LA|KH|CN,101.277,19.158,,,Q27617163,1,areas 846
 Labrador Peninsula,1404411,CA,-71.602,54.348,,,Q84170,2,areas 2472
 horn of Africa,1032965,SO|ET|KE,44.249,5.472,,,Q40556,2,areas 818
-Scandinavia,810097,SE|NO|FI,13.763,61.489,,,Q21195,1,areas 845
-Iberian Peninsula,580392,ES|PT,-4.856,40.044,,,Q12837,1,areas 851
+Scandinavia,810096,SE|NO|FI,13.763,61.489,,,Q21195,1,areas 845
+Iberian Peninsula,580480,ES|PT,-4.856,40.044,,,Q12837,1,areas 851
 Anatolia,521421,TR,33.896,39.043,,,Q51614,2,areas 2471
-Balkans,481373,BG|GR|RS|BA|HR|AL|MK|TR|RO|ME|XK|SI,21.567,42.316,,,Q23522,2,areas 819
-Kamchatka Peninsula,299007,RU,158.012,55.276,,,Q993,2,areas 781
+Balkans,481380,BG|GR|RS|BA|HR|AL|MK|TR|RO|ME|XK|SI,21.567,42.316,,,Q23522,2,areas 819
+Kamchatka Peninsula,299006,RU,158.012,55.276,,,Q993,2,areas 781
 Ungava Peninsula,252321,CA,-74.059,59.486,Labrador Peninsula,,Q84127,4,areas 605
 Yucatan Peninsula,196398,MX|GT|BZ,-89.871,17.973,,,Q130978,3,areas 720
 Antarctic Peninsula,190902,AQ,-64.556,-71.338,,,Q185605,1,areas 888
@@ -79,7 +79,7 @@ Chalkidiki,4523,GR,23.748,40.343,Balkans,,Q204728,5,areas 2491
 Península Valdés,3938,AR,-63.883,-42.562,,Valdes Peninsula,Q213237,3,areas 723
 Bear Peninsula,3550,AQ,-111.22,-74.59,,,Q2646673,5,areas 929
 Bōsō Peninsula,3478,JP,140.256,35.276,,,Q1022115,6,areas 2504
-Istria,3399,HR|SI,13.801,45.157,,,Q639912,5,areas 2494
+Istria,3397,HR|SI,13.801,45.157,,,Q639912,5,areas 2494
 Martin Peninsula,3273,AQ,-114.228,-74.378,,,Q649354,5,areas 930
 Kerch Peninsula,3107,UA,35.991,45.255,Crimean Peninsula,,Q2084527,6,areas 2498
 Fleurieu Peninsula,2881,AU,138.551,-35.361,,,Q1353372,6,areas 2518

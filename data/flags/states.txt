@@ -51,7 +51,7 @@ CH-VS Valais: [1:1] white | scarlet + scarlet stars 7 size 0.1 from 0.25,0.1 to 
 CH-NE Neuchâtel: [1:1] jade | white | (obwalden-red + white plus size 0.2 t 0.32 at 0.5,0.18)
 CH-GE Geneva: [1:1] (yellow + black @eagle size 1.05 at 1,0.55 flip) | geneva-red + black line .635,.04 .635,.8 w .06 + yellow line .635,.045 .635,.795 w .042 + black poly .645,.045 .775,.045 .775,.085 .815,.085 .815,.045 .945,.045 .945,.165 .905,.165 .905,.235 .945,.235 .945,.345 .645,.345 + yellow poly .66,.06 .76,.06 .76,.1 .83,.1 .83,.06 .93,.06 .93,.15 .89,.15 .89,.25 .93,.25 .93,.33 .66,.33 + geneva-red plus size .1 t .3 at .795,.215 + black poly .635,.735 .735,.86 .635,.985 .535,.86 + yellow poly .635,.75 .72,.86 .635,.97 .55,.86 + geneva-red poly .635,.8 .675,.86 .635,.92 .595,.86 + black line .59,.72 .68,.72 w .035 + yellow line .595,.72 .675,.72 w .02 + yellow geneva-red crown "arches 3 cap orb pearls line" size .17 at .37,.085
 CH-JU Jura: [1:1] (white + scarlet pale w 0.1 at 0.5,0.58 + scarlet crescent size 0.45 at 0.5,0.3 rot -90 k 0.7 d 0.2) | stripes(7, scarlet, white)
-CH-TG Thurgau: [1:1] white + vert poly 0,0 0,1 1,1 + sunflower @lion size 0.66 at 0.62,0.28 flip rot 50 + sunflower @lion size 0.66 at 0.35,0.68 flip rot 50
+CH-TG Thurgau: [1:1] white + vert poly 0,0 0,1 1,1 + sunflower lion "passant tongue" size 0.58 at 0.64,0.3 flip rot 8 + sunflower lion "passant tongue" size 0.58 at 0.34,0.68 flip rot 8
 CH-AG Aargau: [1:1] (black + white line smooth 0,.47 .17,.41 .33,.47 .5,.53 .67,.47 .83,.41 1,.47 w 0.09 + white line smooth 0,.67 .17,.61 .33,.67 .5,.73 .67,.67 .83,.61 1,.67 w 0.09) | (mid-blue + white star size 0.27 at 0.3,0.33 + white star size 0.27 at 0.72,0.33 + white star size 0.27 at 0.5,0.62)
 CH-SG St. Gallen: [1:1] vert + black line .5,.03 .5,.96 w .045 + white line .5,.035 .5,.955 w .03 + white black poly .57,.075! .5,.085 .44,.065 .385,.03! .362,.11 .385,.19! .44,.155 .5,.135 .57,.145! smooth edge .008 + black box(black) size .27,.6 at .5,.565 + box(white) size .255,.585 at .5,.565 + black line .41,.27 .41,.86 / .455,.27 .455,.86 / .545,.27 .545,.86 / .59,.27 .59,.86 w .006 + black line .375,.33 .625,.33 / .375,.8 .625,.8 w .052 + vert line .375,.33 .625,.33 / .375,.8 .625,.8 w .036 + black line .39,.37 .61,.76 / .61,.37 .39,.76 w .06 + vert line .39,.37 .61,.76 / .61,.37 .39,.76 w .044
 CH-GR Grisons: [1:1] ((sunflower / black) | (white / novgorod-blue)) / ((novgorod-blue + sunflower cross w 0.2) | (white / sunflower))
@@ -97,14 +97,14 @@ FR-BFC Bourgogne-Franche-Comté: [3:5] quarterly(@burgundy-modern, @franche-comt
 FR-BRE Brittany: [2:3] stripes(9, black, white) + canton(white + black @ermine-spot size 0.22 at 0.14,0.2 + black @ermine-spot size 0.22 at 0.38,0.2 + black @ermine-spot size 0.22 at 0.62,0.2 + black @ermine-spot size 0.22 at 0.86,0.2 + black @ermine-spot size 0.22 at 0.26,0.5 + black @ermine-spot size 0.22 at 0.5,0.5 + black @ermine-spot size 0.22 at 0.74,0.5 + black @ermine-spot size 0.22 at 0.14,0.8 + black @ermine-spot size 0.22 at 0.38,0.8 + black @ermine-spot size 0.22 at 0.62,0.8 + black @ermine-spot size 0.22 at 0.86,0.8) size 0.45,0.556
 FR-CVL Centre-Val de Loire: [3:5] white + geneva-red poly .0667,.1111 0,0 .1667,0 .1667,1 .3333,1 .3333,0 .5,0 .5,1 .6667,1 .6667,0 .8333,0 .8333,1 1,1 .9333,.8889 + geneva-red poly .0667,.8889 0,1 0,.75 1,.75 1,.5 0,.5 0,.25 1,.25 1,0 .9333,.1111 + dark-blue poly .0667,.1111 .9333,.1111 .9333,.8889 .0667,.8889 + white poly 0,.2083 .9333,.2083 .9333,.25 0,.25 + white poly .15,.2222 .1267,.25 .1033,.3278 .1967,.3278 .1733,.25 + white poly .5,.2222 .4767,.25 .4533,.3278 .5467,.3278 .5233,.25 + white poly .85,.2222 .8267,.25 .8033,.3278 .8967,.3278 .8733,.25 + yellow @cvl-fleur size 0.3889 at .2596,.5 + yellow @cvl-fleur size 0.3889 at .5,.6389 + yellow @cvl-fleur size 0.3889 at .7404,.5
 FR-IDF Île-de-France: [2:3] sapphire + gold @fleur size 0.42 at 0.25,0.3 + gold @fleur size 0.42 at 0.77,0.3 + gold @fleur size 0.42 at 0.51,0.7
-FR-NAQ Nouvelle-Aquitaine: [2:3] white + ulyanovsk-blue @naq-waves at 0.237,0.5 + brick @lion size 0.75 at 0.62,0.5
+FR-NAQ Nouvelle-Aquitaine: [2:3] white + ulyanovsk-blue @naq-waves at 0.237,0.5 + brick lion "passant guardant tongue" size 0.75 at 0.62,0.5
 FR-NOR Normandy: [2:3] armenia-red + light-yellow @leopard size 0.38 at 0.5,0.3 + light-yellow @leopard size 0.38 at 0.5,0.69
 FR-OCC Occitania: [2:3] white + box(gules + gold @occ-logo size 0.62 at 0.5,0.47) size 0.63,0.94
 FR-PDL Pays de la Loire: [2:3] gules + box(@france-ancient | @ermine) size 0.9,0.84 + gules @vendee-heart size 0.62 at 0.5,0.52 + canton(gules + white @lion size 0.8) size 0.06,0.1
 FR-PAC Provence-Alpes-Côte d'Azur: [2:3] pales(7, yellow, geneva-red) | ((yellow + @dolphin size 0.75) / (white + @nice size 0.85))
 FR-20R Corsica: [2:3] white + black @moor-head size 0.9 at 0.54,0.5
 # -- Poland (PL)
-PL-24 Silesian Voivodeship: [5:8] silesian-blue + yellow @eagle size 0.8
+PL-24 Silesian Voivodeship: [5:8] silesian-blue + yellow gold gold gold gold gules eagle "up crown tongue claws" size 0.8
 PL-12 Lesser Poland Voivodeship: [5:8] white / lesser-poland-gold / mongolia-red
 PL-14 Masovian Voivodeship: [5:8] mongolia-red + @polish-eagle size 0.8
 PL-02 Lower Silesian Voivodeship: [5:8] yellow + @pl-silesia size 0.92
@@ -245,7 +245,7 @@ US-MD Maryland: [2:3] white + @md-flag-1 size 1 at 0.5,0.5
 US-MA Massachusetts: [3:5] white + massachusetts-blue line .32,.18 .44,.08 w 0.04 + massachusetts-blue line .44,.08 .5,.02 w 0.016
  + shield(massachusetts-blue + gold @man size 0.9 at 0.47,0.55 + gold line .26,.3 .26,.84 w 0.02 + white star size 0.16 at 0.25,0.2) size 0.44 at 0.5,0.5
  + massachusetts-blue ribbon "ENSE PETIT PLACIDAM SUB LIBERTATE QUIETEM" size 0.62,0.07 at 0.5,0.86
-US-MI Michigan: [2:3] guam-blue + copper @elk size 0.42 at 0.27,0.52 flip + copper @elk size 0.42 at 0.73,0.52 + white ribbon "TUEBOR" size 0.24,0.06 at 0.5,0.24 + copper @eagle2 size 0.12 at 0.5,0.12
+US-MI Michigan: [2:3] guam-blue + copper @elk size 0.42 at 0.27,0.52 flip + copper @elk size 0.42 at 0.73,0.52 + white ribbon "TUEBOR" size 0.24,0.06 at 0.5,0.24 + copper gold white eagle "out bald" size 0.12 at 0.5,0.12
  + shield(light-blue / michigan-green + gold sun n 12 size 0.36 at 0.5,0.5 + michigan-green box(michigan-green) size 1,0.5 at 0.5,0.75 + mid-gold @man size 0.45 at 0.66,0.58) size 0.34 at 0.5,0.52
  + white ribbon "E PLURIBUS UNUM" size 0.4,0.06 at 0.5,0.86
 US-MN Minnesota: [3:5] minnesota-cyan + marine poly 0,0 .56,0 .39,.5 .56,1 0,1 + white star points 8 inner 0.5412 size 0.3667 at 0.21,0.5
@@ -261,7 +261,7 @@ US-NY New York: [1:2] prussian + gu-seal-brown line .244,.16 .244,.86 w 0.008 + 
 US-NC North Carolina: [2:3] (navy + white star size 0.3) | (cherry / white)*2
 US-OH Ohio: [burgee] white + cherry poly 0,0 1,.1875 .9912,.3117 -.0088,.1242 + cherry poly 0,1 1,.8125 .9912,.6883 -.0088,.8758 + cherry poly 0,.4375 1,.4375 1,.5625 0,.5625 + navy poly 0,0 .6154,.5 0,1 + white disc size 0.375 at 0.1902,0.5 + cherry disc size 0.25 at 0.1902,0.5 + white star size 0.0862 at 0.0385,0.4996 rot -90 + white star size 0.0862 at 0.0388,0.7785 rot 221 + white star size 0.0862 at 0.0388,0.2210 rot -41 + white star size 0.0862 at 0.0576,0.3794 rot -61 + white star size 0.0862 at 0.0576,0.6196 rot 241 + white star size 0.0862 at 0.1040,0.1557 rot -22 + white star size 0.0862 at 0.1042,0.8434 rot 202 + white star size 0.0862 at 0.1101,0.7093 rot 212 + white star size 0.0862 at 0.1102,0.2904 rot -32 + white star size 0.0862 at 0.1830,0.2536 rot -3 + white star size 0.0862 at 0.1833,0.7459 rot 183 + white star size 0.0862 at 0.2577,0.2794 rot 26 + white star size 0.0862 at 0.2578,0.7203 rot 153 + white star size 0.0862 at 0.3415,0.4996 rot 90 + white star size 0.0862 at 0.4150,0.5623 rot 100 + white star size 0.0862 at 0.4155,0.4375 rot 80 + white star size 0.0862 at 0.4953,0.4996 rot 90
 US-OR Oregon: [3:5] bright-blue + @or-seal size 0.515 at 0.5,0.5075 + yellow text "STATE OF OREGON" size 0.094 at 0.5,0.172 r 3.6 w 0.02 + yellow text "1859" size 0.09 at 0.5,0.86 w 0.018
-US-PA Pennsylvania: [2:3] navy + black @horse size 0.4 at 0.27,0.52 + black @horse size 0.4 at 0.73,0.52 flip + gold @eagle2 size 0.14 at 0.5,0.17
+US-PA Pennsylvania: [2:3] navy + black @horse size 0.4 at 0.27,0.52 + black @horse size 0.4 at 0.73,0.52 flip + gold eagle "out" size 0.18 at 0.5,0.17
  + shield((celeste + black @galley size 0.8)*1.2 / (gold + black line .3,.5 .7,.5 w 0.08 + black line .62,.5 .72,.2 w 0.06)*0.6 / (michigan-green + gold @sheaf size 0.32 at 0.25,0.45 + gold @sheaf size 0.32 at 0.5,0.45 + gold @sheaf size 0.32 at 0.75,0.45)*1.2) size 0.36 at 0.5,0.5
  + white ribbon "VIRTUE LIBERTY AND INDEPENDENCE" size 0.62,0.07 at 0.5,0.86
 US-SC South Carolina: [2:3] oxford + white crescent size 0.2953 at 0.1502,0.2312 rot -135 k 0.7157 d 0.1554 + white white white oxford tree "palm fans 9 stalk 3 n 13 long .42 drop 30 droop .45 fw .12 trunk .6 wide .07 ground .5 rings 9" size .72 at .5,.52
@@ -452,13 +452,8 @@ VE-Z Amazonas: [2:3] dark-blue / nueva-esparta-green / brick + gold poly outline
 # ---- Africa: states, by country --------------------------------------------------------------------------------------
 # -- Nigeria (NG)
 # Nigeria's states with an officially adopted flag
-NG-AK Akwa Ibom State: [2:3] vert + white triangle size 1 + akwa-ibom-orange triangle size 0.547,1
-NG-CR Cross River State: [1:2] santa-cruz-blue / white / santa-cruz-blue
 # -- Comoros (KM)
 # the Comoros' islands
-KM-A Anjouan: [2:3] brick + white crescent size 0.625 at 0.533,0.5 k 0.9 d 0.17 + white stars 4 size 0.114 from 0.604,0.3175 to 0.604,0.6925
-KM-G Grande Comore: [2:3] guam-blue + white crescent size 0.661 at 0.333,0.5 k 0.889 d 0.1255 + white stars 4 size 0.126 from 0.44,0.305 to 0.44,0.707
-KM-M Mohéli: [2:3] sunflower | brick*2
 # -- Ethiopia (ET)
 # Ethiopia's regions
 ET-AF Afar: [11:17] cobalt / white / nueva-esparta-green + gules triangle size 0.322 + gules star size 0.14 at 0.59,0.42 outline w 0.01
@@ -503,29 +498,8 @@ MY-16 Putrajaya: [1:2] bright-blue | lemon*2 | bright-blue + orange @lion size 0
     + shield(quarterly(gules, black, white, yellow)) size 0.36 at 0.5,0.52
 # -- United Arab Emirates (AE)
 # the emirates (Fujairah flies the UAE's flag)
-AE-AZ Abu Dhabi: [1:2] kenya-red + white canton(white) size 0.333,0.333
-AE-DU Dubai: [1:2] white | kenya-red*3
-AE-SH Sharjah: [1:2] white + kenya-red box(kenya-red) size 0.75,0.5
-AE-AJ Ajman: [1:2] white | kenya-red*3
-AE-UQ Umm al-Quwain: [1:2] white | kenya-red*5 + white crescent size 0.66 at 0.5,0.5 rot 180 k 0.92 d 0.3 + white star size 0.3 at 0.49,0.5 rot -90
-AE-RK Ras al-Khaimah: [1:2] white + kenya-red box(kenya-red) size 0.75,0.5
 # -- Pakistan (PK)
 # Pakistan's provinces and territories
-PK-BA Balochistan: [2:3] deep-green + white ring size 0.5 w 0.02 + white branch from 0.42,0.88 to 0.3,0.3 span -60 n 8 size 0.05
-    + white branch from 0.58,0.88 to 0.7,0.3 span 60 n 8 size 0.05 + white poly 0.42,0.69 0.47,0.63 0.5,0.66 0.53,0.62 0.58,0.69 0.5,0.73
-    + white crescent size 0.09 at 0.52,0.3 rot -45 + white star size 0.04 at 0.48,0.28
-PK-GB Gilgit-Baltistan: [2:3] gilgit-baltistan-green + silver branch from 0.45,0.85 to 0.38,0.38 span -60 n 7 size 0.05 + silver branch from 0.55,0.85 to 0.62,0.38 span 60 n 7 size 0.05
-    + shield(silver | (silver + gilgit-baltistan-green poly 0.1,0.8 0.5,0.3 0.9,0.8)) size 0.33 at 0.5,0.55 + silver crescent size 0.1 at 0.52,0.25 rot -45 + silver star size 0.04 at 0.47,0.23
-PK-JK Azad Kashmir: [2:3] (saffron | (deep-green + white crescent size 0.629 at 0.509,0.492 k 0.917 d 0.171 rot -41.7 + white star size 0.21 at 0.615,0.351 rot -23.6)) / stripes(9, deep-green, white)
-PK-KP Khyber Pakhtunkhwa: [2:3] pine + white branch from 0.45,0.82 to 0.38,0.3 span -60 n 8 size 0.05 + white branch from 0.55,0.82 to 0.62,0.3 span 60 n 8 size 0.05
-    + white ring size 0.42 w 0.012 at 0.5,0.52 + white @castle size 0.2 at 0.5,0.58 + white crescent size 0.08 at 0.51,0.2 rot -45
-PK-PB Punjab: [2:3] pine + white branch from 0.45,0.88 to 0.2,0.55 span -40 n 7 size 0.06 + white branch from 0.55,0.88 to 0.8,0.55 span 40 n 7 size 0.06
-    + circle(white + pine wave w 0.06 n 3 r 0.03 at 0.5,0.55 + pine wave w 0.06 n 3 r 0.03 at 0.5,0.68 + pine wave w 0.06 n 3 r 0.03 at 0.5,0.81
-    + pine crescent size 0.28 at 0.55,0.27 rot -45 + pine star size 0.1 at 0.42,0.22) size 0.52 at 0.5,0.4
-PK-SD Sindh: [2:3] deep-green + white branch from 0.47,0.78 to 0.38,0.3 span -60 n 7 size 0.05 + white branch from 0.53,0.78 to 0.62,0.3 span 60 n 7 size 0.05
-    + white crescent size 0.4 at 0.5,0.55 rot -90 k 0.85 d 0.15 + white star size 0.1 at 0.5,0.17
-
-
 # ---- Oceania: states, by country -------------------------------------------------------------------------------------
 # -- Australia (AU)
 AU-NSW New South Wales: [1:2] navy + canton(@GB) + circle(white + gules cross w 0.22 + gold @leopard size 0.17 + gold stars 4 r 0.33 points 8 inner 0.5 size 0.15) size 0.5 at 0.75,0.5
@@ -533,15 +507,8 @@ AU-VIC Victoria: [1:2] guam-blue + canton(@GB) + white crux "vic" size 0.3599 at
 AU-QLD Queensland: [1:2] navy + canton(@GB) + @qld-badge size 0.4430 at 0.7497,0.4995 + @qld-badge-2 size 0.4430 at 0.7497,0.4995
 AU-SA South Australia: [1:2] navy + canton(@GB) + @sa-badge size 0.4430 at 0.7497,0.4995 + @sa-badge-2 size 0.4430 at 0.7497,0.4995
 AU-WA Western Australia: [1:2] navy + canton(@GB) + circle(yellow + black @swan-swim size 0.78) size 0.42 at 0.75,0.5
-AU-TAS Tasmania: [1:2] navy + canton(@GB) + circle(white + gules @lion size 0.65) size 0.42 at 0.75,0.5
+AU-TAS Tasmania: [1:2] navy + canton(@GB) + circle(white + gules lion "passant tongue" size 0.7) size 0.42 at 0.75,0.5
 AU-NT Northern Territory: [1:2] (black + white crux "nt" size 0.5) | (cinnamon + @nt-rose size 0.54)*2
 AU-ACT Australian Capital Territory: [1:2] (cobalt + white crux "au" size 0.5333) | (yellow + black @swan size 0.54 at 0.2,0.5 + white @swan size 0.54 at 0.8,0.5 flip + shield(cobalt + white line .26,.42 .72,.08 w 0.035 + yellow line .2,.46 .3,.38 w 0.05 + yellow line .74,.42 .3,.08 w 0.045 + yellow disc size 0.1 at 0.29,0.09 + @royal-crown size 0.24 at 0.5,0.2 + white @castle size 0.36 at 0.5,0.58 + white disc size 0.13 at 0.5,0.86 + yellow disc size 0.045 at 0.5,0.86) size 0.44 at 0.5,0.48 + white ribbon "FOR THE KING THE LAW AND THE PEOPLE" size 0.84,0.08 at 0.5,0.88)*2
 # -- Micronesia (FM)
 # Micronesia's states
-FM-TRK Chuuk: [10:19] midnight + white stars 38 ring r 0.36 size 0.07 + white @trk-palm size 0.48 at 0.52,0.5
-FM-KSA Kosrae: [10:19] new-jersey-blue + white star size 0.16 at 0.5,0.2 + white star size 0.16 at 0.43,0.37 + white star size 0.16 at 0.57,0.37 + white star size 0.16 at 0.5,0.53
-    + white branch from 0.42,0.72 to 0.29,0.28 span 10 n 5 size 0.07 + white branch from 0.58,0.72 to 0.71,0.28 span -10 n 5 size 0.07 + white poly 0.48,0.65 0.52,0.65 0.53,0.74 0.55,0.87 0.45,0.87 0.47,0.74
-FM-PNI Pohnpei: [10:19] royal-blue + vert branch from 0.47,0.85 to 0.4,0.15 span -80 n 7 size 0.12 k 0.4 w 0.02 + vert branch from 0.53,0.85 to 0.6,0.15 span 80 n 7 size 0.12 k 0.4 w 0.02
-    + white stars 11 arc r 0.2 span 250 size 0.055 at 0.5,0.4 + brown poly 0.45,0.55 0.55,0.55 0.54,0.63 0.5,0.67 0.46,0.63
-FM-YAP Yap: [10:19] yap-blue + white ring size 0.75 w 0.03 + white poly 0.5,0.15 0.56,0.22 0.58,0.38 0.54,0.48 0.5,0.5 + white disc size 0.25 at 0.5,0.52 + yap-blue disc size 0.12 at 0.5,0.52
-    + white star size 0.08 at 0.5,0.52 + white poly 0.36,0.5 0.47,0.49 0.47,0.53 0.37,0.52

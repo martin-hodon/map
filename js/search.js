@@ -77,7 +77,7 @@ export function indexUnions(t) {
     const u = { code: r.code, short: r.short || r.code, name: r.name, kind: r.kind, since: r.since, isos: feats.map((f) => f.properties.iso) };
     S.unions.push(u);
     addToIndex({ cat: "union", name: r.name, alt: [r.short, r.code].filter((x, k, a) => x && x !== r.name && a.indexOf(x) === k).join(" / ") || null, kind: `${r.kind} · since ${r.since}`, feats, ids, layer: "countries", mask: "land",
-                 weight: 1e10, union: r.code, flag: at.has(r.code) ? r.code + "-union" : r.code,
+                 weight: 1e10, union: r.code, flag: "ORG-" + r.code,   // (2026-12-08: organizations' flags by ORG-code -- apart from countries')
                  info: [`${ids.length} countries`, people ? `${fmtPop(people)} people` : null, area ? `${fmt(Math.round(area))} km²` : null] });
   }
 }

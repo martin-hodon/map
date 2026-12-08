@@ -1,10 +1,10 @@
 # COUNTRIES' FLAGS (ISO 3166-1), by continent; then the historical flags (h<state>, h<state>.<date>). Motifs: components.txt.
 
 # ---- Europe ----------------------------------------------------------------------------------------------------------
-AD Andorra: [7:10] ultramarine | sunflower*1.1 | cherry + caramel @AD-arms size 0.46 at 0.5,0.45 + @AD-arms size 0.42 at 0.5,0.45 + cherry sunflower ribbon "VIRTUS UNITA FORTIOR" size 0.33,0.065 at 0.5,0.72 r -0.5
-AL Albania: [5:7] red + black @eagle2 size 0.75
+AD Andorra: [7:10] ultramarine | sunflower*1.125 | cherry + @AD-arms size 0.463 at 0.5,0.5
+AL Albania: [5:7] red + black @al-eagle size 0.61
 AT Austria: cherry / white / cherry
-BA Bosnia and Herzegovina: [1:2] dark-blue + yellow poly 0.27,0 0.76,0 0.76,1 + white stars 9 size 0.13 from 0.19,0.02 to 0.66,0.98
+BA Bosnia and Herzegovina: [1:2] dark-blue + yellow poly 0.27,0 0.76,0 0.76,1 + white stars 9 size 0.172 from 0.175,0.0 to 0.675,1.0
 BE Belgium: [13:15] black | sunflower | geneva-red
 BG Bulgaria: [3:5] white / bulgaria-green / bright-red
 BY Belarus: [1:2] (brick + white @by-ornament size 1 at 0.5227,0.5)*44 | (brick*2 / laurel)*334
@@ -12,14 +12,14 @@ CH Switzerland: [1:1] red + white plus size 0.62 t 0.32
 CY Cyprus: [2:3] white + @cy-emblem at 0.533,0.500 size 0.793
 CZ Czechia: white / dark-red + nordic-council-blue triangle
 DE Germany: [3:5] black / bright-red / yellow
-DK Denmark: [28:37] cherry + white nordic w 0.143
+DK Denmark: [28:37] cherry + white nordic w 0.143 at 0.3784,0.5
 EE Estonia: [7:11] ocean / black / white
 ES Spain: carmine / gold*2 / carmine + @es-pillars size 0.4 at 0.333,0.5 + @ES-arms size 0.2517 at 0.333,0.5742
 FI Finland: [11:18] white + marine nordic w 0.273 at 0.361,0.5
 FR France: panama-blue | white | brick
-GB United Kingdom: [1:2] navy + white saltire w 0.2 + cherry saltire w 0.067 + white cross w 0.333 + cherry cross w 0.2
+GB United Kingdom: [1:2] navy + white saltire w 0.2 + cherry poly 0.5000,0.5000 1.0000,1.0000 1.0000,0.9255 0.5149,0.4404 + cherry poly 0.5000,0.5000 0.0000,0.0000 0.0000,0.0745 0.4851,0.5596 + cherry poly 0.5000,0.5000 0.0000,1.0000 0.0745,1.0000 0.5149,0.5596 + cherry poly 0.5000,0.5000 1.0000,0.0000 0.9255,0.0000 0.4851,0.4404 + white cross w 0.333 + cherry cross w 0.2
 GR Greece: stripes(9, lapis, white) + canton(lapis + white cross w 0.2) size 0.37,0.556
-HR Croatia: [1:2] red / white / ultramarine + @HR-arms size 0.54 at 0.5,0.41
+HR Croatia: [1:2] red / white / croatia-blue + @HR-arms size 0.62 at 0.5,0.45
 HU Hungary: [1:2] cherry / white / mid-green
 IE Ireland: [1:2] shamrock | white | coral
 IS Iceland: [18:25] sapphire + white nordic w 0.222 at 0.36,0.5 + mongolia-red nordic w 0.111 at 0.36,0.5
@@ -30,11 +30,11 @@ LU Luxembourg: [3:5] geneva-red / white / rio-janeiro-blue
 LV Latvia: [1:2] md-red*2 / white / md-red*2
 MC Monaco: [4:5] brick / white
 MD Moldova: [1:2] cobalt | yellow | cherry + @MD-arms size 0.56 at 0.502,0.483
-ME Montenegro: [1:2] bright-red + gold border w 0.05 + gold ochre @me-eagle size 1 at 0.50125,0.5 + @me-crown size 0.15 at 0.5,0.24 + ochre shield(ochre) size 0.1,0.235 at 0.5,0.542 + shield(gold) size 0.094,0.224 at 0.5,0.542 + shield(ocean*0.62 / gold*0.05 / apple*0.33) size 0.0855,0.2054 at 0.5,0.5416 + @me-lion size 1 at 0.5,0.5 + ochre line .3636,.515 .3862,.632 w 0.017 + gold line .3636,.515 .3862,.632 w 0.011 + ochre line .3636,.497 .3636,.53 / .3585,.508 .3687,.508 w 0.011 + gold line .3636,.499 .3636,.528 / .3589,.508 .3683,.508 w 0.0055 + gold ochre disc size 0.016 at 0.3871,0.641 edge 0.004 + ochre line .3885,.65 .3975,.69 w 0.016 + gold line .3885,.65 .3975,.69 w 0.01 + ocean ochre disc size 0.072 at 0.611,0.658 edge 0.005 + ochre line .5945,.6505 .628,.665 / .6115,.658 .6155,.624 w 0.011 + gold line .5945,.6505 .628,.665 / .6115,.658 .6155,.624 w 0.0065 + ochre line .6165,.624 .619,.598 / .6115,.612 .6235,.611 w 0.011 + gold line .6165,.624 .619,.598 / .6118,.612 .6232,.611 w 0.0055 + ochre disc size 0.006 at 0.5969,0.6512 + ochre disc size 0.006 at 0.604,0.6547 + ochre disc size 0.006 at 0.6111,0.6581 + ochre disc size 0.006 at 0.6246,0.6635 + ochre disc size 0.006 at 0.6129,0.6457 + ochre disc size 0.006 at 0.6147,0.6333
+ME Montenegro: [1:2] bright-red + gold border w 0.05 + @me-eagle-engine size 0.62 at 0.5,0.52 + @me-crown size 0.15 at 0.5,0.24 + ochre shield(ochre) size 0.1,0.235 at 0.5,0.542 + shield(gold) size 0.094,0.224 at 0.5,0.542 + shield(ocean*0.62 / gold*0.05 / apple*0.33) size 0.0855,0.2054 at 0.5,0.5416 + @me-lion size 1 at 0.5,0.5
 MK North Macedonia: [1:2] dark-red + canary poly 0,.4 0,.6 1,.4 1,.6 + canary poly .45,0 .55,0 .5,.3929 / .45,1 .55,1 .5,.6071
     + canary poly 0,0 .15,0 .5459,.5551 / 0,1 .15,1 .5459,.4449 / 1,0 .85,0 .4541,.5551 / 1,1 .85,1 .4541,.4449
     + dark-red disc size 0.3571 + canary disc size 0.2857
-MT Malta: (white + grey plus size 0.22 at 0.24,0.17 t 0.3 + brick ring size 0.24 at 0.24,0.17 w 0.012) | brick
+MT Malta: (white + @mt-george-cross size 0.268 at 0.2444,0.1873) | brick
 NL Netherlands: qld-badge-red / white / wv-blue
 NO Norway: [8:11] california-red + white nordic w 0.25 at 0.364,0.5 + navy nordic w 0.125 at 0.364,0.5
 PL Poland: [5:8] white / poland-red
@@ -43,16 +43,16 @@ RO Romania: deep-blue | yellow | brick
 RS Serbia: [2:3] crimson / nordic-council-blue / white + @RS-arms size 0.749 at 0.357,0.458
 RU Russia: white / royal-blue / gules
 SE Sweden: [5:8] sweden-blue + yellow nordic w 0.2 at 0.375,0.5
-SI Slovenia: [1:2] white / blue / red + @SI-arms size 0.33 at 0.27,0.34
+SI Slovenia: [1:2] white / blue / red + @SI-arms size 0.3333 at 0.25,0.3333
 SK Slovakia: white / cobalt / vermilion + shield(white) size 0.53 at 0.3,0.5 + @SK-arms size 0.5 at 0.3,0.5
 SM San Marino: [3:4] white / san-marino-blue + @SM-arms size 0.62 at 0.5,0.5
 UA Ukraine: es-waves-blue / sunflower
 VA Vatican City: [1:1] sunflower | (white + @va-arms size 0.56 at 0.5,0.5)
-XK Kosovo: [5:7] cobalt + gcc-script-gold poly .448,.152 .441,.184 .41,.185 .434,.21 .425,.251 .45,.227 .475,.251 .466,.21 .49,.185 .46,.184 .45,.144 / .547,.154 .54,.184 .51,.185 .534,.21 .525,.251 .55,.227 .575,.251 .566,.21 .59,.185 .559,.184 .55,.144 / .352,.169 .343,.208 .312,.209 .336,.234 .327,.275 .352,.251 .377,.275 .368,.234 .393,.209 .362,.209 / .643,.188 .638,.209 .607,.209 .632,.234 .623,.275 .648,.251 .673,.275 .664,.234 .689,.209 .657,.208 .648,.168 / .258,.217 .249,.256 .218,.256 .243,.282 .234,.322 .259,.298 .283,.322 .274,.282 .299,.256 .268,.256 .258,.216 / .741,.216 .732,.256 .701,.256 .726,.282 .716,.323 .741,.298 .766,.323 .757,.282 .782,.256 .751,.256 / .492,.307 .484,.314 .464,.327 .453,.332 .45,.346 .453,.355 .456,.365 .462,.365 .465,.37 .466,.375 .46,.381 .459,.399 .454,.408 .451,.41 .45,.409 .45,.404 .445,.402 .443,.403 .438,.42 .428,.425 .423,.433 .422,.438 .423,.445 .43,.456 .429,.46 .427,.464 .416,.469 .414,.473 .41,.47 .406,.47 .39,.477 .378,.478 .374,.481 .369,.488 .366,.495 .364,.503 .354,.504 .338,.495 .331,.494 .316,.504 .314,.516 .311,.521 .311,.526 .319,.533 .325,.538 .333,.54 .338,.545 .334,.555 .333,.562 .336,.573 .332,.584 .336,.591 .35,.601 .356,.61 .356,.615 .359,.62 .359,.624 .364,.635 .362,.639 .362,.644 .366,.648 .368,.653 .37,.676 .39,.677 .398,.682 .407,.692 .417,.697 .429,.719 .437,.752 .436,.764 .436,.77 .444,.785 .45,.813 .449,.819 .44,.831 .443,.85 .447,.858 .449,.859 .455,.858 .459,.852 .465,.857 .469,.856 .476,.85 .482,.843 .486,.835 .485,.827 .488,.819 .483,.807 .482,.795 .485,.781 .49,.772 .5,.768 .503,.765 .51,.766 .522,.751 .533,.747 .54,.743 .558,.724 .568,.733 .577,.748 .579,.761 .58,.764 .59,.767 .6,.767 .605,.764 .606,.762 .606,.756 .602,.749 .602,.746 .608,.731 .609,.725 .613,.723 .617,.712 .619,.709 .622,.709 .627,.713 .63,.712 .63,.704 .633,.696 .642,.699 .645,.706 .663,.707 .669,.704 .658,.683 .654,.68 .651,.678 .648,.664 .651,.661 .658,.663 .66,.658 .67,.657 .674,.639 .673,.628 .681,.619 .685,.605 .686,.6 .696,.583 .697,.57 .705,.548 .704,.543 .701,.536 .696,.528 .693,.527 .679,.532 .675,.536 .673,.53 .665,.527 .664,.515 .663,.513 .656,.513 .648,.516 .635,.509 .623,.507 .625,.497 .623,.485 .629,.469 .629,.46 .612,.46 .611,.454 .608,.45 .594,.447 .588,.435 .588,.415 .586,.408 .58,.4 .576,.403 .573,.407 .57,.397 .567,.374 .565,.371 .56,.369 .554,.359 .551,.359 .548,.366 .545,.366 .541,.361 .534,.363 .529,.362 .511,.349 .501,.346 .512,.339 .511,.33 .504,.314 .497,.306 + white poly .448,.151 .441,.184 .41,.185 .434,.21 .425,.251 .45,.227 .475,.251 .466,.21 .49,.185 .46,.184 .45,.143 / .545,.164 .54,.184 .51,.185 .534,.21 .525,.251 .549,.227 .575,.251 .566,.21 .59,.185 .559,.184 .55,.144 / .352,.168 .343,.208 .312,.209 .336,.234 .327,.275 .352,.251 .377,.275 .368,.234 .393,.209 .362,.209 / .646,.176 .638,.209 .607,.209 .632,.234 .623,.275 .648,.251 .673,.275 .664,.234 .688,.209 .657,.208 .648,.168 / .258,.216 .249,.256 .218,.256 .242,.282 .234,.323 .259,.298 .283,.322 .274,.282 .299,.256 .268,.256 / .741,.216 .732,.256 .701,.256 .726,.282 .716,.323 .741,.298 .766,.323 .757,.282 .782,.256 .751,.256
+XK Kosovo: [5:7] cobalt + gcc-script-gold path "M424.5,190.1C428.0,194.2 430.4,198.3 430.4,203.3C427.4,204.7 423.3,205.3 421.0,208.0C435.6,205.9 438.6,222.9 455.0,216.5C455.6,218.8 457.9,220.9 460.8,220.0L462.6,215.3C469.0,213.5 467.3,224.1 474.3,222.0C477.8,225.0 475.5,229.9 477.8,233.5C477.8,237.6 479.6,241.1 481.3,244.6C483.1,242.5 484.3,239.6 488.4,240.5C491.3,243.7 493.6,246.6 494.2,250.1C493.0,256.9 491.3,262.7 498.3,266.3L498.3,268.3C503.0,270.4 513.6,266.3 513.6,274.5C513.0,277.4 516.5,274.8 517.7,276.5C520.6,275.3 524.7,275.9 528.2,275.9C531.1,282.1 524.7,286.5 522.9,292.0C525.9,295.0 524.7,300.3 524.1,303.7L522.4,304.6C527.0,305.5 532.9,304.1 537.0,306.7L544.6,309.6C548.1,307.6 552.2,307.3 556.9,307.6C560.4,310.2 555.7,314.6 558.7,316.6C562.8,316.6 566.3,317.2 566.9,320.8L567.5,321.9C570.4,316.6 578.6,320.2 582.1,316.4C588.0,316.4 589.1,322.8 592.1,326.3C593.3,335.4 582.1,339.5 585.6,348.6C583.3,353.0 578.6,356.5 575.1,360.6C576.3,361.2 575.7,362.6 575.7,363.5C572.1,365.6 575.1,371.7 570.4,372.3C569.8,376.1 562.8,374.7 565.1,378.8C569.8,384.9 562.8,388.7 562.8,394.3C559.8,397.5 554.0,391.3 554.0,397.5C550.5,398.4 546.9,394.3 544.6,397.8C543.4,401.9 546.9,403.4 546.4,407.5C552.2,406.9 554.0,412.7 556.3,416.3L562.2,422.1C556.3,426.8 548.7,421.5 541.7,424.2C539.9,423.3 541.7,421.0 539.9,420.1C538.2,418.0 534.6,418.0 531.7,417.5C532.3,420.1 527.0,421.0 529.4,424.2C529.4,425.0 530.5,427.7 528.2,427.7C523.5,429.2 524.1,423.6 520.0,425.6C514.7,427.7 518.8,435.6 511.2,434.7C512.4,441.8 499.5,446.4 508.3,452.6C509.5,453.8 508.9,456.1 508.9,457.9C503.6,462.6 494.2,460.8 488.4,459.1C483.7,457.9 486.6,452.0 484.9,448.8C483.1,445.8 477.8,443.8 477.8,439.7C474.3,438.3 471.4,437.3 469.0,434.4C460.8,442.3 450.9,450.0 439.1,450.2C433.9,452.9 430.9,463.4 422.7,459.1C419.5,464.3 409.8,459.1 409.3,466.6C405.4,468.1 407.2,473.1 404.9,475.4C404.0,481.3 404.9,486.3 409.8,489.8C411.9,494.2 405.4,494.2 408.1,498.3C408.7,499.7 408.1,501.8 407.2,502.4C405.4,503.3 404.9,504.2 405.4,505.9C404.0,505.9 403.4,506.8 402.2,508.0C400.8,510.9 396.1,512.4 392.9,514.4C389.6,515.3 387.3,513.0 385.2,510.9C384.6,514.1 382.0,515.9 378.8,515.9C374.1,515.9 375.0,511.8 371.5,510.0C372.9,504.7 368.2,502.4 369.7,497.7C373.5,494.8 380.0,492.7 378.2,486.6C374.1,481.6 375.6,474.3 371.5,468.4C368.8,466.1 364.4,462.6 365.9,457.0C369.7,452.6 365.9,447.3 363.8,442.6C363.0,438.8 360.6,435.3 360.6,430.9C354.2,427.1 353.9,417.1 344.8,416.3C338.4,416.3 337.2,408.1 330.7,408.6C330.2,407.5 328.7,406.6 327.5,405.4C322.8,408.6 317.0,404.6 311.1,406.0C307.3,399.6 314.3,390.8 304.1,387.0L304.1,382.9C305.3,383.4 305.8,382.3 306.1,381.7C306.7,377.3 298.8,376.7 302.0,371.7C300.3,370.3 298.2,369.7 299.4,366.8C295.0,357.7 281.8,358.6 278.9,349.5C281.2,347.4 281.2,345.4 282.1,343.6C280.1,340.1 279.5,336.3 280.1,332.5C282.1,331.9 283.3,329.3 284.5,327.2C281.8,325.4 278.6,322.8 275.7,323.7C270.4,322.8 266.6,318.7 261.9,316.4C260.7,315.2 261.3,313.1 261.3,311.7C267.8,309.6 260.4,300.5 268.3,301.7C270.4,299.1 274.8,298.2 278.0,296.1C281.2,295.6 283.9,296.7 287.1,297.6C289.7,301.1 294.4,299.7 297.1,302.6C299.7,302.0 302.9,300.5 306.1,302.0C306.1,297.0 308.5,294.1 312.0,290.6C312.6,288.5 315.8,287.1 318.4,285.9C323.4,287.1 329.3,287.1 332.8,283.5C335.1,285.0 337.2,282.1 339.8,282.1C343.0,281.5 345.7,282.4 348.0,283.8C348.3,278.0 358.6,283.0 360.6,275.9C363.0,271.2 354.2,269.5 354.8,265.4C353.3,260.7 356.8,258.4 358.6,255.1C360.6,254.3 363.0,253.1 365.6,253.7C372.4,251.3 367.1,237.6 377.9,242.5C377.9,244.0 377.3,245.8 378.2,246.1C382.0,246.1 382.6,241.7 385.2,240.2C386.4,236.1 383.8,231.1 387.3,227.9C389.0,227.6 390.5,227.0 391.7,225.5C391.7,222.3 389.9,220.6 387.3,218.5C386.4,220.0 384.1,218.8 382.6,219.4C382.6,215.9 380.6,213.5 380.0,210.3C378.2,209.4 377.3,208.0 377.9,205.9C380.6,203.3 377.9,196.8 384.1,198.3C386.4,196.2 390.5,197.7 392.9,194.2C399.0,190.7 407.2,190.7 411.9,184.2C414.0,184.5 416.3,182.5 418.3,184.2C418.9,188.0 424.5,186.6 424.5,190.1" from 0,0 to 840,600 + white star size 0.12014 at 0.54976,0.20307 + white star size 0.12014 at 0.64786,0.22740 + white star size 0.12014 at 0.74155,0.27507 + white star size 0.12014 at 0.45024,0.20307 + white star size 0.12014 at 0.35214,0.22740 + white star size 0.12014 at 0.25845,0.27507
 
 
 # ---- the Americas ----------------------------------------------------------------------------------------------------
-AG Antigua and Barbuda: [2:3] brick + black poly 0,0 1,0 0.5,1 + gold sun n 16 size 0.36 at 0.5,0.4 inner 0.55 + ocean poly 0.2,0.4 0.8,0.4 0.71,0.58 0.29,0.58 + white poly 0.29,0.58 0.71,0.58 0.5,1
+AG Antigua and Barbuda: [2:3] brick + black poly 0,0 1,0 0.5,1 + gold poly 0.5000,0.5000 0.2826,0.3913 0.3934,0.3595 0.2992,0.2665 0.4096,0.3007 0.3463,0.1607 0.4396,0.2557 0.4168,0.0900 0.4788,0.2314 0.5000,0.0652 0.5212,0.2314 0.5832,0.0900 0.5604,0.2557 0.6537,0.1607 0.5904,0.3007 0.7008,0.2665 0.6066,0.3595 0.7174,0.3913 + ocean poly 0.0652,0.3913 0.9348,0.3913 0.9348,0.6087 0.0652,0.6087 + white poly 0.0652,0.6087 0.9348,0.6087 0.9348,1 0.0652,1 + brick poly 0,0 0.5,1 0,1 + brick poly 1,0 0.5,1 1,1
 AR Argentina: [5:8] celeste / white / celeste + @sol-de-mayo size 0.28
 BB Barbados: [2:3] midnight | yellow | midnight + black @bb-trident size 0.484 at 0.500,0.501
 BO Bolivia: [15:22] gules / canary / laurel
@@ -79,12 +79,12 @@ HN Honduras: [1:2] aqua / white / aqua + aqua star size 0.12 at 0.5,0.5 + aqua s
     + aqua star size 0.12 at 0.62,0.42 + aqua star size 0.12 at 0.62,0.58
 HT Haiti: [3:5] haiti-blue / cherry + white box(white) size 0.35,0.478 + @ht-arms at 0.500,0.502 size 0.459
 JM Jamaica: [1:2] x(jamaica-green, charcoal, jamaica-green, charcoal) + gold saltire w 0.14
-KN Saint Kitts and Nevis: [2:3] up(vert, cherry) + yellow rise w 0.4 + black rise w 0.28 + white star size 0.17 at 0.36,0.62 + white star size 0.17 at 0.64,0.38
+KN Saint Kitts and Nevis: [2:3] up(vert, cherry) + yellow rise w 0.42 + black rise w 0.3 + white star size 0.28 at 0.312640,0.703432 rot 38.308 + white star size 0.28 at 0.697253,0.318812 rot 38.308
 LC Saint Lucia: [1:2] saint-lucia-blue + white poly 0.5,0.093 0.667,0.913 0.333,0.913 + black poly 0.5,0.207 0.644,0.913 0.356,0.913 + yellow poly 0.5,0.5 0.667,0.913 0.333,0.913
 MF Saint Martin: @FR
 MX Mexico: [4:7] bottle | white | brick + @mx-arms at 0.500,0.500 size 0.399
 NI Nicaragua: [3:5] lapis / white / lapis + @ni-arms size 0.3
-PA Panama: [2:3] quarterly(white + panama-blue star size 0.32, dark-red, panama-blue, white + dark-red star size 0.32)
+PA Panama: [2:3] quarterly(white + panama-blue star size 0.552786 at 0.5,0.526393, dark-red, panama-blue, white + dark-red star size 0.552786 at 0.5,0.526393)
 PE Peru: [2:3] dark-red | white | dark-red
 PY Paraguay: [3:5] brick / white / royal-blue + @py-seal size 0.3
 SR Suriname: [2:3] fern*2 / white / california-red*4 / white / fern*2 + yellow star size 0.4 at 0.5,0.5191
@@ -92,30 +92,30 @@ SV El Salvador: [3:5] cobalt / white / cobalt + @sv-arms at 0.500,0.500 size 0.3
 SX Sint Maarten: [2:3] dark-red / midnight + @sint-maarten-flag-1 size 1 at 0.5,0.5 + @sint-maarten-flag-2 size 1 at 0.5,0.5 + @sint-maarten-flag-3 size 1 at 0.5,0.5 + wv-blue text "SEMPER        PRO        GREDIENS" size 0.016 at 0.178,0.692 w 0.0032 space 3.2 r -0.212
 TT Trinidad and Tobago: [3:5] mongolia-red + white poly 0,0 .3058,0 1,1 .6942,1 + black poly .051,0 .2549,0 .949,1 .7451,1
 US United States: [10:19] stripes(13, cherry, white) + canton(navy + white stars 50 grid 9,11 size 0.11) size 0.4,0.5385
-UY Uruguay: [2:3] stripes(9, white, royal-blue) + canton(white + @uy-sol size 0.78) size 0.37,0.556
-VC Saint Vincent and the Grenadines: [2:3] navy | yellow*2 | laurel + laurel diamond size 0.16,0.24 at 0.4,0.38 + laurel diamond size 0.16,0.24 at 0.6,0.38 + laurel diamond size 0.16,0.24 at 0.5,0.64
-VE Venezuela: [2:3] yellow / (dark-blue + white stars 8 arc r 0.72 span 156 at 0.5,0.94 size 0.24) / brick
+UY Uruguay: [2:3] stripes(9, white, royal-blue) + canton(white) size 0.37037,0.55556 + @uy-sol
+VC Saint Vincent and the Grenadines: [2:3] navy | yellow*2 | laurel + laurel diamond size 0.125,0.324763 at 0.425,0.487138 + laurel diamond size 0.125,0.324763 at 0.575,0.487138 + laurel diamond size 0.125,0.324763 at 0.5,0.681988
+VE Venezuela: [2:3] yellow / (dark-blue + white star size 0.2596 at 0.31306,0.77887 rot -70 + white star size 0.2596 at 0.34918,0.5283 rot -45.9338 + white star size 0.2596 at 0.40207,0.34108 rot -30 + white star size 0.2596 at 0.46523,0.24045 rot -10 + white star size 0.2596 at 0.53505,0.24045 rot 10 + white star size 0.2596 at 0.59821,0.34108 rot 30 + white star size 0.2596 at 0.6511,0.5283 rot 45.9338 + white star size 0.2596 at 0.68722,0.77887 rot 70) / brick
 
 # ---- Africa ----------------------------------------------------------------------------------------------------------
 AO Angola: [2:3] cherry / black + yellow @ao-emblem at 0.515,0.501 size 0.604
 BF Burkina Faso: [2:3] vermilion / vert + yellow star size 0.33
-BI Burundi: [3:5] x(cherry, kelly, cherry, kelly) + white saltire w 0.15 + white disc size 0.55 + cherry stars 3 points 6 size 0.14 r 0.14
+BI Burundi: [3:5] x(cherry, kelly, cherry, kelly) + white saltire w 0.15 + white disc size 0.55 + kelly stars 3 points 6 size 0.13 r 0.145 + cherry stars 3 points 6 size 0.104 r 0.145
 BJ Benin: [2:3] nigeria-green*2 | (yellow / mongolia-red)*3
 BW Botswana: [2:3] gulf-cooperation-blue*9 / white / black*4 / white / gulf-cooperation-blue*9
-CD DR Congo: [3:4] dr-congo-blue + yellow rise w 0.36 + brick rise w 0.26 + yellow star size 0.3 at 0.17,0.2
-CF Central African Republic: [2:3] (deep-blue + yellow star size 0.8 at 0.17,0.5) / white / leaf / yellow + cherry pale w 0.25
-CG Republic of the Congo: [2:3] up(vert, gules) + yellow rise w 0.4
+CD DR Congo: [3:4] dr-congo-blue + yellow poly 0.9375,0 0,0.75 0,1 0.0625,1 1,0.25 1,0 + brick poly 1,0 0,0.8 0,1 1,0.2 + yellow star size 0.40533 at 0.1825,0.26267 
+CF Central African Republic: [2:3] (deep-blue + yellow star size 0.9 at 0.1667,0.543) / white / leaf / yellow + cherry pale w 0.25
+CG Republic of the Congo: [2:3] vert + yellow poly 0,1 0.66667,0 1,0 1,1 + gules poly 1,0 1,1 0.33333,1
 CI Côte d'Ivoire: [2:3] orange | white | vert
 CM Cameroon: [2:3] viridian | brick | yellow + yellow star size 0.28
 CV Cabo Verde: [10:17] deep-blue*6 / white / brick / white / deep-blue*3 + yellow stars 10 size 0.08 r 0.25 at 0.375,0.625
-DJ Djibouti: [2:3] light-blue / grass + white triangle size 0.45 + gules star size 0.2 at 0.15,0.5
-DZ Algeria: [2:3] dark-green | white + cherry crescent size 0.5 d 0.25 k 0.82 + cherry star size 0.22 at 0.56,0.5 rot -18
+DJ Djibouti: [2:3] light-blue / grass + white triangle size 0.57735 + gules star size 0.2764 at 0.22096,0.5132
+DZ Algeria: [2:3] dark-green | white + cherry crescent size 0.5 d 0.12076 k 0.8 + cherry star size 0.25 at 0.56742,0.5 rot 90
 EG Egypt: [2:3] brick / white / black + caramel @eg-eagle size 0.3 at 0.5,0.5
 EH Western Sahara: [1:2] black / white / laurel + brick triangle size 0.333 + brick crescent size 0.267 at 0.5,0.5 k 1 d 0.1875 + brick star size 0.193 at 0.511,0.503
 ER Eritrea: [1:2] kelly / new-jersey-blue + dark-red triangle size 1 + gold @er-olive at 0.250,0.505 size 0.52
 ET Ethiopia: [1:2] bright-green / sunflower / dark-red + cobalt disc size 0.667 + sunflower @et-star size 0.667
 GA Gabon: [3:4] shamrock / yellow / azure-blue
-GH Ghana: [2:3] brick / yellow / dark-green + black star size 0.33
+GH Ghana: [2:3] brick / yellow / dark-green + black star size 0.3685 at 0.5,0.5176
 GM Gambia: [2:3] brick*6 / white / dark-blue*4 / white / rio-janeiro-green*6
 GN Guinea: [2:3] brick | yellow | shamrock
 GQ Equatorial Guinea: [2:3] equatorial-green / white / scarlet + bel-blue triangle size 0.25 + @GQ-arms size 0.37 at 0.5,0.5
@@ -126,37 +126,37 @@ KE Kenya: [2:3] black*6 / white / kenya-red*6 / white / gq-tree-green*6
     + kenya-red poly mirror .5,.2 .51,.204 .533,.234 .565,.305 .579,.35 .579,.65 .565,.695 .533,.766 .51,.796 .5,.8
     + black poly mirror smooth .579,.65! .588,.613 .6,.519 .597,.444 .579,.35! .558,.5
     + white disc size 0.033,0.075 + white poly mirror smooth .504,.537! .516,.591 .521,.668 .516,.745 .504,.799! / .504,.463! .516,.409 .521,.332 .516,.255 .504,.201!
-KM Comoros: [3:5] yellow / white / geneva-red / cobalt + vert triangle size 0.5 + white crescent size 0.5 at 0.14,0.5 d 0.22 k 0.82 + white stars 4 size 0.08 from 0.22,0.32 to 0.22,0.68
+KM Comoros: [3:5] yellow / white / geneva-red / cobalt + vert triangle size 0.5 + white crescent size 0.47222 at 0.1708,0.5 d 0.19152 k 0.97059 + white stars 4 size 0.097222 from 0.20865,0.34722 to 0.20865,0.65972
 LR Liberia: [10:19] stripes(11, cherry, white) + canton(navy + white star size 0.6) size 0.2392,0.4545
-LS Lesotho: [2:3] bright-blue*3 / white*4 / vert*3 + black @mokorotlo size 0.38 at 0.5,0.49
-LY Libya: [1:2] vermilion / black*2 / vert + white crescent size 0.4 at 0.47,0.5 d 0.25 + white star size 0.17 at 0.55,0.5 rot -18
+LS Lesotho: [2:3] bright-blue*3 / white*4 / vert*3 + black @mokorotlo size .367996 at .5,.499998
+LY Libya: [1:2] vermilion / black*2 / vert + white crescent size 0.25 at 0.5,0.5 d 0.1011 k 0.86887 + white star size 0.18587 at 0.57686,0.5 rot -90
 MA Morocco: [2:3] brick + dark-green star outline size 0.423 w 0.024
 MG Madagascar: [2:3] white | (madagascar-red / sea-green)*2
 ML Mali: [2:3] apple | yellow | brick
 MR Mauritania: [2:3] brick / jade*3 / brick + sunflower poly mirror smooth .5,.7 .5245,.6982 .5726,.6843 .6178,.6569 .6586,.6171 .6933,.5666 .7205,.5071 .7392,.441 .7488,.3708 .75,.335! .7454,.362 .7306,.4141 .7087,.4621 .6803,.5046 .6464,.5403 .6079,.5681 .5661,.5871 .5223,.5968 .5,.598 + sunflower star size 0.2118 inner 0.392 at 0.5,0.4059
 MU Mauritius: [2:3] brick / mauritius-blue / gold / nigeria-green
-MW Malawi: [2:3] (black + gules sun n 31 size 1.5 at 0.5,1 inner 0.7) / gules / nigeria-green
-MZ Mozambique: [2:3] mozambique-green*6 / white / black*6 / white / sunflower*6 + cherry triangle size 0.45 + sunflower star size 0.34 at 0.15,0.5 + @mz-arms size 0.38 at 0.127,0.5
-NA Namibia: [2:3] up(marine, vert) + white rise w 0.36 + cherry rise w 0.26 + yellow sun n 12 size 0.3 at 0.17,0.25
+MW Malawi: [2:3] black + gules disc size .43 at .5,.38 + gules @mw-rays size .68 at .5,.38 + black poly 0,.30833 1,.30833 1,.33667 0,.33667 + gules poly 0,.33333 1,.33333 1,.67 0,.67 + nigeria-green poly 0,.66667 1,.66667 1,1 0,1
+MZ Mozambique: [2:3] mozambique-green*187.5 / white*18.75 / black*187.25 / white*19 / sunflower*187.5 + cherry poly 0,0 .4375,.5 0,1 + sunflower star points 5 size 0.41462 at 0.14583,0.5198 + @mz-arms
+NA Namibia: [2:3] up(marine, vert) + white poly 0,1 0,.79969 .79969,0 1,0 1,.20031 .20031,1 + cherry poly 0,1 0,.84977 .84977,0 1,0 1,.15023 .15023,1 + yellow poly .2,.10568 .21726,.17577 .25556,.12802 .24714,.20165 .29622,.18902 .2644,.24648 .31111,.27235 .2644,.29823 .29622,.35568 .24714,.34307 .25556,.4167 .21726,.36895 .2,.43902 .18274,.36895 .14444,.4167 .15286,.34307 .10378,.35568 .1356,.29823 .08889,.27235 .1356,.24648 .10378,.18902 .15286,.20165 .14444,.12802 .18274,.17577 + marine poly .26667,.27235 .2666,.27671 .26641,.28107 .2661,.2854 .26565,.28971 .26509,.29399 .2644,.29823 .26358,.30242 .26265,.30655 .26159,.31062 .26042,.31461 .25913,.31852 .25774,.32235 .25623,.32608 .25461,.32971 .25289,.33323 .25107,.33663 .24915,.33991 .24714,.34306 .24504,.34608 .24285,.34895 .24058,.35169 .23824,.35427 .23582,.35669 .23333,.35895 .23078,.36105 .22817,.36298 .22551,.36474 .2228,.36632 .22005,.36772 .21725,.36894 .21443,.36998 .21158,.37083 .2087,.37149 .20581,.37197 .20291,.37225 .2,.37235 .19709,.37225 .19419,.37197 .1913,.37149 .18842,.37083 .18557,.36998 .18275,.36894 .17995,.36772 .1772,.36632 .17449,.36474 .17183,.36298 .16922,.36105 .16667,.35895 .16418,.35669 .16176,.35427 .15942,.35169 .15715,.34895 .15496,.34608 .15286,.34306 .15085,.33991 .14893,.33663 .14711,.33323 .14539,.32971 .14377,.32608 .14226,.32235 .14087,.31852 .13958,.31461 .13841,.31062 .13735,.30655 .13642,.30242 .1356,.29823 .13491,.29399 .13435,.28971 .1339,.2854 .13359,.28107 .1334,.27671 .13333,.27235 .1334,.26799 .13359,.26363 .1339,.2593 .13435,.25499 .13491,.25071 .1356,.24647 .13642,.24228 .13735,.23815 .13841,.23408 .13958,.23009 .14087,.22618 .14226,.22235 .14377,.21862 .14539,.21499 .14711,.21147 .14893,.20807 .15085,.20479 .15286,.20164 .15496,.19862 .15715,.19575 .15942,.19301 .16176,.19043 .16418,.18801 .16667,.18575 .16922,.18365 .17183,.18172 .17449,.17996 .1772,.17838 .17995,.17698 .18275,.17576 .18557,.17472 .18842,.17387 .1913,.17321 .19419,.17273 .19709,.17245 .2,.17235 .20291,.17245 .20581,.17273 .2087,.17321 .21158,.17387 .21443,.17472 .21725,.17576 .22005,.17698 .2228,.17838 .22551,.17996 .22817,.18172 .23078,.18365 .23333,.18575 .23582,.18801 .23824,.19043 .24058,.19301 .24285,.19575 .24504,.19862 .24714,.20164 .24915,.20479 .25107,.20807 .25289,.21147 .25461,.21499 .25623,.21862 .25774,.22235 .25913,.22618 .26042,.23009 .26159,.23408 .26265,.23815 .26358,.24228 .2644,.24647 .26509,.25071 .26565,.25499 .2661,.2593 .26641,.26363 .2666,.26799 / .25556,.27235 .2555,.27598 .25534,.27961 .25508,.28323 .25471,.28682 .25424,.29039 .25366,.29392 .25298,.29741 .25221,.30085 .25133,.30424 .25035,.30757 .24928,.31083 .24811,.31402 .24686,.31712 .24551,.32015 .24408,.32308 .24256,.32592 .24096,.32865 .23928,.33128 .23753,.33379 .23571,.33619 .23382,.33846 .23187,.34061 .22985,.34263 .22778,.34452 .22565,.34627 .22348,.34788 .22126,.34934 .219,.35066 .21671,.35183 .21438,.35284 .21202,.35371 .20965,.35442 .20725,.35497 .20484,.35537 .20242,.3556 .2,.35568 .19758,.3556 .19516,.35537 .19275,.35497 .19035,.35442 .18798,.35371 .18562,.35284 .18329,.35183 .181,.35066 .17874,.34934 .17652,.34788 .17435,.34627 .17222,.34452 .17015,.34263 .16813,.34061 .16618,.33846 .16429,.33619 .16247,.33379 .16072,.33128 .15904,.32865 .15744,.32592 .15592,.32308 .15449,.32015 .15314,.31712 .15189,.31402 .15072,.31083 .14965,.30757 .14867,.30424 .14779,.30085 .14702,.29741 .14634,.29392 .14576,.29039 .14529,.28682 .14492,.28323 .14466,.27961 .1445,.27598 .14444,.27235 .1445,.26872 .14466,.26509 .14492,.26147 .14529,.25788 .14576,.25431 .14634,.25078 .14702,.24729 .14779,.24385 .14867,.24046 .14965,.23713 .15072,.23387 .15189,.23068 .15314,.22758 .15449,.22455 .15592,.22162 .15744,.21878 .15904,.21605 .16072,.21342 .16247,.21091 .16429,.20851 .16618,.20624 .16813,.20409 .17015,.20207 .17222,.20018 .17435,.19843 .17652,.19682 .17874,.19536 .181,.19404 .18329,.19287 .18562,.19186 .18798,.19099 .19035,.19028 .19275,.18973 .19516,.18933 .19758,.1891 .2,.18902 .20242,.1891 .20484,.18933 .20725,.18973 .20965,.19028 .21202,.19099 .21438,.19186 .21671,.19287 .219,.19404 .22126,.19536 .22348,.19682 .22565,.19843 .22778,.20018 .22985,.20207 .23187,.20409 .23382,.20624 .23571,.20851 .23753,.21091 .23928,.21342 .24096,.21605 .24256,.21878 .24408,.22162 .24551,.22455 .24686,.22758 .24811,.23068 .24928,.23387 .25035,.23713 .25133,.24046 .25221,.24385 .25298,.24729 .25366,.25078 .25424,.25431 .25471,.25788 .25508,.26147 .25534,.26509 .2555,.26872
 NE Niger: [6:7] niger-red / white / grass + niger-red disc size 0.28
 NG Nigeria: [1:2] nigeria-green | white | nigeria-green
 RW Rwanda: [2:3] rio-janeiro-blue*2 / light-yellow / bottle + prussian-gold star points 24 inner 0.3095 size 0.3231 at 0.8205,0.2615 + rio-janeiro-blue ring size 0.0942 w 0.00577 at 0.8205,0.2615
 SC Seychelles: [1:2] laurel + marine poly 0,1 0,0 0.333,0 + yellow poly 0,1 0.333,0 0.667,0 + crimson poly 0,1 0.667,0 1,0 1,0.333 + white poly 0,1 1,0.333 1,0.667
 SD Sudan: [1:2] cherry / white / black + laurel triangle size 0.33
 SL Sierra Leone: [2:3] apple / white / ocean
-SN Senegal: [2:3] sea-green | canary | vermilion + sea-green star size 0.3
-SO Somalia: [2:3] new-jersey-blue + white star size 0.45
-SS South Sudan: [1:2] black*6 / white / vermilion*6 / white / south-sudan-green*6 + ulyanovsk-blue triangle size 0.43 + yellow star size 0.3 at 0.13,0.5
-ST São Tomé and Príncipe: [1:2] vert / yellow*1.5 / vert + geneva-red triangle size 0.27 + black star size 0.26 at 0.46,0.5 + black star size 0.26 at 0.73,0.5
+SN Senegal: [2:3] sea-green | canary | vermilion + sea-green star size 0.3335 at 0.5,0.50175
+SO Somalia: [2:3] new-jersey-blue + white star size 0.4815
+SS South Sudan: [1:2] black*17 / white*3 / vermilion*17 / white*3 / south-sudan-green*17 + ulyanovsk-blue triangle size 0.43301 + yellow star size 0.33333 at 0.14434,0.5
+ST São Tomé and Príncipe: [1:2] vert / yellow*1.5 / vert + geneva-red triangle size 0.25 + black star size 0.3422 at 0.5,0.5163 + black star size 0.3422 at 0.75,0.5163
 SZ Eswatini: [2:3] eswatini-blue*3 / sunflower / carmine*8 / sunflower / eswatini-blue*3 + black line .2096,.4072 .7952,.4072 / .1708,.45 .7564,.45 w 0.0168 + sunflower line .2096,.4072 .7952,.4072 / .1708,.45 .7564,.45 w 0.0143 + white diamond size 0.12,0.043 at 0.8214,0.4072 + white diamond size 0.12,0.043 at 0.7826,0.45 + black diamond size 0.12,0.043 at 0.8214,0.4072 outline w 0.0025 + black diamond size 0.12,0.043 at 0.7826,0.45 outline w 0.0025 + black line .1068,.5 .9018,.5 w 0.0239 + sunflower line .1068,.5 .9018,.5 w 0.0214 + white poly smooth .262,.5! .32,.4 .4,.316 .5,.286 .6,.316 .68,.4 .738,.5! .68,.6 .6,.684 .5,.714 .4,.684 .32,.6 + black poly smooth .262,.5! .32,.4 .4,.316 .49,.287! .47,.36 .5,.43 .52,.5 .51,.6 .55,.704! .5,.714 .4,.684 .32,.6 + black poly smooth .262,.5! .32,.4 .4,.316 .5,.286 .6,.316 .68,.4 .738,.5! .68,.6 .6,.684 .5,.714 .4,.684 .32,.6 outline w 0.004 + white line .357,.42 .357,.475 / .377,.42 .377,.475 / .397,.42 .397,.475 / .418,.42 .418,.475 / .438,.42 .438,.475 / .458,.42 .458,.475 / .357,.525 .357,.58 / .377,.525 .377,.58 / .397,.525 .397,.58 / .418,.525 .418,.58 / .438,.525 .438,.58 / .458,.525 .458,.58 w 0.017 + black line .54,.42 .54,.475 / .56,.42 .56,.475 / .58,.42 .58,.475 / .6,.42 .6,.475 / .62,.42 .62,.475 / .64,.42 .64,.475 / .545,.525 .545,.58 / .565,.525 .565,.58 / .585,.525 .585,.58 / .605,.525 .605,.58 / .625,.525 .625,.58 / .645,.525 .645,.58 w 0.017 + denim disc size 0.05,0.11 at 0.43,0.4 rot 15 + denim disc size 0.05,0.11 at 0.147,0.56 rot 15 + denim disc size 0.05,0.11 at 0.853,0.56 rot -15 + black ring size 0.05,0.11 at 0.43,0.4 rot 15 w 0.004 + black ring size 0.05,0.11 at 0.147,0.56 rot 15 w 0.004 + black ring size 0.05,0.11 at 0.853,0.56 rot -15 w 0.004
 TD Chad: [2:3] navy | yellow | cherry
 TG Togo: [1:1.618] stripes(5, bottle, yellow) + canton(cherry + white star size 0.6) size 0.371,0.6
-TN Tunisia: [2:3] vermilion + white disc size 0.5 + vermilion crescent size 0.38 at 0.49,0.5 d 0.22 k 0.8 + vermilion star size 0.2 at 0.545,0.5 rot -18
+TN Tunisia: [2:3] vermilion + white disc size 0.5 + vermilion crescent size 0.375 at 0.5,0.5 d 0.13333 k 0.8 + vermilion star size 0.225 at 0.53333,0.5 rot -90
 TZ Tanzania: [2:3] up(apple, ms-blue) + yellow rise w 0.42 + black rise w 0.3
 UG Uganda: [2:3] black / sunflower / bright-red / black / sunflower / bright-red + white disc size 0.312 + @ug-crane size 0.334 at 0.500,0.501
 ZA South Africa: [2:3] berlin-red / bright-blue + white pall w 0.3333 at 0.5,0.5 + gold poly 0,0 .5,.5 0,1 + black poly 0,.2003 .2997,.5 0,.7997 + jamaica-green pall w 0.2 at 0.5,0.5
 ZM Zambia: [2:3] zambia-green + box(brick | black | saffron) size 0.3571,0.6429 at 0.8214,0.6786 + @zm-eagle size 0.182 at 0.821,0.178
-ZW Zimbabwe: [1:2] gq-tree-green / yellow / mid-red / black / mid-red / yellow / gq-tree-green + black triangle size 0.52 + white triangle size 0.48,0.92 + mid-red star size 0.38 at 0.14,0.5 + @zw-bird size 0.26 at 0.14,0.478
+ZW Zimbabwe: [1:2] gq-tree-green / yellow / mid-red / black / mid-red / yellow / gq-tree-green + black triangle size 0.35317,1.0595 + white triangle size 0.33333,1 + mid-red star size 0.44445 at 0.12698,0.47378 + @zw-bird size 0.27393 at 0.13535,0.47026
 
 
 # ---- Asia ------------------------------------------------------------------------------------------------------------
@@ -173,29 +173,29 @@ CN China: [2:3] vermilion + canary star size 0.3 at 0.167,0.25 + canary star siz
 GE Georgia: [2:3] white + red cross w 0.2 + red @ge-cross size 0.2046 at 0.2167,0.2 + red @ge-cross size 0.2046 at 0.7833,0.2 + red @ge-cross size 0.2046 at 0.2167,0.8 + red @ge-cross size 0.2046 at 0.7833,0.8
 ID Indonesia: [2:3] red / white
 IL Israel: [8:11] white + royal-blue band w 0.156 at 0.5,0.172 + royal-blue band w 0.156 at 0.5,0.828 + royal-blue star points 6 outline size 0.364 w 0.034
-IN India: [2:3] bhutan-red / white / dark-green + dark-blue wheel size 0.3
-IQ Iraq: [2:3] brick / white / black + sea-green @iq-takbir size 0.2,0.26
-IR Iran: [4:7] leaf / white / bright-red + bright-red crescent size 0.28 rot -90 k 0.82 d 0.14 + bright-red box(bright-red) size 0.02,0.26
+IN India: [2:3] bhutan-red / white / dark-green + dark-blue chakra size 0.3083
+IQ Iraq: [2:3] brick / white / black + sea-green @iq-takbir size 0.4,0.1968 at 0.5,0.49995
+IR Iran: [4:7] leaf / white / bright-red + white path "M0,1H26M1,10V5H9V9H17V5H12M4,9H6M26,9H21V5H29M29,0V9H37V0M33,0V9" from -6,-71.7143 to 444,185.4286 open flat w .007778 repeat 11 by .088889,0 + white path "M0,7H9M10,7H19" from -3,-35.8571 to 222,92.7143 open flat w .015556 repeat 11 by .088889,0 + white path "M0,7H9M10,7H19" from -3,-78.7143 to 222,49.8571 open flat w .015556 repeat 11 by .088889,0 + white path "M0,1H26M1,10V5H9V9H17V5H12M4,9H6M26,9H21V5H29M29,0V9H37V0M33,0V9" from -6,-175.4286 to 444,81.7143 open flat w .007778 repeat 11 by .088889,0 + bright-red @ir-emblem size 0.25
 JO Jordan: [1:2] black / white / laurel + brick triangle size 0.5 + white star points 7 size 0.18 at 0.17,0.5
 JP Japan: [2:3] white + california-red disc size 0.6
-KG Kyrgyzstan: [3:5] red + canary sun n 40 size 0.6 inner 0.67 + canary disc size 0.37 + red line smooth mirror w 0.02 0.436,0.583 0.451,0.520 0.475,0.463 0.505,0.417 0.541,0.383 / 0.454,0.611 0.471,0.548 0.495,0.493 0.525,0.446 0.560,0.410 / 0.475,0.628 0.492,0.572 0.515,0.522 0.542,0.479 0.574,0.445 + red ring size 0.27 w 0.022
+KG Kyrgyzstan: [3:5] red + canary @kg-rays size 0.6155 + canary @kg-disc + canary @kg-tunduk
 KH Cambodia: [16:25] royal-blue / dark-red*2 / royal-blue + @kh-angkor size 0.418 at 0.500,0.500
 KP North Korea: [1:2] sapphire*6 / white / vermilion*15 / white / sapphire*6 + white disc size 0.42 at 0.36,0.5 + vermilion star size 0.4 at 0.36,0.5
 KR South Korea: [2:3] white + crimson cobalt taegeuk size 0.5 rot 33.7 flip
     + black trigram 111 at 0.246,0.246 rot 123.7 + black trigram 000 at 0.754,0.754 rot 123.7 + black trigram 010 at 0.754,0.246 rot 56.3 + black trigram 101 at 0.246,0.754 rot 56.3
 KW Kuwait: [1:2] laurel / white / brick + black poly 0,0 0.25,0.333 0.25,0.667 0,1
-KZ Kazakhstan: [1:2] kazakhstan-cyan + canary @kz-ornament size 0.887 at 0.060,0.500 + canary sun grain n 32 inner 0.795 size 0.414 at 0.54,0.42 + canary @kz-eagle size 0.557 at 0.540,0.492
+KZ Kazakhstan: [1:2] kazakhstan-cyan + canary @kz-ornament size 0.887 at 0.060,0.500 + canary sun grain n 32 size 0.4202 at 0.5402,0.42 + canary @kz-eagle size 0.557 at 0.540,0.492
 LA Laos: [2:3] brick / navy*2 / brick + white disc size 0.4
 LB Lebanon: [2:3] brick / white*2 / brick + nueva-esparta-green @lb-cedar size 0.5
 LK Sri Lanka: [1:2] gold + box(sri-lanka-teal | pumpkin) size 0.259,0.812 at 0.1765,0.5 + box(claret) size 0.6,0.812 at 0.653,0.5
     + gold @lk-lion at 0.653,0.500 size 0.756
 MM Myanmar: [2:3] yellow / grass / geneva-red + white star size 0.66 at 0.5,0.53
 MN Mongolia: [1:2] mongolia-red | yap-blue | mongolia-red + yellow @soyombo size 0.749 at 0.167,0.475
-MV Maldives: [2:3] cherry + box(laurel + white crescent size 0.55 at 0.55,0.5 d 0.26) size 0.5,0.5
+MV Maldives: [2:3] cherry + box(laurel + white crescent size 0.66667 at 0.5625,0.5 d 0.1875 k 1) size 0.66667,0.5
 # Malaysia in units of 1/14 of the height: canton 14 x 8; crescent R3 at 5.75,4 less R2.667 0.667 to the fly; star R2.5 (inner R1) at 8.75,4
 MY Malaysia: [1:2] {unit 14} stripes(14, mid-red, white) + canton(kentucky-blue + yellow crescent size 6 hole 5.3333 at 5.7513,4 aim 99,4 out 0.6667 + yellow star points 14 inner 0.4 size 5 at 8.75,4) size 14,8
-NP Nepal: [pennant] poland-red + deep-blue border w 0.05 + white crescent size 0.26 at 0.27,0.37 rot -90 d 0.24 + white sun n 12 size 0.26 at 0.27,0.75
-OM Oman: [1:2] (dark-red + white @om-emblem size 0.3 at 0.5,0.19) | (white / dark-red / laurel)*3
+NP Nepal: [pennant] deep-blue + poland-red poly 0.0361,0.0535 0.8744,0.4841 0.0361,0.4841 + poland-red poly 0.0361,0.2827 0.8744,0.9704 0.0361,0.9704 + white sun n 16 size 0.177 at 0.2457,0.3864 inner 0.878 rot 11.25 + poland-red ring size 0.3039 at 0.2457,0.3226 w 0.03 near + white crescent size 0.2739 at 0.2457,0.3226 d 0.1967 k 1.0745 rot -90 + white sun n 12 size 0.2943 at 0.2457,0.7273 inner 0.773
+OM Oman: [1:2] (dark-red + white @om-emblem size 0.3 at 0.5,0.19) | (white / dark-red / laurel)*2
 PH Philippines: [1:2] royal-blue / brick + white triangle size 0.433 + yellow @ph-sun size 0.4222 at 0.1556,0.5 + yellow star size 0.1111 at 0.0389,0.1347 rot 330 + yellow star size 0.1111 at 0.0389,0.8653 rot 210 + yellow star size 0.1111 at 0.3552,0.5 rot 90
 # PK from its construction sheet: the field 20 high, the green 22.5 wide; the crescent R6 less R5.5, the hole 13 from the corner on the diagonal; the star in an R2 circle touching the R6 (4 out)
 PK Pakistan: [2:3] {unit 20} white*7.5 | (deep-green + white crescent size 12 hole 11 aim 22.5,0 back 13 + white star size 4 aim 22.5,0 out 4)*22.5
@@ -204,16 +204,15 @@ XG Gaza Strip: @PS
 XW West Bank: @PS
 QA Qatar: [11:28] claret + white poly 0,0 .3,0 .37,.056 .3,.111 .37,.167 .3,.222 .37,.278 .3,.333 .37,.389 .3,.444 .37,.5 .3,.556 .37,.611 .3,.667 .37,.722 .3,.778 .37,.833 .3,.889 .37,.944 .3,1 0,1
 SA Saudi Arabia: [2:3] saudi-arabia-green + white @sa-shahada size 0.249 at 0.5,0.375 + white @sa-sword size 0.0558 at 0.5,0.7154
-SG Singapore: [2:3] geneva-red / white + white crescent size 0.36 at 0.17,0.25 d 0.25 k 0.82 + white stars 5 size 0.07 r 0.08 at 0.27,0.25
-SY Syria: [2:3] laurel / white / black + brick stars 3 row size 0.18 at 0.5,0.5
+SG Singapore: [2:3] geneva-red / white + white crescent size 0.36806 at 0.21120,0.25 d 0.27358 k 1.09434 + white stars 5 size 0.09585 r 0.10555 at 0.27833,0.25
+SY Syria: [2:3] laurel / white / black + brick star size 0.2764 at 0.25,0.5132 + brick star size 0.2764 at 0.5,0.5132 + brick star size 0.2764 at 0.75,0.5132
 TH Thailand: [2:3] md-red / pale-white / thailand-blue*2 / pale-white / md-red
-TJ Tajikistan: [1:2] armenia-red / white*1.5 / laurel + or stars 7 arc r 0.19 span 180 at 0.5,0.541 size 0.056 + or line smooth mirror w 0.0125 0.5,0.55 0.49,0.567! 0.467,0.569 0.448,0.587! 0.43,0.58 0.405,0.582! 0.428,0.634! 0.4625,0.6525 0.5,0.6625 / 0.4175,0.611 0.46,0.633 0.5,0.641 / 0.478,0.496 0.482,0.466 0.5,0.4525 + or line 0.5,0.55 0.5,0.455 w 0.0125 + or stars 3 from 0.458,0.613 to 0.542,0.613 points 3 size 0.034
+TJ Tajikistan: [1:2] armenia-red / white*1.5 / laurel + or path "M4729.9,2688.2c-35.3,51.6-52.9,77.4-52.9,77.4c-362.6-93-725.2-93-1087.8,0l-43.6-79.9C3942.2,2578.4,4332,2580.6,4729.9,2688.2z" from 0,0 to 8267.7,4133.8 + or path "M3381.2,2456.5l207,309.3c352.6-93,717.4-93.1,1089.3-0.2l206.2-309.1c-178.8,83.5-312.3,53.6-344.9-119.2c-111.4,139.2-314.4,116.7-375.5-71.4v-248.7c10.2-73.4,117.1-73.4,145.3-18.4c21.3-268.8-361-271.3-351.3,0.1c30.4-55.1,136.2-55.1,146.3,18.3l1.2,248.7c-53.1,190.7-290.9,214.2-378.6,69.3C3707.3,2514.4,3526,2542.7,3381.2,2456.5z" from 0,0 to 8267.7,4133.8 + white path "M3603.6,2670.5c335.4-79.5,702.6-83.5,1049.7,0l89.8-112.6c-76,34.1-185.9-18.1-241.4-95.1c-93,60.5-305.7,28.2-368-84.4c-58.8,115-240.2,146.1-375.9,86.3c-46,59.8-143.9,107.3-231.7,93L3603.6,2670.5z" from 0,0 to 8267.7,4133.8 + or path "M4133.1,2453.5c15.8,11.2,45.6,48.8,17.6,84c23.7-30.9,42.1-33.1,84.8-24.3c-13,42.2-41.7,65.6-102,68.5c-58.3-3-93.4-29.8-98-66.2c20.8-9.2,58.1-11,81.5,22.3C4086.2,2506,4117.7,2465.1,4133.1,2453.5z" from 0,0 to 8267.7,4133.8 + or path "M4494.7,2492c12.9,14.2,33.5,57-1.9,85.7c30.1-25.4,48.6-23.7,88.2-6.4c-22.3,38.6-55.6,55.6-115.1,46.1c-56.1-14.9-84.4-48.2-80.6-84.7c22.4-4.7,59.2,1.1,74.4,38.5C4437.1,2533.6,4477.2,2500.1,4494.7,2492z" from 0,0 to 8267.7,4133.8 + or path "M3766.2,2493.5c-12.9,14.1-33.5,57,1.9,85.7c-30.1-25.4-48.6-23.7-88.2-6.4c22.3,38.6,55.6,55.6,115.1,46.1c56.1-14.9,84.3-48.2,80.6-84.7c-22.3-4.7-59.2,1.1-74.4,38.5C3823.8,2535.2,3783.7,2501.6,3766.2,2493.5z" from 0,0 to 8267.7,4133.8 + white path "M4247.2,1921.3c-39.5-7.6-100.9,6.7-114.2,49c-20.6-42.1-82.3-56.7-113.5-48.6C4058.2,1811.4,4205.2,1806.4,4247.2,1921.3z" from 0,0 to 8267.7,4133.8 + or star size 0.06773 at 0.42062,0.45476 + or star size 0.06773 at 0.44879,0.38529 + or star size 0.06773 at 0.40898,0.54245 + or star size 0.06773 at 0.49995,0.36052 + or star size 0.06773 at 0.57938,0.45476 + or star size 0.06773 at 0.55121,0.38529 + or star size 0.06773 at 0.59102,0.54245
 TL Timor-Leste: [1:2] gules + yellow triangle size 0.5 + black triangle size 0.333 + white star size 0.3 at 0.11,0.5 rot -30
-TM Turkmenistan: [2:3] sea-green + box(cherry) size 0.18,1 at 0.21,0.5 + @tm-guls at 0.210,0.500 size 1.000 + white @tm-moon at 0.454,0.223 size 0.257
-TR Turkey: [2:3] armenia-red + white crescent size 0.5 at 0.36,0.5 d 0.125 + white star size 0.25 at 0.53,0.5 rot -18
+TM Turkmenistan: [2:3] sea-green + box(cherry) size 0.18,1 at 0.21,0.5 + @tm-guls at 0.210,0.500 size 1.000 + white crescent size 0.2468 at 0.4642,0.2249 d 0.1528 k 1.018 rot -148.3 + white star size 0.0426 at 0.4598,0.1467 rot 36 + white star size 0.0426 at 0.4175,0.1136 rot 36 + white star size 0.0426 at 0.4174,0.1779 rot 36 + white star size 0.0426 at 0.3752,0.2088 rot 36 + white star size 0.0426 at 0.4173,0.2418 rot 36
+TR Turkey: [2:3] armenia-red + white crescent size 0.5 at 0.3333,0.5 d 0.125 + white star size 0.25 at 0.5472,0.5 rot -18
 TW Taiwan: [2:3] red + canton(ultramarine + white star points 12 size 0.75 inner 0.516 + ultramarine disc size 0.425 + white disc size 0.375) size 0.5,0.5
-UZ Uzbekistan: [1:2] uzbekistan-blue*10 / brick / white*10 / brick / uzbekistan-green*10 + white crescent size 0.22 at 0.1,0.16 d 0.24 + white stars 3 size 0.06 from 0.3,0.07 to 0.42,0.07 + white stars 4 size 0.06 from 0.24,0.16 to 0.42,0.16
-    + white stars 5 size 0.06 from 0.18,0.25 to 0.42,0.25
+UZ Uzbekistan: [1:2] uzbekistan-blue*16 / brick / white*16 / brick / uzbekistan-green*16 + white crescent size 0.24 at 0.14,0.16 d 0.1667 k 1 + white stars 3 size 0.048 from 0.272,0.064 to 0.368,0.064 + white stars 4 size 0.048 from 0.224,0.16 to 0.368,0.16 + white stars 5 size 0.048 from 0.176,0.256 to 0.368,0.256
 VN Vietnam: [2:3] gules + lemon star size 0.6
 YE Yemen: [2:3] brick / white / black
 
@@ -225,12 +224,12 @@ FM Micronesia: [10:19] light-blue + white stars 4 size 0.2 r 0.3
 KI Kiribati: [1:2] (mid-red + yellow sun n 30 size 1.11 at 0.5,0.963 inner 0.5 + yellow disc size 0.617 at 0.5,0.963)*27 / prussian*23 + yellow bird "glide left" size 0.55 at 0.5,0.16
     + white wave w 0.08 r 0.02 n 5.2 at 0.5,0.56 + white wave w 0.08 r 0.02 n 5.2 at 0.5,0.72 + white wave w 0.08 r 0.02 n 5.2 at 0.5,0.88
 MH Marshall Islands: [10:19] deep-blue + bronze poly 0,.952 1,.016 1,.212 0,.968 + white poly 0,.968 1,.212 1,.408 0,.984 + white star points 24 inner 0.316 cross 0.716 size 0.62 at 0.1922,0.3651
-NR Nauru: [1:2] navy + yellow band w 0.08 + white star points 12 size 0.28 at 0.25,0.72
+NR Nauru: [1:2] navy + yellow band w 0.083333 + white star points 12 size 0.333333 at 0.25,0.708333
 NZ New Zealand: [1:2] {star cherry white edge 0.09} navy + canton(@GB) + crux "nz" size 0.6 at 0.75,0.5
 PG Papua New Guinea: [3:4] {star inner 0.4} down(cherry, black) + yellow @png-bird size 0.499 at 0.674,0.357 + white crux "pg" size 0.4667 at 0.25,0.6067
 PW Palau: [5:8] irkutsk-blue + lemon disc size 0.6 at 0.45,0.5
-SB Solomon Islands: [1:2] up(es-waves-blue, hunter) + yellow rise w 0.08 + white star size 0.12 at 0.08,0.15 + white star size 0.12 at 0.24,0.15 + white star size 0.12 at 0.16,0.3 + white star size 0.12 at 0.08,0.45 + white star size 0.12 at 0.24,0.45
-TO Tonga: [1:2] kenya-red + canton(white + kenya-red plus size 0.62 t 0.3) size 0.42,0.5
+SB Solomon Islands: [1:2] up(es-waves-blue, hunter) + yellow rise w 0.09 + white star size 0.2 at 0.076295,0.130799 + white star size 0.2 at 0.273705,0.130799 + white star size 0.2 at 0.175,0.3 + white star size 0.2 at 0.076295,0.469201 + white star size 0.2 at 0.273705,0.469201
+TO Tonga: [1:2] kenya-red + canton(white + kenya-red plus size 0.75 t 0.333333) size 0.416667,0.5
 TV Tuvalu: [1:2] mid-blue + canton(@GB) + yellow star size 0.175 at 0.546,0.9 + yellow star size 0.175 at 0.65,0.642 rot 180 + yellow star size 0.175 at 0.65,0.85 rot 180
     + yellow star size 0.175 at 0.754,0.358 rot 180 + yellow star size 0.175 at 0.754,0.792 rot 180 + yellow star size 0.175 at 0.842,0.292 rot 180
     + yellow star size 0.175 at 0.842,0.642 + yellow star size 0.175 at 0.929,0.133 + yellow star size 0.175 at 0.929,0.533
@@ -283,8 +282,8 @@ h140.1889-11-19 Brazil: [7:10] @BR
 h11420 Great Britain: [1:2] navy + white saltire w 0.2 + white cross w 0.333 + cherry cross w 0.2
 h11420.1801-01-01 United Kingdom: [1:2] @GB
 h11421 United Kingdom: [1:2] @GB
-h10554.1433-05-31 Holy Roman Empire: [2:3] gold + black @eagle2 size 0.85
-h11444 Republic of Venice: [2:3] cherry + gold @lion size 0.75 at 0.42,0.5
+h10554.1433-05-31 Holy Roman Empire: [2:3] gold + black gold gold gold gold gules eagle "up heads 2 nimbus tongue claws" size 0.85
+h11444 Republic of Venice: [2:3] cherry + gold lion "passant winged tongue" size 0.75 at 0.42,0.5
 h11203 Russian Empire: [2:3] white / sapphire / gules
 h11203.1858-06-23 Russian Empire: [2:3] black / gold / white
 h11203.1883-05-10 Russian Empire: [2:3] white / sapphire / gules
@@ -314,12 +313,12 @@ h315 Czechoslovakia: [2:3] white / gules
 h315.1920-03-30 Czechoslovakia: [2:3] @CZ
 h325 Kingdom of Italy: [2:3] vert | white | gules + shield(gules + white cross w 0.25 + ocean border w 0.1) size 0.42
 h325.1946-06-19 Italy: [2:3] @IT
-h339 Albania: [5:7] gules + black @eagle2 size 0.75
-h339.1946-01-10 People's Republic of Albania: [5:7] gules + black @eagle2 size 0.68 at 0.5,0.56 + gold star size 0.16 at 0.5,0.12 + gules star size 0.1 at 0.5,0.12
+h339 Albania: [5:7] gules + black @al-eagle size 0.75
+h339.1946-01-10 People's Republic of Albania: [5:7] gules + black @al-eagle size 0.68 at 0.5,0.56 + gold star size 0.16 at 0.5,0.12 + gules star size 0.1 at 0.5,0.12
 h339.1992-04-07 Albania: [5:7] @AL
 h340 Kingdom of Serbia: [2:3] gules / sapphire / white
 h340.2004-08-17 Serbia: [2:3] @RS
-h341 Montenegro: [2:3] gules + white @eagle2 size 0.5 at 0.5,0.4 + white @crown size 0.14 at 0.5,0.13 + gold @lion size 0.24 at 0.5,0.8
+h341 Montenegro: [2:3] gules + white gold gold gold gold gules eagle "up heads 2 crowns tongue" size 0.5 at 0.5,0.4 + white @crown size 0.14 at 0.5,0.13 + gold lion "passant tongue" size 0.26 at 0.5,0.8
 h341.1905 Montenegro: [2:3] gules / sapphire / white
 h341.2004-07-13 Montenegro: [1:2] @ME
 h345 Kingdom of Yugoslavia: [1:2] sapphire / white / gules
@@ -361,16 +360,16 @@ h490.1971-10-27 Zaire: [2:3] il-seal-green + yellow disc size 0.52
     + gules poly 0.53,0.48 0.48,0.4 0.51,0.4 0.5,0.3 0.55,0.38 0.6,0.3 0.59,0.41 0.62,0.39 0.565,0.5
 h490.1997-05-17 Democratic Republic of the Congo: [2:3] royal-blue + gold star size 0.45 + gold stars 6 size 0.11 from 0.07,0.1 to 0.07,0.9
 h490.2006-02-18 Democratic Republic of the Congo: [3:4] @CD
-h552.1924 Southern Rhodesia: [1:2] navy + canton(@GB) + shield((white + gules @lion size 0.8) / dark-green*2 + gold poly 0.2,0.55 0.5,0.46 0.8,0.55 0.5,0.51
+h552.1924 Southern Rhodesia: [1:2] navy + canton(@GB) + shield((white + gules lion "passant tongue" size 0.8) / dark-green*2 + gold poly 0.2,0.55 0.5,0.46 0.8,0.55 0.5,0.51
     + gold poly 0.47,0.5 0.53,0.5 0.53,0.92 0.47,0.92) size 0.38 at 0.75,0.5
-h552.1964 Rhodesia: [1:2] celeste + canton(@GB) + shield((white + gules @lion size 0.8) / dark-green*2 + gold poly 0.2,0.55 0.5,0.46 0.8,0.55 0.5,0.51
+h552.1964 Rhodesia: [1:2] celeste + canton(@GB) + shield((white + gules lion "passant tongue" size 0.8) / dark-green*2 + gold poly 0.2,0.55 0.5,0.46 0.8,0.55 0.5,0.51
     + gold poly 0.47,0.5 0.53,0.5 0.53,0.92 0.47,0.92) size 0.38 at 0.75,0.5
-h552.1968-11-11 Rhodesia: [1:2] dark-green | white | dark-green + shield((white + gules @lion size 0.8) / dark-green*2 + gold poly 0.2,0.55 0.5,0.46 0.8,0.55 0.5,0.51
+h552.1968-11-11 Rhodesia: [1:2] dark-green | white | dark-green + shield((white + gules lion "passant tongue" size 0.8) / dark-green*2 + gold poly 0.2,0.55 0.5,0.46 0.8,0.55 0.5,0.51
     + gold poly 0.47,0.5 0.53,0.5 0.53,0.92 0.47,0.92) size 0.42
 h552.1979-09-02 Zimbabwe Rhodesia: [1:2] gules / white / vert + black box(black) size 0.25,1 at 0.125,0.5 + gold @bird size 0.3 at 0.125,0.5
 h552.1980-04-18 Zimbabwe: [1:2] @ZW
 h550 Federation of Rhodesia and Nyasaland: [1:2] navy + canton(@GB)
-    + shield((sapphire + gold sun size 0.8 at 0.5,1) / (white + gules @lion size 0.8) / stripes(6, white, black)*2) size 0.4 at 0.75,0.5
+    + shield((sapphire + gold sun size 0.8 at 0.5,1) / (white + gules lion "passant tongue" size 0.8) / stripes(6, white, black)*2) size 0.4 at 0.75,0.5
 h563 Transvaal: [2:3] vert | (gules / white / sapphire)*3
 h564 Orange Free State: [2:3] stripes(7, white, orange) + canton(gules / white / sapphire) size 0.42,0.4286
 h560 Union of South Africa (Red Ensign): [1:2] cherry + canton(@GB) + white disc size 0.4 at 0.75,0.5
@@ -383,7 +382,7 @@ h511.1963-12-10 Zanzibar: [2:3] gules + vert disc size 0.6 + gold diamond size 0
     + gold poly 0.445,0.5 0.455,0.5 0.505,0.66 0.495,0.66 + gold poly 0.545,0.5 0.555,0.5 0.505,0.66 0.495,0.66
 h511.1964-01-12 People's Republic of Zanzibar: [2:3] black / yellow / sapphire
 h511.1964-01-29 People's Republic of Zanzibar: [2:3] sapphire / black / vert
-h530.1897-10-11 Ethiopian Empire: [1:2] vert / yellow / vermilion + sienna @lion size 0.5
+h530.1897-10-11 Ethiopian Empire: [1:2] vert / yellow / vermilion + sienna lion "passant crown cross tongue" size 0.5
 h530.1974-09-12 Ethiopia: [1:2] vert / yellow / vermilion
 h530.1996-02-06 Ethiopia: [1:2] @ET
 h651 Khedivate of Egypt: [2:3] gules + white crescent size 0.3 at 0.17,0.22 k 0.8 d 0.22 + white star size 0.12 at 0.21,0.22
@@ -405,7 +404,7 @@ h600 Morocco: [2:3] cherry
 h600.1915-11-17 Morocco: [2:3] @MA
 
 # -- Asia
-h630 Persia: [4:7] vert / white / gules + gold sun size 0.3 at 0.55,0.46 + gold @lion size 0.42 at 0.47,0.52
+h630 Persia: [4:7] vert / white / gules + gold sun size 0.3 at 0.55,0.46 + gold lion "passant sword tongue" size 0.42 at 0.47,0.52
 h630.1980-07-29 Iran: [4:7] @IR
 h645.1921-08-23 Iraq: [1:2] black / white / vert + brick triangle size 0.33
 h645.1924-07-10 Kingdom of Iraq: [1:2] black / white / vert + brick poly 0,0 0.25,0.333 0.25,0.667 0,1
@@ -442,7 +441,7 @@ h710.1949-10-01 China: [2:3] @CN
 h711.1916 Tibet: [5:8] navy + gules poly 0.520,0.470 0.520,-1.530 1.145,-1.262 + gules poly 0.520,0.470 1.603,-0.530 1.770,0.470
     + gules poly 0.520,0.470 1.603,1.470 1.145,2.202 + gules poly 0.520,0.470 0.520,2.470 -0.105,2.202 + gules poly 0.520,0.470 -0.563,1.470 -0.730,0.470
     + gules poly 0.520,0.470 -0.563,-0.530 -0.105,-1.262 + gold disc size 0.28 at 0.52,0.47 + white poly 0.03,0.95 0.52,0.5 1,0.92 1,0.95
-    + michigan-green @lion size 0.26 at 0.4,0.76 + michigan-green @lion size 0.26 at 0.64,0.76 flip
+    + michigan-green lion "erect tongue" size 0.26 at 0.4,0.76 + michigan-green lion "erect tongue" size 0.26 at 0.64,0.76 flip
     + gold box(gold) size 1,0.055 at 0.5,0.0275 + gold box(gold) size 1,0.055 at 0.5,0.9725 + gold box(gold) size 0.034,1 at 0.017,0.5
 h730 Korean Empire: [2:3] @KR
 h730.1910-08-29 Korea under Japan: [2:3] @JP
@@ -451,7 +450,7 @@ h750.1947-08-15 India: [2:3] @IN
 h775.1948-01-04 Union of Burma: [5:9] gules + canton(royal-blue + white star size 0.5 + white stars 5 ring r 0.36 size 0.14) size 0.5,0.5
 h775.1974-01-03 Socialist Republic of Burma: [5:9] gules + canton(royal-blue + white wheel n 14 size 0.55 + white stars 14 ring r 0.4 size 0.08) size 0.5,0.5
 h775.2010-10-21 Myanmar: [2:3] @MM
-h780.1948-02-04 Ceylon: [1:2] gold + claret box(claret) size 0.92,0.88 + gold @lion size 0.6
+h780.1948-02-04 Ceylon: [1:2] gold + claret box(claret) size 0.92,0.88 + gold lion "passant sword tongue" size 0.6
 h780.1951 Ceylon: [1:2] @LK
 h800 Siam: [2:3] md-red + white poly .598,.333 .658,.368 .686,.434 .686,.522 .678,.72 .618,.72 .61,.597 .466,.597 .458,.72 .398,.72 .398,.544 .37,.522 .346,.566 .338,.676 .314,.685 .322,.544 .33,.456 .358,.346 .418,.302 .478,.333
 h800.1917-09-28 Thailand: [2:3] @TH

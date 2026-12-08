@@ -132,11 +132,20 @@ ECO = {
     "Great Basin Desert": ["Great Basin shrub steppe"], "Patagonian Desert": ["Patagonian steppe"],
     "Arabian Desert": ["Arabian desert", "Arabian sand desert", "North Arabian desert", "South Arabian plains and plateau desert",
                        "Arabian-Persian Gulf coastal plain desert"],
-    "Rub' al Khali": ["Arabian sand desert"],
+    "Rub' al Khali": ["Arabian sand desert"], "An Nafud Desert": ["Arabian sand desert"], "ad-Dahna Desert": ["Arabian sand desert"],
     "Great Australian Desert": ["Great Sandy-Tanami desert", "Gibson desert", "Great Victoria desert", "Simpson desert", "Tirari-Sturt stony desert"],
     "Gibson Desert": ["Gibson desert"], "Great Victoria Desert": ["Great Victoria desert"], "Simpson Desert": ["Simpson desert"],
     "Alps": ["Alps conifer and mixed forests"],
 }
+# (2026-12-08, the user's) ONE ECOREGION, SEVERAL DESERTS: the Arabian sand desert is the Nafud, the ad-Dahna arc and
+# the Empty Quarter together -- each cut out of it by hand (ECO_IN: within; ECO_OUT: not within, its biggest piece kept:
+# the Rub' al Khali without the Jafurah to its north)
+NAFUD = [[37.5, 26.8], [42.35, 26.8], [42.35, 30.5], [37.5, 30.5]]
+DAHNA = [[42.35, 27.0], [42.35, 29.2], [44.0, 29.0], [45.3, 28.3], [46.5, 27.4], [47.6, 26.3], [48.5, 25.2], [48.75, 24.0], [48.6, 22.8],
+         [48.1, 21.8], [47.8, 21.2], [46.9, 21.2], [47.3, 21.8], [47.6, 22.8], [47.75, 23.8], [47.6, 24.8], [47.0, 25.8], [46.0, 26.6],
+         [44.8, 27.2], [43.3, 27.05]]
+ECO_IN = {"An Nafud Desert": NAFUD, "ad-Dahna Desert": DAHNA}
+ECO_OUT = {"Rub' al Khali": [NAFUD, DAHNA, [[48.3, 23.45], [51.2, 23.45], [51.2, 27.0], [48.3, 27.0]]]}
 _ECO = None
 
 
@@ -158,7 +167,13 @@ def ecoregions():
 
 
 def eco(A):
-    A["G"] = polys(shapely.union_all([ecoregions()[n] for n in ECO[A["props"]["name"]]])); A["hand"] = True
+    n = A["props"]["name"]
+    G = shapely.union_all([ecoregions()[e] for e in ECO[n]])
+    if n in ECO_IN:
+        G = shapely.intersection(G, shapely.Polygon(ECO_IN[n]))
+    if n in ECO_OUT:
+        G = max(shapely.get_parts(shapely.difference(G, shapely.union_all([shapely.Polygon(p) for p in ECO_OUT[n]]))), key=lambda g: g.area)
+    A["G"] = polys(G); A["hand"] = True
     lab = polylabel(max(shapely.get_parts(A["G"]), key=lambda q: q.area), tolerance=0.05)
     A["props"]["label"] = [round(lab.x, 3), round(lab.y, 3)]
 
@@ -484,25 +499,81 @@ def no_overlap(out):
 # least range whose closed outline holds most of it. Cached: raw/wd_valleys.json.
 VALLEY_CLASSES = "Q39816 Q2490191 Q1976531 Q649266 Q187971"
 VALLEY_LINKS, VALLEY_CLOSE, VALLEY_RISE, VALLEY_NEAR = 8, 0.15, 300.0, 0.04
+VALLEY_SADDLE_KM = 6.0      # a saddle between two basins of one gap: its cells this near one and twice this near the other, to the nearer
+VALLEY_CLIMB = 100.0        # a metre of climb weighs as this many metres of level way (splitting a gap between basins)
 VALLEY_REACH_KM = 40.0      # ... and no farther from it (cell by cell): a valley, not the plain it opens on to
 VALLEY_MIN_KM2 = 30.0
 VALLEY_RANK = [(40, 5), (20, 6), (12, 7), (0, 8)]
 
 
-def wd_valleys():
-    """Wikidata's valleys on Earth -> [{q, name, lon, lat, links}] (QLever; cached)"""
-    path = os.path.join(ROOT, "raw/wd_valleys.json")
+# (2026-12-08, the user's: "within the Carpathians I miss the valleys -- the Turčianska, the Podtatranská, where Martin and
+# Poprad sit") THE BASINS: Wikidata's depressions and structural basins (the Slovak and Polish kotliny, the Romanian
+# depresiuni) are valleys too, with fewer sitelinks (BASIN_LINKS) -- and a name in their own language where English has none
+BASIN_CLASSES, BASIN_LINKS = "Q190429 Q749565", 4
+BASIN_LANGS = ["sk", "cs", "pl", "ro", "uk", "sl", "hr", "sr", "bg", "hu", "de", "fr", "it", "es", "mul"]
+
+
+
+def sparql_any(Q):
+    """a SPARQL query's bindings: QLever, else the Wikidata query service (QLever answers 429 at times)"""
+    import urllib.error
+    for url in ("https://qlever.dev/api/wikidata", "https://query.wikidata.org/sparql"):
+        try:
+            req = urllib.request.Request(url, data=urllib.parse.urlencode({"query": Q}).encode(),
+                                         headers={"Accept": "application/sparql-results+json", "User-Agent": "mapbuild/1.0"})
+            return json.load(urllib.request.urlopen(req, timeout=180))["results"]["bindings"]
+        except urllib.error.HTTPError as e:
+            log(f"  ({url}: {e.code})")
+    raise RuntimeError("no SPARQL endpoint answered")
+
+BASIN_AT = {   # (a basin whose Wikidata point lies at its edge, set to its middle: the seed its valley grows from -- 2026-12-08)
+    "Q1478827": (20.3, 49.07),    # Podtatranská kotlina: Wikidata's at Štrba, its west end; the middle is Poprad's
+    "Q1967773": (20.62, 48.94),   # Hornádska kotlina: Wikidata's by Poprad; the basin is Spišská Nová Ves's, down the Hornád
+}
+
+
+def wd_basins():
+    return [dict(v, lon=BASIN_AT[v["q"]][0], lat=BASIN_AT[v["q"]][1]) if v["q"] in BASIN_AT else v for v in _wd_basins()]
+
+
+def _wd_basins():
+    """Wikidata's depressions and structural basins -> [{q, name, lon, lat, links}] (QLever; cached)"""
+    path = os.path.join(ROOT, "raw/wd_basins.json")
     if os.path.exists(path):
         return json.load(open(path))
+    vals = " ".join("wd:" + q for q in BASIN_CLASSES.split())
+    Q = f"""PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?v ?c ?n (SAMPLE(?e) AS ?en) (GROUP_CONCAT(CONCAT(LANG(?l), "|", ?l); SEPARATOR="\t") AS ?any) WHERE {{ VALUES ?t {{ {vals} }} ?v wdt:P31 ?t . ?v wdt:P625 ?c .
+ ?v wikibase:sitelinks ?n . FILTER(?n >= {BASIN_LINKS}) OPTIONAL {{ ?v rdfs:label ?e FILTER(LANG(?e) = "en") }}
+ OPTIONAL {{ ?v rdfs:label ?l FILTER(LANG(?l) IN ("sk", "cs", "pl", "ro", "hu", "uk", "sl", "hr", "sr", "bg", "de", "fr", "it", "es", "mul")) }} }} GROUP BY ?v ?c ?n"""
+    out, seen = [], set()
+    for b in sparql_any(Q):
+        q, c = b["v"]["value"].rsplit("/", 1)[-1], b["c"]["value"]
+        m = re.fullmatch(r"\s*Point\(([-\d.eE]+) ([-\d.eE]+)\)\s*", c, re.I)
+        local = dict(x.split("|", 1) for x in (b.get("any") or {}).get("value", "").split("\t") if "|" in x)
+        name = (b.get("en") or {}).get("value") or next((local[k] for k in BASIN_LANGS if k in local), None)
+        if q in seen or not m or not name:
+            continue
+        seen.add(q)
+        out.append({"q": q, "name": name, "lon": float(m.group(1)), "lat": float(m.group(2)), "links": int(b["n"]["value"])})
+    json.dump(out, open(path + ".new", "w")); os.replace(path + ".new", path)
+    return out
+
+
+def wd_valleys():
+    """Wikidata's valleys on Earth -> [{q, name, lon, lat, links}] (QLever; cached), the basins too"""
+    path = os.path.join(ROOT, "raw/wd_valleys.json")
+    if os.path.exists(path):
+        got = json.load(open(path)); have = {v["q"] for v in got}
+        return got + [v for v in wd_basins() if v["q"] not in have]
     vals = " ".join("wd:" + q for q in VALLEY_CLASSES.split())
     Q = f"""PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX wikibase: <http://wikiba.se/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?v ?l ?c ?n WHERE {{ VALUES ?t {{ {vals} }} ?v wdt:P31 ?t . ?v wdt:P625 ?c . ?v wikibase:sitelinks ?n .
  FILTER(?n >= {VALLEY_LINKS}) ?v rdfs:label ?l FILTER(LANG(?l) = "en") }}"""
-    req = urllib.request.Request("https://qlever.dev/api/wikidata", data=urllib.parse.urlencode({"query": Q}).encode(),
-                                 headers={"Accept": "application/sparql-results+json", "User-Agent": "mapbuild/1.0"})
     out, seen = [], set()
-    for b in json.load(urllib.request.urlopen(req, timeout=180))["results"]["bindings"]:
+    for b in sparql_any(Q):
         q, c = b["v"]["value"].rsplit("/", 1)[-1], b["c"]["value"]
         m = re.fullmatch(r"\s*Point\(([-\d.eE]+) ([-\d.eE]+)\)\s*", c, re.I)        # (on another globe: "<...Q111> Point(...)")
         if q in seen or not m:
@@ -557,17 +628,32 @@ def valley_areas(out):
             r, c = max(0, r0 - rad) + a, max(0, c0 - rad) + b
             if lab[r, c]:
                 continue
-            lab[r, c], base[k] = k, float(E[r, c])
-            heapq.heappush(heap, (float(E[r, c]), k, r, c, 0))
+            base[k] = float(E[r, c])
+            heapq.heappush(heap, (0.0, k, r, c, 0))
         reach = VALLEY_REACH_KM / (1.85 * s)
-        while heap:                                          # (the floors, lowest first: each cell to the valley that reached it)
-            e, k, r, c, n = heapq.heappop(heap)
+        climb = VALLEY_CLIMB / (1852 * s)                    # (a metre of climb, in cells of level way)
+        while heap:                                          # (each cell to the valley nearest it by the way there, a climb
+            cost, k, r, c, n = heapq.heappop(heap)           #  dearer than a level way: basins meet at the watershed between
+            if lab[r, c]:                                    #  them -- 2026-12-08: the Hornad's, lower, had flooded over it
+                continue                                     #  into the Poprad's, taking Poprad from the Podtatranska kotlina)
+            lab[r, c] = k
             if n >= reach:
                 continue
             for rr, cc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
                 if 0 <= rr < E.shape[0] and 0 <= cc < E.shape[1] and inside[rr, cc] and not lab[rr, cc] and E[rr, cc] <= base[k] + VALLEY_RISE:
-                    lab[rr, cc] = k
-                    heapq.heappush(heap, (max(e, float(E[rr, cc])), k, rr, cc, n + 1))
+                    heapq.heappush(heap, (cost + 1 + max(0.0, float(E[rr, cc] - E[r, c])) * climb, k, rr, cc, n + 1))
+        if len(base) > 1:                                    # (a saddle between two of the gap's basins, over both their
+            from scipy import ndimage                        #  floors: to the nearer -- the Štrba's, between the Liptov and
+            near = int(round(VALLEY_SADDLE_KM / (1.85 * s)))  #  the Podtatranská kotlina; 2026-12-08)
+            free_ = inside & (lab == 0)
+            d1 = np.full(E.shape, np.inf, np.float32); d2 = d1.copy(); k1 = np.zeros(E.shape, np.int32)
+            for k in sorted(base):                           # (the nearest basin and the next, kept as they come: one grid
+                d = ndimage.distance_transform_edt(lab != k).astype(np.float32)   #  a basin at a time, not all stacked)
+                m = d < d1
+                d2 = np.where(m, d1, np.minimum(d2, d)); k1 = np.where(m, k, k1); d1 = np.minimum(d1, d)
+                del d, m
+            take = free_ & (d1 <= near) & (d2 <= 2 * near)
+            lab[take] = k1[take]
         for k, v in enumerate(vs, 1):
             if k not in base:
                 continue
@@ -588,6 +674,10 @@ def valley_areas(out):
                 props["part_of"] = host["props"]["name"]
             made.append({"G": g, "mask": "land", "props": props})
     out.extend(made)
+    bq = {v["q"] for v in wd_basins()}   # (the basins: which became valleys, which found no gap between ranges near them)
+    seeded = {v["q"] for vs in seeds.values() for v in vs}
+    log(f"  basins: {sum(A['props']['wikidata'] in bq for A in made)} made ({', '.join(A['props']['name'] for A in made if A['props']['wikidata'] in bq)}); "
+        f"{len(bq - seeded)} with no gap near: {', '.join(sorted(v['name'] for v in wd_basins() if v['q'] not in seeded))[:600]}")
     log(f"  {len(made)} valleys between the ranges ({sum(len(v) for v in seeds.values())} of Wikidata's in their gaps):",
         [A["props"]["name"] for A in made][:30])
 

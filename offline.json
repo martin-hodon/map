@@ -1,6 +1,6 @@
 {
- "version": "d5bcfe0181",
- "made": "2026-12-07 07:52",
+ "version": "4ba5643c2e",
+ "made": "2026-12-08 12:03",
  "files": [
   "data/airports.csv",
   "data/areas.csv",
@@ -14,6 +14,7 @@
   "data/events.csv",
   "data/flag_groups.json",
   "data/flags/arms.txt",
+  "data/flags/colors.txt",
   "data/flags/components.txt",
   "data/flags/countries.txt",
   "data/flags/crowns.txt",

@@ -50,13 +50,18 @@
   #pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
   #pick select, #pick button { background: var(--field); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font: inherit; max-width: 100%; }
   #pick button { cursor: pointer; }
-  #g-flags h3, #g-flags h4 { margin: 0; } #g-flags h3 { font-size: 15px; margin-top: 18px; padding-bottom: 3px; border-bottom: 1px solid var(--line); }
-  #g-flags h4 { font-size: 13px; margin-top: 12px; color: var(--dim); font-weight: 600; }
-  #g-flags h3 button, #g-flags h4 button { all: unset; cursor: pointer; } #g-flags h3 button:hover, #g-flags h4 button:hover, #g-flags button:focus-visible { color: var(--hi); }
-  #g-flags .grid { margin-top: 6px; }
+  #g-list h3, #g-list h4 { margin: 0; } #g-list h3 { font-size: 15px; margin-top: 18px; padding-bottom: 3px; border-bottom: 1px solid var(--line); }
+  #g-list h4 { font-size: 13px; margin-top: 12px; color: var(--dim); font-weight: 600; }
+  #g-list h4 button { all: unset; cursor: pointer; } #g-list h4 button:hover, #g-list h4 button:focus-visible { color: var(--hi); }
+  #g-list .grid { margin-top: 6px; } #pick input { flex: 1 1 200px; }
+  .grid .pic.wait { min-width: 70px; }
   #view { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 24px 12px; }
   #view .big { display: block; filter: drop-shadow(0 2px 6px #0004); }
   #view .motif .big { background: #5b6b7c; border-radius: 6px; }
+  #view .pair { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; align-items: flex-start; } #view .official .big { width: auto; }
+  #view .zoom { overflow: hidden; cursor: zoom-in; } #view .zoom .big { transition: transform .12s ease-out; } #view .zoom.on .big { transform: scale(3); filter: none; }
+  .nav { display: inline-flex; align-items: center; gap: 8px; } .nav button { font: inherit; font-size: 20px; line-height: 1; padding: 2px 12px; border-radius: 6px; cursor: pointer; }
+  #cur .nav { margin-right: 10px; } #cur .nav button { font-size: 16px; padding: 1px 9px; }
   #view .what { font-size: 15px; } #view .links { font-size: 13px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
   #cur a.large { font-size: 12.5px; margin-left: 10px; }
 </style>
@@ -64,7 +69,7 @@
 <body>
 <main>
   <h1>Flags and coats of arms, written as text</h1>
-  <div class="dim">The definitions are in <code>data/flags/</code> (components -- the parts and motifs --, crowns, countries, dependencies, states, unions, arms) and the engine is <code>flags.js</code>. The map uses them in its info panel and its flag game. Click any of them below to open it in the editor, with what it uses and what uses it.</div>
+  <div class="dim">The definitions are in <code>data/flags/</code> (components -- the parts and motifs --, crowns, countries, dependencies, states, organizations (ORG-EU), arms) and the engine is <code>flags.js</code>. The map uses them in its info panel and its flag game. Click any of them below to open it in the editor, with what it uses and what uses it.</div>
 
   <h2>Try one</h2>
   <div id="edit">
@@ -92,7 +97,7 @@
       <tr><td><code>+ charge</code></td><td>something drawn over the field, in order: <code>+ red disc</code>. A charge that sits in one stripe or part goes in that part, its place and size then that part's: <code>((royal-blue + white star size 0.5) | white*2) / red</code> (Chile: the star in a circle half the blue square) -- drawn no further than its part, so a sun can rise from behind the stripes below it. A charge starts with its colour (white if none is given; two for <code>taegeuk</code> and <code>sun</code>)</td></tr>
       <tr><td>divisions</td><td><code>quarterly(a, b, c, d)</code> · <code>up(a, b)</code> (split by a line rising to the fly's top corner: <code>a</code> above it) · <code>down(a, b)</code> (a line falling to the fly's bottom corner) · <code>x(top, fly, bottom, hoist)</code> (split by both diagonals) · <code>stripes(13, red, white)</code> · <code>pales(9, gold, red)</code> · <code>checky(5, 5, red, white)</code> (the second part charges alone makes a semé, them in every other square: <code>checky(7, 6, blue, (+ gold fleur size 0.8))</code>, France ancient) · <code>lozengy(4, 9, white, blue)</code> (diamonds, <code>r</code> rows and <code>c</code> columns; a fifth number turns them by that many degrees about the top of the hoist, the rows and columns then any numbers: Bavaria's bendwise <code>lozengy(2.75, 2.2, white, cerulean, 39)</code>)</td></tr>
       <tr><td>lines</td><td><code>cross</code> · <code>nordic</code> (off to the hoist) · <code>saltire</code> · <code>band</code> (across) · <code>pale</code> (down) · <code>bend</code> (top left to bottom right) · <code>rise</code> (bottom left to top right) · <code>pall</code> (a Y on its side) · <code>border</code> · <code>wave</code> (across, <code>n</code> waves of height <code>r</code>: Kiribati; with <code>rot</code> turned about <code>at</code>, a crest there, running right across: Nouvelle-Aquitaine's pales). <code>w</code> is a line's width as a share of the height</td></tr>
-      <tr><td>shapes</td><td><code>disc</code> <code>pie</code> (a disc less a slice <code>span</code> degrees wide toward the fly: Colorado's C) <code>ring</code> (<code>size w,h</code> an ellipse, <code>rot</code> turning it: Portugal's armillary sphere) <code>star</code> (<code>points 7</code>; <code>size</code> the circle through its points, <code>inner</code> its notches' share of it, <code>cross 0.716</code> the four rays up, down and across at full length, the others that share: the Marshall Islands) <code>stars 12</code> <code>crescent</code> (<code>k</code>, <code>d</code>) <code>plus</code> <code>square</code> <code>diamond</code> <code>triangle</code> (from the hoist; <code>flip</code>: from the fly) <code>sun</code> (<code>n</code> rays; <code>grain</code>: each a kernel, one shape turned round, clear of the disc: Kazakhstan) <code>wheel</code> <code>taegeuk</code> <code>script</code> (writing, as a mere impression: Arabic) <code>text "WORDS"</code> (letters drawn as strokes -- A-Z, digits, accents --, <code>size</code> their height, <code>w</code> the pen, <code>space</code> the gap between letters (1.5, in sixths of their height), <code>r</code> bending their line round a circle that wide, minus the other way) <code>ribbon "WORDS"</code> (a band, <code>size length,width</code>, its ends forked, bent by <code>r</code> as text, its words in the second colour: the Dominican Republic's mottos) <code>steps x,y dy dx dy …</code> (an outline of right angles from a corner, down, across, down…; <code>grid gx,gy</code> to give them in a drawing's own units: Belarus's ornament) <code>triskele</code> (three legs) <code>trigram 101</code> (three bars from the top, 1 whole, 0 broken: Korea) <code>poly x,y x,y …</code> (corners, as shares of the width and height; more outlines after <code>/</code>, where they overlap a hole: <code>poly … / …</code>; one shape drawn again: <code>turn 4</code> n times turned round the middle (the Zia's four groups of rays, Ethiopia's star; <code>oval</code>: round an oval the box's shape, the Arab League's 24 chain links), <code>repeat 3 by 0.155,0</code> n times each shifted by x,y (Tyumen's three crowns)) <code>line x,y x,y …</code> (the same, a stroke of a pen: <code>w</code> wide, round at its ends: the writing of Saudi Arabia) · <code>branch</code> (a stalk <code>from x,y to x,y</code>, bowed by <code>span</code> degrees, to the right of the way from <code>from</code> to <code>to</code> — minus, the left — with <code>n</code> pairs of leaves and one at its tip, all alike: <code>size</code> a leaf's length, <code>k</code> its width (of the length), <code>rot</code> its angle off the stalk (40), <code>w</code> the stalk's width; Cyprus's olive branches, Eritrea's wreath) · figures of their parts, a pose in quotes: <code>figure "la 30 le 60 hat"</code> (a person <code>size</code> high: head, body, arms of two parts ending in hands, legs; colours clothes, skin, legs, hair; <code>la</code>/<code>ra</code> an upper arm's angle out from hanging, <code>le</code>/<code>re</code> the forearm's bend on from it, <code>ll</code>/<code>rl</code> a leg's; <code>robe</code> <code>skirt</code> <code>coat</code> <code>hat</code> <code>cap</code> <code>helmet</code> <code>hair</code> <code>long</code> <code>kneel</code> <code>cape</code>: Virginia's Virtue, West Virginia's miner and farmer) <code>beast "horns walk"</code> (four legs, body, neck, head, tail, <code>size</code> long, facing the fly; <code>horns</code> <code>antlers</code> <code>hump</code> <code>mane</code> <code>long</code> <code>graze</code> <code>lie</code> <code>walk</code> <code>short</code> <code>ears</code> <code>lion</code>: Manitoba's bison, New Brunswick's lion) <code>bird "spread"</code> (<code>spread</code> displayed as on arms, <code>perch</code>, <code>fly</code>; <code>left</code> <code>long</code> <code>low</code> <code>crest</code>; colours body, head and tail, beak and feet: Iowa's eagle, Louisiana's pelican)</td></tr>
+      <tr><td>shapes</td><td><code>disc</code> <code>pie</code> (a disc less a slice <code>span</code> degrees wide toward the fly: Colorado's C) <code>ring</code> (<code>size w,h</code> an ellipse, <code>rot</code> turning it: Portugal's armillary sphere) <code>star</code> (<code>points 7</code>; <code>size</code> the circle through its points, <code>inner</code> its notches' share of it, <code>cross 0.716</code> the four rays up, down and across at full length, the others that share: the Marshall Islands) <code>stars 12</code> <code>crescent</code> (<code>k</code>, <code>d</code>) <code>plus</code> <code>square</code> <code>diamond</code> <code>triangle</code> (from the hoist; <code>flip</code>: from the fly) <code>sun</code> (<code>n</code> rays; <code>grain</code>: each a kernel, one shape turned round, clear of the disc: Kazakhstan) <code>wheel</code> <code>chakra</code> (the Ashoka Chakra: rim, <code>n</code> tapered spokes, hub, dots on the rim: India) <code>taegeuk</code> <code>script</code> (writing, as a mere impression: Arabic) <code>text "WORDS"</code> (letters drawn as strokes -- A-Z, digits, accents --, <code>size</code> their height, <code>w</code> the pen, <code>space</code> the gap between letters (1.5, in sixths of their height), <code>r</code> bending their line round a circle that wide, minus the other way) <code>ribbon "WORDS"</code> (a band, <code>size length,width</code>, its ends forked, bent by <code>r</code> as text, its words in the second colour: the Dominican Republic's mottos) <code>steps x,y dy dx dy …</code> (an outline of right angles from a corner, down, across, down…; <code>grid gx,gy</code> to give them in a drawing's own units: Belarus's ornament) <code>triskele</code> (three legs) <code>trigram 101</code> (three bars from the top, 1 whole, 0 broken: Korea) <code>poly x,y x,y …</code> (corners, as shares of the width and height; more outlines after <code>/</code>, where they overlap a hole: <code>poly … / …</code>; one shape drawn again: <code>turn 4</code> n times turned round the middle (the Zia's four groups of rays, Ethiopia's star; <code>oval</code>: round an oval the box's shape, the Arab League's 24 chain links), <code>repeat 3 by 0.155,0</code> n times each shifted by x,y (Tyumen's three crowns)) <code>line x,y x,y …</code> (the same, a stroke of a pen: <code>w</code> wide, round at its ends: the writing of Saudi Arabia) <code>path "M … A … Z"</code> (an SVG path's data with its true arcs and curves, <code>from x,y to x,y</code> its own units' corners laid on the box; <code>mirror</code> again mirrored, <code>open</code> its lines <code>w</code> wide, <code>flat</code> with butt ends and sharp corners: Iran's emblem and takbir) · <code>branch</code> (a stalk <code>from x,y to x,y</code>, bowed by <code>span</code> degrees, to the right of the way from <code>from</code> to <code>to</code> — minus, the left — with <code>n</code> pairs of leaves and one at its tip, all alike: <code>size</code> a leaf's length, <code>k</code> its width (of the length), <code>rot</code> its angle off the stalk (40), <code>w</code> the stalk's width; Cyprus's olive branches, Eritrea's wreath) · figures of their parts, a pose in quotes: <code>figure "la 30 le 60 hat"</code> (a person <code>size</code> high: head, body, arms of two parts ending in hands, legs; colours clothes, skin, legs, hair; <code>la</code>/<code>ra</code> an upper arm's angle out from hanging, <code>le</code>/<code>re</code> the forearm's bend on from it, <code>ll</code>/<code>rl</code> a leg's; <code>robe</code> <code>skirt</code> <code>coat</code> <code>hat</code> <code>cap</code> <code>helmet</code> <code>hair</code> <code>long</code> <code>kneel</code> <code>cape</code>: Virginia's Virtue, West Virginia's miner and farmer) <code>beast "horns walk"</code> (four legs, body, neck, head, tail, <code>size</code> long, facing the fly; <code>horns</code> <code>antlers</code> <code>hump</code> <code>mane</code> <code>long</code> <code>graze</code> <code>lie</code> <code>walk</code> <code>short</code> <code>ears</code> <code>lion</code>: Manitoba's bison, New Brunswick's lion) <code>bird "spread"</code> (<code>spread</code> displayed as on arms, <code>perch</code>, <code>fly</code>; <code>left</code> <code>long</code> <code>low</code> <code>crest</code>; colours body, head and tail, beak and feet: Iowa's eagle, Louisiana's pelican)</td></tr>
       <tr><td>star styles</td><td>How the flag's stars look, said once after its shape: <code>[1:2] {star points 7 inner 0.4444} navy + …</code> — every <code>star</code>, <code>stars</code> and <code>crux</code> of it (and of its motifs) takes it, its own words first. A second look gets a name, <code>{small points 5}</code>, and a star picks it with <code>style small</code>. A style may give colours and <code>edge e</code>: a rim of the second colour e wider (New Zealand: <code>{star #c8102e white edge 0.09}</code>).</td></tr>
       <tr><td>arch, volute</td><td><code>green black arch size 0.92,0.26 t 0.36 edge 0.004</code>: a round arch's band, <code>size</code> its outer width and height from the springing, <code>t</code> its thickness (of the half-width), <code>span</code> degrees; <code>black volute size 0.05 w 0.003</code>: a scroll, a spiral <code>n</code> turns (<code>flip</code> the other way) -- Andalusia's arch and Ionic columns. <code>edge</code> also rims <code>text</code> (gold letters edged black).</td></tr>
       <tr><td>quills</td><td><code>white #21231e quills smooth x,y … / x,y … n 8 w 0.026 edge 0.004</code>: <code>n</code> strokes with round ends, the i-th from the first curve to the second at the same share along each — a row of feathers, a fanned tail (Serbia's eagle); <code>edge</code> rims each in the second colour. <code>edge</code> also rims a <code>poly</code> or a <code>line</code>. <code>taper</code>: each a pointed feather, <code>w</code> wide at its base (Zambia's eagle), <code>blunt</code> its tip round, <code>k</code> bowed that share of its length to its left; <code>mirror</code>: the row again about the middle -- Montenegro's eagle is layers of such rows, quills, secondaries and coverts over an arm, the belly and the tail.</td></tr>
@@ -109,9 +114,10 @@
         <b><code>spray</code></b> (colours: leaves, fruit, rim): leaves fanned up from a point, fruit on them · <code>n 5</code> <code>k 3</code> (fruit) <code>span</code> <code>lobes 3</code> (an oak's; 5 a vine's).
         <b><code>figure</code></b> (colours: clothes, skin, legs, hair): <code>la</code>/<code>ra</code> arm angles, <code>le</code>/<code>re</code> forearm bends, <code>robe</code> <code>skirt</code> <code>coat</code> · <code>gown</code> (a woman's, fitted, flaring) <code>over</code> (an overdress, the skirt in the legs colour) <code>bare</code> (arms) · <code>hat</code> <code>cap</code> <code>helmet</code> <code>hair</code> <code>long</code> <code>cape</code> <code>kneel</code> <code>left</code> <code>right</code>. New Jersey's Liberty: <code>#e2662b #f0c9a0 #8fa4c8 #6b4a2a figure "gown over bare long la 15 le 10 ra 55 re 70"</code>.
         <b><code>ribbon "WORDS"</code></b> (colours: band, letters, rim): <code>size</code> length,width, <code>r</code> its bend, <code>edge</code> a rim.
-        <b><code>eagle</code></b> (colours: body, beak and feet, head, olive leaves, what it holds, tongue): displayed, head to the hoist (<code>fly</code>: to the fly) · wings <code>up</code> <code>out</code> <code>down</code> (<code>lift</code> degrees), <code>feathers 8</code>, <code>rows 2</code>, <code>tail 7</code> <code>fan</code> · <code>heads 2</code> <code>crown</code> <code>crowns</code> <code>tongue</code> <code>bald</code> · held: <code>olive</code> <code>sword</code> <code>sceptre</code> <code>club</code> · <code>arrows 3</code> <code>orb</code> <code>whisk</code> (<code>swap</code>: hands changed) · on the breast <code>shield</code> or <code>us</code> · <code>plain</code>: no edges. US Virgin Islands: <code>#f2c230 #b8860b white #2e7d32 #1f3a93 eagle "out us olive arrows 3"</code>.
+        <b><code>eagle</code></b> (colours: body, beak and feet, head, olive leaves, what it holds, tongue): displayed, head to the hoist (<code>fly</code>: to the fly) · wings <code>up</code> <code>out</code> <code>down</code> (<code>lift</code> degrees), <code>feathers 8</code>, <code>rows 2</code>, styles <code>strips</code> <code>fan</code> <code>round</code> (their quills' ends evened onto one curve, the trailing edge) <code>comb</code> (hung straight down) <code>spikes</code> (square: the upper feathers from one upright out to another, their ends cut square -- <code>hooks</code>: turned down --, the lowest from the body's side: the Albanian's); a wing that would cover a head is kept clear of it, the necks lengthened first, then the wings moved out · <code>inner x,y x,y …</code> <code>outer x,y x,y …</code> (the curves the feathers run between, top to bottom, the right wing's in the eagle's own units -- the body ~0.23 wide about 0,0, y down --, mirrored: how long each feather is) <code>bend 0.1</code> (every feather, wings' and tail's, sagging and its end lifted up: the Albanian's) <code>blunt</code> (spikes: the ends rounded) · given both <code>inner</code> and <code>outer</code>, the wing is drawn where they say (no keeping clear of the heads) · tail <code>droop 0.95</code> (spine: the side feathers' slope; 0 level) · toes <code>splay</code> (spread evenly round the shank's way), <code>toe 0.075</code> (their length) <code>balls</code> (a round pad at each toe's end, the claw out of it) · <code>smooth</code> (no feather tips over the knees) · <code>spine</code> with <code>blunt</code>: a narrow stem from the body ending in one big diamond feather, the side feathers as the wings', all fanned from the stem's end (<code>root 0.19</code>, its y) · <code>under 2</code> (spikes: short feathers out of the body's side below the wing, pointing up and out, open space round them) · given wings keep the necks as given (<code>neck</code>, <code>necks</code> place the heads) · tail <code>tail 7</code> (a fan, the ends on an arc) <code>trefoil</code> <code>pointed</code> <code>spine</code> (a middle feather, pairs slanting off it) · legs joined part to part: the feathered thigh from inside the body to the knee, the gilt shank from under the knee's feathers, three toes and a hind toe from the foot, <code>legs 35</code> (degrees out), <code>ankle 40</code> (the shank's angle out from down, the toes turning with it), <code>hind 0.77</code> (the hind toe's length of a front toe's; it too clawed), <code>thigh 0.16</code> <code>shank 0.09</code> (their lengths) <code>hips 0.07</code> (where they leave the body), <code>claws</code> (<code>armed</code>: in their colour) · <code>heads 2</code> <code>crown</code> <code>crowns</code> <code>nimbus</code> (haloed: the Holy Roman Empire) <code>tongue</code> <code>open</code> (the beak) <code>crest 3</code> (small feathers out of the back of the head) <code>neck 0.03</code> (the necks that much longer) <code>curve -0.25</code> (bowed out, minus: in, that share of their length) <code>necks 0.12</code> (two heads that far apart) <code>dot</code> (the eye a plain round, no pupil, in what it holds' colour) <code>noeye</code> <code>bald</code> <code>regardant</code> · on the wings <code>crescent</code> (Silesia's) <code>scales</code> · held: <code>olive</code> <code>sword</code> <code>sceptre</code> <code>club</code> <code>sickle</code> <code>hammer</code> · <code>chains</code> (broken, from the ankles, in the leaves' colour) · <code>mural</code> (the crown a mural crown) · <code>arrows 3</code> <code>orb</code> <code>whisk</code> (<code>swap</code>: hands changed) · on the breast <code>shield</code>, <code>us</code> or <code>fess</code> (red, a white band across: Austria's) · <code>plain</code>: no edges. US Virgin Islands: <code>#f2c230 #b8860b white #2e7d32 #1f3a93 eagle "out us olive arrows 3"</code>; Silesia: <code>gold eagle "up crescent crown tongue claws"</code>.
+        <b><code>lion</code></b> (colours: coat, claws, tongue, crown, outline -- a darker coat if none --, what it holds; claws and tongue red, blue on a red lion): of its parts -- a body, four legs each a band from thigh to paw, paws of <code>toes 4</code> (or 3) with curved claws, a head, a mane of locks, a tail -- facing the hoist (<code>fly</code>: the fly). The body: <code>rampant</code> (the default) <code>salient</code> <code>passant</code> <code>statant</code> <code>sejant</code> <code>erect</code> <code>couchant</code> · the head: in profile, <code>guardant</code> (full face) <code>regardant</code> (looking back) <code>open</code> <code>shut</code> <code>tongue</code> <code>big 1.25</code> (its size) · the tail: <code>single</code> <code>forked</code> (Bohemia's) <code>crossed</code> (Luxembourg's) <code>nowed</code> <code>down</code> <code>coward</code> (between the legs) <code>tufts 3</code> · <code>mane 7</code> (0: none) <code>smooth</code> (no flame-locks at the joints) <code>crown</code> <code>winged</code> (Venice's) · held in the raised paw: <code>sword</code> <code>axe</code> <code>sceptre</code> <code>orb</code> <code>cross</code> · <code>plain</code> (no outline) <code>edge</code> (its width). England: <code>gold lion "passant guardant tongue"</code>; the Netherlands: <code>gold lion "rampant crown sword"</code>.
         <b><code>castle</code></b> (colours: stone, openings, lines): <code>n</code> towers on a wall, crenellated · <code>tall</code> <code>wide</code> <code>high</code> (the middle one higher) <code>step</code> <code>keep</code> (the middle one wider) <code>wall</code> <code>merlons</code> <code>flat</code> · <code>turret</code> <code>turrets</code> <code>dome</code> <code>cross</code> · <code>gate</code> <code>gates</code> <code>shut</code> <code>gatew</code> <code>gateh</code> <code>windows</code> <code>slits</code> · <code>bricks 6</code> <code>base</code> · <code>raised</code> (the towers on the wall: Hamburg's) <code>span</code> <code>flare</code>. Gibraltar: <code>#da000c black black castle "n 3 tall .58 wide .2 keep 1.4 high .1 wall .34 gate windows base 1 line"</code>.</td></tr>
-      <tr><td>emblems</td><td>Motifs of the file, in a 1:1 box, placed as any motif (<code>+ gold @lion size 0.6</code>): <code>@lion</code> (rampant) <code>@eagle</code> (Germany's) <code>@eagle2</code> (two heads: Albania's) <code>@eagle-at</code> (Austria's) <code>@eagle-ru</code> (Russia's) <code>@polish-eagle</code> <code>@bear</code> (Berlin's) <code>@horse</code> (Lower Saxony's) <code>@irish-harp</code>, traced from the arms' own drawings and simplified; and plain ones: <code>@castle</code> <code>@tower</code> <code>@fleur</code> <code>@crown</code> <code>@tree</code> <code>@maple</code> <code>@bird</code> <code>@dragon</code>. Busier emblems are motifs traced from the flags' own drawings and simplified, in their colours: <code>@druk</code> (Bhutan's dragon), <code>@mx-arms</code>, <code>@sisserou</code> (Dominica's parrot), <code>@frigatebird</code>, <code>@tm-guls</code>, <code>@sa-shahada</code>… A definition is kept under 5,000 characters (longer ones are reported): built of the parts above where it can be — a ring of stars is <code>stars 12 r 0.33</code>, not twelve stars placed one by one — and traced only roughly where it can't</td></tr>
+      <tr><td>emblems</td><td>Motifs of the file, in a 1:1 box, placed as any motif (<code>+ gold @lion size 0.6</code>): <code>@lion</code> (rampant, the lion engine) <code>@eagle</code> <code>@eagle2</code> (the eagle engine, one head and two) <code>@de-eagle</code> (Germany's Bundesadler: the eagle engine's <code>comb curl</code>) <code>@al-eagle</code> (Albania's: the engine's <code>spikes</code>; their official drawings traced as <code>@de-eagle-traced</code>, <code>@al-eagle-traced</code>) <code>@eagle-at</code> (Austria's, traced; <code>@at-eagle</code> the engine's: <code>mural</code> crown, <code>sickle</code> <code>hammer</code> <code>chains</code>, <code>fess</code> on the breast) <code>@eagle-ru</code> (Russia's) <code>@polish-eagle</code> <code>@bear</code> (Berlin's) <code>@horse</code> (Lower Saxony's) <code>@irish-harp</code>, traced from the arms' own drawings and simplified; and plain ones: <code>@castle</code> <code>@tower</code> <code>@fleur</code> <code>@crown</code> <code>@tree</code> <code>@maple</code> <code>@bird</code> <code>@dragon</code>. Busier emblems are motifs traced from the flags' own drawings and simplified, in their colours: <code>@druk</code> (Bhutan's dragon), <code>@mx-arms</code>, <code>@sisserou</code> (Dominica's parrot), <code>@frigatebird</code>, <code>@tm-guls</code>, <code>@sa-shahada</code>… A definition is kept under 5,000 characters (longer ones are reported): built of the parts above where it can be — a ring of stars is <code>stars 12 r 0.33</code>, not twelve stars placed one by one — and traced only roughly where it can't</td></tr>
       <tr><td>fields as charges</td><td><code>canton( … )</code> (the top-left corner, <code>size w,h</code>), <code>box( … )</code>, <code>shield( … )</code>, <code>circle( … )</code>: a smaller flag drawn inside</td></tr>
       <tr><td>modifiers</td><td><code>at x,y</code> (the centre, as shares of the width and height) · <code>size s</code> (a share of the height) or <code>size w,h</code> (shares of the width and height) · <code>rot 30</code> (degrees) · <code>flip</code> <code>flipv</code> (mirror) · <code>smooth</code> (a <code>poly</code> or <code>line</code> as a curve through its points, <code>x,y!</code> a corner in it) · <code>mirror</code> (the charge again, mirrored about its middle: a <code>poly</code> or <code>line</code> gives one side only, and an outline that starts and ends on <code>x</code> = 0.5 is joined to its image: a crown is half a crown) · <code>outline</code> (the shape as lines <code>w</code> wide; a star as its line star: Morocco, Israel) · for <code>stars</code>: <code>ring</code> with <code>r</code>, <code>row</code>, <code>from x,y to x,y</code>, <code>radial</code> (each star turned to point away from the middle of its ring: the Cook Islands) · <code>arc</code> with <code>r</code> and <code>span</code> (centred at the top, <code>tilt</code> degrees turning it clockwise: Mississippi's two arcs), <code>grid rows,cols</code></td></tr>
       <tr><td>constructions</td><td>A flag drawn from its construction sheet, in the sheet's own numbers: <code>{unit 20}</code> after the shape makes the field 20 high, and then <code>at x,y</code> (from its part's top-left corner), <code>size</code>, <code>w</code> and the words below are in those units. <code>aim x,y</code> turns a charge to face a point (a star's top point, a crescent's opening; <code>rot</code> adds to it), <code>out d</code> puts its middle d from <code>at</code> toward that point, <code>back d</code> d short of it, and <code>hole s</code> gives a crescent's inner disc (with <code>aim</code>, <code>out</code>/<code>back</code> place the hole's middle). Pakistan: <code>[2:3] {unit 20} white*7.5 | (#01411c + white crescent size 12 hole 11 aim 22.5,0 back 13 + white star size 4 aim 22.5,0 out 4)*22.5</code> -- the crescent R6 less R5.5, its hole 13 from the corner on the diagonal, the star in an R2 circle touching the R6</td></tr>
@@ -121,28 +127,27 @@
   </details>
 
   <h2>All definitions <span class="dim" id="count"></span></h2>
-  <input id="filter" type="search" placeholder="Filter by code or name" aria-label="Filter">
+  <div class="dim">Pick what to show (flags first, then coats of arms), or search them all by code or name</div>
+  <div id="pick">
+    <select id="f-cat" aria-label="What"><option value="country">Countries</option><option value="dependency">Dependencies</option><option value="state">States</option><option value="organization">Organizations</option><option value="history">Historical</option><option value="crowns">Crowns</option><option value="beasts">Lions and eagles</option><option value="parts">Other (components)</option></select>
+    <select id="f-sub" aria-label="Where"></select>
+    <input id="filter" type="search" placeholder="Search all by code or name" aria-label="Search">
+  </div>
   <div id="errors"></div>
-  <section><h2>Components <span class="dim" data-n="parts"></span></h2>
+  <section id="s-parts" hidden><h2>Components</h2>
     <div class="dim">The parts and motifs of the file (by code: <code>@castile</code>, <code>+ gold @lion</code>), with what uses each</div>
     <div class="grid" id="g-parts"></div></section>
-  <section><h2>Crowns <span class="dim" data-n="crowns"></span></h2>
+  <section id="s-crowns" hidden><h2>Crowns</h2>
     <div class="dim">The crown engine (<code>gold crown "royal dip"</code>, colours: metal, cap, lining; the crowns of the file are in <code>data/flags/crowns.txt</code>). Click one to try it in the editor</div>
     <h3>The language, word by word: a crown without the word, then with it</h3>
     <div class="grid words" id="g-crownwords"></div>
     <h3>Samples, then every crown the file uses, with what uses it</h3>
     <div class="grid" id="g-crowns"></div></section>
-  <section><h2>Coats of arms <span class="dim" data-n="arms"></span></h2><div class="grid" id="g-arms"></div></section>
-  <section><h2>Flags <span class="dim" data-n="flags"></span></h2>
-    <div class="dim">By continent: its countries, its dependencies (under the country they belong to) and its states (under their country). Pick a group here, or click any heading below</div>
-    <div id="pick">
-      <select id="f-cont" aria-label="Continent"><option value="">All continents</option></select>
-      <select id="f-kind" aria-label="Kind"><option value="">Countries, dependencies and states</option><option value="country">Countries</option><option value="dependency">Dependencies</option><option value="state">States</option><option value="union">Unions</option></select>
-      <select id="f-of" aria-label="Of a country"><option value="">Of any country</option></select>
-      <button id="f-all" type="button">Show all</button>
-    </div>
-    <div id="g-flags"></div></section>
-  <section><h2>Historical flags <span class="dim" data-n="hist"></span></h2><div class="dim">The historical map's states: <code>h365</code>, then <code>h365.1923-11-12</code> from that day on</div><div class="grid" id="g-hist"></div></section>
+  <section id="s-beasts" hidden><h2>Lions and eagles</h2>
+    <div class="dim">The lion and eagle engines (<code>gold lion "passant guardant tongue"</code>, <code>black eagle "up heads 2 crowns"</code>; colours as under Drawing engines). Each word: the sample without it, then with it. Click one to try it in the editor</div>
+    <h3>Lions</h3><div class="grid words" id="g-lionwords"></div>
+    <h3>Eagles</h3><div class="grid words" id="g-eaglewords"></div></section>
+  <section id="s-list"><div id="g-list"></div></section>
 </main>
 <script src="flags.js"></script>
 <script>
@@ -185,9 +190,26 @@ function picture(code, h) {
   catch (e) { return { svg: `<span style="color:var(--err)">${esc(e.message)}</span>`, motif: false }; }
 }
 // ---- THE LARGE VIEW: flags.html?view=CODE (or &def=… an edited definition) -- one flag alone, its SVG fitted into
-// 800 × 600 by its longer side (never stretched), in a tab of its own; a tile opens it with a middle- or ctrl-click
-const VIEW_W = 800, VIEW_H = 600;
-const viewUrl = (code, def = "") => `flags.html?view=${encodeURIComponent(code)}${def ? "&def=" + encodeURIComponent(def) : ""}`;
+// 640 × 520 by its longer side (never stretched), in a tab of its own; a tile opens it with a middle- or ctrl-click
+const VIEW_W = 640, VIEW_H = 520;   // (two side by side: ours and the official one)
+const viewUrl = (code, def = "") => {                             // (the group it was picked from goes along: its arrows step through it)
+  const g = typeof pick !== "undefined" && pick.cat.value && !$("filter")?.value.trim() ? `&cat=${encodeURIComponent(pick.cat.value)}${SUBS[pick.cat.value] ? "&sub=" + encodeURIComponent(pick.sub.value) : ""}` : "";
+  return `flags.html?view=${encodeURIComponent(code)}${def ? "&def=" + encodeURIComponent(def) : ""}${g}`; };
+// ---- STEPPING (2026-12-08): the one before and after, in a group's order as the listing lays it out -- flags, historical
+// flags, arms, components; in "all" by continent or country --, the group given (cat, sub) or else the code's own
+function seqOf(code, cat, sub) {
+  const es = lib.codes.map((c) => { const kind = kindOf(c), g = groupOf(c); return { code: c, kind, g, cat: kind === "parts" ? "parts" : g.kind }; });
+  const me = es.find((e) => e.code === code);
+  if (!cat || !es.some((e) => e.cat === cat && e.code === code)) { cat = me?.cat; sub = SUBS[cat] ? me?.g[SUBS[cat]] : ""; }
+  const by = SUBS[cat], rank = { flags: 0, hist: 1, arms: 2, parts: 3 }, gi = new Map();
+  const list = es.filter((e) => e.cat === cat && (!sub || !by || e.g[by] === sub));
+  for (const e of list) if (!gi.has(e.g[by])) gi.set(e.g[by], gi.size);
+  const gk = (e) => !by || sub ? 0 : by === "cont" ? CONTINENTS.indexOf(e.g[by]) : nameOf(e.g[by]);
+  return list.map((e, i) => ({ e, i })).sort((a, b) => (rank[a.e.kind] ?? 9) - (rank[b.e.kind] ?? 9) ||
+    (typeof gk(a.e) === "string" ? gk(a.e).localeCompare(gk(b.e)) : gk(a.e) - gk(b.e)) || a.i - b.i).map((x) => x.e.code);
+}
+const near = (list, code, d) => { const i = list.indexOf(code); return i < 0 || !list.length ? null : list[(i + d + list.length) % list.length]; };
+const typing = (ev) => /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName) || ev.target.isContentEditable;
 function bigView(code, text) {
   document.querySelector("main").hidden = true;
   const box = document.createElement("div"); box.id = "view"; document.body.append(box);
@@ -195,7 +217,22 @@ function bigView(code, text) {
   try {
     const def = Flags.parse(text ?? sourceOf(code)), s = Math.min(VIEW_W, VIEW_H / def.ratio) * def.ratio;   // (its height: the width 800 at most, the height 600)
     const svg = lib.render(def, { height: s, cls: "big" });
-    box.innerHTML = `<div class="${def.motif ? "motif" : ""}">${svg}</div><div class="what"><b>${esc(name || code)}</b> <span class="dim">${name ? esc(code) + " · " : ""}${text != null ? "edited · " : ""}${KIND[kindOf(code)] || ""}</span></div>`;
+    const q = new URLSearchParams(location.search), seq = seqOf(code, q.get("cat"), q.get("sub") ?? ""), pos = seq.indexOf(code);
+    const go = (d) => { const c = near(seq, code, d); if (!c) return; const u = new URL(location.href); u.searchParams.set("view", c); u.searchParams.delete("def"); location.replace(u); };
+    box.innerHTML = `<div class="pair"><div class="zoom${def.motif ? " motif" : ""}" title="Hover to see it three times larger">${svg}</div></div><div class="what"><b>${esc(name || code)}</b> <span class="dim">${name ? esc(code) + " · " : ""}${text != null ? "edited · " : ""}${KIND[kindOf(code)] || ""}</span></div>`;
+    // the official flag beside it, where one was downloaded (raw/flags_official/svg: CODE.svg or .png -- an organization's
+    // by its own code, ORG-EU as EU), as high as ours; hovering either zooms both alike, the same point under the pointer
+    const pair = box.querySelector(".pair"), hgt = parseFloat(/height="([\d.]+)"/.exec(svg)?.[1] || "400");
+    const names = [code, code.replace(/^ORG-/, ""), code.replace(/^ORG-/, "") + "-union"].filter((c, i, a) => a.indexOf(c) === i).flatMap((c) => [`${c}.svg`, `${c}.png`]);
+    const img = new Image(); img.className = "big"; img.alt = "the official flag"; img.style.height = hgt + "px"; let k = 0;
+    img.onerror = () => { if (++k < names.length) img.src = `raw/flags_official/svg/${encodeURIComponent(names[k])}`; };
+    img.onload = () => { const z2 = document.createElement("div"); z2.className = "zoom official"; z2.title = "The official one (hover to zoom both)"; z2.append(img); pair.append(z2); wire(); box.querySelector(".what .dim").append(" · beside it the official one"); };
+    img.src = `raw/flags_official/svg/${encodeURIComponent(names[0])}`;
+    const wire = () => { const zs = [...pair.querySelectorAll(".zoom")];   // (hovering: three times larger, the point under the pointer kept under it -- in both)
+      for (const z of zs) { z.onmousemove = (ev) => { const r = z.getBoundingClientRect(), o = `${(ev.clientX - r.left) / r.width * 100}% ${(ev.clientY - r.top) / r.height * 100}%`;
+          for (const y of zs) { y.querySelector(".big").style.transformOrigin = o; y.classList.add("on"); } };
+        z.onmouseleave = () => zs.forEach((y) => y.classList.remove("on")); } };
+    wire();
     const links = document.createElement("div"); links.className = "links";
     const a = (href, label, extra = {}) => { const e = document.createElement("a"); e.href = href; e.textContent = label; Object.assign(e, extra); links.append(e); };
     a(`flags.html#${encodeURIComponent(code)}`, "open in the editor");
@@ -203,13 +240,19 @@ function bigView(code, text) {
     if (/-arms$/.test(code) && lib.has(code.slice(0, -5))) a(viewUrl(code.slice(0, -5)), "its flag");
     a(URL.createObjectURL(new Blob([lib.render(def, {})], { type: "image/svg+xml" })), "the SVG alone", { download: `${code}.svg` });
     box.append(links);
+    if (seq.length > 1) {                                           // (‹ › and the arrow keys: the one before, after, in its group)
+      const nav = document.createElement("div"); nav.className = "nav";
+      nav.innerHTML = `<button type="button" title="The one before (←)">‹</button><span class="dim">${pos + 1} / ${seq.length}</span><button type="button" title="The one after (→)">›</button>`;
+      const [b0, b1] = nav.querySelectorAll("button"); b0.onclick = () => go(-1); b1.onclick = () => go(1); box.prepend(nav);
+      addEventListener("keydown", (ev) => { if (typing(ev)) return; if (ev.key === "ArrowLeft") go(-1); if (ev.key === "ArrowRight") go(1); });
+    }
     document.title = `${name || code} · large · Flags and arms`;
   } catch (e) { box.innerHTML = `<div style="color:var(--err)">${esc(code)}: ${esc(e.message)}</div>`; }
 }
 let current = "";                                                  // (the one shown: its name over the editor, and in the tab's title)
 function title(code, edited) {
   const name = lib.names.get(code) || "", what = KIND[kindOf(code)];
-  $("cur").innerHTML = `<b>${esc(name || code)}</b><span class="dim">${name ? esc(code) + " · " : ""}${what}${edited ? " · edited" : ""}</span>` +
+  $("cur").innerHTML = (code ? `<span class="nav"><button type="button" data-step="-1" title="The one before in the listing (←)">‹</button><button type="button" data-step="1" title="The one after in the listing (→)">›</button></span>` : "") + `<b>${esc(name || code)}</b><span class="dim">${name ? esc(code) + " · " : ""}${what}${edited ? " · edited" : ""}</span>` +
     `<a class="large" href="${esc(viewUrl(code, edited ? $("src").value : ""))}" target="_blank" title="Open it large in a new tab (800 × 600, its SVG)">large view ↗</a>`;
   document.title = `${name || code} · Flags and arms`;
 }
@@ -220,28 +263,68 @@ function rel(code) {                                              // (under the 
   $("rel").innerHTML = !code ? "" : (u.length ? `<div><span class="dim">uses ${u.length}:</span><div class="tiles">${u.map(tile).join("")}</div></div>` : "") +
     (by.length ? `<div><span class="dim">used by ${by.length}:</span><div class="tiles">${by.map(tile).join("")}</div></div>` : `<div class="dim">used by nothing else</div>`);
 }
+// (the editor's ‹ ›: the tiles as the listing shows them now, or -- the one shown not among them -- its own group)
+function step(d) {
+  if (!current) return;
+  const shown = [...document.querySelectorAll("#g-list button[data-code], #g-parts button[data-code]")].map((b) => b.dataset.code);
+  const c = near(shown.includes(current) ? shown : seqOf(current), current, d); if (!c) return;
+  history.replaceState(null, "", "#" + encodeURIComponent(c)); show(c);
+  document.querySelector(`#g-list button[data-code="${CSS.escape(c)}"], #g-parts button[data-code="${CSS.escape(c)}"]`)?.scrollIntoView({ block: "nearest" });
+}
+document.addEventListener("click", (ev) => { const b = ev.target.closest?.("#cur button[data-step]"); if (b) step(+b.dataset.step); });
+document.addEventListener("keydown", (ev) => { if (new URLSearchParams(location.search).has("view") || typing(ev) || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  if (ev.key === "ArrowLeft") step(-1); if (ev.key === "ArrowRight") step(1); });
 function show(code) { current = code; $("src").value = sourceOf(code); preview(); title(code); rel(code); }
+// ---- THE LISTING (2026-12-08): one group at a time -- what (countries, dependencies, states, organizations, historical, crowns,
+// lions and eagles, components) and where (a continent, or a country for its dependencies and states) --, its flags first,
+// then its coats of arms; a search looks through all, the first SHOW_MAX shown. A tile's picture is drawn once it nears the view
+const SHOW_MAX = 240;
+let io = null, entries = [];
+const lazyPic = (span, code, h) => { span.classList.add("wait"); span.dataset.code = code; span.dataset.h = h; io.observe(span); };
+function drawSoon(es) { for (const e of es) if (e.isIntersecting) { const s = e.target; io.unobserve(s); const p = picture(s.dataset.code, +s.dataset.h); s.innerHTML = p.svg; s.classList.remove("wait"); if (p.motif) s.classList.add("motif"); } }
+function tile(code) {
+  const name = lib.names.get(code) || "", b = document.createElement("button"), by = usedBy.get(code) || [];
+  b.innerHTML = `<span class="pic"></span><b></b><span class="code"></span>${by.length ? `<span class="used">used by ${by.length}</span>` : ""}`;
+  lazyPic(b.querySelector(".pic"), code, 46);
+  b.querySelector("b").textContent = name || code; b.querySelector(".code").textContent = name ? code : "";
+  b.title = `${code}: ${sourceOf(code)}\n(middle- or ctrl-click: large, in a new tab)`; b.dataset.code = code;
+  b.onclick = (ev) => { if (ev.ctrlKey || ev.metaKey) return open(viewUrl(code), "_blank");   // (ctrl/cmd-click, a middle click: large, in a new tab)
+    history.replaceState(null, "", "#" + encodeURIComponent(code)); show(code); scrollTo({ top: 0, behavior: "smooth" }); };
+  b.onauxclick = (ev) => { if (ev.button === 1) { ev.preventDefault(); open(viewUrl(code), "_blank"); } };
+  return b;
+}
 function gallery() {
-  const q = $("filter").value.trim().toLowerCase(), n = { parts: 0, crowns: 0, arms: 0, flags: 0, hist: 0 }, tiles = [];
-  for (const k in n) $("g-" + k).innerHTML = "";
-  n.crowns = crownTiles(q);
-  for (const code of lib.codes) {
-    const name = lib.names.get(code) || "";
-    if (q && !code.toLowerCase().includes(q) && !name.toLowerCase().includes(q)) continue;
-    const kind = kindOf(code); n[kind]++;
-    const b = document.createElement("button"), by = usedBy.get(code) || [];
-    const p = picture(code, 46);
-    b.innerHTML = `<span class="pic${p.motif ? " motif" : ""}">${p.svg}</span><b></b><span class="code"></span>${by.length ? `<span class="used">used by ${by.length}</span>` : ""}`;
-    b.querySelector("b").textContent = name || code; b.querySelector(".code").textContent = name ? code : "";
-    b.title = `${code}: ${sourceOf(code)}\n(middle- or ctrl-click: large, in a new tab)`; b.dataset.code = code;
-    b.onclick = (ev) => { if (ev.ctrlKey || ev.metaKey) return open(viewUrl(code), "_blank");   // (ctrl/cmd-click, a middle click: large, in a new tab)
-      history.replaceState(null, "", "#" + encodeURIComponent(code)); show(code); scrollTo({ top: 0, behavior: "smooth" }); };
-    b.onauxclick = (ev) => { if (ev.button === 1) { ev.preventDefault(); open(viewUrl(code), "_blank"); } };
-    if (kind === "flags") tiles.push([code, b]); else $("g-" + kind).append(b);
+  io?.disconnect(); io = new IntersectionObserver(drawSoon, { rootMargin: "600px" });
+  const q = $("filter").value.trim().toLowerCase(), cat = pick.cat.value, sub = pick.sub.value, box = $("g-list");
+  for (const id of ["s-parts", "s-crowns", "s-beasts"]) $(id).hidden = true;
+  box.innerHTML = ""; $("g-parts").innerHTML = ""; pick.sub.hidden = !!q || !SUBS[cat];
+  if (q) {                                                         // (a search: everything, by kind)
+    const found = entries.filter((e) => e.code.toLowerCase().includes(q) || e.name.toLowerCase().includes(q));
+    lay(found.slice(0, SHOW_MAX), [["flags", "Flags"], ["arms", "Coats of arms"], ["hist", "Historical flags"], ["parts", "Components"]], null);
+    $("count").textContent = `· ${found.length} found${found.length > SHOW_MAX ? `, the first ${SHOW_MAX} shown` : ""}`; return;
   }
-  n.flags = layFlags(tiles);
-  for (const k in n) { document.querySelector(`[data-n="${k}"]`).textContent = `· ${n[k]}`; $("g-" + k).closest("section").hidden = !n[k] && k !== "flags"; }
-  $("count").textContent = `· ${Object.values(n).reduce((a, b) => a + b) - n.crowns} of ${lib.codes.length}`;
+  if (cat === "crowns" || cat === "beasts") { $("s-" + cat).hidden = false; $("count").textContent = `· ${cat === "crowns" ? crownTiles("") : beastWordTiles("")}`; return; }
+  if (cat === "parts") { const ps = entries.filter((e) => e.kind === "parts"); $("s-parts").hidden = false; for (const e of ps) $("g-parts").append(tile(e.code)); $("count").textContent = `· ${ps.length}`; return; }
+  const by = SUBS[cat], list = entries.filter((e) => e.kind !== "parts" && e.cat === cat && (!sub || !by || e.g[by] === sub));
+  lay(list, [["flags", "Flags"], ["hist", "Flags"], ["arms", "Coats of arms"]], sub || !by ? null : by);
+  $("count").textContent = `· ${list.length} of ${lib.codes.length}`;
+}
+// the tiles under a heading for each kind (flags, then arms), and in each, when the list is a whole kind's (all continents,
+// all countries), under a sub-heading for each continent or country -- a button that picks it
+function lay(list, kinds, by) {
+  const box = $("g-list");
+  const grid = (es) => { const g = document.createElement("div"); g.className = "grid"; for (const e of es) g.append(tile(e.code)); box.append(g); };
+  for (const [kind, label] of kinds) {
+    const inK = list.filter((e) => e.kind === kind); if (!inK.length) continue;
+    box.insertAdjacentHTML("beforeend", `<h3>${label} <span class="dim">· ${inK.length}</span></h3>`);
+    if (!by) { grid(inK); continue; }
+    const groups = groupBy(inK, (e) => e.g[by]);
+    for (const k of [...groups.keys()].sort((a, b) => by === "cont" ? CONTINENTS.indexOf(a) - CONTINENTS.indexOf(b) : nameOf(a).localeCompare(nameOf(b)))) {
+      const h = document.createElement("h4"), b = document.createElement("button"); b.type = "button";
+      b.textContent = by === "cont" ? k : nameOf(k); b.title = "Show this alone"; b.onclick = () => setPick(pick.cat.value, k);
+      h.append(b); h.insertAdjacentHTML("beforeend", ` <span class="dim">· ${groups.get(k).length}</span>`); box.append(h); grid(groups.get(k));
+    }
+  }
 }
 $("filter").addEventListener("input", gallery);
 // hovering a tile (the gallery's, or what the one shown uses / is used by) shows it large beside the tile, kept in the window
@@ -296,6 +379,26 @@ function crownWordTiles(q) {
   }
   return n;
 }
+// ---- THE LIONS AND EAGLES (2026-12-08): each engine word, its sample without it and with it (as the crowns')
+const BEAST_COLOURS = { lion: "gold", eagle: "gold" };   // (on crimson and on blue: a black eagle hid its own edges)
+const beastDef = (kind, pose) => `[1:1] ${kind === "lion" ? "crimson" : "royal-blue"} + ${BEAST_COLOURS[kind]} ${kind} "${pose}" size 0.9`;
+function beastWordTiles(q) {
+  let n = 0;
+  for (const [kind, words] of [["lion", Flags.LION_WORDS], ["eagle", Flags.EAGLE_WORDS]]) {
+    const g = $(`g-${kind}words`); g.innerHTML = "";
+    const pic = (pose) => { try { return lib.render(Flags.parse(beastDef(kind, pose)), { height: 54 }); } catch (e) { return `<span style="color:var(--err)">${esc(e.message)}</span>`; } };
+    for (const [word, sample, what] of words) {
+      if (q && !word.toLowerCase().includes(q) && !what.toLowerCase().includes(q) && !kind.includes(q)) continue;
+      const b = document.createElement("button");
+      b.innerHTML = `<span class="pic">${pic(dropWord(sample, word))}<i>→</i>${pic(sample)}</span><b><code></code></b><span class="what"></span><span class="code"></span>`;
+      b.querySelector("code").textContent = word; b.querySelector(".what").textContent = what; b.querySelector(".code").textContent = `${kind} "${sample}"`;
+      b.title = beastDef(kind, sample);
+      b.onclick = () => { current = ""; $("src").value = beastDef(kind, sample); preview(); $("cur").innerHTML = `<b>${esc(kind)} "${esc(sample)}"</b><span class="dim">${kind}</span>`; $("rel").innerHTML = `<div class="dim">a sample of the engine</div>`; scrollTo({ top: 0, behavior: "smooth" }); };
+      g.append(b); n++;
+    }
+  }
+  return n;
+}
 function crownTiles(q) {
   const n0 = crownWordTiles(q), g = $("g-crowns"); g.innerHTML = ""; let n = n0;
   const add = (key, label, users) => {
@@ -311,73 +414,58 @@ function crownTiles(q) {
   return n;
 }
 
-// ---- THE FLAGS BY GROUP (data/flag_groups.json, build/flaggroups.py): each country's, dependency's and state's continent,
-// and the country a dependency or a state belongs to. A state the file does not list goes by its code (ES-AN: Spain's)
+// ---- THE GROUPS (data/flag_groups.json, build/flaggroups.py): each country's, dependency's, state's and historical
+// state's continent, and the country a dependency or a state belongs to. A state the file does not list goes by its code
+// (ES-AN: Spain's); a coat of arms goes with its flag (DE-BY-arms with DE-BY), a dated historical flag with its state's
 let GROUPS = {};
 const CONTINENTS = ["Europe", "Asia", "Africa", "North America", "South America", "Oceania", "Antarctica", "Other"];
-const KINDS = [["country", "Countries"], ["dependency", "Dependencies"], ["state", "States"], ["union", "Unions"]];
+const SUBS = { country: "cont", history: "cont", dependency: "of", state: "of" };   // (what the second list picks, by the first)
 function groupOf(code) {
-  const g = GROUPS[code]; if (g) return { cont: g[0], kind: g[1], of: g[2] || "" };
-  const m = /^([A-Z]{2})-/.exec(code), c = m && GROUPS[m[1]];
+  if (/^ORG-/.test(code)) return { cont: "", kind: "organization", of: "" };   // (unions, alliances, clubs: ORG-EU)
+  const base = code.replace(/-arms$/, "").split(".")[0], g = GROUPS[base];
+  if (g) return { cont: g[0], kind: g[1], of: g[2] || "" };
+  if (/^h\d/.test(base)) return { cont: "Other", kind: "history", of: "" };
+  const m = /^([A-Z]{2})-/.exec(base), c = m && GROUPS[m[1]];
   return { cont: c ? c[0] : "Other", kind: m ? "state" : "country", of: m ? m[1] : "" };
 }
 const nameOf = (c) => lib.names.get(c) || c;
-const pick = { cont: $("f-cont"), kind: $("f-kind"), of: $("f-of") };
-function setPick(o) {                                              // (the group shown: the three lists, kept in the address)
-  for (const k in pick) pick[k].value = o[k] ?? "";
-  const u = new URL(location.href);
-  for (const k in pick) pick[k].value ? u.searchParams.set(k, pick[k].value) : u.searchParams.delete(k);
+const pick = { cat: $("f-cat"), sub: $("f-sub") };
+function fillSub(cat, want) {                                      // (the second list for the first: continents or countries, with counts)
+  const by = SUBS[cat], n = new Map();
+  for (const e of entries) if (e.kind !== "parts" && e.cat === cat && by) n.set(e.g[by], (n.get(e.g[by]) || 0) + 1);
+  const keys = [...n.keys()].sort((a, b) => by === "cont" ? CONTINENTS.indexOf(a) - CONTINENTS.indexOf(b) : nameOf(a).localeCompare(nameOf(b)));
+  pick.sub.innerHTML = `<option value="">${by === "of" ? "All countries" : "All continents"}</option>` +
+    keys.map((k) => `<option value="${esc(k)}">${esc(by === "of" ? nameOf(k) : k)} (${n.get(k)})</option>`).join("");
+  pick.sub.value = want === "" || (want != null && n.has(want)) ? want : keys[0] ?? "";   // (not all at once: the first, unless asked -- "" is all)
+}
+function setPick(cat, sub) {                                       // (kept in the address: ?cat=state&sub=DE)
+  pick.cat.value = cat; fillSub(cat, sub); $("filter").value = "";
+  const u = new URL(location.href); u.searchParams.set("cat", cat); SUBS[cat] ? u.searchParams.set("sub", pick.sub.value) : u.searchParams.delete("sub");   // (sub= alone: all)
+  u.searchParams.delete("cont"); u.searchParams.delete("kind"); u.searchParams.delete("of");
   history.replaceState(null, "", u); gallery();
 }
-for (const k in pick) pick[k].addEventListener("change", () => setPick({ cont: pick.cont.value, kind: pick.kind.value, of: pick.of.value }));
-$("f-all").onclick = () => setPick({});
-function fillPick() {                                              // (the continents that have flags; the countries with dependencies or states)
-  const flags = lib.codes.filter((c) => kindOf(c) === "flags"), conts = new Set(flags.map((c) => groupOf(c).cont)), of = new Map();
-  for (const c of flags) { const g = groupOf(c); if (g.of) { const t = of.get(g.of) || { dependency: 0, state: 0 }; t[g.kind]++; of.set(g.of, t); } }
-  pick.cont.insertAdjacentHTML("beforeend", CONTINENTS.filter((c) => conts.has(c)).map((c) => `<option>${c}</option>`).join(""));
-  pick.of.insertAdjacentHTML("beforeend", [...of].sort((a, b) => nameOf(a[0]).localeCompare(nameOf(b[0]))).map(([c, t]) =>
-    `<option value="${c}">Of ${esc(nameOf(c))} (${[t.state && t.state + " states", t.dependency && t.dependency + " dependencies"].filter(Boolean).join(", ")})</option>`).join(""));
-  const u = new URL(location.href);
-  for (const k in pick) pick[k].value = u.searchParams.get(k) || "";
-}
-// the flags' tiles under their headings: a continent, then its countries, its dependencies by their country, its states by
-// theirs -- each heading a button that shows that group alone; returns how many are shown
-function layFlags(tiles) {
-  const box = $("g-flags"), want = { cont: pick.cont.value, kind: pick.kind.value, of: pick.of.value };
-  box.innerHTML = "";
-  const shown = tiles.map(([c, b]) => [c, b, groupOf(c)]).filter(([c, , g]) => (!want.cont || g.cont === want.cont) && (!want.kind || g.kind === want.kind) && (!want.of || g.of === want.of || c === want.of));
-  const head = (tag, text, o, count) => { const h = document.createElement(tag), b = document.createElement("button"); b.type = "button";
-    b.textContent = text; b.title = "Show this group alone"; b.onclick = () => setPick(o); h.append(b, ` `); h.insertAdjacentHTML("beforeend", `<span class="dim">· ${count}</span>`); box.append(h); };
-  const grid = (list) => { const g = document.createElement("div"); g.className = "grid"; for (const [, b] of list) g.append(b); box.append(g); };
-  for (const cont of CONTINENTS) {
-    const inC = shown.filter(([, , g]) => g.cont === cont); if (!inC.length) continue;
-    head("h3", cont, { cont }, inC.length);
-    for (const [kind, label] of KINDS) {
-      const inK = inC.filter(([, , g]) => g.kind === kind); if (!inK.length) continue;
-      if (kind === "country" || kind === "union") { head("h4", label, { cont, kind }, inK.length); grid(inK); continue; }
-      const byOf = groupBy(inK, ([, , g]) => g.of);
-      for (const of of [...byOf.keys()].sort((a, b) => nameOf(a).localeCompare(nameOf(b)))) {
-        head("h4", `${label} of ${nameOf(of)}`, { kind, of }, byOf.get(of).length); grid(byOf.get(of));
-      }
-    }
-  }
-  return shown.length;
+pick.cat.addEventListener("change", () => setPick(pick.cat.value));
+pick.sub.addEventListener("change", () => setPick(pick.cat.value, pick.sub.value));
+function fillPick() {
+  entries = lib.codes.map((code) => { const kind = kindOf(code), g = groupOf(code); return { code, name: lib.names.get(code) || "", kind, g, cat: kind === "parts" ? "parts" : g.kind }; });
+  const u = new URL(location.href), cat = u.searchParams.get("cat");
+  pick.cat.value = [...pick.cat.options].some((o) => o.value === cat) ? cat : "country"; fillSub(pick.cat.value, u.searchParams.get("sub") ?? undefined);
 }
 const groupBy = (list, key) => { const m = new Map(); for (const x of list) { const k = key(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); } return m; };
 
 Promise.all([Promise.all(Flags.FILES.map((f) => fetch(`data/flags/${f}.txt`).then((r) => { if (!r.ok) throw new Error(f); return r.text(); }))),
   fetch("data/flag_groups.json").then((r) => r.json()).catch(() => ({}))]).then(([ts, groups]) => {
-  lib = Flags.library(ts.join("\n")); GROUPS = groups; fillPick(); swatches();
+  lib = Flags.library(ts.join("\n")); GROUPS = groups; swatches();
   const where = (n) => { for (let i = 0; i < ts.length; i++) { const k = ts[i].split("\n").length; if (n <= k) return `${Flags.FILES[i]}.txt line ${n}`; n -= k; } return `line ${n}`; };   // (a line of the joined text: its file's)
   $("errors").textContent = lib.errors.map((e) => `${where(e.line)}${e.code ? " (" + e.code + ")" : ""}: ${e.msg}`).join(" · ");
   const q = new URLSearchParams(location.search);
   if (q.has("view")) return bigView(q.get("view"), q.has("def") ? q.get("def") : undefined);
-  relations(); gatherCrowns();
+  relations(); gatherCrowns(); fillPick();
   const want = decodeURIComponent(location.hash.slice(1));
   if (want && lib.has(want)) show(want); else preview();
   gallery();
-  if (!(want && lib.has(want)) && Object.keys(pick).some((k) => pick[k].value)) $("pick").scrollIntoView();   // (a link to a group opens at it)
-}).catch(() => { $("errors").textContent = "data/flags/*.txt could not be read (open this page over http)."; preview(); });
+  if (!(want && lib.has(want)) && new URL(location.href).searchParams.has("cat")) $("pick").scrollIntoView();   // (a link to a group opens at it)
+}).catch((e) => { console.error(e); $("errors").textContent = `data/flags/*.txt could not be read (the page reads them by fetch: open it through a server, not from the disk) -- ${e?.message ?? e}`; preview(); });
 </script>
 </body>
 </html>

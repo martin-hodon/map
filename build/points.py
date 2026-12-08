@@ -181,6 +181,7 @@ NOT_CITIES = {"node/10060610996", "node/246215983", "node/246987846",   # (2026-
     # user: Iraq's Abu al-Khaseeb, Kufa, Al-Midaina, Al-Faw, Yathrib, Jurf al-Sakhar, Bardarash)
     "node/573517691", "node/567044303",   # (2026-12-07, user: Syria's Jaramana, Duma -- by Damascus)
     "node/20960034",   # (2026-12-06, user: South Shields)
+    "node/1036673662",   # (2026-12-08, user: San Cristóbal de La Laguna -- under Santa Cruz de Tenerife)
     "node/191870333",   # (2026-12-06, user: Kopeysk, by Chelyabinsk)
     "node/5522106653", "node/258842202",   # (2026-12-06, user: Lebanon's Joub Jannine, Jounieh)
     "node/3673183717", "node/2135849341",   # (2026-12-06, user: Ukraine's Brovary -- by Kyiv --, Rovenky)

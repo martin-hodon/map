@@ -7,6 +7,7 @@ crown Crown, a royal one of its parts as one colour (the crown engine, crown "ro
 # ---- the crowns of the countries ----
 me-crown The crown of Montenegro, of the crown engine -- low pearled arches bulging past the band, a blue orb, all edged: [1:1] + gold ocean gold ochre crown "arches 5 high 0.95 wide 1.35 thick 1.6 pearls globe jewels gilt leaves orn 0.5 n 7 band 0.8 line" size 1
 royal-crown A royal crown (Spain, Serbia, San Marino), of the crown engine: [0.8:1] + gold cherry crown "arches 5 cap orb jewels pearls leaves n 5" size 1
+imperial-crown The imperial crown (Spain's, on the dexter pillar -- Charles V's), the royal crown's arches over a cap in two halves, of the crown engine: [0.8:1] + gold cherry crown "mitre arches 3 cap orb jewels pearls leaves n 5" size 1
 pt-crown The royal crown of Portugal, of the crown engine -- a red cap under pearled arches, leaves on a jewelled rim, orb and cross: [0.85:1] + gold cherry crown "arches 5 cap orb jewels pearls leaves n 5" size 1
 hu-crown The Holy Crown of Hungary (St Stephen's), of the crown engine -- the arched bands, the bent cross, the pendants: [0.8:1] + gold gold crown "flat cap arches 3 high 0.8 bent budded band 1.4 arcs gables n 7 orn 0.9 stones enamel beads panels jewels line" size 1
 va-tiara The papal tiara (Vatican City), of the crown engine -- three crowns round a hive, lappets: [1.25:1] + gold cherry white crown "tiara line" size 1

@@ -4,12 +4,12 @@
 # every row: kind desert, mask land
 name,area_km2,countries,lon,lat,part_of,name_en,wikidata,rank,shapes
 Sahara,5329645,DZ|LY|EG|MR|SD|NE|ML|TD|MA,-3.215,24.101,,,Q6583,1,areas 849
-Arabian Desert,2323975,SA|IQ|OM|YE|JO|AE|EG,46.055,24.346,,,Q208299,1,areas 2457
+Arabian Desert,2323805,SA|IQ|OM|YE|JO|AE|EG,46.055,24.346,,,Q208299,1,areas 2457
 Great Australian Desert,1769533,AU,124.889,-22.48,,,Q783129,1,areas 2459
 Libyan Desert,1342718,LY|EG|SD|TD,22.107,25.332,Sahara,,Q181528,3,areas 749
-Rub' al Khali,688096,SA|AE|OM|YE,53.136,21.169,Arabian Desert,,Q229269,2,areas 821
 Kalahari Desert,648624,BW|ZA|NA,21.669,-24.409,,,Q47700,2,areas 823
 Simpson Desert,583815,AU,138.676,-26.367,Great Australian Desert,,Q211839,5,areas 481
+Rub' al Khali,532607,SA|AE|OM|YE,53.092,21.143,Arabian Desert,,Q229269,2,areas 821
 Patagonian Desert,513922,AR|CL|FK,-69.523,-47.641,,,Q1061324,2,areas 2460
 Gobi Desert,489394,CN|MN,103.389,39.799,,,Q42070,1,areas 848
 Kyzylkum,465799,KZ|UZ,64.19,43.187,,,Q184364,3,areas 754
@@ -23,7 +23,7 @@ Sarïr Kalanshiyu ar Ramli al Kabi,313143,LY|EG,22.388,28.309,Libyan Desert,Cala
 El Djouf,305291,MR|ML,-7.468,21.033,Sahara,,Q2064799,4,areas 592
 Great Basin Desert,289434,US,-118.4,40.422,,,Q273446,3,areas 2461
 Thar Desert,236293,IN|PK,70.838,26.693,,,Q172691,3,areas 751
-Sonoran Desert,209208,US|MX,-113.837,33.048,,,Q189429,4,areas 594
+Sonoran Desert,209088,US|MX,-113.837,33.048,,,Q189429,4,areas 594
 Taklamakan,205186,CN,83.333,38.838,,,Q132956,4,areas 598
 Chihuahuan Desert,204262,US|MX,-102.339,30.427,,,Q855658,4,areas 593
 Syrian Desert,198064,IQ|SA|JO|SY,40.28,32.272,Arabian Desert,,Q339162,3,areas 752
@@ -47,12 +47,12 @@ Dasht-e Lut,78983,IR,57.742,31.752,,,Q767128,4,areas 599
 Atacama Desert,77917,CL,-69.504,-22.818,,,Q47141,3,areas 755
 Idhän Murzuq,71080,LY,13.1,24.703,Sahara,Murzuq Desert,Q3326866,4,areas 583
 Strzelecki Desert,61214,AU,141.516,-29.674,Simpson Desert,,Q1350167,5,areas 480
-An Nafud Desert,60655,SA,42.929,28.842,Arabian Desert,An Nafud,Q749205,5,areas 486
+An Nafud Desert,59634,SA,40.653,28.595,Arabian Desert,An Nafud,Q749205,5,areas 486
 Tanami Desert,55434,AU,131.657,-19.651,Great Australian Desert,,Q674262,5,areas 482
 Margo Desert,52788,AF|IR,63.188,31.431,,Dasht-e Margo,Q2356478,5,areas 484
-ad-Dahna Desert,48727,SA,47.1,24.8,Arabian Desert,,Q1973934,4,areas 2458
 Kavir Desert,43786,IR,55.843,34.741,,Dasht-e Kavir,Q272514,5,areas 485
 Rigestan,42835,AF,65.121,30.737,,Registan Desert,Q2088454,5,areas 483
+ad-Dahna Desert,41919,SA,48.207,24.731,Arabian Desert,,Q1973934,4,areas 2458
 ‘Erg Iguidi,34848,DZ,-2.77,27.822,Sahara,Erg Iguidi,Q3056158,5,areas 479
 Akchâr,25855,MR,-12.76,20.264,Sahara,,,5,areas 477
 Big Bend,25745,US,-103.727,30.184,Chihuahuan Desert,,Q3494060,5,areas 487
@@ -62,6 +62,6 @@ Salar de Uyuni,15470,BO,-67.393,-20.249,,,Q76122,5,areas 470
 Wahiba Sands,11113,OM,58.748,21.86,,,Q1810329,5,areas 471
 Great Salt Lake Desert,10523,US,-113.527,40.808,Great Basin Desert,,Q1548386,4,areas 595
 Etosha Pan,7313,NA,16.55,-18.678,,Etosha pan,Q280231,6,areas 310
-Negev Desert,7084,IL|EG|XG,34.875,30.219,Arabian Desert,Negev,Q162843,5,areas 473
+Negev Desert,7022,IL|EG|XG,34.875,30.219,Arabian Desert,Negev,Q162843,5,areas 473
 Black Rock Desert,1587,US,-119.08,40.876,Great Basin Desert,,Q880529,6,areas 313
 White Sands,881,US,-106.301,32.913,Chihuahuan Desert,,,6,areas 312

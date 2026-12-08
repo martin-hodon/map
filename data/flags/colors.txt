@@ -11,7 +11,7 @@ smoke                    #ddd   # 7 uses
 
 # creams
 veneto-cream             #ffc   # IT-34
-cream                    #fec   # fo-ram-1, fo-ram-3, iceland-arms-4, iceland-arms-6
+cream                    #fec   # fo-ram-1, fo-ram-3
 fk-cream                 #feb   # fk-arms
 ivory                    #eed   # me-arms
 beige                    #eda   # ZA-arms, es-an-figures
@@ -26,7 +26,7 @@ pitcairn-silver          #999   # PN
 # grey
 grey                     #888   # 9 uses
 muted-grey               #777   # SH, fo-ram-1, fo-ram-3, va-seal
-mid-grey                 #666   # PN, iceland-arms-7
+mid-grey                 #666   # PN
 dark-grey                #555   # US-KY, friuli-castle, gs-arms
 
 # charcoal
@@ -55,7 +55,9 @@ vermilion                #e12   # 34 uses
 scarlet                  #e00   # 12 uses
 prince-edward-red        #c44   # BR-PE, CA-PE, IT-34, ve-strip
 poland-red               #d24   # NP, PL
+hungary-red              #c24   # hu-field, hu-shield
 mongolia-red             #d23   # 10 uses
+andorra-red              #d21   # ad-shield
 bright-red               #d10   # 31 uses
 dark-red                 #d02   # 45 uses
 crimson                  #c33   # 8 uses
@@ -81,7 +83,8 @@ carmine                  #a11   # 5 uses
 qld-badge-red            #a02   # NL, US-AL, qld-badge-2
 deep-red                 #923   # AR-X, ES-MC
 ruby                     #922   # fk-arms, me-arms, mitre, orange-tree
-sol-mayo-red             #831   # sol-de-mayo
+sol-mayo-red             #85340a   # sol-de-mayo
+sol-mayo-gold            #f6b40e   # sol-de-mayo
 keeling-red              #820   # keeling-palm
 claret                   #813   # LK, QA, US-OK, h780.1948-02-04
 
@@ -159,7 +162,8 @@ dark-brown               #853   # fk-ram, ks-seal, me-arms, ve-lion
 la-arms-brown            #753   # la-arms
 umber                    #654   # US-VA, ks-seal
 id-seal-brown            #842   # id-seal
-uy-sol-brown             #840   # uy-ray, uy-sol
+uy-sol-brown             #7b3f00   # uy-sol
+uy-sol-gold              #fcd116   # uy-sol
 brown                    #742   # 26 uses
 new-york-brown           #741   # US-NY
 deep-brown               #642   # 9 uses
@@ -218,6 +222,7 @@ south-africa-yellow      #dc9   # ZA-arms
 santiago-yellow          #fb4   # AR-G
 br-rn-yellow             #cc6   # br-rn-arms-3, br-rn-arms-4
 gold                     #fb1   # 230 uses
+croatia-gold             #fd1   # hr-chief, hr-goat, hr-leopard
 
 # olives
 olive-gold               #970   # ES-arms, es-pillars
@@ -326,7 +331,6 @@ guarico-blue             #00c   # VE-J
 novgorod-blue            #06b   # RU-NGR
 komi-blue                #328   # RU-KO
 astrakhan-blue           #18b   # RU-AST
-pale-blue                #eef   # 5 uses
 collective-blue          #def   # CSTO
 new-york-blue-3          #dde   # US-NY
 collective-blue-3        #bce   # CSTO
@@ -399,7 +403,7 @@ silesian-blue            #34b   # PL-24
 blue                     #00f   # RU-OMS, SI
 krasnodar-blue           #349   # FO-arms, RU-KDA
 cobalt                   #04a   # 23 uses
-iceland-blue             #348   # RU-MAG, iceland-arms-5, iceland-arms-6
+iceland-blue             #348   # RU-MAG
 wv-blue                  #248   # BE-BRU, NL, SX, wv-arms
 nordic-council-blue      #048   # 10 uses
 eurasian-blue            #346   # EAEU
@@ -419,6 +423,7 @@ marine                   #036   # 10 uses
 dark-blue                #128   # 15 uses
 midnight                 #028   # 11 uses
 ultramarine              #019   # 8 uses
+croatia-blue             #119   # HR, hr-chief
 guam-blue                #027   # BR-AM, GU, KM-G, US-MI
 bright-blue              #018   # 6 uses
 navy                     #026   # 74 uses
@@ -439,3 +444,6 @@ purpure                  #828   # US-CT
 purple                   #638   # RU-YEV, h230.1931-04-27, ni-arms, sisserou
 va-seal-purple           #525   # va-seal
 balearic-purple          #415   # ES-IB
+laurel-green             #4a7a3a   # sm-arms leaves
+amber-dark               #c8902a   # sm-arms cartouche
+pale-green               #8db86b   # sm-arms hills
